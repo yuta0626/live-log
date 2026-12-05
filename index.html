@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.47</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.48</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -813,7 +813,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 }
 
 
-/* ver.473: iPhoneは縦横どちらでも公演名の文字サイズを統一 */
+/* ver.483: iPhoneは縦横どちらでも公演名の文字サイズを統一 */
 @media(hover:none) and (pointer:coarse){
  #songMatrix thead tr:nth-child(2) th.live-name-group,
  #songMatrix thead tr:nth-child(2) th.live-name-group *{
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.47</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.48</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2789,7 +2789,9 @@ async function fetchSakadbNogizakaEvent(date){
 }
 function isSetlistPlaceholder(value){
  const text=String(value||'').replace(/^EN[：:]\s*/i,'').trim();
- return /^(?:あと\s*\d+\s*曲|残り\s*\d+\s*曲|\d+\s*曲\s*省略|以下略|省略)$/i.test(text);
+ // 「あと７曲」は乃木坂46の実在曲名。全角数字を含む表記も曲名として保持する。
+ if(text.normalize('NFKC').replace(/[\s\u3000]+/g,'')==='あと7曲')return false;
+ return /^(?:あと\s*(?:○|〇|◯|？|\?)\s*曲|残り\s*\d+\s*曲|\d+\s*曲\s*省略|以下略|省略)$/i.test(text);
 }
 function comparisonSongKey(value){
  return setoliNormalize(String(value||'').replace(/^EN[：:]\s*/i,''))
@@ -3098,19 +3100,18 @@ async function fetchNogizakaDataMatomeSetlist(date){
   if(dayNo<1||dayNo>8)continue;
   const tableLines=section.filter(x=>x.includes('|'));
   if(!tableLines.length)continue;
-  const pairCounts=new Map();
+  // 複数DAYを横並びにした表では、各行の曲番号列の位置を集計してDAYごとの列を特定する。
+  const numberPositions=new Map();
   for(const line of tableLines){
    const cells=line.split('|').map(x=>x.trim());
-   const positions=cells.map((x,i)=>/^\d{1,3}$/.test(x)?i:-1).filter(i=>i>=0);
-   if(positions.length>=2){const pair=positions.slice(0,2);const key=pair.join(',');pairCounts.set(key,(pairCounts.get(key)||0)+1);}
+   cells.forEach((cell,index)=>{
+    if(/^\d{1,3}$/.test(cell))numberPositions.set(index,(numberPositions.get(index)||0)+1);
+   });
   }
-  let numberColumn=-1;
-  if(pairCounts.size){
-   const best=[...pairCounts.entries()].sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);
-   numberColumn=best[dayNo-1]??-1;
-  }else if(dayNo===1){
-   for(const line of tableLines){const cells=line.split('|').map(x=>x.trim()),i=cells.findIndex(x=>/^\d{1,3}$/.test(x));if(i>=0){numberColumn=i;break;}}
-  }
+  const rankedNumberColumns=[...numberPositions.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);
+  let numberColumn=rankedNumberColumns[dayNo-1]??-1;
+  // DAY列の検出ができない表は、日付が明確にDAY1を示す場合に限り先頭の曲番号列を使う。
+  if(numberColumn<0&&dayNo===1)numberColumn=rankedNumberColumns[0]??-1;
   if(numberColumn<0)continue;
   const songs=[];
   for(const line of tableLines){
@@ -3121,7 +3122,8 @@ async function fetchNogizakaDataMatomeSetlist(date){
    if(!title||isSetlistPlaceholder(title)||/^(?:曲|備考|OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))continue;
    songs.push(title);
   }
-  if(songs.length>=5)results.push({heading,songs,dayNo});
+  const uniqueSongs=songs.filter((song,index,list)=>list.findIndex(x=>comparisonSongKey(x)===comparisonSongKey(song))===index);
+  if(uniqueSongs.length>=5)results.push({heading,songs:uniqueSongs,dayNo});
  }
  if(results.length!==1)throw new Error(results.length?'対象日の公演候補が複数あり特定できません。':'対象日の公演見出しまたはDAY別の曲順列を特定できませんでした。');
  const x=results[0];
