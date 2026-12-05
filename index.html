@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.282</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.283</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -856,7 +856,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .setoli-report-table .report-none{color:#a7b4c7}
 @media(max-width:560px){.setoli-result-report{padding:9px}.setoli-report-table{font-size:11px}.setoli-report-table th,.setoli-report-table td{padding:6px}}
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.282</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.283</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2759,6 +2759,52 @@ async function searchGoogleSetlistPages(artist,date){
  return results;
 }
 
+
+async function readFixedNogizakaSource(url){
+ const r=await fetch('https://r.jina.ai/'+url,{headers:{Accept:'text/plain','X-Respond-With':'markdown','X-Retain-Links':'all','X-With-Links-Summary':'all','X-No-Cache':'true','X-Timeout':'35'}});
+ if(!r.ok)throw new Error('Reader HTTP '+r.status);return normalizeJinaResponse(await r.text());
+}
+function fixedNogizakaLinks(raw,domain,date,eventTitle){
+ const t=String(raw||''),p=date.split('-').map(Number),tokens=[date,date.replaceAll('-','/'),p[0]+'年'+p[1]+'月'+p[2]+'日',p[1]+'月'+p[2]+'日'],key=setoliNormalize(String(eventTitle||'').split(/[（(]/)[0]),out=[],seen=new Set();
+ const add=(label,href,i)=>{try{const u=new URL(href,'https://'+domain),h=u.hostname.toLowerCase().replace(/^www\./,'');if(h!==domain&&!h.endsWith('.'+domain))return;u.hash='';if(seen.has(u.href)||u.pathname.includes('/search/label/'))return;seen.add(u.href);
+ const title=String(label||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),k=setoliNormalize(title),ctx=t.slice(Math.max(0,i-450),Math.min(t.length,i+900));
+ if(tokens.some(x=>ctx.includes(x))||(key.length>=5&&(k.includes(key)||(key.includes(k)&&k.length>=5))))out.push({url:u.href,title});}catch(_){}};
+ for(const m of t.matchAll(/\[([^\]\n]{2,500})\]\(\s*(https?:\/\/[^\s)]+|\/[^\s)]*)[^)]*\)/g))add(m[1],m[2],m.index);
+ for(const m of t.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi))add(m[2],m[1],m.index);
+ return out.slice(0,6);
+}
+function parseFixedNogizakaSetlist(raw,url,date,source){
+ const p=date.split('-').map(Number),lines=String(raw||'').replace(/\r/g,'').split('\n');
+ const h=lines.findIndex(x=>new RegExp('^#{1,6}\\s*(?:'+p[0]+'年)?\\s*'+p[1]+'月\\s*'+p[2]+'日(?:\\s|$|（|\\()').test(x.trim()));
+ let text=lines.join('\n');
+ if(h>=0){let e=lines.length;for(let i=h+1;i<lines.length;i++)if(/^#{1,6}\s+/.test(lines[i])){e=i;break;}text='# 乃木坂46\n乃木坂46 '+date+'\n'+lines.slice(h,e).join('\n');}
+ try{const d=parseExternalSetlistPage(text,url,'乃木坂46',date,source);return d&&d.songs.length>=3?d:null;}catch(_){return null;}
+}
+async function searchNogizakaFixedSources(date){
+ const ss=[
+  ['Sakamichi Universe','meaning-of-goodbye.com','https://meaning-of-goodbye.com/sakamichi-search/?view=live-archive&group=nogi'],
+  ['乃木坂46まとめ（u-ff）','nogizaka46.u-ff.com','https://nogizaka46.u-ff.com/setlist-6thgentour/'],
+  ['乃木坂紹介中','n46hako.com','https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88'],
+  ['乃木坂46データ','nogizaka46data.blogspot.com','https://nogizaka46data.blogspot.com/search/label/%E3%82%BB%E3%83%88%E3%83%AA'],
+  ['エケペディア（48pedia）','48pedia.org','https://48pedia.org/%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA:%E4%B9%83%E6%9C%A8%E5%9D%8246%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%BB%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88'],
+  ['セトリモンスター','setoli.monster','https://www.setoli.monster/artist/60'],
+  ['LiveFans','livefans.jp','https://www.livefans.jp/artists/6567']
+ ];
+ const audits=ss.map(s=>auditForSource(s[0],s[2]));setoliDiag('検索方式','乃木坂46は指定された7サイトのみを検索し、外部検索エンジンは使いません。');setoliStatus.textContent='指定された7サイトを確認しています…';
+ let title='';
+ try{const t=await readFixedNogizakaSource(ss[0][2]),line=t.split('\n').find(x=>setoliDateISO(x)===date);audits[0].status='公演一覧取得';
+ if(line){const rest=line.replace(/^\s*[*•-]?\s*/,'').replace(date,'').replace(/^\s*[:：-]\s*/,'').trim();title=rest.split(/[（(]/)[0].trim();audits[0].detail='対象公演：'+rest;}else audits[0].detail='指定日の公演行なし';
+ }catch(e){audits[0].status='取得失敗';audits[0].detail=e?.message||String(e);}
+ const loaded=await Promise.all(ss.slice(1).map(async s=>{const a=auditForSource(s[0],s[2]);try{const t=await readFixedNogizakaSource(s[2]);a.status='一覧取得';return {s,a,t};}catch(e){a.status='取得失敗';a.detail=e?.message||String(e);return {s,a,t:''};}}));
+ const out=[],seen=new Set(),add=(raw,url,name)=>{const d=parseFixedNogizakaSetlist(raw,url,date,name);if(!d||seen.has(url))return false;seen.add(url);d.source=name;d.url=url;d.searchMethod='指定サイト検索';out.push(d);const a=auditForSource(name,'');a.candidates.push({data:d,label:date+'｜'+d.songs.length+'曲'});a.status='セトリ取得';return true;};
+ for(const x of loaded)if(x.t)add(x.t,x.s[2],x.s[0]);
+ for(const x of loaded){if(!x.t)continue;const links=fixedNogizakaLinks(x.t,x.s[1],date,title);x.a.detail='対象リンク '+links.length+'件';setoliDiag(x.s[0]+'照合','対象リンク '+links.length+'件');
+  for(const l of links.slice(0,2)){if(out.length>=10||seen.has(l.url))continue;try{const page=await readFixedNogizakaSource(l.url);if(add(page,l.url,x.s[0]))setoliDiag(x.s[0]+'セトリ取得',l.url);else x.a.detail+='／'+l.title+'：曲目抽出不可';}catch(e){x.a.detail+='／'+l.title+'：'+(e?.message||e);}}
+  if(x.a.status==='一覧取得'&&!x.a.candidates.length)x.a.status='対象セトリなし';
+ }
+ setoliDiag('指定サイト検索完了','指定7サイトを確認。セトリ候補 '+out.length+'件');return out;
+}
+
 function renderSetlistComparison(groups){
  const container=document.getElementById('setoliComparisonDetails');
  if(!container)return;
@@ -2873,22 +2919,14 @@ async function fetchSetoliAndTransfer(){
   setoliDiag('入力確認','複数の検索エンジンの上位からセトリ記載のある最大10サイトを抽出して比較します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
   const found=[],errors=[];
   setoliSearchAudit=[];
-  setoliDiag('検索方式','Googleを最初に試し、取得できない場合はBing RSS・DuckDuckGo・Yahoo!検索へ切り替えて、上位から最大10サイトを比較します。');
-  try{
-   const googleResults=await searchGoogleSetlistPages(artist,date);
-   googleResults.forEach(data=>{
-    const audit=auditForSource(data.source,'https://'+data.source+'/');
-    const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+(data.searchMethod||'検索')+' '+data.searchRank+'件目'};
-    found.push(item);
-    if(!audit.candidates.some(x=>x.data.url===data.url))audit.candidates.push(item);
-    audit.status='セトリ取得';
-   });
-   if(!googleResults.length)throw new Error('Google検索上位ページから対象公演のセットリストを確認できませんでした。');
-  }catch(error){
-   errors.push('Google検索：'+(error?.message||error));
-   setoliDiag('Google検索失敗',error?.message||error);
-  }
-  const unique=[...new Map(found.map(x=>[x.data.url,x])).values()];
+  let sourceResults=[];
+   try{
+    if(resolveLivelogArtist(artist)==='乃木坂')sourceResults=await searchNogizakaFixedSources(date);
+    else{setoliDiag('検索方式','指定サイト検索は乃木坂46用です。他アーティストは従来方式を使用します。');sourceResults=await searchGoogleSetlistPages(artist,date);}
+    sourceResults.forEach(data=>{const audit=auditForSource(data.source,'https://'+data.source+'/');const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜指定サイト検索'};found.push(item);if(!audit.candidates.some(x=>x.data.url===data.url))audit.candidates.push(item);audit.status='セトリ取得';});
+    if(!sourceResults.length)throw new Error('指定した検索サイトから対象公演のセットリストを確認できませんでした。');
+   }catch(e){errors.push('指定サイト検索：'+(e?.message||e));setoliDiag('指定サイト検索失敗',e?.message||e);}
+   const unique=[...new Map(found.map(x=>[x.data.url,x])).values()];
   setoliDiag('横断検索結果','取得候補 '+unique.length+'件／'+[...new Set(unique.map(x=>x.data.source))].join('・'));
   if(!unique.length){
    const key=setoliOfficialArtistKey(artist);let official=null;
