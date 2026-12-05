@@ -2512,29 +2512,29 @@ async function searchWebSetlistSources(artist,date){
    setoliDiag('ネット検索',provider.name+'検索: '+query);
    const body=await readViaJina(provider.url),results=[],seen=new Set();
    // Bing RSS形式（Jina ReaderがXMLをそのまま返した場合）
-   const itemRe=/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi;
+   const itemRe=/<item\b[^>]*>([\s\S]*?)<\/item>/gi;
    for(const item of body.matchAll(itemRe)){
-    const title=item[1].match(/<title(?:\\s[^>]*)?>([\\s\\S]*?)<\\/title>/i)?.[1]||'';
-    const link=item[1].match(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/i)?.[1]||'';
-    const url=setlistSearchDecode(link.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim());
-    if(/^https?:\\/\\//i.test(url)&&!/(?:bing|microsoft)\\.com$/i.test(setlistSearchDomain(url))&&!seen.has(url)){seen.add(url);results.push({title:setlistSearchDecode(title.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim()),url,domain:setlistSearchDomain(url)});}
+    const title=item[1].match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]||'';
+    const link=item[1].match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i)?.[1]||'';
+    const url=setlistSearchDecode(link.replace(/<!\[CDATA\[|\]\]>/g,'').trim());
+    if(/^https?:\/\//i.test(url)&&!/(?:bing|microsoft)\.com$/i.test(setlistSearchDomain(url))&&!seen.has(url)){seen.add(url);results.push({title:setlistSearchDecode(title.replace(/<!\[CDATA\[|\]\]>/g,'').trim()),url,domain:setlistSearchDomain(url)});}
    }
    // Jina ReaderのMarkdownリンク形式
-   const re=/\\[([^\\]\\n]{2,300})\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"[^"]*")?\\)/g;
+   const re=/\[([^\]\n]{2,300})\]\((https?:\/\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
    for(const m of body.matchAll(re)){
     const url=setlistSearchDecode(m[2]);
-    if(/duckduckgo\\.com|google\\.com|bing\\.com|microsoft\\.com|javascript:|^#/i.test(url)||!/^https?:\\/\\//i.test(url)||seen.has(url))continue;
+    if(/duckduckgo\.com|google\.com|bing\.com|microsoft\.com|javascript:|^#/i.test(url)||!/^https?:\/\//i.test(url)||seen.has(url))continue;
     seen.add(url);results.push({title:setlistSearchDecode(m[1]),url,domain:setlistSearchDomain(url)});
    }
    // ReaderがHTMLリンクを残した場合の補完
-   const htmlRe=/<a\\b[^>]*href=["'](https?:\\/\\/[^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+   const htmlRe=/<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
    for(const m of body.matchAll(htmlRe)){
     const url=setlistSearchDecode(m[1]);
-    if(/duckduckgo\\.com|google\\.com|bing\\.com|microsoft\\.com|javascript:|^#/i.test(url)||seen.has(url))continue;
+    if(/duckduckgo\.com|google\.com|bing\.com|microsoft\.com|javascript:|^#/i.test(url)||seen.has(url))continue;
     seen.add(url);results.push({title:m[2].replace(/<[^>]*>/g,' ').trim(),url,domain:setlistSearchDomain(url)});
    }
    if(!results.length)throw new Error('検索結果リンクを抽出できませんでした');
-   const filtered=results.filter(x=>x.domain&&!/(?:bing|microsoft|google|duckduckgo)\\.com$/i.test(x.domain)).slice(0,10);
+   const filtered=results.filter(x=>x.domain&&!/(?:bing|microsoft|google|duckduckgo)\.com$/i.test(x.domain)).slice(0,10);
    if(!filtered.length)throw new Error('外部サイトの検索結果がありません');
    setoliDiag('ネット検索結果',provider.name+'から'+filtered.length+'件取得: '+filtered.map((x,i)=>(i+1)+'. '+x.domain+' '+x.url).join(' | '));
    return filtered;
