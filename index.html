@@ -2660,7 +2660,7 @@ function parseExternalSetlistPage(raw,url,requestedArtist,requestedDate,sourceNa
   let v=String(value||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
    .replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/[*_\x60]/g,' ')
    .replace(/^\s*[-•*]+\s*/,'').replace(/\s+/g,' ').trim();
-  v=v.replace(/\s+(?:作詞|作曲|初披露|演奏回数|回目).*$/,'').trim();
+  v=v.replace(/【\d+†([^†】]+)(?:†[^】]*)?】/g,'$1').replace(/\s+コール\s*-\s*乃木坂コール中.*$/,'').replace(/\s+(?:作詞|作曲|初披露|演奏回数|回目).*$/,'').trim();
   const navigationNoise=/^(?:setlist|セットリスト|本編|アンコール|encore|曲目|songs?|tracklist|演奏曲目|乃木坂コール中|乃木坂紹介中|読者になる|読者です|ブログの更新情報アカウント|プライバシーポリシー|お問い合わせ|このブログについて|はてなブログPro|Hatena Blog|乃木坂工事中|乃木坂46全体|[1-6]期生(?:\s*\(\d+\))?|聖地巡礼|宿泊施設|コスメ|私物|小物|書籍|電化製品|日用品|服|食べ物|音楽|お知らせ(?:【必読】)?)(?:\s*\(\d+\))?$/i.test(v);
   if(v&&!navigationNoise&&!/^\d+\s*曲$/.test(v)&&v.length<100&&!/https?:\/\//i.test(v)&&!songs.some(x=>setoliNormalize(x)===setoliNormalize(v)))songs.push(v);
  };
@@ -2784,10 +2784,20 @@ function fixedNogizakaLinks(raw,domain,date,eventTitle){
 }
 function parseFixedNogizakaSetlist(raw,url,date,source){
  const p=date.split('-').map(Number),lines=String(raw||'').replace(/\r/g,'').split('\n');
- const h=lines.findIndex(x=>new RegExp('^#{1,6}\\s*(?:'+p[0]+'年)?\\s*'+p[1]+'月\\s*'+p[2]+'日(?:\\s|$|（|\\()').test(x.trim()));
- let text=lines.join('\n');
- if(h>=0){let e=lines.length;for(let i=h+1;i<lines.length;i++)if(/^#{1,6}\s+/.test(lines[i])){e=i;break;}text='# 乃木坂46\n乃木坂46 '+date+'\n'+lines.slice(h,e).join('\n');}
- try{const d=parseExternalSetlistPage(text,url,'乃木坂46',date,source);return d&&d.songs.length>=3?d:null;}catch(_){return null;}
+ // 記事内の日付一覧ではなく、開催日を明記した各公演ブロックだけを抽出する。
+ const dayLine=new RegExp('(?:^|[^0-9])'+p[0]+'年\\s*'+p[1]+'月\\s*'+p[2]+'日.*公演');
+ const start=lines.findIndex(x=>dayLine.test(x.replace(/^#+\s*/, '').trim()));
+ if(start<0)return null;
+ const nextDay=/^[#>*\s【】［］]*(?:20\d{2}年)?\s*\d{1,2}月\s*\d{1,2}日.*公演/;
+ let end=lines.length;
+ for(let i=start+1;i<lines.length;i++)if(nextDay.test(lines[i].trim())){end=i;break;}
+ const section=lines.slice(start,end);
+ if(section.length<5)return null;
+ const text='# 乃木坂46\n# セットリスト\n乃木坂46 '+date+'\n'+section.join('\n');
+ try{
+  const d=parseExternalSetlistPage(text,url,'乃木坂46',date,source);
+  return d&&d.songs.length>=3&&d.songs.length<=40?d:null;
+ }catch(_){return null;}
 }
 async function searchNogizakaFixedSources(date){
  const ss=[
