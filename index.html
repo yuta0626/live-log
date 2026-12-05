@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.271</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.272</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.271</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.272</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -899,7 +899,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 <div class="tablewrap matrixwrap"><table id="songMatrix"><thead id="songHead"></thead><tbody id="songBody"></tbody></table></div>
 <p class="notice">横にスクロールすると各ライブの日付・会場・曲数ごとの披露状況を確認できます。初期状態は編集ロック中です。変更するときだけ「ロック解除」を押してください。ロック解除中に曲名をドラッグ＆ドロップして並び替えできます。並び順はこのブラウザに保存されます。</p>
 </section>
-<p class="notice">ライブ情報の追加・編集と披露曲の変更はこのブラウザに保存されます。演奏曲タブでは新しく追加したライブの日付も列に表示され、セルをクリックして○／—を切り替えられます。ブラウザ保存は端末ごとに異なります。</p>
+<p class="notice">ライブ情報の追加・編集と披露曲の変更はこのブラウザに保存されます。演奏曲タブの○／—は各ライブのセットリストをもとに自動表示されます。セルをクリックして個別に切り替える機能はありません。ブラウザ保存は端末ごとに異なります。</p>
 </main>
 <div id="setoliDiagnosticBox" class="setlist-modal" role="dialog" aria-modal="true" aria-labelledby="setoliDiagnosticHeading">
  <div class="setlist-dialog diagnostic-dialog">
@@ -918,8 +918,6 @@ const imported={"expenses":[],"songs":{"BUMP":[{"title":"BUMP OF CHICKENのテ�
 const yen=n=>typeof n==='number'?n.toLocaleString('ja-JP')+'円':'—';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 日付表記をYYYY-MM-DDに統一（Excel由来のYYYY-M/Dとdate inputのISO形式に対応）
-// 修正ver.209：演奏履歴を全消去。楽曲名の一覧は残し、披露回数と披露日だけ初期化する。
-Object.values(imported.songs||{}).forEach(list=>{if(Array.isArray(list))list.forEach(song=>{song.count=0;song.performed=[]})});
 const normalizeDate=value=>{
  if(value==null)return '';
  const s=String(value).trim();
@@ -1203,11 +1201,25 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{
   const payload=JSON.parse(await file.text());
-  if(payload?.format!=='LIVE_LOG_BACKUP'||payload?.version!==1||!payload.data)throw new Error('LIVE LOGのバックアップファイルではありません');
-  if(!confirm('この端末のLIVE LOG保存データをバックアップ内容で置き換えます。続行しますか？'))return;
+  if(payload?.format!=='LIVE_LOG_BACKUP'||payload?.version!==1||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))throw new Error('LIVE LOGのバックアップファイルではありません');
   const d=payload.data,keys=['liveLogAddedExpenses','liveLogExpenseOverrides','liveLogLiveNames','liveLogSongMarks','liveLogSongMatrixLocked','liveLogExpenseGroups','liveLogRecordsLocked','liveLogCustomSongs','liveLogSongOrder','liveLogSongOrderSourceVersion','liveLogLastUpdated'];
-  keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k))localStorage.setItem(k,JSON.stringify(d[k]));else localStorage.removeItem(k)});
-  localStorage.setItem('liveLogLastUpdated',JSON.stringify(new Date().toISOString()));alert('読み込みました。画面を再読み込みします。');location.reload();
+  const missing=keys.filter(k=>!Object.prototype.hasOwnProperty.call(d,k));
+  if(missing.length)throw new Error('バックアップに必要な項目がありません：'+missing.join('、')+'。現在のデータは変更していません。');
+  if(!Array.isArray(d.liveLogAddedExpenses)||![d.liveLogExpenseOverrides,d.liveLogLiveNames,d.liveLogSongMarks,d.liveLogExpenseGroups,d.liveLogCustomSongs,d.liveLogSongOrder].every(v=>v&&typeof v==='object'&&!Array.isArray(v))||typeof d.liveLogSongMatrixLocked!=='boolean'||typeof d.liveLogRecordsLocked!=='boolean'||!(d.liveLogLastUpdated===null||typeof d.liveLogLastUpdated==='string')||!(d.liveLogSongOrderSourceVersion===null||typeof d.liveLogSongOrderSourceVersion==='number'))throw new Error('バックアップのデータ形式が正しくありません。現在のデータは変更していません。');
+  if(!confirm('読み込み前に、現在の保存データを別のバックアップファイルとして自動保存します。その後、読み込むバックアップ内容に置き換えます。続行しますか？'))return;
+  const before=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
+  const current={};keys.forEach(k=>{try{current[k]=before[k]===null?({liveLogAddedExpenses:[],liveLogExpenseOverrides:{},liveLogLiveNames:{},liveLogSongMarks:{},liveLogSongMatrixLocked:true,liveLogExpenseGroups:{},liveLogRecordsLocked:true,liveLogCustomSongs:{BUMP:[],乃木坂:[]},liveLogSongOrder:{BUMP:[],乃木坂:[]},liveLogSongOrderSourceVersion:null,liveLogLastUpdated:null}[k]):JSON.parse(before[k])}catch(_){current[k]=null}});
+  const backup={format:'LIVE_LOG_BACKUP',version:1,createdAt:new Date().toISOString(),data:current};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='LIVE_LOG_before_import_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
+  try{
+   keys.forEach(k=>localStorage.setItem(k,JSON.stringify(d[k])));
+   localStorage.setItem('liveLogLastUpdated',JSON.stringify(new Date().toISOString()));
+  }catch(writeError){
+   keys.forEach(k=>{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])});
+   throw new Error('読み込み中に保存エラーが発生したため、読み込み前のデータに戻しました。'+(writeError?.message||writeError));
+  }
+  alert('読み込みました。読み込み前のバックアップもダウンロードしました。画面を再読み込みします。');location.reload();
  }catch(err){alert('読み込みに失敗しました：'+err.message)}
  finally{e.target.value=''}
 });
@@ -1432,7 +1444,7 @@ const cleanHistoricalSetlists=()=>{
  setoliStatus.textContent='過去のセトリを整理しました。変更内容はポップアップで確認できます。';
  document.getElementById('historicalCleanupModal').classList.add('open');
 };
-cleanHistoricalSetlists();
+// 起動時に過去のセットリストを自動整理しない。既存データを開いただけで変更・削除しない。
 const setoliDateISO = raw => {
   const m=String(raw||'').match(/(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/)
     || String(raw||'').match(/(20\d{2})\s*[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})/)
