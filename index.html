@@ -2755,7 +2755,8 @@ async function fetchSakadbNogizakaEvent(date){
  return {artist:resolveLivelogArtist('乃木坂46'),requestedArtist:'乃木坂46',date,liveName:String(event.n||'').trim(),prefecture:prefMatch?prefMatch[1]:'',venue:prefMatch?venue.replace(/[（(][^）)]+[）)]\s*$/,'').trim():venue,songs,url:sourceUrl,rawSongCount:rawSongs.length,placeholderCount:placeholders.length};
 }
 function comparisonSongKey(value){
- return setoliNormalize(String(value||'').replace(/^EN[：:]\s*/i,''));
+ return setoliNormalize(String(value||'').replace(/^EN[：:]\s*/i,''))
+  .replace(/[\s\p{P}\p{S}]/gu,'');
 }
 function isOrderedSubsequence(shorter,longer){
  const a=shorter.map(comparisonSongKey),b=longer.map(comparisonSongKey);
