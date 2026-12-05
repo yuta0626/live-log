@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.275</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.276</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -843,8 +843,20 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
   text-align:center!important;
  }
 }
+.setoli-result-report{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1928}
+.setoli-result-report h3{font-size:14px;margin:0 0 7px}
+.setoli-result-report .report-summary{font-size:12px;color:#cbd9eb;margin:0 0 9px}
+.setoli-report-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}
+.setoli-report-table{width:100%;min-width:680px;border-collapse:collapse;font-size:12px}
+.setoli-report-table th,.setoli-report-table td{padding:7px 8px;border-bottom:1px solid #34445a;vertical-align:top;white-space:normal}
+.setoli-report-table th{position:static;background:#1d2a3e}
+.setoli-report-table td a{color:#9dcaff;overflow-wrap:anywhere}
+.setoli-report-table .report-match{color:#9ee0b0;font-weight:700}
+.setoli-report-table .report-diff{color:#ffcf8a;font-weight:700}
+.setoli-report-table .report-none{color:#a7b4c7}
+@media(max-width:560px){.setoli-result-report{padding:9px}.setoli-report-table{font-size:11px}.setoli-report-table th,.setoli-report-table td{padding:6px}}
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.275</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.276</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -869,6 +881,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
     <div id="setoliComparisonDetails" style="margin-top:10px"></div>
     <button type="button" class="secondary-btn" id="setoliConfirmBtn" style="margin-top:8px">選択した公演を転記</button>
   </div>
+  <div id="setoliResultReport" class="setoli-result-report hidden" aria-live="polite"></div>
   <details style="margin-top:10px">
     <summary class="muted mobile-manual-summary" style="cursor:pointer">自動検索できない場合：セットリスト本文を貼り付ける</summary>
     <p class="notice">セトリモンスターの該当公演ページを開き、本文をコピーして下欄に貼り付けてください。</p>
@@ -2163,6 +2176,9 @@ function transferSetoliRecord(data) {
     : '公演情報を登録しました：'+data.liveName+'／'+(data.prefecture||'都道府県不明')+' '+(data.venue||'会場不明')+'。セットリストはまだ登録されていません。後日、セトリ掲載後に再検索すると曲情報を追加できます。';
   setoliDiag('転記データ確認','取得セットリスト='+data.songs.length+'曲／楽曲一覧登録済み='+transferSongs.length+'曲／実績への転記='+transferSongs.length+'曲');
   if(unmatched.length)setoliDiag('未転記曲',unmatched.length+'曲（楽曲一覧に未登録のため転記対象外）：'+unmatched.join('、'));
+  data.transferredSongs=transferSongs;
+  data.unmatchedSongs=unmatched;
+  renderSetlistAudit(data);
   const saved=allExpenses.find(x=>x.artist===artist && normalizeDate(x.date)===data.date);
   setoliDiag('保存後確認','保存レコード：公演名='+(saved?.liveName||'（空欄）')+'／都道府県='+(saved?.prefecture||'（空欄）')+'／会場='+(saved?.venue||'（空欄）')+'／セットリスト='+((saved?.setlist||'').split(/\r?\n/).filter(Boolean).length)+'曲');
   showSetoliDiagnostic(null,true);
@@ -2688,6 +2704,90 @@ function compareSetlistCandidates(candidates){
  return [...groups.values()].sort((a,b)=>b.length-a.length);
 }
 
+
+let setoliSearchAudit=[];
+function auditForSource(name,home){
+ let item=setoliSearchAudit.find(x=>x.name===name);
+ if(!item){item={name,home:home||'',status:'検索中',detail:'',candidates:[]};setoliSearchAudit.push(item);}
+ return item;
+}
+function sequenceSimilarity(a,b){
+ const x=(a||[]).map(setoliNormalize),y=(b||[]).map(setoliNormalize);
+ if(!x.length&&!y.length)return 1;
+ if(!x.length||!y.length)return 0;
+ let prev=new Array(y.length+1).fill(0);
+ for(let i=1;i<=x.length;i++){
+  const cur=new Array(y.length+1).fill(0);
+  for(let j=1;j<=y.length;j++)cur[j]=x[i-1]===y[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);
+  prev=cur;
+ }
+ return prev[y.length]/Math.max(x.length,y.length);
+}
+function rankSetlistCandidates(candidates){
+ return candidates.map((item,index)=>{
+  const bySource=new Map();
+  candidates.forEach((other,j)=>{
+   if(index===j||other.data.source===item.data.source)return;
+   const score=sequenceSimilarity(item.data.songs,other.data.songs);
+   bySource.set(other.data.source,Math.max(bySource.get(other.data.source)||0,score));
+  });
+  const scores=[...bySource.values()];
+  return {item,exact:scores.filter(x=>x===1).length,strong:scores.filter(x=>x>=.8).length,
+   support:scores.reduce((sum,x)=>sum+x,0),average:scores.length?scores.reduce((sum,x)=>sum+x,0)/scores.length:0};
+ }).sort((a,b)=>b.exact-a.exact||b.strong-a.strong||b.support-a.support||b.item.data.songs.length-a.item.data.songs.length)
+ .map(x=>({...x.item,consensus:{exact:x.exact,strong:x.strong,average:x.average}}));
+}
+function explainSetlistDifference(reference,candidate){
+ const ref=(reference||[]),got=(candidate||[]);
+ const norm=x=>setoliNormalize(x);
+ const refSet=new Set(ref.map(norm)),gotSet=new Set(got.map(norm));
+ const missing=ref.filter(x=>!gotSet.has(norm(x)));
+ const extra=got.filter(x=>!refSet.has(norm(x)));
+ const sameSet=!missing.length&&!extra.length;
+ const orderDiff=sameSet&&ref.map(norm).join('|')!==got.map(norm).join('|');
+ const parts=[];
+ if(missing.length)parts.push('転記セットリストにあるが検索元にない曲：'+missing.slice(0,8).join('、')+(missing.length>8?' ほか'+(missing.length-8)+'曲':''));
+ if(extra.length)parts.push('検索元にのみある曲：'+extra.slice(0,8).join('、')+(extra.length>8?' ほか'+(extra.length-8)+'曲':''));
+ if(orderDiff){
+  const positions=[];
+  for(let i=0;i<Math.max(ref.length,got.length)&&positions.length<4;i++)if(norm(ref[i]||'')!==norm(got[i]||''))positions.push((i+1)+'曲目：転記「'+(ref[i]||'なし')+'」／検索元「'+(got[i]||'なし')+'」');
+  parts.push('曲順が異なる（'+positions.join('、')+'）');
+ }
+ if(!parts.length&&ref.length!==got.length)parts.push('曲数が異なる（転記'+ref.length+'曲／検索元'+got.length+'曲）');
+ return {same:!parts.length,detail:parts.join('；')||'曲名・曲順とも一致'};
+}
+function renderSetlistAudit(chosen){
+ const box=document.getElementById('setoliResultReport');
+ if(!box||!setoliSearchAudit.length)return;
+ const escape=value=>esc(String(value??''));
+ const reference=chosen.transferredSongs||chosen.songs||[];
+ const rows=[];
+ setoliSearchAudit.forEach(source=>{
+  if(source.candidates.length){
+   source.candidates.forEach(candidate=>{
+    const diff=explainSetlistDifference(reference,candidate.data.songs);
+    const adopted=candidate.data.url===chosen.url;
+    let status=diff.same?'一致':'不一致';
+    let detail=diff.detail;
+    if(adopted&&chosen.unmatchedSongs&&chosen.unmatchedSongs.length){
+     status='採用元（未登録曲を除外）';
+     detail='楽曲一覧に未登録のため実績へ転記しなかった曲：'+chosen.unmatchedSongs.join('、');
+    }else if(adopted){status='採用元';detail='この検索結果を基準に転記しました。';}
+    rows.push('<tr><td>'+escape(source.name)+'</td><td><a href="'+escape(candidate.data.url)+'" target="_blank" rel="noopener noreferrer">取得ページを開く</a></td><td class="'+(diff.same?'report-match':'report-diff')+'">'+escape(status)+'</td><td>'+escape(detail)+'</td></tr>');
+   });
+  }else{
+   rows.push('<tr><td>'+escape(source.name)+'</td><td>'+(source.home?'<a href="'+escape(source.home)+'" target="_blank" rel="noopener noreferrer">サイトを開く</a>':'—')+'</td><td class="report-none">セトリ候補なし</td><td>'+escape(source.detail||source.status||'対象公演の曲目を取得できませんでした')+'</td></tr>');
+  }
+ });
+ const exactSources=new Set(setoliSearchAudit.flatMap(x=>x.candidates.filter(c=>sequenceSimilarity(reference,c.data.songs)===1).map(()=>x.name)));
+ const confidence=exactSources.size>=2?'複数サイトで一致':exactSources.size===1?'一致する検索元は1サイト':'一致確認できる別サイトなし';
+ box.innerHTML='<h3>検索サイト別・セットリスト照合結果</h3>'
+  +'<p class="report-summary">採用した候補：'+escape(chosen.source||'不明')+'／転記曲数：'+reference.length+'曲／照合：'+escape(confidence)
+  +'。比較対象は実績に実際に登録した曲です。楽曲一覧に未登録の曲は転記対象外です。</p>'
+  +'<div class="setoli-report-wrap"><table class="setoli-report-table"><thead><tr><th>検索したサイト</th><th>リンク</th><th>一致／不一致</th><th>不一致の内容・検索状況</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+ box.classList.remove('hidden');
+}
+
 let setoliFoundPages=[];
 async function fetchSetoliAndTransfer(){
  const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;
@@ -2697,20 +2797,39 @@ async function fetchSetoliAndTransfer(){
  try{
   setoliDiag('入力確認','複数の公開セトリサイトを横断検索します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
   const found=[],errors=[];
+  setoliSearchAudit=[];
+  auditForSource('Setlist Monster','https://www.setoli.monster/');
+  externalSetlistSources.forEach(source=>auditForSource(source.name,'https://'+source.domain+'/'));
+  auditForSource('一般ウェブ検索','');
   try{
    const candidates=await searchSetoliCandidates(artist,date);
    for(const candidate of candidates){
     try{const body=await readViaJina(candidate.url),data=parseSetoliPage(body,candidate.url,artist,date);data.source='Setlist Monster';
-     found.push({data,label:data.date+'｜'+data.liveName+'｜'+data.prefecture+' '+data.venue+'｜'+data.songs.length+'曲｜Setlist Monster'});
+     const item={data,label:data.date+'｜'+data.liveName+'｜'+data.prefecture+' '+data.venue+'｜'+data.songs.length+'曲｜Setlist Monster'};
+     found.push(item);auditForSource('Setlist Monster').candidates.push(item);
     }catch(error){errors.push('Setlist Monster：'+(error?.message||error));setoliDiag('Setlist Monster候補失敗',candidate.url+'：'+(error?.message||error));}
    }
-  }catch(error){errors.push('Setlist Monster：'+(error?.message||error));setoliDiag('Setlist Monster検索失敗',error?.message||error);}
+   const smAudit=auditForSource('Setlist Monster');
+   smAudit.status=smAudit.candidates.length?'セトリ取得 '+smAudit.candidates.length+'件':'有効なセトリ候補なし';
+   smAudit.detail=smAudit.candidates.length?'':'検索候補 '+candidates.length+'件。公演ページから曲目を抽出できませんでした。';
+  }catch(error){errors.push('Setlist Monster：'+(error?.message||error));auditForSource('Setlist Monster').status='検索失敗';auditForSource('Setlist Monster').detail=error?.message||String(error);setoliDiag('Setlist Monster検索失敗',error?.message||error);}
   const external=await Promise.all(externalSetlistSources.map(async source=>{
-   try{return await searchExternalSetlistSource(source,artist,date);}
-   catch(error){errors.push(source.name+'：'+(error?.message||error));setoliDiag(source.name+'検索失敗',error?.message||error);return [];}
+   const audit=auditForSource(source.name,'https://'+source.domain+'/');
+   try{
+    const results=await searchExternalSetlistSource(source,artist,date);
+    results.forEach(data=>{const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source};found.push(item);audit.candidates.push(item);});
+    audit.status=results.length?'セトリ取得 '+results.length+'件':'有効なセトリ候補なし';
+    audit.detail=results.length?'':'検索結果または対象公演の曲目を確認できませんでした。';
+    return results;
+   }catch(error){errors.push(source.name+'：'+(error?.message||error));audit.status='検索失敗';audit.detail=error?.message||String(error);setoliDiag(source.name+'検索失敗',error?.message||error);return [];}
   }));
-  external.flat().forEach(data=>found.push({data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source}));
-  try{const openResults=await searchOpenWebSetlists(artist,date);openResults.forEach(data=>found.push({data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source}));}catch(error){errors.push('一般ウェブ検索：'+(error?.message||error));setoliDiag('一般ウェブ検索失敗',error?.message||error);}
+  try{
+   const audit=auditForSource('一般ウェブ検索','');
+   const openResults=await searchOpenWebSetlists(artist,date);
+   openResults.forEach(data=>{const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source};found.push(item);audit.candidates.push(item);});
+   audit.status=openResults.length?'セトリ取得 '+openResults.length+'件':'有効なセトリ候補なし';
+   audit.detail=openResults.length?'':'追加で確認できる公演ページを取得できませんでした。';
+  }catch(error){errors.push('一般ウェブ検索：'+(error?.message||error));auditForSource('一般ウェブ検索').status='検索失敗';auditForSource('一般ウェブ検索').detail=error?.message||String(error);setoliDiag('一般ウェブ検索失敗',error?.message||error);}
   const unique=[...new Map(found.map(x=>[x.data.url,x])).values()];
   setoliDiag('横断検索結果','取得候補 '+unique.length+'件／'+[...new Set(unique.map(x=>x.data.source))].join('・'));
   if(!unique.length){
@@ -2719,23 +2838,15 @@ async function fetchSetoliAndTransfer(){
    if(official){transferSetoliRecord({artist:resolveLivelogArtist(artist),requestedArtist:artist,date,liveName:official.liveName||'',prefecture:official.prefecture||'',venue:official.venue||'',songs:[],url:official.url||''});return;}
    throw new Error('複数サイトを検索しましたが、対象公演のセトリを取得できませんでした。'+(errors[0]||''));
   }
-  const groups=compareSetlistCandidates(unique),best=groups[0],sourceCount=new Set(best.map(x=>x.data.source)).size;
-  setoliDiag('セトリ照合結果','候補'+unique.length+'件／曲順まで一致する最多グループ'+best.length+'件／独立サイト数'+sourceCount+'／'+(sourceCount>=2?'複数サイト一致':'複数サイト一致なし'));
-  // 複数の独立サイトが全候補で曲順まで一致した場合だけ自動転記する。
-  // 1サイトのみ、またはサイト間に相違がある場合は候補比較画面で人が選択する。
-  if(sourceCount>=2&&groups.length===1){
-   const agreed=best[0].data;
-   setoliDiag('自動転記判定','複数の独立サイトで曲順まで完全一致し、他の候補との相違もないため自動転記します。採用元：'+best.map(x=>x.data.source).join('・'));
-   const enriched=await enrichSetoliWithOfficialSite(agreed);
-   transferSetoliRecord(enriched);
-   return;
-  }
-  const ordered=groups.flat();setoliFoundPages=ordered;renderSetlistComparison(groups);
-  const select=document.getElementById('setoliCandidateSelect'),box=document.getElementById('setoliCandidates');
-  select.innerHTML=ordered.map((x,i)=>'<option value="'+i+'">'+esc(x.label)+(best.includes(x)?' ★照合上位':'')+'</option>').join('');
-  box.classList.remove('hidden');
-  setoliStatus.textContent=sourceCount>=2?'複数サイトで曲順まで一致する候補があります。内容を確認してから転記してください。':'候補が見つかりましたが、複数サイトでの一致を確認できていません。内容を比較して選択してください。';
-  setoliDiag('自動転記を保留','誤転記防止のため、横断検索では自動確定せず、比較候補を表示します。');
+  const ranked=rankSetlistCandidates(unique),chosen=ranked[0],otherSources=chosen.consensus;
+  setoliDiag('セトリ照合結果','候補'+unique.length+'件／採用候補='+chosen.data.source+'／他サイト完全一致='+otherSources.exact+'／類似一致（80%以上）='+otherSources.strong+'／平均一致度='+(otherSources.average*100).toFixed(1)+'%');
+  setoliDiag('自動転記判定','全候補を曲名・曲順で比較し、異なる検索元からの一致度が最も高い候補を採用します。採用元：'+chosen.data.source);
+  const enriched=await enrichSetoliWithOfficialSite(chosen.data);
+  enriched.source=chosen.data.source;
+  enriched.url=chosen.data.url;
+  enriched.consensus=chosen.consensus;
+  transferSetoliRecord(enriched);
+  return;
  }catch(err){setoliDiag('処理終了・失敗',err.message||err);setoliStatus.textContent='自動検索できませんでした：'+(err.message||err)+' 下の診断ログをコピーして、このチャットに貼り付けてください。';showSetoliDiagnostic(err);}
  finally{button.disabled=false;}
 }
