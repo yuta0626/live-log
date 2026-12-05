@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.3</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -412,7 +412,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 }
 
 
-/* ver.240: 実績一覧は会場列まで固定し、セットリスト以降を横スクロール */
+/* ver.340: 実績一覧は会場列まで固定し、セットリスト以降を横スクロール */
 .live-records-wrap .live-fixed-col-3,.live-records-wrap .live-fixed-col-4,.live-records-wrap .live-fixed-col-5,.live-records-wrap .live-fixed-col-6{position:sticky!important;left:var(--live-sticky-left)!important;z-index:13!important;background:#101a2a!important;background-clip:padding-box!important}
 .live-records-wrap thead .live-fixed-col-3,.live-records-wrap thead .live-fixed-col-4,.live-records-wrap thead .live-fixed-col-5,.live-records-wrap thead .live-fixed-col-6{z-index:34!important;background:#1d2a3e!important}
 .live-records-wrap tbody tr:hover .live-fixed-col-3,.live-records-wrap tbody tr:hover .live-fixed-col-4,.live-records-wrap tbody tr:hover .live-fixed-col-5,.live-records-wrap tbody tr:hover .live-fixed-col-6{background:#1b2a40!important}
@@ -698,10 +698,10 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .venue-prefecture-band{display:flex;align-items:stretch;width:max-content;min-width:max-content;padding-left:var(--venue-label-left,14px);padding-right:10px;box-sizing:border-box;margin-top:0;border:0!important;border-top:0!important;background:none!important}
 .venue-prefecture-group{position:relative;flex:0 0 auto;box-sizing:border-box;text-align:center;border:0!important;border-top:0!important;box-shadow:none!important;background:none!important;padding:2px 0 0;color:#cbd9eb;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}
 #songMatrix thead th.live-name-group .live-title,#songMatrix thead .live-venue{word-break:keep-all!important;overflow-wrap:normal!important;line-break:strict}
-/* ver.208: 演奏曲表の公演名は単語の途中で折り返さない */
+/* ver.308: 演奏曲表の公演名は単語の途中で折り返さない */
 #songMatrix thead th.live-name-group .live-title{word-break:keep-all!important;overflow-wrap:normal!important;line-break:strict}
 
-/* ver.210: 演奏曲表の公演名・会場名はセル内で折り返し、都道府県境界線を短縮 */
+/* ver.310: 演奏曲表の公演名・会場名はセル内で折り返し、都道府県境界線を短縮 */
 #songMatrix thead th.live-name-group .live-title,
 #songMatrix thead .live-venue{
   white-space:normal!important;
@@ -716,17 +716,17 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
   height:36px!important;
 }
 
-/* ver.212: 都道府県境界線を会場名ラベル側へ下げる */
+/* ver.312: 都道府県境界線を会場名ラベル側へ下げる */
 .venue-prefecture-divider{top:calc(var(--venue-chart-height,260px) - 76px)!important;height:18px!important;transform:translateX(-2px)!important}
-/* ver.219: 都道府県名の帯を左境界線そのものから開始し、各境界線間の中点に配置 */
+/* ver.319: 都道府県名の帯を左境界線そのものから開始し、各境界線間の中点に配置 */
 .venue-prefecture-band{position:absolute!important;top:calc(var(--venue-chart-height,260px) - 76px)!important;height:18px!important;align-items:center!important;z-index:4;margin-top:0!important;padding-top:0!important;padding-bottom:0!important}
 .venue-prefecture-group{height:18px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:18px!important}
-/* ver.241: 統計の積み上げ棒グラフ内訳数字は棒の幅を超えて表示 */
+/* ver.341: 統計の積み上げ棒グラフ内訳数字は棒の幅を超えて表示 */
 .vchart-stack{overflow:visible!important}
 .vchart-segment{overflow:visible!important}
 .vchart-segment span{position:relative;z-index:5;display:block;width:max-content;max-width:none;white-space:nowrap;overflow:visible;text-align:center}
 
-/* ver.255: iPhone表示と統計配色・見出し調整 */
+/* ver.355: iPhone表示と統計配色・見出し調整 */
 @media(max-width:560px){
  /* 実績一覧：選択・日付だけを固定し、アーティスト列から右を横スクロール */
  .live-records-wrap th:first-child,
@@ -813,7 +813,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 }
 
 
-/* ver.263: iPhoneは縦横どちらでも公演名の文字サイズを統一 */
+/* ver.363: iPhoneは縦横どちらでも公演名の文字サイズを統一 */
 @media(hover:none) and (pointer:coarse){
  #songMatrix thead tr:nth-child(2) th.live-name-group,
  #songMatrix thead tr:nth-child(2) th.live-name-group *{
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.2</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.3</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2254,6 +2254,8 @@ async function readViaJina(url){
     {name:'Jina Reader JSON',url:target,headers:{Accept:'application/json','X-Respond-With':'markdown','X-With-Links-Summary':'all','X-Retain-Links':'all','X-Timeout':'60'}},
     {name:'Jina Reader Markdown',url:target,headers:{Accept:'text/plain','X-Respond-With':'markdown','X-Retain-Links':'all','X-Timeout':'60'}},
     {name:'AllOrigins経由',url:'https://api.allorigins.win/raw?url='+encodeURIComponent(target),headers:{Accept:'text/plain'}},
+    {name:'Corsproxy.io経由',url:'https://corsproxy.io/?url='+encodeURIComponent(target),headers:{Accept:'text/plain'}},
+    {name:'CodeTabs経由',url:'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(target),headers:{Accept:'text/plain'}},
     {name:'CORS中継経由',url:'https://proxy.cors.dev/'+target,headers:{Accept:'text/plain'}}
   ];
   const errors=[];
@@ -2498,12 +2500,47 @@ function setlistSearchDecode(value){let s=String(value||'');try{s=decodeURICompo
 function setlistSearchDomain(url){try{return new URL(url).hostname.replace(/^www\./,'').toLowerCase();}catch(_){return '';}}
 function setlistSearchSimilarity(a,b){const aa=a.map(x=>setoliNormalize(x)),bb=b.map(x=>setoliNormalize(x));if(!aa.length||!bb.length)return 0;const sa=new Set(aa),sb=new Set(bb),n=[...sa].filter(x=>sb.has(x)).length;let same=0;for(let i=0;i<Math.min(aa.length,bb.length);i++)if(aa[i]===bb[i])same++;return n/Math.max(sa.size,sb.size)*.7+same/Math.max(aa.length,bb.length)*.3;}
 async function searchWebSetlistSources(artist,date){
- const query='"'+artist+'" "'+date+'" セットリスト OR セトリ',target='https://html.duckduckgo.com/html/?q='+encodeURIComponent(query)+'&kl=jp-jp';
- setoliDiag('ネット検索','DuckDuckGo HTML検索: '+query);
- const body=await readViaJina(target),results=[],re=/\[([^\]\n]{2,300})\]\((https?:\/\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
- for(const m of body.matchAll(re)){const url=setlistSearchDecode(m[2]);if(/duckduckgo\.com|javascript:|^#/i.test(url)||!/^https?:\/\//i.test(url))continue;if(!results.some(x=>x.url===url))results.push({title:setlistSearchDecode(m[1]),url,domain:setlistSearchDomain(url)});if(results.length>=10)break;}
- if(!results.length)throw new Error('ネット検索結果を取得できませんでした。検索サービスの制限または結果形式の変更が考えられます。');
- setoliDiag('ネット検索結果',results.length+'件取得: '+results.map((x,i)=>(i+1)+'. '+x.domain+' '+x.url).join(' | '));return results;
+ const query='"'+artist+'" "'+date+'" セットリスト OR セトリ';
+ const providers=[
+  {name:'Bing RSS',url:'https://www.bing.com/search?format=rss&q='+encodeURIComponent(query)},
+  {name:'DuckDuckGo HTML',url:'https://html.duckduckgo.com/html/?q='+encodeURIComponent(query)+'&kl=jp-jp'},
+  {name:'Google検索',url:'https://www.google.com/search?q='+encodeURIComponent(query)}
+ ];
+ const errors=[];
+ for(const provider of providers){
+  try{
+   setoliDiag('ネット検索',provider.name+'検索: '+query);
+   const body=await readViaJina(provider.url),results=[],seen=new Set();
+   // Bing RSS形式（Jina ReaderがXMLをそのまま返した場合）
+   const itemRe=/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi;
+   for(const item of body.matchAll(itemRe)){
+    const title=item[1].match(/<title(?:\\s[^>]*)?>([\\s\\S]*?)<\\/title>/i)?.[1]||'';
+    const link=item[1].match(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/i)?.[1]||'';
+    const url=setlistSearchDecode(link.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim());
+    if(/^https?:\\/\\//i.test(url)&&!/(?:bing|microsoft)\\.com$/i.test(setlistSearchDomain(url))&&!seen.has(url)){seen.add(url);results.push({title:setlistSearchDecode(title.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim()),url,domain:setlistSearchDomain(url)});}
+   }
+   // Jina ReaderのMarkdownリンク形式
+   const re=/\\[([^\\]\\n]{2,300})\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"[^"]*")?\\)/g;
+   for(const m of body.matchAll(re)){
+    const url=setlistSearchDecode(m[2]);
+    if(/duckduckgo\\.com|google\\.com|bing\\.com|microsoft\\.com|javascript:|^#/i.test(url)||!/^https?:\\/\\//i.test(url)||seen.has(url))continue;
+    seen.add(url);results.push({title:setlistSearchDecode(m[1]),url,domain:setlistSearchDomain(url)});
+   }
+   // ReaderがHTMLリンクを残した場合の補完
+   const htmlRe=/<a\\b[^>]*href=["'](https?:\\/\\/[^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+   for(const m of body.matchAll(htmlRe)){
+    const url=setlistSearchDecode(m[1]);
+    if(/duckduckgo\\.com|google\\.com|bing\\.com|microsoft\\.com|javascript:|^#/i.test(url)||seen.has(url))continue;
+    seen.add(url);results.push({title:m[2].replace(/<[^>]*>/g,' ').trim(),url,domain:setlistSearchDomain(url)});
+   }
+   if(!results.length)throw new Error('検索結果リンクを抽出できませんでした');
+   const filtered=results.filter(x=>x.domain&&!/(?:bing|microsoft|google|duckduckgo)\\.com$/i.test(x.domain)).slice(0,10);
+   if(!filtered.length)throw new Error('外部サイトの検索結果がありません');
+   setoliDiag('ネット検索結果',provider.name+'から'+filtered.length+'件取得: '+filtered.map((x,i)=>(i+1)+'. '+x.domain+' '+x.url).join(' | '));
+   return filtered;
+  }catch(error){const reason=provider.name+': '+String(error?.message||error);errors.push(reason);setoliDiag('ネット検索失敗',reason);}
+ }
+ throw new Error('検索サービス3種類から検索結果を取得できませんでした。'+errors.join('／'));
 }
 function parseGenericSetlistPage(raw,url,artist,date,title){
  const text=normalizeJinaResponse(String(raw||'')).replace(/\r/g,''),lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
