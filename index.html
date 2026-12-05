@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.26</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.27</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.26</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.27</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2914,59 +2914,97 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   }else{
    setoliDiag('3サイト比較状況','SAKAMICHI PORTALは取得できませんでした。既存2サイトの照合結果で処理を続けます。');
   }
-  const similarity=setlistSearchSimilarity(smSongs,suSongs);
-  const smKeys=smSongs.map(setoliNormalize),suKeys=suSongs.map(setoliNormalize);
+  // 曲名表記を正規化し、最長共通部分列（LCS）で曲順を含めて比較する。
+  const smKeys=smSongs.map(comparisonSongKey),suKeys=suSongs.map(comparisonSongKey);
   const sameOrder=smKeys.length===suKeys.length&&smKeys.every((x,i)=>x===suKeys[i]);
+  const compareOrdered=(left,right)=>{
+   const a=left.map(comparisonSongKey).filter(Boolean),b=right.map(comparisonSongKey).filter(Boolean);
+   if(!a.length||!b.length)return {lcs:0,precision:0,recall:0,f1:0,order:0};
+   let prev=new Array(b.length+1).fill(0);
+   for(const x of a){
+    const curr=new Array(b.length+1).fill(0);
+    for(let j=1;j<=b.length;j++)curr[j]=x===b[j-1]?prev[j-1]+1:Math.max(prev[j],curr[j-1]);
+    prev=curr;
+   }
+   const lcs=prev[b.length],precision=lcs/a.length,recall=lcs/b.length;
+   return {lcs,precision,recall,f1:precision+recall?2*precision*recall/(precision+recall):0,order:lcs/Math.min(a.length,b.length)};
+  };
+  const fullSources=[
+   {key:'setoli',name:'せとりもんすたー',songs:smSongs,data:{...setoliResult.data},priority:1},
+   {key:'sakamichi',name:'Sakamichi Universe',songs:suSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl},priority:2}
+  ];
+  if(uffResult&&uffSongs.length>=Math.ceil(Math.max(smSongs.length,suSongs.length)*0.7)){
+   fullSources.push({key:'uff',name:'乃木坂46まとめ',songs:uffSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:uffResult.liveName||uffResult.articleTitle,prefecture:'',venue:uffResult.venue||'',songs:uffSongs,url:uffResult.url},priority:3});
+  }else if(uffResult){
+   setoliDiag('乃木坂46まとめの扱い','取得曲数が主要候補より大幅に少ないため、部分掲載の可能性があり、全曲セトリの投票対象から除外しました。');
+  }
   const smSet=new Set(smKeys),suSet=new Set(suKeys);
-  const onlySetoli=smSongs.filter(x=>!suSet.has(setoliNormalize(x)));
-  const onlySakamichi=suSongs.filter(x=>!smSet.has(setoliNormalize(x)));
+  const onlySetoli=smSongs.filter(x=>!suSet.has(comparisonSongKey(x)));
+  const onlySakamichi=suSongs.filter(x=>!smSet.has(comparisonSongKey(x)));
   const orderDiff=[];
   for(let i=0;i<Math.max(smSongs.length,suSongs.length);i++){
-   if(setoliNormalize(smSongs[i]||'')!==setoliNormalize(suSongs[i]||''))orderDiff.push((i+1)+'番目：せとりもんすたー「'+(smSongs[i]||'なし')+'」／Sakamichi「'+(suSongs[i]||'なし')+'」');
+   if(comparisonSongKey(smSongs[i]||'')!==comparisonSongKey(suSongs[i]||''))orderDiff.push((i+1)+'番目：せとりもんすたー「'+(smSongs[i]||'なし')+'」／Sakamichi「'+(suSongs[i]||'なし')+'」');
   }
-  setoliDiag('主要2サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／曲名一致度='+(similarity*100).toFixed(1)+'%／曲順完全一致='+(sameOrder?'はい':'いいえ'));
+  setoliDiag('主要2サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／曲順を含むLCS一致度='+(compareOrdered(smSongs,suSongs).f1*100).toFixed(1)+'%／完全一致='+(sameOrder?'はい':'いいえ'));
   setoliDiag('公演情報比較','せとりもんすたー：'+(setoliResult.data.liveName||'公演名なし')+'／'+(setoliResult.data.prefecture||'')+' '+(setoliResult.data.venue||'')+'｜Sakamichi：'+(sakamichi.name||'公演名なし')+'／'+(sakamichi.first.region||'')+' '+(sakamichi.first.stage||'')+'／'+(sakamichi.first.starttime||'時刻不明')+'／liveid='+sakamichi.liveid);
   if(onlySetoli.length)setoliDiag('せとりもんすたーのみの曲',onlySetoli.join('、'));
   if(onlySakamichi.length)setoliDiag('Sakamichi Universeのみの曲',onlySakamichi.join('、'));
-  if(orderDiff.length)setoliDiag('曲順・曲名の相違',orderDiff.slice(0,80).join(' | '));
+  if(orderDiff.length)setoliDiag('曲順・曲名の相違（主要2サイト）',orderDiff.slice(0,80).join(' | '));
   setoliDiag('せとりもんすたー全曲順',smSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
   setoliDiag('Sakamichi Universe全曲順',suSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
-  let chosen;
-  const portalConfirmsSetoli=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===smSongs.length&&sakadbSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(smSongs[i])));
-  const portalConfirmsSakamichi=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===suSongs.length&&sakadbSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(suSongs[i])));
-  if(sameOrder){
-   chosen={...setoliResult.data};
-   setoliDiag('採用判定','せとりもんすたーとSakamichi Universeの曲名・曲順が完全一致したため採用します。'+(portalConfirmsSetoli?'SAKAMICHI PORTALも完全一致し、3サイトで裏付けられました。':sakadbIsPartial?'SAKAMICHI PORTALは部分掲載のため採用判定から除外しました。':''));
-  }else if(uffConfirmsSetoli&&!uffConfirmsSakamichi){
-   chosen={...setoliResult.data};
-   setoliDiag('採用判定','乃木坂46まとめとせとりもんすたーの曲名・曲順が完全一致したため、せとりもんすたーを採用します。');
-  }else if(uffConfirmsSakamichi&&!uffConfirmsSetoli){
-   chosen={artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl};
-   setoliDiag('採用判定','乃木坂46まとめとSakamichi Universeの曲名・曲順が完全一致したため、Sakamichi Universeを採用します。');
-  }else if(portalConfirmsSetoli&&!portalConfirmsSakamichi){
-   chosen={...setoliResult.data};
-   setoliDiag('採用判定','3サイト中2サイト（せとりもんすたー・SAKAMICHI PORTAL）の曲名・曲順が完全一致したため、せとりもんすたーを採用します。');
-  }else if(portalConfirmsSakamichi&&!portalConfirmsSetoli){
-   chosen={artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl};
-   setoliDiag('採用判定','3サイト中2サイト（Sakamichi Universe・SAKAMICHI PORTAL）の曲名・曲順が完全一致したため、Sakamichi Universeを採用します。');
+  // 部分掲載のPORTALは全曲候補として投票させず、各候補の順序内に含まれるかだけ確認する。
+  if(sakadbResult){
+   const portalIsSubsequence=fullSources.some(x=>sakadbSongs.length<x.songs.length&&isOrderedSubsequence(sakadbSongs,x.songs));
+   setoliDiag('SAKAMICHI PORTALの扱い',portalIsSubsequence
+    ?'PORTALの'+sakadbSongs.length+'曲は他サイトの全曲候補に順序どおり含まれる部分セットリストと判定。全曲候補の投票数には加えず、裏付け情報として扱います。'
+    :'PORTALの'+sakadbSongs.length+'曲は他サイトの全曲候補と部分一致を確認できません。独立した全曲候補とはみなさず、参考情報にとどめます。');
+  }
+  // 類似度の高い全曲候補をクラスター化。2サイト以上が一致するクラスターを優先する。
+  const pairScores=[];
+  for(let i=0;i<fullSources.length;i++)for(let j=i+1;j<fullSources.length;j++){
+   const score=compareOrdered(fullSources[i].songs,fullSources[j].songs);
+   pairScores.push({a:fullSources[i],b:fullSources[j],...score});
+   setoliDiag('サイト間の曲順一致度',fullSources[i].name+' ↔ '+fullSources[j].name+'：LCS '+score.lcs+'曲／F1 '+(score.f1*100).toFixed(1)+'%／短い側の曲順一致 '+(score.order*100).toFixed(1)+'%');
+  }
+  const clusters=[];
+  fullSources.forEach(source=>{
+   let cluster=clusters.find(c=>c.members.every(member=>compareOrdered(source.songs,member.songs).f1>=0.78));
+   if(!cluster){cluster={members:[]};clusters.push(cluster);}
+   cluster.members.push(source);
+  });
+  clusters.sort((a,b)=>b.members.length-a.members.length);
+  let chosen,chosenSourceLabel='',consensusDescription='';
+  if(clusters[0]&&clusters[0].members.length>=2&&
+     (clusters.length===1||clusters[0].members.length>clusters[1].members.length)){
+   const members=clusters[0].members;
+   // 同一クラスター内では公演情報が揃うSakamichiを優先。Setlist Monsterが含まれる場合は従来の主データを優先。
+   const representative=[...members].sort((a,b)=>a.priority-b.priority)[0];
+   chosen={...representative.data};
+   chosenSourceLabel=representative.name;
+   consensusDescription=members.map(x=>x.name).join('・')+'の'+members.length+'サイトが高一致（閾値78%以上）';
+   setoliDiag('採用判定','複数サイトの一致クラスターを採用：'+consensusDescription+'。採用元は'+chosenSourceLabel+'。単独で大きく異なるサイトは外れ値として扱います。');
   }else{
-   const promptText='せとりもんすたーとSakamichi Universeのセットリストに相違があります。\n\nせとりもんすたー：'+smSongs.length+'曲\nSakamichi Universe：'+suSongs.length+'曲\n一致度：'+(similarity*100).toFixed(1)+'%\n\nSAKAMICHI PORTALと乃木坂46まとめの比較結果も診断ログに記録しました。\n\n1：せとりもんすたーの曲順を採用\n2：Sakamichi Universeの曲順を採用\nキャンセル：転記しない\n\n1 または 2 を入力してください。';
-   const answer=window.prompt(promptText,'');
-   if(answer==='1')chosen={...setoliResult.data};
-   else if(answer==='2')chosen={artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl};
-   else{
-    setoliDiag('転記キャンセル','比較結果に相違があったため、利用者が転記をキャンセルしました。実績データは変更していません。');
-    setoliStatus.textContent='複数サイトの比較結果を確認して転記をキャンセルしました。実績データは変更していません。';
+   setoliDiag('採用判定','2サイト以上で十分な一致を確認できませんでした。自動採用せず、全曲候補を利用者が選択する必要があります。');
+   const options=fullSources.map((x,i)=>(i+1)+'：'+x.name+'（'+x.songs.length+'曲）').join('\n');
+   const answer=window.prompt('複数サイトのセトリが一致せず、確度の高い合意を確認できませんでした。\n曲順を含む一致度を診断ログで確認してください。\n\n'+options+'\nキャンセル：転記しない\n\n番号を入力してください。','');
+   const selected=fullSources[Number(answer)-1];
+   if(selected){
+    chosen={...selected.data};chosenSourceLabel=selected.name;
+    consensusDescription='合意クラスターなし。利用者が候補を選択';
+    setoliDiag('採用判定','利用者選択：'+selected.name+'。自動判定の確信度が不足したため手動選択としました。');
+   }else{
+    setoliDiag('転記キャンセル','合意クラスターがなく、候補選択もキャンセルされたため実績データは変更していません。');
+    setoliStatus.textContent='サイト間の一致度が不足していたため転記をキャンセルしました。実績データは変更していません。';
     showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
    }
-   setoliDiag('採用判定',answer==='1'?'利用者選択により、せとりもんすたーを採用します。':'利用者選択により、Sakamichi Universeを採用します。');
   }
+  setoliDiag('採用候補の根拠',consensusDescription+'／採用元='+chosenSourceLabel+'／取得曲数='+chosen.songs.length+'曲');
   chosen=await enrichSetoliWithOfficialSite(chosen);
   const catalogue=imported.songs[chosen.artist]||[],catalogueKeys=new Set(catalogue.map(x=>setoliNormalize(x.title)));
   const registered=chosen.songs.filter(x=>catalogueKeys.has(setoliNormalize(x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim())));
   const unregistered=chosen.songs.filter(x=>!catalogueKeys.has(setoliNormalize(x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim())));
   const existing=allExpenses.find(x=>x.artist===chosen.artist&&normalizeDate(x.date)===date);
-  const confirmText='複数サイトの比較が完了しました。次の内容で転記します。\n\n採用元：'+(sameOrder?'せとりもんすたー（2サイト完全一致）':chosen.url===csvUrl?'Sakamichi Universe':'せとりもんすたー')+'\n公演名：'+(chosen.liveName||'（公式情報未取得）')+'\n公演日：'+date+'\n会場：'+(chosen.prefecture||'')+' '+(chosen.venue||'')+'\n取得曲：'+chosen.songs.length+'曲\n楽曲一覧登録済み：'+registered.length+'曲\n未登録のため転記対象外：'+unregistered.length+'曲'+(existing?'\n\n同日・同アーティストの既存実績を更新します。費用・備考等は保持します。':'')+'\n\n続行しますか？';
+  const confirmText='複数サイトの比較が完了しました。次の内容で転記します。\n\n採用元：'+chosenSourceLabel+'（'+consensusDescription+'）'+'\n公演名：'+(chosen.liveName||'（公式情報未取得）')+'\n公演日：'+date+'\n会場：'+(chosen.prefecture||'')+' '+(chosen.venue||'')+'\n取得曲：'+chosen.songs.length+'曲\n楽曲一覧登録済み：'+registered.length+'曲\n未登録のため転記対象外：'+unregistered.length+'曲'+(existing?'\n\n同日・同アーティストの既存実績を更新します。費用・備考等は保持します。':'')+'\n\n続行しますか？';
   if(!window.confirm(confirmText)){
    setoliDiag('転記キャンセル','最終確認でキャンセルされました。既存データは変更していません。');
    setoliStatus.textContent='転記をキャンセルしました。既存データは変更していません。';
