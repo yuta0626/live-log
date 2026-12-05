@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.49</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.50</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.49</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.50</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3085,6 +3085,7 @@ async function fetchNogizakaDataMatomeSetlist(date){
   const covers=range&&(!range[3]||Number(range[1])===month)&&Number(range[1])===month&&day>=Number(range[2])&&day<=Number(range[4]);
   if(exact||covers)candidates.push(i);
  }
+ setoliDiag('乃木坂46データまとめ見出し診断','対象日を含む見出し '+candidates.length+'件：'+candidates.slice(0,8).map(i=>lines[i]).join('／'));
  const results=[];
  for(const start of candidates){
   let end=lines.length;
@@ -3099,6 +3100,7 @@ async function fetchNogizakaDataMatomeSetlist(date){
   }
   if(dayNo<1||dayNo>8)continue;
   const tableLines=section.filter(x=>x.includes('|'));
+  setoliDiag('乃木坂46データまとめ表診断',heading+'／DAY'+dayNo+'／表行='+tableLines.length+'／先頭行='+(tableLines[0]||'表行なし').slice(0,220));
   if(!tableLines.length)continue;
   // 複数DAYを横並びにした表では、各行の曲番号列の位置を集計してDAYごとの列を特定する。
   const numberPositions=new Map();
@@ -3110,6 +3112,7 @@ async function fetchNogizakaDataMatomeSetlist(date){
   }
   const rankedNumberColumns=[...numberPositions.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);
   let numberColumn=rankedNumberColumns[dayNo-1]??-1;
+  setoliDiag('乃木坂46データまとめ列診断','DAY'+dayNo+'／曲番号列候補='+rankedNumberColumns.join(',')+'／採用列='+numberColumn);
   // DAY列の検出ができない表は、日付が明確にDAY1を示す場合に限り先頭の曲番号列を使う。
   if(numberColumn<0&&dayNo===1)numberColumn=rankedNumberColumns[0]??-1;
   if(numberColumn<0)continue;
@@ -3123,6 +3126,7 @@ async function fetchNogizakaDataMatomeSetlist(date){
    songs.push(title);
   }
   const uniqueSongs=songs.filter((song,index,list)=>list.findIndex(x=>comparisonSongKey(x)===comparisonSongKey(song))===index);
+  setoliDiag('乃木坂46データまとめ抽出診断',heading+'／DAY'+dayNo+'／抽出曲='+uniqueSongs.length+'曲');
   if(uniqueSongs.length>=5)results.push({heading,songs:uniqueSongs,dayNo});
  }
  if(results.length!==1)throw new Error(results.length?'対象日の公演候補が複数あり特定できません。':'対象日の公演見出しまたはDAY別の曲順列を特定できませんでした。');
