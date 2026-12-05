@@ -2596,7 +2596,7 @@ async function testSakadbPortal(){
  button.disabled=true;
  setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（SAKAMICHI PORTAL）',date:targetDate||'未指定',stage:'SAKAMICHI PORTAL検証',events:[]};
  try{
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(targetDate))throw new Error('公演日を入力してください。');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(targetDate))throw new Error('公演日を入力してください。');
   setoliDiag('検証開始','SAKAMICHI PORTALの公開セットリストJSONを取得します。実績・楽曲データは変更しません。');
   setoliStatus.textContent='SAKAMICHI PORTALからデータを取得しています…';
   const sourceUrl='https://sakadb.com/setlist_view_data.json?v='+targetDate.replace(/-/g,'');
@@ -2632,8 +2632,8 @@ async function testSakadbPortal(){
   if(!events.length)throw new Error('SAKAMICHI PORTALに指定日の乃木坂公演がありません。');
   events.forEach((event,index)=>{
    const rawSongs=Array.isArray(event.songs)?event.songs:[];
-   const validSongs=rawSongs.filter(x=>String(x.t||'').trim()&&!/^あと\\s*\\d+\\s*曲$/.test(String(x.t||'').trim()));
-   const placeholders=rawSongs.filter(x=>/^あと\\s*\\d+\\s*曲$/.test(String(x.t||'').trim()));
+   const validSongs=rawSongs.filter(x=>String(x.t||'').trim()&&!/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()));
+   const placeholders=rawSongs.filter(x=>/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()));
    const titles=validSongs.map(x=>(x.s==='encore'?'EN：':'')+String(x.t).trim());
    setoliDiag('公演候補 '+(index+1),'公演名='+String(event.n||'未登録')+'／会場='+String(event.v||'未登録')+'／取得行='+rawSongs.length+'曲／有効曲='+validSongs.length+'曲／プレースホルダー='+placeholders.length+'件');
    if(placeholders.length)setoliDiag('除外対象','曲名ではない仮表示：'+placeholders.map(x=>x.t).join('、'));
