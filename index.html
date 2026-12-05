@@ -2747,8 +2747,11 @@ async function fetchSakadbNogizakaEvent(date){
  const prefMatch=venue.match(/[（(]([^）)]+)[）)]\s*$/);
  return {artist:resolveLivelogArtist('乃木坂46'),requestedArtist:'乃木坂46',date,liveName:String(event.n||'').trim(),prefecture:prefMatch?prefMatch[1]:'',venue:prefMatch?venue.replace(/[（(][^）)]+[）)]\s*$/,'').trim():venue,songs,url:sourceUrl,rawSongCount:rawSongs.length,placeholderCount:placeholders.length};
 }
+function comparisonSongKey(value){
+ return setoliNormalize(String(value||'').replace(/^EN[：:]\s*/i,''));
+}
 function isOrderedSubsequence(shorter,longer){
- const a=shorter.map(setoliNormalize),b=longer.map(setoliNormalize);
+ const a=shorter.map(comparisonSongKey),b=longer.map(comparisonSongKey);
  let i=0;for(const key of b)if(i<a.length&&key===a[i])i++;
  return i===a.length;
 }
@@ -2805,7 +2808,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const sakadbSongs=sakadbResult?sakadbResult.songs:[];
   const sakadbIsPartial=!!(sakadbResult&&sakadbSongs.length<Math.min(smSongs.length,suSongs.length)&&isOrderedSubsequence(sakadbSongs,smSongs)&&isOrderedSubsequence(sakadbSongs,suSongs));
   if(sakadbResult){
-   const smPortal=setlistSearchSimilarity(smSongs,sakadbSongs),suPortal=setlistSearchSimilarity(suSongs,sakadbSongs);
+   const smPortal=setlistSearchSimilarity(smSongs.map(comparisonSongKey),sakadbSongs.map(comparisonSongKey)),suPortal=setlistSearchSimilarity(suSongs.map(comparisonSongKey),sakadbSongs.map(comparisonSongKey));
    const exactSm=smSongs.length===sakadbSongs.length&&smSongs.every((x,i)=>setoliNormalize(x)===setoliNormalize(sakadbSongs[i]));
    const exactSu=suSongs.length===sakadbSongs.length&&suSongs.every((x,i)=>setoliNormalize(x)===setoliNormalize(sakadbSongs[i]));
    setoliDiag('3サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／SAKAMICHI PORTAL='+sakadbSongs.length+'曲／PORTALとの一致度：せとりもんすたー '+(smPortal*100).toFixed(1)+'%・Sakamichi '+(suPortal*100).toFixed(1)+'%');
@@ -2830,7 +2833,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   for(let i=0;i<Math.max(smSongs.length,suSongs.length);i++){
    if(setoliNormalize(smSongs[i]||'')!==setoliNormalize(suSongs[i]||''))orderDiff.push((i+1)+'番目：せとりもんすたー「'+(smSongs[i]||'なし')+'」／Sakamichi「'+(suSongs[i]||'なし')+'」');
   }
-  setoliDiag('2サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／曲名一致度='+(similarity*100).toFixed(1)+'%／曲順完全一致='+(sameOrder?'はい':'いいえ'));
+  setoliDiag('主要2サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／曲名一致度='+(similarity*100).toFixed(1)+'%／曲順完全一致='+(sameOrder?'はい':'いいえ'));
   setoliDiag('公演情報比較','せとりもんすたー：'+(setoliResult.data.liveName||'公演名なし')+'／'+(setoliResult.data.prefecture||'')+' '+(setoliResult.data.venue||'')+'｜Sakamichi：'+(sakamichi.name||'公演名なし')+'／'+(sakamichi.first.region||'')+' '+(sakamichi.first.stage||'')+'／'+(sakamichi.first.starttime||'時刻不明')+'／liveid='+sakamichi.liveid);
   if(onlySetoli.length)setoliDiag('せとりもんすたーのみの曲',onlySetoli.join('、'));
   if(onlySakamichi.length)setoliDiag('Sakamichi Universeのみの曲',onlySakamichi.join('、'));
@@ -2838,8 +2841,8 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   setoliDiag('せとりもんすたー全曲順',smSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
   setoliDiag('Sakamichi Universe全曲順',suSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
   let chosen;
-  const portalConfirmsSetoli=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===smSongs.length&&sakadbSongs.every((x,i)=>setoliNormalize(x)===setoliNormalize(smSongs[i])));
-  const portalConfirmsSakamichi=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===suSongs.length&&sakadbSongs.every((x,i)=>setoliNormalize(x)===setoliNormalize(suSongs[i])));
+  const portalConfirmsSetoli=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===smSongs.length&&sakadbSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(smSongs[i])));
+  const portalConfirmsSakamichi=!!(sakadbResult&&!sakadbIsPartial&&sakadbSongs.length===suSongs.length&&sakadbSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(suSongs[i])));
   if(sameOrder){
    chosen={...setoliResult.data};
    setoliDiag('採用判定','せとりもんすたーとSakamichi Universeの曲名・曲順が完全一致したため採用します。'+(portalConfirmsSetoli?'SAKAMICHI PORTALも完全一致し、3サイトで裏付けられました。':sakadbIsPartial?'SAKAMICHI PORTALは部分掲載のため採用判定から除外しました。':''));
@@ -2850,14 +2853,14 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    chosen={artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl};
    setoliDiag('採用判定','3サイト中2サイト（Sakamichi Universe・SAKAMICHI PORTAL）の曲名・曲順が完全一致したため、Sakamichi Universeを採用します。');
   }else{
-   const promptText='2サイトのセットリストに相違があります。\n\nせとりもんすたー：'+smSongs.length+'曲\nSakamichi Universe：'+suSongs.length+'曲\n一致度：'+(similarity*100).toFixed(1)+'%\n\n相違は診断ログに全件記録しました。\n\n1：せとりもんすたーの曲順を採用\n2：Sakamichi Universeの曲順を採用\nキャンセル：転記しない\n\n1 または 2 を入力してください。';
+   const promptText='せとりもんすたーとSakamichi Universeのセットリストに相違があります。\n\nせとりもんすたー：'+smSongs.length+'曲\nSakamichi Universe：'+suSongs.length+'曲\n一致度：'+(similarity*100).toFixed(1)+'%\n\nSAKAMICHI PORTALの比較結果も診断ログに記録しました（部分掲載の場合は採用判定から除外）。\n\n1：せとりもんすたーの曲順を採用\n2：Sakamichi Universeの曲順を採用\nキャンセル：転記しない\n\n1 または 2 を入力してください。';
    const answer=window.prompt(promptText,'');
    if(answer==='1')chosen={...setoliResult.data};
    else if(answer==='2')chosen={artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl};
    else{
     setoliDiag('転記キャンセル','比較結果に相違があったため、利用者が転記をキャンセルしました。実績データは変更していません。');
-    setoliStatus.textContent='2サイトの比較結果を確認して転記をキャンセルしました。実績データは変更していません。';
-    showSetoliDiagnostic(null,true,'2サイト比較・転記キャンセル');return;
+    setoliStatus.textContent='複数サイトの比較結果を確認して転記をキャンセルしました。実績データは変更していません。';
+    showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
    }
    setoliDiag('採用判定',answer==='1'?'利用者選択により、せとりもんすたーを採用します。':'利用者選択により、Sakamichi Universeを採用します。');
   }
@@ -2870,12 +2873,12 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   if(!window.confirm(confirmText)){
    setoliDiag('転記キャンセル','最終確認でキャンセルされました。既存データは変更していません。');
    setoliStatus.textContent='転記をキャンセルしました。既存データは変更していません。';
-   showSetoliDiagnostic(null,true,'2サイト比較・転記キャンセル');return;
+   showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
   }
   setoliDiag('転記実行','比較結果から選択されたセットリストをLIVE LOGへ転記します。');
   transferSetoliRecord(chosen);
   setoliDiag('比較元情報','せとりもんすたー='+setoliResult.url+'／Sakamichi Universe='+csvUrl+'／liveid='+sakamichi.liveid+'／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.url:'取得失敗'));
-  showSetoliDiagnostic(null,true,'2サイト比較・転記結果');
+  showSetoliDiagnostic(null,true,'3サイト比較・転記結果');
  }catch(error){
   setoliDiag('複数サイト比較失敗',String(error?.message||error));
   setoliStatus.textContent='複数サイト比較を完了できませんでした。比較不足のまま転記せず中止しました：'+String(error?.message||error);
