@@ -2703,7 +2703,7 @@ async function searchGoogleSetlistPages(artist,date){
  const query=displayArtist+' '+date+' セトリ';
  const providers=[
   {name:'Google（Reader経由）',url:'https://r.jina.ai/http://www.google.co.jp/search?q='+encodeURIComponent(query)+'&num=30&hl=ja&gl=jp'},
-  {name:'Bing RSS検索',url:'https://r.jina.ai/http://www.bing.com/search?format=rss%26q='+encodeURIComponent(query)},
+  {name:'Bing RSS検索',url:'https://r.jina.ai/http://www.bing.com/search?format=rss&q='+encodeURIComponent(query)},
   {name:'DuckDuckGo検索',url:'https://r.jina.ai/http://html.duckduckgo.com/html/?q='+encodeURIComponent(query)},
   {name:'Yahoo!検索',url:'https://r.jina.ai/http://search.yahoo.co.jp/search?p='+encodeURIComponent(query)}
  ];
