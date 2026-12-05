@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.35</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.36</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2889,19 +2889,53 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   let page;
   try{page=await readViaJina(candidate.url)}catch(e){failures.push(candidate.title+': '+String(e.message||e));continue}
   const lines=page.split(/\r?\n/),starts=[];
-  for(let i=0;i<lines.length;i++)if(dateHeading.test(lines[i].trim()))starts.push(i);
+  // まず「2月24日」など、単日見出しで区切られた記事に対応する。
+  for(let i=0;i<lines.length;i++)if(dateHeading.test(lines[i].trim()))starts.push({index:i,type:'date'});
+  // 48pediaのように開催日をまとめ、セットリストをDAY1～DAY4で分けた記事にも対応。
+  if(!starts.length){
+   let targetDayNo=0;
+   const listPattern=new RegExp(month+'月\\s*(\\d{1,2}(?:\\s*[・、,／/]\\s*\\d{1,2})*)日');
+   const rangePattern=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
+   for(const line of lines){
+    const listMatch=line.match(listPattern);
+    if(listMatch){
+     const listed=listMatch[1].split(/[・、,／/]/).map(x=>Number(x.trim())).filter(Number.isFinite);
+     targetDayNo=listed.indexOf(day)+1;
+     if(targetDayNo>0)break;
+    }
+    const rangeMatch=line.match(rangePattern);
+    if(rangeMatch){
+     const first=Number(rangeMatch[1]),last=Number(rangeMatch[2]);
+     if(day>=first&&day<=last){targetDayNo=day-first+1;break}
+    }
+   }
+   if(targetDayNo){
+    const dayHeading=new RegExp('^\\s*#{1,6}\\s*DAY\\s*0?'+targetDayNo+'\\b','i');
+    for(let i=0;i<lines.length;i++)if(dayHeading.test(lines[i].trim()))starts.push({index:i,type:'day',dayNo:targetDayNo});
+    if(starts.length)setoliDiag('48pedia開催日対応','記事の開催日一覧から'+month+'月'+day+'日をDAY'+targetDayNo+'として特定しました。DAY'+targetDayNo+'のセットリストを抽出します。');
+   }
+  }
   if(!starts.length)continue;
   const extracted=[];
-  for(const start of starts){
+  for(const item of starts){
+   const start=item.index;
    let end=lines.length;
-   for(let i=start+1;i<lines.length;i++)if(/^\s*(?:#{1,6}\s*)?\d{1,2}月\d{1,2}日(?:\s|（|\(|$)/.test(lines[i])){end=i;break}
+   for(let i=start+1;i<lines.length;i++){
+    if(item.type==='date'&&/^\s*(?:#{1,6}\s*)?\d{1,2}月\d{1,2}日(?:\s|（|\(|$)/.test(lines[i])){end=i;break}
+    if(item.type==='day'&&/^\s*#{1,2}\s+/.test(lines[i])){end=i;break}
+   }
    const sectionLines=lines.slice(start+1,end),section=sectionLines.join('\n');
    const partial=/異なる部分のみ|異なる箇所のみ|差分のみ|変更点のみ|1日目と異なる部分|前日と異なる部分/.test(section);
    const songs=[];
    for(const line of sectionLines){
     const m=line.match(/^\s*(?:[*-]\s*)?(?:\d{1,3})[.．、]\s*(.+?)\s*$/);
     if(!m)continue;
-    let title=m[1].trim().replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'').replace(/\s*／\s*.+$/,'').replace(/\s*[（(].*?[）)]\s*$/,'').replace(/\s*\*+$/,'').trim();
+    let title=m[1].trim()
+     .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+     .replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'')
+     .replace(/\s*／\s*.+$/,'')
+     .replace(/\s*[（(].*?[）)]\s*$/,'')
+     .replace(/\s*\*+$/,'').trim();
     if(title&&!/^(?:OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))songs.push(title);
    }
    const unique=songs.filter((x,i,a)=>a.findIndex(y=>comparisonSongKey(y)===comparisonSongKey(x))===i);
