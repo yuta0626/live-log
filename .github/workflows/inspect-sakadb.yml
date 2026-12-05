@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Inspect public page and linked scripts
+      - name: Fetch and validate SAKAMICHI PORTAL data
         shell: bash
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const base = 'https://sakadb.com/setlist.html';
+          const base = 'https://sakadb.com';
           const report = [];
           const add = (s) => report.push(s);
           async function get(url) {
@@ -29,55 +29,47 @@ jobs:
               signal: AbortSignal.timeout(20000)
             });
             const body = await res.text();
-            add(`URL: ${url}\nSTATUS: ${res.status}\nFINAL: ${res.url}\nTYPE: ${res.headers.get('content-type')}\nBYTES: ${Buffer.byteLength(body)}`);
-            return { res, body };
+            add(`URL: ${url}\nSTATUS: ${res.status}\nTYPE: ${res.headers.get('content-type')}\nBYTES: ${Buffer.byteLength(body)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+            return body;
           }
           (async () => {
             try {
-              const { body: html } = await get(base);
+              const html = await get(base + '/setlist.html');
               fs.writeFileSync('sakadb-page.html', html);
-              const scripts = [...html.matchAll(/<script\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)]
-                .map(m => new URL(m[1], base).href);
-              const resources = [...html.matchAll(/(?:href|src)=["']([^"']+\.(?:js|json)(?:\?[^"']*)?)["']/gi)]
-                .map(m => new URL(m[1], base).href);
-              const urls = [...new Set([...scripts, ...resources])];
-              add('\n=== SCRIPT / DATA RESOURCE URLS ===\n' + (urls.join('\n') || '(none found)'));
-              const dataUrl = 'https://sakadb.com/setlist_view_data.json?v=20261204';
-              try {
-                const { body: dataBody, res: dataRes } = await get(dataUrl);
-                add('\n=== SETLIST JSON INSPECTION ===');
-                if (dataRes.ok) {
-                  fs.writeFileSync('sakadb-data.json', dataBody);
-                  const data = JSON.parse(dataBody);
-                  add('ROOT TYPE: ' + (Array.isArray(data) ? 'array' : typeof data));
-                  add('ROOT KEYS: ' + Object.keys(data).join(', '));
-                  const target = '2024-11-02';
-                  const hits = [];
-                  function walk(value, path) {
-                    if (!value || typeof value !== 'object') return;
-                    if (Array.isArray(value)) {
-                      value.forEach((v, i) => walk(v, path + '[' + i + ']'));
-                      return;
-                    }
-                    const flat = JSON.stringify(value);
-                    if (flat.includes(target)) hits.push({path, keys:Object.keys(value), sample:flat.slice(0,2500)});
-                    for (const [k,v] of Object.entries(value)) if (v && typeof v === 'object') walk(v, path + '.' + k);
-                  }
-                  walk(data, 'root');
-                  add('TARGET DATE OBJECTS: ' + hits.length + '\n' + hits.slice(0,30).map(x => x.path + ' KEYS=' + x.keys.join(',') + '\n' + x.sample).join('\n---\n'));
-                }
-              } catch (e) { add('JSON FETCH/PARSE ERROR: ' + String(e)); }
-              for (const url of urls.slice(0, 40)) {
-                try {
-                  const { body } = await get(url);
-                  const matches = [...new Set(body.match(/(?:https?:)?\/\/[^"'\s<>]+|(?:fetch|axios\.(?:get|post)|XMLHttpRequest|\.json|\.csv|api\/)[^"'\s<>]*/gi) || [])];
-                  add('\n--- RESOURCE CONTENT HINTS: ' + url + ' ---\n' + matches.slice(0, 120).join('\n'));
-                } catch (e) {
-                  add('RESOURCE ERROR: ' + url + ' :: ' + String(e));
+              const dataText = await get(base + '/setlist_view_data.json?v=20261204');
+              fs.writeFileSync('sakadb-data.json', dataText);
+              const data = JSON.parse(dataText);
+              add('\n=== JSON STRUCTURE ===');
+              add('GROUPS: ' + Object.keys(data).join(', '));
+              for (const group of ['nogi', 'sakura', 'hinata']) {
+                const rows = data[group] || [];
+                add(`${group}: ${rows.length} events`);
+              }
+              const targets = [
+                { group: 'nogi', date: '2024-11-02', label: 'Nogizaka 2024-11-02' },
+                { group: 'nogi', date: '2024-08-24', label: 'Nogizaka 2024-08-24' }
+              ];
+              add('\n=== TARGET EVENT VALIDATION ===');
+              for (const target of targets) {
+                const hits = (data[target.group] || []).filter(x => x.d === target.date);
+                add(`\n[${target.label}] matches=${hits.length}`);
+                for (const event of hits) {
+                  add(JSON.stringify({
+                    date: event.d,
+                    title: event.n,
+                    venue: event.v,
+                    songCount: (event.songs || []).length,
+                    songs: (event.songs || []).map(s => ({ number: s.n, title: s.t, section: s.s }))
+                  }, null, 2));
                 }
               }
+              add('\n=== VALIDATION SUMMARY ===');
+              add('JSON parse: SUCCESS');
+              add('Target dates checked: ' + targets.map(x => x.date).join(', '));
             } catch (e) {
-              add('PAGE ERROR: ' + String(e));
+              add('INSPECTION ERROR: ' + String(e));
+              process.exitCode = 1;
             } finally {
               fs.writeFileSync('sakadb-inspection.txt', report.join('\n\n'));
             }
@@ -88,13 +80,14 @@ jobs:
         run: |
           echo '===== SAKADB INSPECTION REPORT ====='
           cat sakadb-inspection.txt 2>/dev/null || true
-      - name: Upload inspection report
+      - name: Upload inspection artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sakadb-inspection
           path: |
             sakadb-inspection.txt
-            sakadb-page.html\n            sakadb-data.json
+            sakadb-page.html
+            sakadb-data.json
           if-no-files-found: warn
           retention-days: 3
