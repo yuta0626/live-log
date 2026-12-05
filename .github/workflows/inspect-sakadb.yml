@@ -1,0 +1,67 @@
+name: Inspect SAKAMICHI PORTAL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public page and linked scripts
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const base = 'https://sakadb.com/setlist.html';
+          const report = [];
+          const add = (s) => report.push(s);
+          async function get(url) {
+            const res = await fetch(url, {
+              redirect: 'follow',
+              headers: { 'user-agent': 'Mozilla/5.0 (compatible; LIVELOG-readonly-inspector/1.0)' },
+              signal: AbortSignal.timeout(20000)
+            });
+            const body = await res.text();
+            add(`URL: ${url}\nSTATUS: ${res.status}\nFINAL: ${res.url}\nTYPE: ${res.headers.get('content-type')}\nBYTES: ${Buffer.byteLength(body)}`);
+            return { res, body };
+          }
+          (async () => {
+            try {
+              const { body: html } = await get(base);
+              fs.writeFileSync('sakadb-page.html', html);
+              const scripts = [...html.matchAll(/<script\\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)]
+                .map(m => new URL(m[1], base).href);
+              const resources = [...html.matchAll(/(?:href|src)=["']([^"']+\\.(?:js|json)(?:\\?[^"']*)?)["']/gi)]
+                .map(m => new URL(m[1], base).href);
+              const urls = [...new Set([...scripts, ...resources])];
+              add('\\n=== SCRIPT / DATA RESOURCE URLS ===\\n' + (urls.join('\\n') || '(none found)'));
+              for (const url of urls.slice(0, 40)) {
+                try {
+                  const { body } = await get(url);
+                  const matches = [...new Set(body.match(/(?:https?:)?\\/\\/[^"'\\s<>]+|(?:fetch|axios\\.(?:get|post)|XMLHttpRequest|\\.json|\\.csv|api\\/)[^"'\\s<>]*/gi) || [])];
+                  add('\\n--- RESOURCE CONTENT HINTS: ' + url + ' ---\\n' + matches.slice(0, 120).join('\\n'));
+                } catch (e) {
+                  add('RESOURCE ERROR: ' + url + ' :: ' + String(e));
+                }
+              }
+            } catch (e) {
+              add('PAGE ERROR: ' + String(e));
+            } finally {
+              fs.writeFileSync('sakadb-inspection.txt', report.join('\\n\\n'));
+            }
+          })();
+          NODE
+      - name: Upload inspection report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sakadb-inspection
+          path: |
+            sakadb-inspection.txt
+            sakadb-page.html
+          if-no-files-found: warn
+          retention-days: 3
