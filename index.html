@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.43</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.44</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.43</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.44</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2787,6 +2787,10 @@ async function fetchSakadbNogizakaEvent(date){
  const prefMatch=venue.match(/[（(]([^）)]+)[）)]\s*$/);
  return {artist:resolveLivelogArtist('乃木坂46'),requestedArtist:'乃木坂46',date,liveName:String(event.n||'').trim(),prefecture:prefMatch?prefMatch[1]:'',venue:prefMatch?venue.replace(/[（(][^）)]+[）)]\s*$/,'').trim():venue,songs,url:sourceUrl,rawSongCount:rawSongs.length,placeholderCount:placeholders.length};
 }
+function isSetlistPlaceholder(value){
+ const text=String(value||'').replace(/^EN[：:]\s*/i,'').trim();
+ return /^(?:あと\s*\d+\s*曲|残り\s*\d+\s*曲|\d+\s*曲\s*省略|以下略|省略)$/i.test(text);
+}
 function comparisonSongKey(value){
  return setoliNormalize(String(value||'').replace(/^EN[：:]\s*/i,''))
   .replace(/[\s\p{P}\p{S}]/gu,'');
@@ -3049,24 +3053,81 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
 }
 
 
+
 async function fetchNogizakaDataMatomeSetlist(date){
- const p=String(date||'').split('-').map(Number);if(p.length!==3||p.some(x=>!x))throw new Error('公演日が不正です。');
- const [year,month,day]=p,url='https://nogizaka46data.blogspot.com/'+year+'/12/live-setlist-'+year+'.html';
- setoliDiag('乃木坂46データまとめ検索',year+'年の年間記事から'+month+'月'+day+'日を検索します。');
- const page=await readViaJina(url);if(page.length<500)throw new Error('年間記事の本文が短すぎます（'+page.length+'文字）。');
+ const p=String(date||'').split('-').map(Number);
+ if(p.length!==3||p.some(x=>!x))throw new Error('公演日が不正です。');
+ const [year,month,day]=p;
+ setoliDiag('乃木坂46データまとめ検索',year+'年のライブ・セトリ記事一覧から'+month+'月'+day+'日を検索します。');
+ let url='';
+ try{
+  const index=await readViaJina('https://nogizaka46data.blogspot.com/search/label/ライブ');
+  const linkPattern=/https?:\/\/nogizaka46data\.blogspot\.com\/(20\d{2})\/(\d{2})\/live-setlist-\1\.html/gi;
+  for(const m of index.matchAll(linkPattern)){if(Number(m[1])===year){url=m[0];break;}}
+ }catch(error){setoliDiag('乃木坂46データまとめ記事一覧取得失敗',String(error&&error.message||error));}
+ if(!url)url='https://nogizaka46data.blogspot.com/'+year+'/01/live-setlist-'+year+'.html';
+ let page='',pageError='';
+ try{page=await readViaJina(url);}catch(error){pageError=String(error&&error.message||error);}
+ if(page.length<500||!page.includes(String(year)+'年')){
+  const fallback='https://nogizaka46data.blogspot.com/'+year+'/12/live-setlist-'+year+'.html';
+  if(fallback!==url){url=fallback;try{page=await readViaJina(url);pageError='';}catch(error){pageError=String(error&&error.message||error);}}
+ }
+ if(page.length<500)throw new Error('年間記事の本文を取得できません。'+(pageError?' '+pageError:'')+'／'+url);
+ setoliDiag('乃木坂46データまとめ年間記事取得',url+'／本文'+page.length+'文字');
  const lines=page.split(/\r?\n/),candidates=[];
- for(let i=0;i<lines.length;i++){if(!/^#{2,4}\s/.test(lines[i]))continue;const h=lines[i],r=h.match(/(\d{1,2})月\s*(\d{1,2})日?\s*[～〜~\-－–—]\s*(?:(\d{1,2})月)?\s*(\d{1,2})日?/),exact=new RegExp('(?:^|[^0-9])'+month+'月\\s*'+day+'日(?:[^0-9]|$)').test(h),covers=r&&(!r[3]||Number(r[1])===month)&&day>=Number(r[2])&&day<=Number(r[4]);if(exact||covers)candidates.push(i);}
+ for(let i=0;i<lines.length;i++){
+  if(!/^#{2,4}\s/.test(lines[i]))continue;
+  const h=lines[i];
+  const range=h.match(/(\d{1,2})月\s*(\d{1,2})日?\s*[～〜~\-－–—]\s*(?:(\d{1,2})月)?\s*(\d{1,2})日?/);
+  const exact=new RegExp('(?:^|[^0-9])'+month+'月\\s*'+day+'日(?:[^0-9]|$)').test(h);
+  const covers=range&&(!range[3]||Number(range[1])===month)&&Number(range[1])===month&&day>=Number(range[2])&&day<=Number(range[4]);
+  if(exact||covers)candidates.push(i);
+ }
  const results=[];
- for(const start of candidates){let end=lines.length;for(let i=start+1;i<lines.length;i++)if(/^#{2,4}\s/.test(lines[i])){end=i;break;}const section=lines.slice(start,end),heading=section[0].replace(/^#+\s*/,'').trim();let dayNo=0;
-  const list=heading.match(new RegExp(month+'月\\s*([0-9・、,／/]+)日'));if(list){const days=list[1].split(/[・、,／/]/).map(Number);dayNo=days.indexOf(day)+1;}
-  const range=heading.match(/(\d{1,2})月\s*(\d{1,2})日?\s*[～〜~\-－–—]\s*(?:(\d{1,2})月)?\s*(\d{1,2})日?/);if(!dayNo&&range&&(!range[3]||Number(range[1])===month)&&day>=Number(range[2])&&day<=Number(range[4]))dayNo=day-Number(range[2])+1;
-  const tables=section.filter(x=>x.includes('|'));if(!tables.length)continue;let songs=[];const h=tables.findIndex(x=>/DAY\s*0?\d/i.test(x));
-  if(h>=0&&dayNo){const cells=tables[h].split('|').map(x=>x.trim()),d=cells.findIndex(x=>new RegExp('DAY\\s*0?'+dayNo+'\\b','i').test(x));if(d>=0){const c=d+1;for(const line of tables.slice(h+1)){const row=line.split('|').map(x=>x.trim()),n=row[c-1]||'',t=row[c]||'';if(/^\d{1,3}$/.test(n)&&t&&!/^(曲|備考|ー\s*アンコール\s*ー|アンコール|OVERTURE|MC|VTR)$/i.test(t)&&!songs.some(x=>comparisonSongKey(x)===comparisonSongKey(t)))songs.push(t.replace(/\s+/g,' ').trim());}}}
-  else{for(const line of tables){const row=line.split('|').map(x=>x.trim()),n=row.findIndex((x,i)=>i>0&&/^\d{1,3}$/.test(x)),t=n>=0?String(row[n+1]||'').trim():'';if(t&&!/^(ー\s*アンコール\s*ー|アンコール|OVERTURE|MC|VTR)$/i.test(t)&&!songs.some(x=>comparisonSongKey(x)===comparisonSongKey(t)))songs.push(t);}}
+ for(const start of candidates){
+  let end=lines.length;
+  for(let i=start+1;i<lines.length;i++)if(/^#{2,4}\s/.test(lines[i])){end=i;break;}
+  const section=lines.slice(start,end),heading=section[0].replace(/^#+\s*/,'').replace(/^◆\s*/,'').trim();
+  let dayNo=1;
+  const range=heading.match(/(\d{1,2})月\s*(\d{1,2})日?\s*[～〜~\-－–—]\s*(?:(\d{1,2})月)?\s*(\d{1,2})日?/);
+  if(range&&Number(range[1])===month&&(!range[3]||Number(range[3])===month))dayNo=day-Number(range[2])+1;
+  else{
+   const dayList=heading.match(new RegExp(month+'月\\s*([0-9・、,／/]+)日'));
+   if(dayList){const values=dayList[1].split(/[・、,／/]/).map(Number),index=values.indexOf(day);if(index>=0)dayNo=index+1;}
+  }
+  if(dayNo<1||dayNo>8)continue;
+  const tableLines=section.filter(x=>x.includes('|'));
+  if(!tableLines.length)continue;
+  const pairCounts=new Map();
+  for(const line of tableLines){
+   const cells=line.split('|').map(x=>x.trim());
+   const positions=cells.map((x,i)=>/^\d{1,3}$/.test(x)?i:-1).filter(i=>i>=0);
+   if(positions.length>=2){const pair=positions.slice(0,2);const key=pair.join(',');pairCounts.set(key,(pairCounts.get(key)||0)+1);}
+  }
+  let numberColumn=-1;
+  if(pairCounts.size){
+   const best=[...pairCounts.entries()].sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);
+   numberColumn=best[dayNo-1]??-1;
+  }else if(dayNo===1){
+   for(const line of tableLines){const cells=line.split('|').map(x=>x.trim()),i=cells.findIndex(x=>/^\d{1,3}$/.test(x));if(i>=0){numberColumn=i;break;}}
+  }
+  if(numberColumn<0)continue;
+  const songs=[];
+  for(const line of tableLines){
+   const cells=line.split('|').map(x=>x.trim());
+   if(!/^\d{1,3}$/.test(cells[numberColumn]||''))continue;
+   let title=String(cells[numberColumn+1]||'').replace(/<[^>]*>/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
+   title=title.replace(/\s*(?:センター|ソロ|歌唱|参加メンバー|出演者)\s*[:：].*$/,'').trim();
+   if(!title||isSetlistPlaceholder(title)||/^(?:曲|備考|OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))continue;
+   songs.push(title);
+  }
   if(songs.length>=5)results.push({heading,songs,dayNo});
  }
- if(results.length!==1)throw new Error(results.length?'対象日の公演候補が複数あり特定できません。':'対象日の曲順を5曲以上抽出できませんでした。');
- const x=results[0];setoliDiag('乃木坂46データまとめ取得成功',x.heading+'／'+(x.dayNo?'DAY'+x.dayNo+'／':'')+x.songs.length+'曲／'+url);setoliDiag('乃木坂46データまとめ全曲順',x.songs.map((v,i)=>(i+1)+'. '+v).join(' → '));return {url,articleTitle:x.heading,liveName:x.heading,venue:'',songs:x.songs,isPartial:false};
+ if(results.length!==1)throw new Error(results.length?'対象日の公演候補が複数あり特定できません。':'対象日の公演見出しまたはDAY別の曲順列を特定できませんでした。');
+ const x=results[0];
+ setoliDiag('乃木坂46データまとめ取得成功',x.heading+'／DAY'+x.dayNo+'／'+x.songs.length+'曲／'+url);
+ setoliDiag('乃木坂46データまとめ全曲順',x.songs.map((v,i)=>(i+1)+'. '+v).join(' → '));
+ return {url,articleTitle:x.heading,liveName:x.heading,venue:'',songs:x.songs,isPartial:false};
 }
 
 async function testUffNogizakaSetlist(){
@@ -3173,7 +3234,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const uffConfirmsSakamichi=!!(uffResult&&uffSongs.length===suSongs.length&&uffSongs.every((x,i)=>setoliNormalize(x)===setoliNormalize(suSongs[i])));
   if(uffResult){
    const uffSm=setlistSearchSimilarity(uffSongs,smSongs),uffSu=setlistSearchSimilarity(uffSongs,suSongs);
-   setoliDiag('5サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.songs.length:0)+'曲／乃木坂46まとめ='+uffSongs.length+'曲／乃木坂46まとめとの一致度：せとりもんすたー '+(uffSm*100).toFixed(1)+'%・Sakamichi '+(uffSu*100).toFixed(1)+'%');
+   setoliDiag('6サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.songs.length:0)+'曲／乃木坂46まとめ='+uffSongs.length+'曲／48pedia='+pediaSongs.length+'項目／乃木坂46データまとめ='+(dataMatomeResult?dataMatomeSongs.length:0)+'曲／データまとめ取得='+ (dataMatomeResult?'成功':'失敗') +'／乃木坂46まとめとの一致度：せとりもんすたー '+(uffSm*100).toFixed(1)+'%・Sakamichi '+(uffSu*100).toFixed(1)+'%');
    setoliDiag('乃木坂46まとめ採用判定',uffConfirmsSetoli?'せとりもんすたーと曲数・曲名・曲順が完全一致しました。':uffConfirmsSakamichi?'Sakamichi Universeと曲数・曲名・曲順が完全一致しました。':'主要2サイトのいずれとも完全一致しないため、参考比較にとどめます。');
   }
   const sakadbSongs=sakadbResult?sakadbResult.songs:[];
