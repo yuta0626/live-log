@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.277</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.278</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2670,41 +2670,72 @@ function parseExternalSetlistPage(raw,url,requestedArtist,requestedDate,sourceNa
   liveName:cleanLiveName(heading||requestedArtist+' '+dateJP(requestedDate)),prefecture:'',venue:'',songs,url,source:sourceName};
 }
 
-async function searchOpenWebSetlists(artist,date){
+function extractGoogleSetlistResults(raw){
+ const text=String(raw||''),rows=[],seen=new Set();
+ const add=(title,href)=>{
+  try{
+   let url=new URL(String(href||''),'https://www.google.com');
+   if(url.hostname.toLowerCase().includes('google.')){
+    const redirected=url.searchParams.get('q')||url.searchParams.get('url');
+    if(redirected)url=new URL(redirected);
+   }
+   if(url.protocol!=='https:'&&url.protocol!=='http:')return;
+   url.hash='';
+   const host=url.hostname.toLowerCase().replace(/^www\./,'');
+   if(!host||/(^|\.)(google\.[a-z.]+|gstatic\.com|googleusercontent\.com|youtube\.com|youtu\.be|wikipedia\.org|facebook\.com|instagram\.com|x\.com|twitter\.com|tiktok\.com)$/i.test(host))return;
+   if(/\/(?:search|tag|category|author|login|signup)(?:\/|$)/i.test(url.pathname))return;
+   if(seen.has(url.href))return;
+   seen.add(url.href);
+   rows.push({title:String(title||host).replace(/\s+/g,' ').trim(),url:url.href,host,rank:rows.length+1});
+  }catch(_){}
+ };
+ for(const m of text.matchAll(/\[([^\]]{2,300})\]\((https?:\/\/[^)\s]+)\)/g))add(m[1],m[2]);
+ for(const m of text.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi))add(m[2].replace(/<[^>]+>/g,' '),m[1]);
+ for(const m of text.matchAll(/https?:\/\/[^\s)\]>"']+/g))add('',m[0].replace(/[.,;]+$/,''));
+ return rows;
+}
+async function searchGoogleSetlistPages(artist,date){
  const resolved=resolveLivelogArtist(artist);
- const variants=[...new Set([artist,resolved,resolved==='乃木坂'?'乃木坂46':resolved==='BUMP'?'BUMP OF CHICKEN':resolved==='小田和正'?'Kazumasa Oda':''].filter(Boolean))];
- const dateParts=date.split('-');
- const jpDate=dateParts[0]+'年'+Number(dateParts[1])+'月'+Number(dateParts[2])+'日';
- const queries=[];
- variants.forEach(name=>{
-  queries.push('"'+name+'" "'+date+'" セトリ');
-  queries.push('"'+name+'" "'+jpDate+'" セットリスト OR ライブレポ');
-  queries.push(name+' '+date+' ライブ セトリ 曲順 ブログ');
- });
- const urls=new Set(),errors=[];
- for(const query of queries){
+ const displayArtist=resolved==='乃木坂'?'乃木坂46':resolved==='BUMP'?'BUMP OF CHICKEN':resolved==='小田和正'?'小田和正':artist;
+ const query=displayArtist+' '+date+' セトリ';
+ const searchUrl='https://www.google.com/search?'+new URLSearchParams({q:query,num:'30',hl:'ja',gl:'jp'}).toString();
+ const target='https://r.jina.ai/http://'+searchUrl.replace(/^https?:\/\//,'');
+ setoliDiag('Google検索','検索語「'+query+'」でGoogle検索結果の上位ページを取得します。');
+ const response=await fetch(target,{headers:{Accept:'text/plain','X-Respond-With':'markdown','X-Retain-Links':'all','X-With-Links-Summary':'all','X-No-Cache':'true','X-Timeout':'90'}});
+ if(!response.ok)throw new Error('Google検索結果の取得に失敗しました（HTTP '+response.status+'）');
+ const searchText=normalizeJinaResponse(await response.text());
+ const links=extractGoogleSetlistResults(searchText);
+ setoliDiag('Google検索結果','検索語「'+query+'」／リンク候補 '+links.length+'件');
+ if(!links.length)throw new Error('Google検索結果から外部サイトのリンクを抽出できませんでした。');
+ const results=[],attemptedHosts=new Set();
+ for(const link of links.slice(0,40)){
+  if(results.length>=10)break;
+  if(attemptedHosts.has(link.host))continue;
+  attemptedHosts.add(link.host);
+  const audit=auditForSource(link.host,'https://'+link.host+'/');
+  audit.detail='Google検索結果 '+link.rank+'件目付近：'+link.title;
   try{
-   const response=await fetch('https://s.jina.ai/'+encodeURIComponent(query),{headers:{Accept:'application/json','X-No-Cache':'true'}});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   const raw=await response.text();let content=raw;
-   try{const json=JSON.parse(raw);content=String(json?.data?.content||json?.data?.text||json?.content||json?.text||raw);}catch(_){}
-   extractExternalSearchUrls(content,'').forEach(url=>{if(urls.size<40)urls.add(url);});
-  }catch(error){errors.push(query+'：'+(error?.message||error));}
+   const page=await readViaJina(link.url);
+   const parsed=parseExternalSetlistPage(page,link.url,artist,date,link.host);
+   if(parsed&&parsed.songs.length>=3){
+    parsed.googleRank=link.rank;
+    results.push(parsed);
+    const item={data:parsed,label:date+'｜'+parsed.liveName+'｜'+parsed.songs.length+'曲｜Google '+link.rank+'位'};
+    audit.candidates.push(item);audit.status='セトリ取得';
+    setoliDiag('Google検索ページ照合','候補 '+results.length+'/10：'+link.host+'（'+parsed.songs.length+'曲）');
+   }else{
+    audit.status='セトリ記載なし／抽出不可';
+    audit.detail+='。対象公演の曲目を確認できませんでした。';
+   }
+  }catch(error){
+   audit.status='ページ取得失敗';audit.detail+='。'+(error?.message||error);
+   setoliDiag('Google検索ページ取得失敗',link.url+'：'+(error?.message||error));
+  }
  }
- setoliDiag('一般ウェブ横断検索','検索語 '+queries.length+'件／追加ページ候補 '+urls.size+'件'+(errors.length?'／検索失敗 '+errors.length+'件':''));
- const results=[];
- for(const pageUrl of urls){
-  try{
-   const page=await readViaJina(pageUrl);
-   const rawHost=new URL(pageUrl).hostname;
-   const host=rawHost.startsWith('www.')?rawHost.slice(4):rawHost;
-   const parsed=parseExternalSetlistPage(page,pageUrl,artist,date,host);
-   if(parsed)results.push(parsed);
-   setoliDiag('個人ブログ等の照合',parsed?'セトリ '+parsed.songs.length+'曲：'+pageUrl:'公演・曲目を確認できず：'+pageUrl);
-  }catch(error){setoliDiag('追加サイト取得失敗',pageUrl+'：'+(error?.message||error));}
- }
+ setoliDiag('Google検索照合完了','上位検索結果 '+links.length+'件から、セトリ記載を確認できたサイト '+results.length+'件を取得しました。');
  return results;
 }
+
 function renderSetlistComparison(groups){
  const container=document.getElementById('setoliComparisonDetails');
  if(!container)return;
@@ -2816,49 +2847,24 @@ async function fetchSetoliAndTransfer(){
  button.disabled=true;document.getElementById('setoliCandidates').classList.add('hidden');document.getElementById('setoliDiagnosticBox').classList.remove('open');
  setoliDiagnostic={startedAt:Date.now(),artist,date,stage:'入力確認',events:[]};
  try{
-  setoliDiag('入力確認','複数の公開セトリサイトを横断検索します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
+  setoliDiag('入力確認','Google検索上位からセトリ記載のある最大10サイトを抽出して比較します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
   const found=[],errors=[];
   setoliSearchAudit=[];
-  auditForSource('Setlist Monster','https://www.setoli.monster/');
-  externalSetlistSources.forEach(source=>auditForSource(source.name,'https://'+source.domain+'/'));
+  setoliDiag('検索方式','Googleで「アーティスト名 公演日 セトリ」と検索し、上位からセトリ記載のある最大10サイトを比較します。');
   try{
-   const candidates=await searchSetoliCandidates(artist,date);
-   for(const candidate of candidates){
-    try{const body=await readViaJina(candidate.url),data=parseSetoliPage(body,candidate.url,artist,date);data.source='Setlist Monster';
-     const item={data,label:data.date+'｜'+data.liveName+'｜'+data.prefecture+' '+data.venue+'｜'+data.songs.length+'曲｜Setlist Monster'};
-     found.push(item);auditForSource('Setlist Monster').candidates.push(item);
-    }catch(error){errors.push('Setlist Monster：'+(error?.message||error));setoliDiag('Setlist Monster候補失敗',candidate.url+'：'+(error?.message||error));}
-   }
-   const smAudit=auditForSource('Setlist Monster');
-   smAudit.status=smAudit.candidates.length?'セトリ取得 '+smAudit.candidates.length+'件':'有効なセトリ候補なし';
-   smAudit.detail=smAudit.candidates.length?'':'検索候補 '+candidates.length+'件。公演ページから曲目を抽出できませんでした。';
-  }catch(error){errors.push('Setlist Monster：'+(error?.message||error));auditForSource('Setlist Monster').status='検索失敗';auditForSource('Setlist Monster').detail=error?.message||String(error);setoliDiag('Setlist Monster検索失敗',error?.message||error);}
-  const external=await Promise.all(externalSetlistSources.map(async source=>{
-   const audit=auditForSource(source.name,'https://'+source.domain+'/');
-   try{
-    const results=await searchExternalSetlistSource(source,artist,date);
-    results.forEach(data=>{const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source};found.push(item);audit.candidates.push(item);});
-    audit.status=results.length?'セトリ取得 '+results.length+'件':'有効なセトリ候補なし';
-    audit.detail=results.length?'':'検索結果または対象公演の曲目を確認できませんでした。';
-    return results;
-   }catch(error){errors.push(source.name+'：'+(error?.message||error));audit.status='検索失敗';audit.detail=error?.message||String(error);setoliDiag(source.name+'検索失敗',error?.message||error);return [];}
-  }));
-  try{
-   const openResults=await searchOpenWebSetlists(artist,date);
-   openResults.forEach(data=>{
-    const host=new URL(data.url).hostname;
-    const cleanHost=host.startsWith('www.')?host.slice(4):host;
-    const siteAudit=auditForSource(cleanHost,'https://'+cleanHost+'/');
-    const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜'+data.source};
-    found.push(item);siteAudit.candidates.push(item);
-    siteAudit.status='セトリ取得 '+siteAudit.candidates.length+'件';
+   const googleResults=await searchGoogleSetlistPages(artist,date);
+   googleResults.forEach(data=>{
+    const audit=auditForSource(data.source,'https://'+data.source+'/');
+    const item={data,label:data.date+'｜'+data.liveName+'｜'+data.songs.length+'曲｜Google '+data.googleRank+'位'};
+    found.push(item);
+    if(!audit.candidates.some(x=>x.data.url===data.url))audit.candidates.push(item);
+    audit.status='セトリ取得';
    });
-   if(!openResults.length){
-    const audit=auditForSource('一般ウェブ検索','');
-    audit.status='有効なセトリ候補なし';
-    audit.detail='個人ブログ・参加レポート等を含む検索結果から公演ページを取得できませんでした。';
-   }
-  }catch(error){errors.push('一般ウェブ検索：'+(error?.message||error));auditForSource('一般ウェブ検索','').status='検索失敗';auditForSource('一般ウェブ検索','').detail=error?.message||String(error);setoliDiag('一般ウェブ検索失敗',error?.message||error);}
+   if(!googleResults.length)throw new Error('Google検索上位ページから対象公演のセットリストを確認できませんでした。');
+  }catch(error){
+   errors.push('Google検索：'+(error?.message||error));
+   setoliDiag('Google検索失敗',error?.message||error);
+  }
   const unique=[...new Map(found.map(x=>[x.data.url,x])).values()];
   setoliDiag('横断検索結果','取得候補 '+unique.length+'件／'+[...new Set(unique.map(x=>x.data.source))].join('・'));
   if(!unique.length){
