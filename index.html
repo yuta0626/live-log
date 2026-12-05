@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.21</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.22</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2794,9 +2794,9 @@ async function fetchUffNogizakaSetlist(date,referenceVenue=''){
    if(songs.length)results.push({url:link.url,articleTitle:h1,liveName:link.title,venue:venue.replace(/\s*\([^)]*\)\s*$/,'').trim(),songs,sectionTitle:(section.match(/^##\s+(.+)$/m)||[])[1]||''});
   }
  }
- const filtered=results.filter(x=>!referenceVenue||!x.venue||setoliNormalize(x.venue)===setoliNormalize(referenceVenue)||setoliNormalize(x.venue).includes(setoliNormalize(referenceVenue))||setoliNormalize(referenceVenue).includes(setoliNormalize(x.venue)));
- const usable=filtered.length?filtered:results;
- if(!usable.length)throw new Error(dateLabel+'を含む記事は見つかりましたが、該当日の曲順を抽出できませんでした。');
+ const usable=results.filter(x=>!referenceVenue||!x.venue||setoliNormalize(x.venue)===setoliNormalize(referenceVenue)||setoliNormalize(x.venue).includes(setoliNormalize(referenceVenue))||setoliNormalize(referenceVenue).includes(setoliNormalize(x.venue)));
+ if(!usable.length)throw new Error(dateLabel+'の記事は見つかりましたが、会場が主要サイトと一致しません。誤照合防止のため比較対象外にします。');
+ if(!results.length)throw new Error(dateLabel+'を含む記事は見つかりましたが、該当日の曲順を抽出できませんでした。');
  if(usable.length!==1)throw new Error(dateLabel+'のセットリスト候補が'+usable.length+'件あり、1公演に特定できません。');
  const result=usable[0];
  setoliDiag('乃木坂46まとめ取得成功',result.articleTitle+'／'+result.venue+'／'+result.songs.length+'曲／'+result.url);
