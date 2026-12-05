@@ -2696,7 +2696,8 @@ async function searchOpenWebSetlists(artist,date){
  for(const pageUrl of urls){
   try{
    const page=await readViaJina(pageUrl);
-   const host=new URL(pageUrl).hostname.split('.').slice(-2).join('.');
+   const rawHost=new URL(pageUrl).hostname;
+   const host=rawHost.startsWith('www.')?rawHost.slice(4):rawHost;
    const parsed=parseExternalSetlistPage(page,pageUrl,artist,date,host);
    if(parsed)results.push(parsed);
    setoliDiag('個人ブログ等の照合',parsed?'セトリ '+parsed.songs.length+'曲：'+pageUrl:'公演・曲目を確認できず：'+pageUrl);
@@ -2820,7 +2821,6 @@ async function fetchSetoliAndTransfer(){
   setoliSearchAudit=[];
   auditForSource('Setlist Monster','https://www.setoli.monster/');
   externalSetlistSources.forEach(source=>auditForSource(source.name,'https://'+source.domain+'/'));
-  auditForSource('一般ウェブ検索','');
   try{
    const candidates=await searchSetoliCandidates(artist,date);
    for(const candidate of candidates){
@@ -2844,7 +2844,6 @@ async function fetchSetoliAndTransfer(){
    }catch(error){errors.push(source.name+'：'+(error?.message||error));audit.status='検索失敗';audit.detail=error?.message||String(error);setoliDiag(source.name+'検索失敗',error?.message||error);return [];}
   }));
   try{
-   const audit=auditForSource('一般ウェブ検索','');
    const openResults=await searchOpenWebSetlists(artist,date);
    openResults.forEach(data=>{
     const host=new URL(data.url).hostname;
@@ -2854,9 +2853,12 @@ async function fetchSetoliAndTransfer(){
     found.push(item);siteAudit.candidates.push(item);
     siteAudit.status='セトリ取得 '+siteAudit.candidates.length+'件';
    });
-   audit.status=openResults.length?'追加サイトから '+openResults.length+'件取得':'有効なセトリ候補なし';
-   audit.detail=openResults.length?'個人ブログ・参加レポート等を含む検索結果':'検索結果から公演ページを取得できませんでした。';
-  }catch(error){errors.push('一般ウェブ検索：'+(error?.message||error));auditForSource('一般ウェブ検索').status='検索失敗';auditForSource('一般ウェブ検索').detail=error?.message||String(error);setoliDiag('一般ウェブ検索失敗',error?.message||error);}
+   if(!openResults.length){
+    const audit=auditForSource('一般ウェブ検索','');
+    audit.status='有効なセトリ候補なし';
+    audit.detail='個人ブログ・参加レポート等を含む検索結果から公演ページを取得できませんでした。';
+   }
+  }catch(error){errors.push('一般ウェブ検索：'+(error?.message||error));auditForSource('一般ウェブ検索','').status='検索失敗';auditForSource('一般ウェブ検索','').detail=error?.message||String(error);setoliDiag('一般ウェブ検索失敗',error?.message||error);}
   const unique=[...new Map(found.map(x=>[x.data.url,x])).values()];
   setoliDiag('横断検索結果','取得候補 '+unique.length+'件／'+[...new Set(unique.map(x=>x.data.source))].join('・'));
   if(!unique.length){
