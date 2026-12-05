@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.31</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.32</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2971,14 +2971,17 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    const lcs=prev[b.length],precision=lcs/a.length,recall=lcs/b.length;
    return {lcs,precision,recall,f1:precision+recall?2*precision*recall/(precision+recall):0,order:lcs/Math.min(a.length,b.length)};
   };
+  const uffIsPartial=!!(uffResult&&uffSongs.length<Math.min(smSongs.length,suSongs.length)&&isOrderedSubsequence(uffSongs,smSongs)&&isOrderedSubsequence(uffSongs,suSongs));
   const fullSources=[
    {key:'setoli',name:'せとりもんすたー',songs:smSongs,data:{...setoliResult.data},priority:1},
    {key:'sakamichi',name:'Sakamichi Universe',songs:suSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl},priority:2}
   ];
-  if(uffResult&&uffSongs.length>=Math.ceil(Math.max(smSongs.length,suSongs.length)*0.7)){
+  if(uffResult&&!uffIsPartial&&uffSongs.length>=Math.ceil(Math.max(smSongs.length,suSongs.length)*0.7)){
    fullSources.push({key:'uff',name:'乃木坂46まとめ',songs:uffSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:uffResult.liveName||uffResult.articleTitle,prefecture:'',venue:uffResult.venue||'',songs:uffSongs,url:uffResult.url},priority:3});
   }else if(uffResult){
-   setoliDiag('乃木坂46まとめの扱い','取得曲数が主要候補より大幅に少ないため、部分掲載の可能性があり、全曲セトリの投票対象から除外しました。');
+   setoliDiag('乃木坂46まとめの扱い',uffIsPartial
+    ?'乃木坂46まとめの'+uffSongs.length+'曲は、せとりもんすたー・Sakamichi Universe双方の曲順に含まれる部分セットリストです。取得・比較結果には残しますが、完全なセトリ候補の投票対象から除外します。'
+    :'取得曲数が主要候補より少ないため、部分掲載の可能性があり、全曲セトリの投票対象から除外しました。');
   }
   const smSet=new Set(smKeys),suSet=new Set(suKeys);
   const onlySetoli=smSongs.filter(x=>!suSet.has(comparisonSongKey(x)));
