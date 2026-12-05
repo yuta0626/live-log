@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.38</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.39</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2861,9 +2861,16 @@ async function fetchLiveFansNogizakaSetlist(date){
  const year=parts[0],month=parts[1],day=parts[2],dateSlash=year+'/'+String(month).padStart(2,'0')+'/'+String(day).padStart(2,'0');
  // キーワード検索画面ではなく、アーティストIDに紐づく公演一覧を使用する。
  // 年とセットリスト有無で絞り込み、検索結果のリンクから対象日の公演を特定する。
- const searchUrl='https://www.livefans.jp/search/artist/6567?setlist=on&sort=e1&year='+year;
- setoliDiag('LiveFans検索','乃木坂46の公式アーティスト公演一覧（'+year+'年・セットリストあり）から候補を取得します。');
- const searchText=await readViaJina(searchUrl);
+ const searchUrl='https://www.livefans.jp/search/artist/6567?setlist=1&sort=e1&year='+year;
+ setoliDiag('LiveFans検索','乃木坂46の公式アーティスト公演一覧（'+year+'年・セットリストあり）を検索します。');
+ let searchText='',searchError='';
+ try{searchText=await readViaJina(searchUrl);}
+ catch(error){
+  searchError=String(error&&error.message||error);
+  setoliDiag('LiveFans年別検索失敗','年別検索を取得できません：'+searchError+'／開催済み一覧へ切り替えます。');
+  const fallbackUrl='https://www.livefans.jp/search/artist/6567?setlist=1&sort=e1&year=before';
+  searchText=await readViaJina(fallbackUrl);
+ }
  const extractLinks=text=>{
   const found=[],re=/\[([^\]\n]{1,240})\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
   for(const m of text.matchAll(re)){
@@ -2876,7 +2883,7 @@ async function fetchLiveFansNogizakaSetlist(date){
  };
  const links=extractLinks(searchText);
  setoliDiag('LiveFans検索結果','アーティスト公演一覧から公演・ツアー候補リンク '+links.length+'件を検出');
- if(!links.length)throw new Error('LiveFansアーティスト公演一覧から公演リンクを取得できませんでした。取得文字数 '+searchText.length+'文字。');
+ if(!links.length)throw new Error('LiveFansアーティスト公演一覧から公演リンクを取得できませんでした。取得文字数 '+searchText.length+'文字。'+(searchError?' 年別検索エラー：'+searchError:''));
  const eventLinks=[];
  for(const link of links.slice(0,80)){
   if(/\/events\/\d+/i.test(link.url)){eventLinks.push(link);continue;}
