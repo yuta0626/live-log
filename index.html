@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.37</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.38</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2859,8 +2859,10 @@ async function fetchLiveFansNogizakaSetlist(date){
  const parts=String(date||'').split('-').map(Number);
  if(parts.length!==3||parts.some(x=>!x))throw new Error('公演日の形式が正しくありません。');
  const year=parts[0],month=parts[1],day=parts[2],dateSlash=year+'/'+String(month).padStart(2,'0')+'/'+String(day).padStart(2,'0');
- const searchUrl='https://www.livefans.jp/search?option=1&keyword=%E4%B9%83%E6%9C%A8%E5%9D%82&genre=all';
- setoliDiag('LiveFans検索','指定された乃木坂46検索ページから公演候補を取得します。');
+ // キーワード検索画面ではなく、アーティストIDに紐づく公演一覧を使用する。
+ // 年とセットリスト有無で絞り込み、検索結果のリンクから対象日の公演を特定する。
+ const searchUrl='https://www.livefans.jp/search/artist/6567?setlist=on&sort=e1&year='+year;
+ setoliDiag('LiveFans検索','乃木坂46の公式アーティスト公演一覧（'+year+'年・セットリストあり）から候補を取得します。');
  const searchText=await readViaJina(searchUrl);
  const extractLinks=text=>{
   const found=[],re=/\[([^\]\n]{1,240})\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
@@ -2872,39 +2874,42 @@ async function fetchLiveFansNogizakaSetlist(date){
   }
   return found;
  };
- let links=extractLinks(searchText);
- setoliDiag('LiveFans検索結果','公演・ツアー候補リンク '+links.length+'件を検出');
- if(!links.length)throw new Error('LiveFans検索結果から公演ページへのリンクを取得できませんでした。検索ページの応答を確認してください。');
+ const links=extractLinks(searchText);
+ setoliDiag('LiveFans検索結果','アーティスト公演一覧から公演・ツアー候補リンク '+links.length+'件を検出');
+ if(!links.length)throw new Error('LiveFansアーティスト公演一覧から公演リンクを取得できませんでした。取得文字数 '+searchText.length+'文字。');
  const eventLinks=[];
- for(const link of links.slice(0,20)){
-  if(/\/events\/\d+/.test(link.url)){eventLinks.push(link);continue;}
+ for(const link of links.slice(0,80)){
+  if(/\/events\/\d+/i.test(link.url)){eventLinks.push(link);continue;}
   try{eventLinks.push(...extractLinks(await readViaJina(link.url)));}
   catch(error){setoliDiag('LiveFansツアー詳細取得失敗',link.url+'／'+String(error.message||error));}
  }
  const unique=eventLinks.filter((x,i,a)=>a.findIndex(y=>y.url===x.url)===i);
  setoliDiag('LiveFans個別公演候補',unique.length+'件');
  const failures=[],matches=[];
- for(const link of unique.slice(0,30)){
+ for(const link of unique.slice(0,80)){
   let page;
   try{page=await readViaJina(link.url);}catch(error){failures.push(link.url+'：'+String(error.message||error));continue;}
   const dateMatch=page.match(/(20\d{2})[\/.年-]\s*(0?\d{1,2})[\/.月-]\s*(0?\d{1,2})日?/);
   const dateOk=!!(dateMatch&&Number(dateMatch[1])===year&&Number(dateMatch[2])===month&&Number(dateMatch[3])===day) || page.includes(dateSlash) || page.includes(date.replace(/-/g,'/'));
   if(!dateOk)continue;
-  const venue=(page.match(/(?:＠|@|会場\s*[：:]?)\s*([^\n|]{2,100}?)(?:\s*[（(][^\n]*?[）)])?\s*$/m)||[])[1]||'';
-  const title=(page.match(/^#\s+(.+)$/m)||[])[1]||link.title;
-  const sectionIndex=page.search(/^#{1,5}\s*セットリスト\s*$/im);
+  const plain=page.replace(/【\d+†([^】]+)】/g,'$1').replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+|\/[^)]+)\)/g,'$1');
+  const venue=(plain.match(/(?:＠|@|会場\s*[：:]?)\s*([^\n|]{2,100})/m)||[])[1]||'';
+  const headingLines=plain.split(/\r?\n/);
+  const sectionIndex=headingLines.findIndex(line=>/^#{1,6}\s*セットリスト(?:\s*[:：].*)?\s*$/i.test(line.trim()));
   if(sectionIndex<0){failures.push(link.url+'：対象日の公演ページですが「セットリスト」欄を特定できません');continue;}
-  const section=page.slice(sectionIndex).split(/^#{1,4}\s*(?:ライブレビュー|レビュー|関連情報|公演情報)\b/im)[0];
+  const titleHeading=headingLines.slice(0,sectionIndex).filter(line=>/^#{3,6}\s+/.test(line)).map(line=>line.replace(/^#{3,6}\s+/,'').trim()).filter(x=>x&&x!=='乃木坂46');
+  const title=titleHeading[titleHeading.length-1]||link.title;
+  const section=headingLines.slice(sectionIndex+1).join('\n').split(/^#{1,5}\s*(?:ライブレビュー|レビュー|関連情報|公演情報)\b/im)[0];
   const songs=[];
   for(const line of section.split(/\r?\n/)){
-   const m=line.match(/^\s*(?:\d{1,3}\s*[.)．、:]\s*|M\d{1,3}\s*[：:.]\s*)(.+?)\s*$/i);
+   const m=line.match(/^\s*#{4,6}\s+(.+?)\s*$/);
    if(!m)continue;
    let song=m[1].replace(/\s+\([^)]*\)\s*$/,'').replace(/\s*[-–—]\s*(?:YouTube|動画).*$/i,'').trim();
-   song=song.replace(/^\|\s*/,'').replace(/\s*\|.*$/,'').trim();
-   if(song&&!/^(?:MC|アンコール|ENCORE|OVERTURE|Overture|セットリスト)$/i.test(song))songs.push(song);
+   song=song.replace(/^【\d+†/,'').replace(/】$/,'').trim();
+   if(song&&!/^(?:MC|アンコール|ENCORE|OVERTURE|Overture|セットリスト|セットリストを編集する)$/i.test(song)&&!songs.includes(song))songs.push(song);
   }
   if(songs.length)matches.push({url:link.url,title,venue:venue.trim(),songs});
-  else failures.push(link.url+'：セットリスト欄から番号付き楽曲を抽出できませんでした');
+  else failures.push(link.url+'：セットリスト欄から楽曲見出しを抽出できませんでした');
  }
  if(matches.length!==1)throw new Error(matches.length?'対象日のLiveFans公演候補が'+matches.length+'件あり、1公演に特定できません。':'LiveFansから対象日の曲順を抽出できませんでした。'+failures.slice(0,5).join('／'));
  const result=matches[0];
