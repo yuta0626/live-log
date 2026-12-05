@@ -2139,9 +2139,9 @@ function setoliDiag(stage,detail){
   setoliDiagnostic.stage=stage;
   setoliDiagnostic.events.push({time:new Date().toLocaleTimeString('ja-JP'),stage,detail:String(detail||'')});
 }
-function showSetoliDiagnostic(error, success=false){
+function showSetoliDiagnostic(error, success=false, headingOverride=''){
   const box=document.getElementById('setoliDiagnosticBox');
-  document.getElementById('setoliDiagnosticHeading').textContent=success?'転記成功・取得内容の確認ログ':'失敗内容・原因調査用ログ';
+  document.getElementById('setoliDiagnosticHeading').textContent=headingOverride||(success?'転記成功・取得内容の確認ログ':'失敗内容・原因調査用ログ');
   const elapsed=setoliDiagnostic.startedAt?((Date.now()-setoliDiagnostic.startedAt)/1000).toFixed(1)+'秒':'不明';
   const lines=[
     'LIVE LOG 自動検索 診断ログ',
@@ -2150,7 +2150,7 @@ function showSetoliDiagnostic(error, success=false){
     '対象公演日: '+(setoliDiagnostic.date||'未入力'),
     '経過時間: '+elapsed,
     '処理状態: '+(success?'成功':'失敗'),
-    '最終結果: '+(success?'転記処理が完了しました。':String(error&&error.message||error||'不明')),
+    '最終結果: '+(success?(headingOverride?'接続テストが完了しました（実績データは変更していません）。':'転記処理が完了しました。'):String(error&&error.message||error||'不明')),
     '', '処理履歴:'
   ];
   setoliDiagnostic.events.forEach((e,i)=>lines.push(`${i+1}. [${e.time}] ${e.stage}: ${e.detail}`));
@@ -2580,7 +2580,7 @@ async function testSakamichiCsvAccess(){
   const links=[];
   const re=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
   for(const m of page.matchAll(re)){
-   const label=m[1].replace(/\\s+/g,' ').trim();
+   const label=m[1].replace(/\s+/g,' ').trim();
    if(/Nsetlist|セットリスト/i.test(label)||/Nsetlist/i.test(m[2])) links.push({label,url:m[2]});
   }
   const unique=[...new Map(links.map(x=>[x.url,x])).values()];
@@ -2593,21 +2593,20 @@ async function testSakamichiCsvAccess(){
   const csvLink=unique.find(x=>/Nsetlist/i.test(x.label))||unique[0];
   setoliDiag('CSV取得開始','Nsetlist CSVの応答を確認します。');
   const csv=await readViaJina(csvLink.url);
-  const firstLine=String(csv).replace(/^\\uFEFF/,'').split(/\\r?\\n/)[0]||'';
+  const firstLine=String(csv).replace(/^\uFEFF/,'').split(/\r?\n/)[0]||'';
   if(!/setlistid/i.test(firstLine)||!/livedate/i.test(firstLine)||!/title/i.test(firstLine)){
    throw new Error('取得先は応答しましたが、Nsetlist CSVの列見出しを確認できません。先頭='+firstLine.slice(0,500));
   }
-  const rowCount=Math.max(0,String(csv).trim().split(/\\r?\\n/).length-1);
+  const rowCount=Math.max(0,String(csv).trim().split(/\r?\n/).length-1);
   setoliDiag('CSV形式確認成功','列見出し='+firstLine.slice(0,700)+'／データ行数（概算）='+rowCount+'／CSV本文='+csv.length+'文字');
   setoliStatus.textContent='Sakamichi UniverseのNsetlist CSVに接続できました。診断ログを確認してください。';
-  showSetoliDiagnostic(null,true);
+  showSetoliDiagnostic(null,true,'Sakamichi Universe 接続テスト結果');
  }catch(error){
   setoliDiag('接続テスト失敗',String(error&&error.message||error));
   setoliStatus.textContent='Sakamichi Universeの接続テストに失敗しました。診断ログを確認してください。';
   showSetoliDiagnostic(error);
  }finally{button.disabled=false;}
 }
-
 async function fetchSetoliAndTransfer(){
  const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;
  if(!artist||!date){setoliStatus.textContent='アーティスト名と日時を入力してください。';return;}
