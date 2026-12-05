@@ -26,7 +26,7 @@ jobs:
               signal: AbortSignal.timeout(20000)
             });
             const body = await res.text();
-            add(\`URL: \${url}\nSTATUS: \${res.status}\nFINAL: \${res.url}\nTYPE: \${res.headers.get('content-type')}\nBYTES: \${Buffer.byteLength(body)}\`);
+            add(`URL: ${url}\nSTATUS: ${res.status}\nFINAL: ${res.url}\nTYPE: ${res.headers.get('content-type')}\nBYTES: ${Buffer.byteLength(body)}`);
             return { res, body };
           }
           (async () => {
