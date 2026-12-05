@@ -2881,7 +2881,13 @@ async function fetchLiveFansNogizakaSetlist(date){
   }
   return found;
  };
- const links=extractLinks(searchText);
+ let links=extractLinks(searchText);
+ if(!links.length&&!searchError){
+  const fallbackUrl='https://www.livefans.jp/search/artist/6567?setlist=1&sort=e1&year=before';
+  setoliDiag('LiveFans年別検索結果','年別一覧から公演リンクを検出できなかったため、開催済み一覧で再検索します。');
+  searchText=await readViaJina(fallbackUrl);
+  links=extractLinks(searchText);
+ }
  setoliDiag('LiveFans検索結果','アーティスト公演一覧から公演・ツアー候補リンク '+links.length+'件を検出');
  if(!links.length)throw new Error('LiveFansアーティスト公演一覧から公演リンクを取得できませんでした。取得文字数 '+searchText.length+'文字。'+(searchError?' 年別検索エラー：'+searchError:''));
  const eventLinks=[];
