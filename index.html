@@ -2674,8 +2674,8 @@ async function testSakadbPortal(){
   if(!events.length)throw new Error('SAKAMICHI PORTALに指定日の乃木坂公演がありません。');
   events.forEach((event,index)=>{
    const rawSongs=Array.isArray(event.songs)?event.songs:[];
-   const validSongs=rawSongs.filter(x=>String(x.t||'').trim()&&!/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()));
-   const placeholders=rawSongs.filter(x=>/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()));
+   const validSongs=rawSongs.filter(x=>String(x.t||'').trim()&&!isSetlistPlaceholder(x.t));
+   const placeholders=rawSongs.filter(x=>isSetlistPlaceholder(x.t));
    const titles=validSongs.map(x=>(x.s==='encore'?'EN：':'')+String(x.t).trim());
    setoliDiag('公演候補 '+(index+1),'公演名='+String(event.n||'未登録')+'／会場='+String(event.v||'未登録')+'／取得行='+rawSongs.length+'曲／有効曲='+validSongs.length+'曲／プレースホルダー='+placeholders.length+'件');
    if(placeholders.length)setoliDiag('除外対象','曲名ではない仮表示：'+placeholders.map(x=>x.t).join('、'));
@@ -2780,7 +2780,7 @@ async function fetchSakadbNogizakaEvent(date){
  if(events.length!==1)throw new Error('SAKAMICHI PORTALの指定日公演が'+events.length+'件です。1件に特定できないため比較対象から除外します。');
  const event=events[0],rawSongs=Array.isArray(event.songs)?event.songs:[];
  const placeholders=rawSongs.filter(x=>/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()));
- const songs=rawSongs.filter(x=>String(x.t||'').trim()&&!/^あと\s*\d+\s*曲$/.test(String(x.t||'').trim()))
+ const songs=rawSongs.filter(x=>String(x.t||'').trim()&&!isSetlistPlaceholder(x.t))
   .map(x=>(x.s==='encore'?'EN：':'')+String(x.t).trim());
  if(!songs.length)throw new Error('SAKAMICHI PORTALの指定日データに有効な曲がありません。');
  const venue=String(event.v||'').trim();
