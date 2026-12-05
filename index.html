@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.50</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.51</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.50</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.51</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3100,28 +3100,27 @@ async function fetchNogizakaDataMatomeSetlist(date){
   }
   if(dayNo<1||dayNo>8)continue;
   const tableLines=section.filter(x=>x.includes('|'));
-  setoliDiag('乃木坂46データまとめ表診断',heading+'／DAY'+dayNo+'／表行='+tableLines.length+'／先頭行='+(tableLines[0]||'表行なし').slice(0,220));
-  if(!tableLines.length)continue;
+  const htmlRows=[...section.join('\n').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>[...m[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c=>c[1].replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\s+/g,' ').trim()));
+  const tableRows=tableLines.length?tableLines.map(x=>x.split('|').map(c=>c.trim())):htmlRows;
+  setoliDiag('乃木坂46データまとめ表診断',heading+'／DAY'+dayNo+'／Markdown表行='+tableLines.length+'／HTML表行='+htmlRows.length+'／先頭行='+(tableRows[0]||[]).join(' | ').slice(0,300));
+  if(!tableRows.length)continue;
   // 複数DAYを横並びにした表では、各行の曲番号列の位置を集計してDAYごとの列を特定する。
   const numberPositions=new Map();
-  for(const line of tableLines){
-   const cells=line.split('|').map(x=>x.trim());
+  for(const cells of tableRows){
    cells.forEach((cell,index)=>{
     if(/^\d{1,3}$/.test(cell))numberPositions.set(index,(numberPositions.get(index)||0)+1);
    });
   }
   const rankedNumberColumns=[...numberPositions.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);
   let numberColumn=rankedNumberColumns[dayNo-1]??-1;
-  setoliDiag('乃木坂46データまとめ列診断','DAY'+dayNo+'／曲番号列候補='+rankedNumberColumns.join(',')+'／採用列='+numberColumn);
+  setoliDiag('乃木坂46データまとめ列診断','DAY'+dayNo+'／曲番号列候補='+rankedNumberColumns.join(',')+'／採用列='+numberColumn+'／行サンプル='+(tableRows.slice(0,4).map(x=>x.join(' | ')).join(' || ').slice(0,500)));
   // DAY列の検出ができない表は、日付が明確にDAY1を示す場合に限り先頭の曲番号列を使う。
   if(numberColumn<0&&dayNo===1)numberColumn=rankedNumberColumns[0]??-1;
   if(numberColumn<0)continue;
   const songs=[];
-  for(const line of tableLines){
-   const cells=line.split('|').map(x=>x.trim());
+  for(const cells of tableRows){
    if(!/^\d{1,3}$/.test(cells[numberColumn]||''))continue;
-   let title=String(cells[numberColumn+1]||'').replace(/<[^>]*>/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
-   title=title.replace(/\s*(?:センター|ソロ|歌唱|参加メンバー|出演者)\s*[:：].*$/,'').trim();
+   let title=String(cells[numberColumn+1]||'').replace(/<[^>]*>/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();   title=title.replace(/\s*(?:センター|ソロ|歌唱|参加メンバー|出演者)\s*[:：].*$/,'').trim();
    if(!title||isSetlistPlaceholder(title)||/^(?:曲|備考|OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))continue;
    songs.push(title);
   }
