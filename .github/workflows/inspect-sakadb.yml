@@ -42,6 +42,31 @@ jobs:
                 .map(m => new URL(m[1], base).href);
               const urls = [...new Set([...scripts, ...resources])];
               add('\n=== SCRIPT / DATA RESOURCE URLS ===\n' + (urls.join('\n') || '(none found)'));
+              const dataUrl = 'https://sakadb.com/setlist_view_data.json?v=20261204';
+              try {
+                const { body: dataBody, res: dataRes } = await get(dataUrl);
+                add('\n=== SETLIST JSON INSPECTION ===');
+                if (dataRes.ok) {
+                  fs.writeFileSync('sakadb-data.json', dataBody);
+                  const data = JSON.parse(dataBody);
+                  add('ROOT TYPE: ' + (Array.isArray(data) ? 'array' : typeof data));
+                  add('ROOT KEYS: ' + Object.keys(data).join(', '));
+                  const target = '2024-11-02';
+                  const hits = [];
+                  function walk(value, path) {
+                    if (!value || typeof value !== 'object') return;
+                    if (Array.isArray(value)) {
+                      value.forEach((v, i) => walk(v, path + '[' + i + ']'));
+                      return;
+                    }
+                    const flat = JSON.stringify(value);
+                    if (flat.includes(target)) hits.push({path, keys:Object.keys(value), sample:flat.slice(0,2500)});
+                    for (const [k,v] of Object.entries(value)) if (v && typeof v === 'object') walk(v, path + '.' + k);
+                  }
+                  walk(data, 'root');
+                  add('TARGET DATE OBJECTS: ' + hits.length + '\n' + hits.slice(0,30).map(x => x.path + ' KEYS=' + x.keys.join(',') + '\n' + x.sample).join('\n---\n'));
+                }
+              } catch (e) { add('JSON FETCH/PARSE ERROR: ' + String(e)); }
               for (const url of urls.slice(0, 40)) {
                 try {
                   const { body } = await get(url);
@@ -70,6 +95,6 @@ jobs:
           name: sakadb-inspection
           path: |
             sakadb-inspection.txt
-            sakadb-page.html
+            sakadb-page.html\n            sakadb-data.json
           if-no-files-found: warn
           retention-days: 3
