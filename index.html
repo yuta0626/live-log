@@ -3034,7 +3034,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   setoliDiag('採用候補の根拠',consensusDescription+'／採用元='+chosenSourceLabel+'／取得曲数='+chosen.songs.length+'曲');
   setoliComparisonReport=buildComparisonRows(chosen,[
    {name:'せとりもんすたー',url:setoliResult.url,songs:smSongs},
-   {name:'Sakamichi Universe',url:csvUrl,songs:suSongs},
+   {name:'Sakamichi Universe',url:'https://meaning-of-goodbye.com/sakamichi-search/?view=open-data',songs:suSongs},
    sakadbResult?{name:'SAKAMICHI PORTAL',url:sakadbResult.url,songs:sakadbSongs}:{name:'SAKAMICHI PORTAL',url:'https://sakadb.com/setlist_view_data.json',songs:[],error:sakadbError||'取得できませんでした'},
    uffResult?{name:'乃木坂46まとめ',url:uffResult.url,songs:uffSongs}:{name:'乃木坂46まとめ',url:'https://nogizaka46.u-ff.com/setlist/',songs:[],error:uffError||'取得できませんでした'}
   ]);
