@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.269</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.270</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -28,9 +28,6 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .matrixwrap th.live-col small{display:block;color:var(--muted);font-weight:400;font-size:10px}
 .matrixwrap td.mark{text-align:center;color:#8ed1ff;font-size:15px}
 .matrixwrap td.no-mark{text-align:center;color:#42536a}
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.204</title>
-<style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 header{padding:24px 18px 16px;background:linear-gradient(120deg,#1d2b40 0%,#111a29 58%,#171a22 100%);border-bottom:1px solid #776344;box-shadow:0 8px 28px #0005}h1{margin:0;font-size:25px;letter-spacing:.08em;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.version-tag{font-size:12px;letter-spacing:.04em;color:#c6d9f3;border:1px solid #6686ad;border-radius:5px;padding:1px 7px;font-weight:600}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
@@ -58,7 +55,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .matrixwrap th.live-col small{display:block;color:var(--muted);font-weight:400;font-size:10px}
 .matrixwrap td.mark{text-align:center;color:#8ed1ff;font-size:15px}
 .matrixwrap td.no-mark{text-align:center;color:#42536a}
-@media(max-width:560px){.mobile-manual-summary{font-size:11px}.data-toolbar{margin-top:0}.data-toolbar button{font-size:12px;padding:7px 10px}}
+@media(max-width:560px){.data-toolbar{margin-top:0}.data-toolbar button{font-size:12px;padding:7px 10px}}
 @media(max-width:560px){.barrow{grid-template-columns:95px 1fr 28px;gap:5px}.matrixwrap table{font-size:11px}.matrixwrap th:first-child,.matrixwrap td:first-child{min-width:145px}.matrixwrap th:nth-child(2),.matrixwrap td:nth-child(2){left:145px}}
 
 @media(max-width:560px){main{padding:12px}.stats{grid-template-columns:repeat(3,1fr);gap:6px}.stat{padding:9px}.stat b{font-size:16px}.stat small{font-size:10px}.panel{padding:11px}}
@@ -844,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.269</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.270</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -868,14 +865,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
     </label>
     <button type="button" class="secondary-btn" id="setoliConfirmBtn" style="margin-top:8px">選択した公演を転記</button>
   </div>
-  <details style="margin-top:10px">
-    <summary class="muted mobile-manual-summary" style="cursor:pointer">自動検索できない場合：セットリスト本文を貼り付ける</summary>
-    <p class="notice">セトリモンスターの該当公演ページを開き、本文をコピーして下欄に貼り付けてください。</p>
-    <label>公演ページURL（任意）<input id="setoliManualUrl" type="url" placeholder="https://www.setoli.monster/live/1234" style="width:100%"></label>
-    <textarea id="setoliManualText" rows="7" style="width:100%;margin-top:8px" placeholder="公演ページ本文を貼り付け"></textarea>
-    <button type="button" class="secondary-btn" id="setoliManualTransferBtn">貼り付け内容から転記</button>
-  </details>
-</div><div class="toolbar"><input id="liveSearch" placeholder="アーティスト・会場・日付で検索"><select id="artistFilter"><option value="">全アーティスト</option><option value="BUMP">BUMP</option><option value="乃木坂">乃木坂</option><option value="__OTHER__">その他</option></select></div><div class="toolbar data-toolbar"><button type="button" class="secondary-btn" id="exportDataBtn">データ書き出し</button><button type="button" class="secondary-btn" id="importDataBtn">データ読み込み</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><form id="liveForm" class="live-form hidden"><h3 id="liveFormTitle">ライブ情報を編集</h3><label>日付<input type="date" min="0001-01-01" max="9999-12-31" id="lfDate" required></label><label>アーティスト<input id="lfArtist" list="artistOptions" required placeholder="例：BUMP"><datalist id="artistOptions"><option value="BUMP"><option value="乃木坂"><option value="小田和正"></datalist></label><label>都道府県<input id="lfPref" placeholder="例：東京"></label><label>会場<input id="lfVenue" placeholder="会場名"></label><label>ライブ名<input id="lfName" placeholder="ライブ・ツアー名"></label><label class="setlist-field">セットリスト（1曲1行）<textarea id="lfSetlist" rows="8" placeholder="曲名を1曲ずつ改行して入力
+  </div><div class="toolbar"><input id="liveSearch" placeholder="アーティスト・会場・日付で検索"><select id="artistFilter"><option value="">全アーティスト</option><option value="BUMP">BUMP</option><option value="乃木坂">乃木坂</option><option value="__OTHER__">その他</option></select></div><div class="toolbar data-toolbar"><button type="button" class="secondary-btn" id="exportDataBtn">データ書き出し</button><button type="button" class="secondary-btn" id="importDataBtn">データ読み込み</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><form id="liveForm" class="live-form hidden"><h3 id="liveFormTitle">ライブ情報を編集</h3><label>日付<input type="date" min="0001-01-01" max="9999-12-31" id="lfDate" required></label><label>アーティスト<input id="lfArtist" list="artistOptions" required placeholder="例：BUMP"><datalist id="artistOptions"><option value="BUMP"><option value="乃木坂"><option value="小田和正"></datalist></label><label>都道府県<input id="lfPref" placeholder="例：東京"></label><label>会場<input id="lfVenue" placeholder="会場名"></label><label>ライブ名<input id="lfName" placeholder="ライブ・ツアー名"></label><label class="setlist-field">セットリスト（1曲1行）<textarea id="lfSetlist" rows="8" placeholder="曲名を1曲ずつ改行して入力
 例：
 天体観測
 カルマ"></textarea></label><div class="form-actions"><button type="button" class="secondary-btn" id="lfSetlistSearch">セットリスト掲載サイトを検索</button><span class="muted">検索結果を確認し、セットリストをフォームへ入力して保存します。</span></div><label>チケット代<input type="number" min="0" step="1" id="lfTicket"></label><label>ツアー代<input type="number" min="0" step="1" id="lfTour" placeholder="交通・宿泊セット"><small class="muted">入力時は交通費・宿泊費を合計に含めません</small></label><label>交通費<input type="number" min="0" step="1" id="lfTransport"></label><label>宿泊費<input type="number" min="0" step="1" id="lfLodging"></label><label>備考<textarea id="lfNote" rows="2" placeholder="補足・メモ"></textarea></label><div class="form-actions"><button type="submit" class="primary-btn" id="lfSave">保存</button><button type="button" class="secondary-btn" id="lfCancel">キャンセル</button><span class="muted" id="lfHint"></span></div></form><h2 class="section-subtitle">実績一覧</h2>
@@ -1500,42 +1490,12 @@ async function lookupSetoliWikipediaVenue(venue){
     setoliWikipediaCache.set(key,result);return result;
   }catch(e){setoliWikipediaCache.set(key,null);return null;}
 }
-async function lookupSetoliPrefecture(venue){
-  const name=String(venue||'').trim();if(!name)return '';
-  const key=setoliNormalize(name);if(setoliPrefectureCache.has(key))return setoliPrefectureCache.get(key);
-  const wiki=await lookupSetoliWikipediaVenue(name);
-  if(wiki&&wiki.prefecture){setoliPrefectureCache.set(key,wiki.prefecture);return wiki.prefecture;}
-  const knownPrefectures={'qvcマリンフィールド':'千葉'};
-  if(knownPrefectures[key]){setoliPrefectureCache.set(key,knownPrefectures[key]);return knownPrefectures[key];}
-  const aliases={'qvcマリンフィールド':'ZOZOマリンスタジアム'},query=aliases[key]||name;
-  try{
-    const url='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:query+', Japan',format:'jsonv2',addressdetails:'1',limit:'5',countrycodes:'jp'}).toString();
-    const response=await fetch(url,{headers:{'Accept-Language':'ja'}});
-    if(!response.ok)throw new Error('位置検索HTTP '+response.status);
-    const results=await response.json();
-    const prefectures=[...new Set((Array.isArray(results)?results:[]).filter(x=>x&&x.address&&x.address.state).filter(x=>{
-      const n=setoliNormalize(x.name||''),d=setoliNormalize(x.display_name||''),q=setoliNormalize(query);
-      return n===q||n.includes(q)||q.includes(n)||d.includes(q);
-    }).map(x=>String(x.address.state).replace(/(都|府|県)$/,'')))];
-    const value=prefectures.length===1?prefectures[0]:'';setoliPrefectureCache.set(key,value);return value;
-  }catch(e){setoliPrefectureCache.set(key,'');return '';}
-}
 function setoliOfficialArtistKey(artist){
   const n=setoliNormalize(String(artist||''));
   if(['bump','バンプ','ばんぷ','バンプオブチキン','bumpofchicken','boc'].includes(n))return 'BUMP';
   if(['乃木','のぎ','ノギ','乃木坂','乃木坂46','nogizaka','nogizaka46'].includes(n))return '乃木坂';
   if(['小田和正','oda','kazumasaoda'].includes(n))return '小田和正';
   return '';
-}
-function setoliOfficialDatePattern(date){
-  const [y,m,d]=String(date||'').slice(0,10).split('-').map(Number);
-  if(!y||!m||!d)return null;
-  return new RegExp(y+'\\s*年\\s*0?'+m+'\\s*月\\s*0?'+d+'\\s*日');
-}
-function setoliOfficialPrefecture(text){
-  const names=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
-  const found=names.find(x=>String(text||'').includes(x));
-  return found?found.replace(/(都|府|県)$/,''):'';
 }
 function setoliOfficialDateVenue(text,date){
   const [y,m,d]=String(date||'').slice(0,10).split('-').map(Number);
@@ -2676,16 +2636,6 @@ document.getElementById('setoliTransferBtn').addEventListener('click',fetchSetol
 document.getElementById('setoliConfirmBtn').addEventListener('click',async()=>{
  const i=Number(document.getElementById('setoliCandidateSelect').value);
  if(setoliFoundPages[i]){try{const data=await enrichSetoliWithOfficialSite(setoliFoundPages[i].data);transferSetoliRecord(data)}catch(e){setoliStatus.textContent=`転記できませんでした：${e.message||e}`}}
-});
-document.getElementById('setoliManualTransferBtn').addEventListener('click',async()=>{
- try{
-  const artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;
-  if(!artist||!date) throw new Error('先にアーティスト名と日時を入力してください。');
-  const url=document.getElementById('setoliManualUrl').value.trim();
-  const data=parseSetoliPage(document.getElementById('setoliManualText').value,url,artist,date);
-  await enrichSetoliWithOfficialSite(data);
-  transferSetoliRecord(data);
- }catch(err){setoliStatus.textContent=`転記できませんでした：${err.message||err}`;}
 });
 rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
