@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.288</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.289</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -856,7 +856,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .setoli-report-table .report-none{color:#a7b4c7}
 @media(max-width:560px){.setoli-result-report{padding:9px}.setoli-report-table{font-size:11px}.setoli-report-table th,.setoli-report-table td{padding:6px}}
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.288</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">修正ver.289</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2786,30 +2786,32 @@ function parseFixedNogizakaSetlist(raw,url,date,source){
  const p=date.split('-').map(Number),lines=String(raw||'').replace(/\r/g,'').split('\n');
  const cleanLine=x=>String(x||'').replace(/[\u00a0\u3000]/g,' ').replace(/^\s*[#>*]+\s*/,'').trim();
  const dayLine=new RegExp('(?:^|[^0-9])'+p[0]+'年\\s*'+p[1]+'月\\s*'+p[2]+'日.*公演');
- const start=lines.findIndex(x=>dayLine.test(cleanLine(x)));
- if(start<0)return null;
  const nextDay=/^(?:20\d{2}年)?\s*\d{1,2}月\s*\d{1,2}日.*公演/;
- let end=lines.length;
- for(let i=start+1;i<lines.length;i++)if(nextDay.test(cleanLine(lines[i]))){end=i;break;}
- const section=lines.slice(start,end);
- if(section.length<5)return null;
- const directSongs=[];
- const addSong=value=>{
-  let song=String(value||'').replace(/[\u00a0\u3000]/g,' ').trim();
-  const linked=song.match(/【\d+†([^†】]+)(?:†[^】]*)?】/);
-  if(linked)song=linked[1];
-  song=song.replace(/^\[\d+†/,'').replace(/\s+コール\s*-\s*乃木坂コール中.*$/,'')
-   .replace(/†[^】\]]*[】\]]?$/,'').replace(/【[^】]*】/g,'')
-   .replace(/\s*\([^()]*\)\s*$/,'').replace(/\s+/g,' ').trim();
-  if(song&&!/^(?:MC|VTR|OVERTURE)$/i.test(song)&&!directSongs.some(x=>setoliNormalize(x)===setoliNormalize(song)))directSongs.push(song);
- };
- for(const line of section){
-  const m=cleanLine(line).match(/^(?:\d{1,3}|EN\d+)\s*[.)、．:：-]\s*(.+?)\s*$/i);
-  if(m)addSong(m[1]);
- }
- if(directSongs.length>=3&&directSongs.length<=40){
-  const heading=(lines.slice(0,start).find(x=>/^#\s+/.test(x))||'').replace(/^#+\s*/,'').replace(/【\d+†([^†】]+)(?:†[^】]*)?】/g,'$1').trim();
-  return {artist:'乃木坂',requestedArtist:'乃木坂',date,liveName:cleanLiveName(heading||'乃木坂46 '+dateJP(date)),prefecture:'',venue:'',songs:directSongs,url,source};
+ // 記事冒頭の「日程」一覧にも日付があるため、同じ日付の全出現箇所を調べる。
+ const starts=[];
+ lines.forEach((line,index)=>{if(dayLine.test(cleanLine(line)))starts.push(index);});
+ if(!starts.length)return null;
+ for(let n=starts.length-1;n>=0;n--){
+  const start=starts[n];let end=lines.length;
+  for(let i=start+1;i<lines.length;i++)if(nextDay.test(cleanLine(lines[i]))){end=i;break;}
+  const section=lines.slice(start,end),directSongs=[];
+  const addSong=value=>{
+   let song=String(value||'').replace(/[\u00a0\u3000]/g,' ').trim();
+   const linked=song.match(/【\d+†([^†】]+)(?:†[^】]*)?】/);
+   if(linked)song=linked[1];
+   song=song.replace(/^\[\d+†/,'').replace(/\s+コール\s*-\s*乃木坂コール中.*$/,'')
+    .replace(/†[^】\]]*[】\]]?$/,'').replace(/【[^】]*】/g,'')
+    .replace(/\s*\([^()]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+   if(song&&!/^(?:MC|VTR|OVERTURE)$/i.test(song)&&!directSongs.some(x=>setoliNormalize(x)===setoliNormalize(song)))directSongs.push(song);
+  };
+  for(const line of section){
+   const m=cleanLine(line).match(/^(?:\d{1,3}|EN\d+)\s*[.)、．:：-]\s*(.+?)\s*$/i);
+   if(m)addSong(m[1]);
+  }
+  if(directSongs.length>=3&&directSongs.length<=40){
+   const heading=(lines.slice(0,start).find(x=>/^#\s+/.test(x))||'').replace(/^#+\s*/,'').replace(/【\d+†([^†】]+)(?:†[^】]*)?】/g,'$1').trim();
+   return {artist:'乃木坂',requestedArtist:'乃木坂',date,liveName:cleanLiveName(heading||'乃木坂46 '+dateJP(date)),prefecture:'',venue:'',songs:directSongs,url,source};
+  }
  }
  return null;
 }
