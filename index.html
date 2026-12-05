@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.278</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG 修正ver.279</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -2636,7 +2636,7 @@ async function searchExternalSetlistSource(source,artist,date){
 function parseExternalSetlistPage(raw,url,requestedArtist,requestedDate,sourceName){
  const text=String(raw||'').replace(/\r/g,'');
  const parts=requestedDate.split('-').map(Number),monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- const dateTokens=[requestedDate,requestedDate.replaceAll('-','.'),requestedDate.replaceAll('-','/'),parts[0]+'年'+parts[1]+'月'+parts[2]+'日',parts[1]+'月'+parts[2]+'日',monthNames[parts[1]-1]+' '+parts[2]+', '+parts[0],parts[2]+' '+monthNames[parts[1]-1]+' '+parts[0]];
+ const dateTokens=[requestedDate,requestedDate.replaceAll('-','.'),requestedDate.replaceAll('-','/'),parts[0]+'年'+parts[1]+'月'+parts[2]+'日',parts[1]+'月'+parts[2]+'日',parts[0]+'/'+parts[1]+'/'+parts[2],parts[0]+'.'+parts[1]+'.'+parts[2],monthNames[parts[1]-1]+' '+parts[2]+', '+parts[0],parts[2]+' '+monthNames[parts[1]-1]+' '+parts[0]];
  if(!dateTokens.some(x=>text.includes(x)))return null;
  const resolvedArtist=resolveLivelogArtist(requestedArtist);
  const aliases=resolvedArtist==='乃木坂'?['乃木坂46','Nogizaka46']:resolvedArtist==='BUMP'?['BUMP OF CHICKEN','BUMP']:resolvedArtist==='小田和正'?['Kazumasa Oda','小田和正']:[];
@@ -2645,7 +2645,7 @@ function parseExternalSetlistPage(raw,url,requestedArtist,requestedDate,sourceNa
  if(!artistKeys.some(key=>key.length>=2&&searchable.includes(key)))return null;
  const lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
  const heading=(lines.find(x=>/^#\s+/.test(x))||'').replace(/^#+\s*/,'').trim();
- const sectionIndex=lines.findIndex(x=>/セットリスト|set\s*list|setlist|演奏曲目/i.test(x));
+ const sectionIndex=lines.findIndex(x=>/セットリスト|セトリ|set\s*list|setlist|演奏曲目/i.test(x));
  const rows=sectionIndex>=0?lines.slice(sectionIndex,Math.min(lines.length,sectionIndex+220)):lines;
  const songs=[];
  const add=value=>{
@@ -2660,6 +2660,9 @@ function parseExternalSetlistPage(raw,url,requestedArtist,requestedDate,sourceNa
   const m=line.match(/^(?:\|\s*)?(\d{1,3})\s*(?:[.)、．|｜]|\s+-\s+|\s+)(.+?)(?:\s*\|.*)?$/);
   if(m)add(m[2]);
   else{const sm=line.match(/^\s*(?:Song\s*)?(\d{1,3})\s*[:.)-]\s*(.+)$/i);if(sm)add(sm[2]);}
+ }
+ if(songs.length<3){
+  for(const line of rows){const bullet=line.match(/^\s*(?:[-*•・]|[①-⑳])\s*(.+)$/);if(bullet)add(bullet[1]);}
  }
  if(songs.length<3){
   const flat=rows.join(' ').replace(/\s+/g,' ');
@@ -2707,11 +2710,11 @@ async function searchGoogleSetlistPages(artist,date){
  const links=extractGoogleSetlistResults(searchText);
  setoliDiag('Google検索結果','検索語「'+query+'」／リンク候補 '+links.length+'件');
  if(!links.length)throw new Error('Google検索結果から外部サイトのリンクを抽出できませんでした。');
- const results=[],attemptedHosts=new Set();
+ const results=[],successfulHosts=new Set(),attemptedUrls=new Set();
  for(const link of links.slice(0,40)){
   if(results.length>=10)break;
-  if(attemptedHosts.has(link.host))continue;
-  attemptedHosts.add(link.host);
+  if(successfulHosts.has(link.host)||attemptedUrls.has(link.url))continue;
+  attemptedUrls.add(link.url);
   const audit=auditForSource(link.host,'https://'+link.host+'/');
   audit.detail='Google検索結果 '+link.rank+'件目付近：'+link.title;
   try{
@@ -2720,6 +2723,7 @@ async function searchGoogleSetlistPages(artist,date){
    if(parsed&&parsed.songs.length>=3){
     parsed.googleRank=link.rank;
     results.push(parsed);
+    successfulHosts.add(link.host);
     const item={data:parsed,label:date+'｜'+parsed.liveName+'｜'+parsed.songs.length+'曲｜Google '+link.rank+'位'};
     audit.candidates.push(item);audit.status='セトリ取得';
     setoliDiag('Google検索ページ照合','候補 '+results.length+'/10：'+link.host+'（'+parsed.songs.length+'曲）');
@@ -2786,7 +2790,7 @@ function rankSetlistCandidates(candidates){
   const scores=[...bySource.values()];
   return {item,exact:scores.filter(x=>x===1).length,strong:scores.filter(x=>x>=.8).length,
    support:scores.reduce((sum,x)=>sum+x,0),average:scores.length?scores.reduce((sum,x)=>sum+x,0)/scores.length:0};
- }).sort((a,b)=>b.exact-a.exact||b.strong-a.strong||b.support-a.support||b.item.data.songs.length-a.item.data.songs.length)
+ }).sort((a,b)=>b.exact-a.exact||b.strong-a.strong||b.support-a.support||(a.item.data.googleRank||999)-(b.item.data.googleRank||999)||b.item.data.songs.length-a.item.data.songs.length)
  .map(x=>({...x.item,consensus:{exact:x.exact,strong:x.strong,average:x.average}}));
 }
 function explainSetlistDifference(reference,candidate){
