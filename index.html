@@ -2788,11 +2788,11 @@ async function fetchUffNogizakaSetlist(date,referenceVenue=''){
   for(const section of sections){
    if(!section.includes(dateLabel)||!/(?:^|\n)\s*(?:M\d{1,2}|EN\d{1,2})\s*[.．]/m.test(section))continue;
    const songs=[];
-   for(const line of section.split(/\\r?\\n/)){
-    const row=line.match(/^\\s*(?:M\\d{1,2}|EN\\d{1,2})\\s*[.．]\\s*(.+?)\\s*$/);
+   for(const line of section.split(/\r?\n/)){
+    const row=line.match(/^\s*(?:M\d{1,2}|EN\d{1,2})\s*[.．]\s*(.+?)\s*$/);
     if(!row)continue;
     let title=row[1].trim();
-    title=title.replace(/\\s*(?:\\/|（|\\().*$/,'').trim();
+    title=title.replace(/\s*(?:\/|（|\().*$/,'').trim();
     if(title.startsWith('『')&&title.lastIndexOf('』')>0)title=title.slice(1,title.lastIndexOf('』')).trim();
     else if(title.startsWith('「')&&title.endsWith('」')&&title.length>2)title=title.slice(1,-1).trim();
     if(title&&!/^(?:OVERTURE|オーバーチュア)$/i.test(title))songs.push(title);
