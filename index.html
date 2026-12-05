@@ -2568,42 +2568,83 @@ function parseGenericSetlistPage(raw,url,artist,date,title){
 async function fetchAndParseSetlistSource(source,artist,date){setoliDiag('検索サイト取得開始',source.domain+' '+source.url);const raw=await readViaJina(source.url);const data=/setoli\.monster/i.test(source.domain)?parseSetoliPage(raw,source.url,artist,date):parseGenericSetlistPage(raw,source.url,artist,date,source.title);setoliDiag('検索サイト解析成功',source.domain+'：'+data.songs.length+'曲');return {...source,data};}
 
 
+function parseSakamichiCsv(text){
+ const input=String(text||'').replace(/^\uFEFF/,'');
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<input.length;i++){
+  const ch=input[i];
+  if(quoted){
+   if(ch==='"'&&input[i+1]==='"'){field+='"';i++;}
+   else if(ch==='"') quoted=false;
+   else field+=ch;
+  }else if(ch==='"') quoted=true;
+  else if(ch===','){row.push(field);field='';}
+  else if(ch==='\n'){row.push(field);rows.push(row);row=[];field='';}
+  else if(ch!=='\r') field+=ch;
+ }
+ if(field.length||row.length){row.push(field);rows.push(row);}
+ if(!rows.length) throw new Error('CSVにデータ行がありません。');
+ const headers=rows.shift().map(x=>String(x).trim());
+ return rows.filter(r=>r.some(v=>String(v).trim()!=='')).map(values=>{
+  const obj={};headers.forEach((h,i)=>obj[h]=values[i]??'');return obj;
+ });
+}
 async function testSakamichiCsvAccess(){
  const button=document.getElementById('sakamichiTestBtn');
+ const dateInput=document.getElementById('setoliDate');
+ const targetDate=String(dateInput.value||'').trim();
  button.disabled=true;
- setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（Sakamichi Universe）',date:document.getElementById('setoliDate').value||'未指定',stage:'CSV接続テスト',events:[]};
+ setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（Sakamichi Universe）',date:targetDate||'未指定',stage:'指定日CSV検索テスト',events:[]};
  try{
-  setoliDiag('テスト開始','Sakamichi Universeの公開オープンデータからNsetlist CSVのURLを調べます。既存の実績・楽曲データは変更しません。');
-  setoliStatus.textContent='Sakamichi Universeの公開データを確認しています…';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) throw new Error('公演日をYYYY-MM-DD形式で入力してください。');
+  setoliDiag('テスト開始','指定日 '+targetDate+' の公演をNsetlist CSVから検索します。既存の実績・楽曲データは変更しません。');
+  setoliStatus.textContent='Sakamichi UniverseのCSVを取得し、指定日の公演を検索しています…';
   const page=await readViaJina('https://meaning-of-goodbye.com/sakamichi-search/?view=open-data');
   setoliDiag('オープンデータ取得成功','本文 '+page.length+'文字');
   const links=[];
   const re=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
   for(const m of page.matchAll(re)){
    const label=m[1].replace(/\s+/g,' ').trim();
-   if(/Nsetlist|セットリスト/i.test(label)||/Nsetlist/i.test(m[2])) links.push({label,url:m[2]});
+   if(/Nsetlist/i.test(label)||/Nsetlist/i.test(m[2])) links.push({label,url:m[2]});
   }
-  const unique=[...new Map(links.map(x=>[x.url,x])).values()];
-  if(!unique.length){
-   const context=page.split(/\n/).filter(x=>/Nsetlist|セットリスト/i.test(x)).slice(0,8).join(' / ');
-   setoliDiag('CSVリンク未検出','Nsetlistに対応するリンクを本文から抽出できませんでした。該当行='+((context||'なし').slice(0,900)));
-   throw new Error('オープンデータページは取得できましたが、Nsetlist CSVのリンクを特定できませんでした。');
-  }
-  setoliDiag('CSVリンク検出','候補 '+unique.length+'件：'+unique.map(x=>x.label+' '+x.url).join(' ／ ').slice(0,1600));
-  const csvLink=unique.find(x=>/Nsetlist/i.test(x.label))||unique[0];
-  setoliDiag('CSV取得開始','Nsetlist CSVの応答を確認します。');
+  const csvLink=[...new Map(links.map(x=>[x.url,x])).values()].find(x=>/Nsetlist/i.test(x.label)||/sheet=Nsetlist/i.test(x.url));
+  if(!csvLink) throw new Error('Nsetlist CSVのリンクを特定できませんでした。');
+  setoliDiag('CSVリンク検出',csvLink.url);
   const csv=await readViaJina(csvLink.url);
-  const firstLine=String(csv).replace(/^\uFEFF/,'').split(/\r?\n/)[0]||'';
-  if(!/setlistid/i.test(firstLine)||!/livedate/i.test(firstLine)||!/title/i.test(firstLine)){
-   throw new Error('取得先は応答しましたが、Nsetlist CSVの列見出しを確認できません。先頭='+firstLine.slice(0,500));
+  const parsed=parseSakamichiCsv(csv);
+  setoliDiag('CSV解析成功','全 '+parsed.length+'行／列='+Object.keys(parsed[0]||{}).join(','));
+  const matched=parsed.filter(x=>String(x.livedate||'').trim().slice(0,10)===targetDate);
+  setoliDiag('指定日検索結果',targetDate+' に一致 '+matched.length+'行');
+  if(!matched.length) throw new Error('Nsetlist CSVに '+targetDate+' の公演データが見つかりませんでした。');
+  const groups=new Map();
+  for(const item of matched){
+   const key=String(item.liveid||item.setlistid||item.liveseries||'unknown');
+   if(!groups.has(key)) groups.set(key,[]);
+   groups.get(key).push(item);
   }
-  const rowCount=Math.max(0,String(csv).trim().split(/\r?\n/).length-1);
-  setoliDiag('CSV形式確認成功','列見出し='+firstLine.slice(0,700)+'／データ行数（概算）='+rowCount+'／CSV本文='+csv.length+'文字');
-  setoliStatus.textContent='Sakamichi UniverseのNsetlist CSVに接続できました。診断ログを確認してください。';
-  showSetoliDiagnostic(null,true,'Sakamichi Universe 接続テスト結果');
+  const summaries=[];
+  for(const [liveid,items] of groups){
+   items.sort((a,b)=>{
+    const an=Number(String(a.kyokume||'').replace(/[^\d.-]/g,'')),bn=Number(String(b.kyokume||'').replace(/[^\d.-]/g,''));
+    if(Number.isFinite(an)&&Number.isFinite(bn)&&an!==bn)return an-bn;
+    return String(a.kyokume||'').localeCompare(String(b.kyokume||''),'ja',{numeric:true});
+   });
+   const first=items[0];
+   const songs=items.filter(x=>String(x.title||'').trim()).map(x=>String(x.title).trim());
+   summaries.push({liveid,name:first.liveseries||first.title||'公演名未登録',date:first.livedate,time:first.starttime||'',venue:first.stage||'',prefecture:first.region||'',rows:items.length,songCount:songs.length,songs});
+  }
+  setoliDiag('公演候補を抽出',summaries.length+'公演：'+summaries.map(x=>x.name+'（'+x.time+'／'+x.venue+'／'+x.songCount+'曲／liveid='+x.liveid+'）').join(' ／ ').slice(0,1800));
+  summaries.forEach((x,i)=>setoliDiag('候補 '+(i+1)+' 曲順',x.songs.slice(0,45).map((song,n)=>(n+1)+'. '+song).join(' | ')||'曲名なし'));
+  const chosen=summaries.find(x=>/超・乃木坂スター誕生/.test(x.name))||summaries[0];
+  if(chosen){
+   setoliDiag('対象公演の照合','選択候補='+chosen.name+'／'+chosen.date+' '+chosen.time+'／'+chosen.prefecture+' '+chosen.venue+'／曲数='+chosen.songCount);
+   setoliDiag('曲順サンプル',chosen.songs.slice(0,35).map((song,n)=>(n+1)+'. '+song).join(' | '));
+  }
+  setoliStatus.textContent=targetDate+' の公演データを抽出しました。診断ログで公演名・曲数・曲順を確認してください。';
+  showSetoliDiagnostic(null,true,'Sakamichi Universe 指定日検索結果');
  }catch(error){
-  setoliDiag('接続テスト失敗',String(error&&error.message||error));
-  setoliStatus.textContent='Sakamichi Universeの接続テストに失敗しました。診断ログを確認してください。';
+  setoliDiag('指定日検索失敗',String(error&&error.message||error));
+  setoliStatus.textContent='Sakamichi Universeの指定日検索に失敗しました。診断ログを確認してください。';
   showSetoliDiagnostic(error);
  }finally{button.disabled=false;}
 }
