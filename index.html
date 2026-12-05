@@ -2506,7 +2506,7 @@ async function searchWebSetlistSources(artist,date){
   {name:'DuckDuckGo HTML',url:'https://html.duckduckgo.com/html/?q='+encodeURIComponent(query)+'&kl=jp-jp'},
   {name:'Google検索',url:'https://www.google.com/search?q='+encodeURIComponent(query)}
  ];
- const errors=[],wanted=setoliNormalize(artist),dateJPText=date.replace(/^(\\d{4})-(\\d{2})-(\\d{2})$/,'$1年$2月$3日').replace(/年0/,'年').replace(/月0/,'月');
+ const errors=[],wanted=setoliNormalize(artist),dateJPText=date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1年$2月$3日').replace(/年0/,'年').replace(/月0/,'月');
  const isRelevant=(title,snippet,url)=>{
   let t=setlistSearchDecode([title,snippet,url].join(' ')).toLowerCase();
   const artistOK=t.includes(wanted)||t.includes(setoliNormalize(resolveLivelogArtist(artist)))||(/乃木坂/.test(artist)&&/乃木坂/.test(t));
@@ -2517,15 +2517,15 @@ async function searchWebSetlistSources(artist,date){
   let url=setlistSearchDecode(rawUrl).replace(/^<|>$/g,'').trim();
   try{
    const parsed=new URL(url);
-   if(/^(?:www\\.)?(?:bing|microsoft|google|duckduckgo)\\.com$/i.test(parsed.hostname)){
+   if(/^(?:www\.)?(?:bing|microsoft|google|duckduckgo)\.com$/i.test(parsed.hostname)){
     const dest=parsed.searchParams.get('url')||parsed.searchParams.get('q')||parsed.searchParams.get('uddg');
-    if(dest&&/^https?:\\/\\//i.test(dest))url=dest;
+    if(dest&&/^https?:\/\//i.test(dest))url=dest;
    }
   }catch(_){}
   const domain=setlistSearchDomain(url);
-  if(!/^https?:\\/\\//i.test(url)||!domain||/(?:^|\\.)(?:microsoft|live|outlook|bing|google|duckduckgo)\\.com$/i.test(domain)||seen.has(url))return;
-  const cleanTitle=setlistSearchDecode(String(title||'').replace(/<[^>]*>/g,' ').replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim());
-  const cleanSnippet=setlistSearchDecode(String(snippet||'').replace(/<[^>]*>/g,' ').replace(/<!\\[CDATA\\[|\\]\\]>/g,'').trim());
+  if(!/^https?:\/\//i.test(url)||!domain||/(?:^|\.)(?:microsoft|live|outlook|bing|google|duckduckgo)\.com$/i.test(domain)||seen.has(url))return;
+  const cleanTitle=setlistSearchDecode(String(title||'').replace(/<[^>]*>/g,' ').replace(/<!\[CDATA\[|\]\]>/g,'').trim());
+  const cleanSnippet=setlistSearchDecode(String(snippet||'').replace(/<[^>]*>/g,' ').replace(/<!\[CDATA\[|\]\]>/g,'').trim());
   if(!isRelevant(cleanTitle,cleanSnippet,url))return;
   seen.add(url);results.push({title:cleanTitle,url,domain,snippet:cleanSnippet});
  };
@@ -2533,16 +2533,16 @@ async function searchWebSetlistSources(artist,date){
   try{
    setoliDiag('ネット検索',provider.name+'検索: '+query);
    const body=await readViaJina(provider.url),results=[],seen=new Set();
-   const itemRe=/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi;
+   const itemRe=/<item\b[^>]*>([\s\S]*?)<\/item>/gi;
    for(const item of body.matchAll(itemRe)){
-    const xml=item[1],title=xml.match(/<title(?:\\s[^>]*)?>([\\s\\S]*?)<\\/title>/i)?.[1]||'';
-    const link=xml.match(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/i)?.[1]||'';
-    const desc=xml.match(/<description(?:\\s[^>]*)?>([\\s\\S]*?)<\\/description>/i)?.[1]||'';
+    const xml=item[1],title=xml.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]||'';
+    const link=xml.match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i)?.[1]||'';
+    const desc=xml.match(/<description(?:\s[^>]*)?>([\s\S]*?)<\/description>/i)?.[1]||'';
     add(results,seen,title,link,desc);
    }
-   const mdRe=/\\[([^\\]\\n]{2,300})\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"[^"]*")?\\)/g;
+   const mdRe=/\[([^\]\n]{2,300})\]\((https?:\/\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
    for(const m of body.matchAll(mdRe))add(results,seen,m[1],m[2],'');
-   const htmlRe=/<a\\b[^>]*href=["'](https?:\\/\\/[^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+   const htmlRe=/<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
    for(const m of body.matchAll(htmlRe))add(results,seen,m[2],m[1],'');
    if(!results.length)throw new Error('対象アーティスト・公演日と関連する外部サイトがありません（無関係な検索結果は除外）');
    const filtered=results.slice(0,10);
