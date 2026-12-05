@@ -2799,7 +2799,7 @@ async function searchNogizakaFixedSources(date){
  const out=[],seen=new Set(),add=(raw,url,name)=>{const d=parseFixedNogizakaSetlist(raw,url,date,name);if(!d||seen.has(url))return false;seen.add(url);d.source=name;d.url=url;d.searchMethod='指定サイト検索';out.push(d);const a=auditForSource(name,'');a.candidates.push({data:d,label:date+'｜'+d.songs.length+'曲'});a.status='セトリ取得';return true;};
  for(const x of loaded)if(x.t)add(x.t,x.s[2],x.s[0]);
  for(const x of loaded){if(!x.t)continue;const links=fixedNogizakaLinks(x.t,x.s[1],date,title);x.a.detail='対象リンク '+links.length+'件';setoliDiag(x.s[0]+'照合','対象リンク '+links.length+'件');
-  for(const l of links.slice(0,2)){if(out.length>=10||seen.has(l.url))continue;try{const page=await readFixedNogizakaSource(l.url);if(add(page,l.url,x.s[0]))setoliDiag(x.s[0]+'セトリ取得',l.url);else x.a.detail+='／'+l.title+'：曲目抽出不可';}catch(e){x.a.detail+='／'+l.title+'：'+(e?.message||e);}}
+  await Promise.all(links.slice(0,2).map(async l=>{if(out.length>=10||seen.has(l.url))return;try{const page=await readFixedNogizakaSource(l.url);if(add(page,l.url,x.s[0]))setoliDiag(x.s[0]+'セトリ取得',l.url);else x.a.detail+='／'+l.title+'：曲目抽出不可';}catch(e){x.a.detail+='／'+l.title+'：'+(e?.message||e);}}));
   if(x.a.status==='一覧取得'&&!x.a.candidates.length)x.a.status='対象セトリなし';
  }
  setoliDiag('指定サイト検索完了','指定7サイトを確認。セトリ候補 '+out.length+'件');return out;
@@ -2916,7 +2916,7 @@ async function fetchSetoliAndTransfer(){
  button.disabled=true;document.getElementById('setoliCandidates').classList.add('hidden');document.getElementById('setoliDiagnosticBox').classList.remove('open');
  setoliDiagnostic={startedAt:Date.now(),artist,date,stage:'入力確認',events:[]};
  try{
-  setoliDiag('入力確認','複数の検索エンジンの上位からセトリ記載のある最大10サイトを抽出して比較します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
+  setoliDiag('入力確認','指定された乃木坂46の7サイトを検索し、見つかったセトリを比較します。');setoliStatus.textContent='複数のセトリサイトを検索しています…';
   const found=[],errors=[];
   setoliSearchAudit=[];
   let sourceResults=[];
@@ -2930,7 +2930,7 @@ async function fetchSetoliAndTransfer(){
   setoliDiag('横断検索結果','取得候補 '+unique.length+'件／'+[...new Set(unique.map(x=>x.data.source))].join('・'));
   if(!unique.length){
    const key=setoliOfficialArtistKey(artist);let official=null;
-   try{if(key==='BUMP')official=await fetchOfficialBumpPerformance(date);else if(key==='乃木坂')official=await fetchOfficialNogizakaPerformance(date);else if(key==='小田和正')official=await fetchOfficialOdaPerformance(date);}catch(error){setoliDiag('公式公演情報検索失敗',error?.message||error);}
+   try{if(key==='BUMP')official=await fetchOfficialBumpPerformance(date);else if(key==='小田和正')official=await fetchOfficialOdaPerformance(date);}catch(error){setoliDiag('公式公演情報検索失敗',error?.message||error);}
    if(official){
     setoliDiag('公式公演情報のみ取得','公演名「'+(official.liveName||'')+'」は確認できましたが、セットリストは取得できませんでした。空のセトリで実績を新規登録・上書きしないため、転記は行いません。公式ページ：'+(official.url||''));
     throw new Error('公演情報は取得できましたが、セットリストを確認できませんでした。実績への転記は行っていません。');
