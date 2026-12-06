@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.81</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.82</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.81</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.82</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3105,42 +3105,95 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   }
   const targetLines=lines.slice(targetIndex+1,targetEnd);
   const targetSongs=extractSongs(targetLines);
-  // 対象日の欄が「別会場のDAY○と同じ」と参照している場合、参照先の日付ブロックから全曲順を復元する。
-  // 特定公演の日付を固定せず、記事内の「○○公演」見出しと日付の並びから参照先を特定する。
+  // 48pediaの「別公演と同じ」「本編は別公演と同じ」形式を解決し、対象公演の差分を合成してから比較へ渡す。
   const articleTitle=(page.match(/^#\s+(.+)$/m)||[])[1]||candidate.title;
-  if(!targetSongs.length){
-   const targetTextForReference=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,'')).join(' ');
-   const sameSetlistMatch=targetTextForReference.match(/セットリスト\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*と同じ/i);
-   if(sameSetlistMatch){
-    const referenceVenue=String(sameSetlistMatch[1]||'').trim(),referenceDay=Number(sameSetlistMatch[2]);
-    let referenceVenueIndex=-1;
-    for(let i=0;i<targetIndex;i++){
-     if(isVenueHeading(lines[i])&&comparisonSongKey(clean(lines[i])).includes(comparisonSongKey(referenceVenue)))referenceVenueIndex=i;
+  const targetTextForReference=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,'')).join(' ');
+  const referencePattern=/(本編(?:の)?\s*セットリスト|セットリスト\s*本編|セットリスト|セトリ)\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*(?:と同じ|と同一|と同様)/i;
+  const sameSetlistMatch=targetTextForReference.match(referencePattern);
+  if(sameSetlistMatch){
+   const referenceVenue=String(sameSetlistMatch[2]||'').trim(),referenceDay=Number(sameSetlistMatch[3]);
+   const mainOnlyReference=/本編/.test(sameSetlistMatch[1]);
+   const referenceTrace=[];
+   const findDateBlockEnd=start=>{
+    for(let i=start+1;i<lines.length;i++){
+     if(isDateLine(lines[i])||isVenueHeading(lines[i])||/^\s*#{1,2}\s+(?:主な出来事|脚注|注釈|出典|外部サイト|関連項目|参考文献)/.test(lines[i]))return i;
+     if(isDayHeading(lines[i]))return i;
     }
-    if(referenceVenueIndex>=0){
-     let referenceVenueEnd=targetIndex;
-     for(let i=referenceVenueIndex+1;i<targetIndex;i++)if(isVenueHeading(lines[i])){referenceVenueEnd=i;break;}
-     const referenceDates=[];
-     for(let i=referenceVenueIndex+1;i<referenceVenueEnd;i++)if(isDateLine(lines[i]))referenceDates.push(i);
-     const referenceStart=referenceDates[referenceDay-1];
-     if(referenceStart!==undefined){
-      let referenceEnd=referenceVenueEnd;
-      for(let i=referenceStart+1;i<referenceVenueEnd;i++)if(isDateLine(lines[i])){referenceEnd=i;break;}
-      const referenceSongs=extractSongs(lines.slice(referenceStart+1,referenceEnd));
-      setoliDiag('48pedia同一セトリ参照診断',referenceVenue+' DAY'+referenceDay+'／参照日 '+clean(lines[referenceStart])+'／抽出 '+referenceSongs.length+'曲');
-      if(referenceSongs.length){
-       setoliDiag('48pedia同一セトリ復元成功',articleTitle+'／'+dateText+'は'+referenceVenue+' DAY'+referenceDay+'と同一／'+referenceSongs.length+'曲');
-       setoliDiag('48pedia復元後の全曲順',referenceSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
-       return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:referenceSongs,isPartial:false,restoredFromReference:true,referenceVenue,referenceDay,referenceDate:clean(lines[referenceStart]),detail:'記事内の同一セットリスト参照先から全曲順を復元しました。'};
-      }
-      setoliDiag('48pedia同一セトリ参照失敗',referenceVenue+' DAY'+referenceDay+'の欄は見つかりましたが、番号付き曲目を抽出できませんでした。');
-     }else{
-      setoliDiag('48pedia同一セトリ参照失敗',referenceVenue+' DAY'+referenceDay+'に対応する日付欄がありません。');
-     }
-    }else{
-     setoliDiag('48pedia同一セトリ参照失敗',referenceVenue+'の公演見出しを記事内で特定できませんでした。');
+    return lines.length;
+   };
+   const findReferenceStart=(venueName,dayNumber)=>{
+    const venueKey=comparisonSongKey(venueName);
+    const headings=[];
+    for(let i=0;i<lines.length;i++){
+     if(isVenueHeading(lines[i])&&comparisonSongKey(clean(lines[i])).includes(venueKey))headings.push(i);
     }
+    for(const headingIndex of headings){
+     let sectionEnd=lines.length;
+     for(let i=headingIndex+1;i<lines.length;i++)if(isVenueHeading(lines[i])){sectionEnd=i;break;}
+     const dates=[];
+     for(let i=headingIndex+1;i<sectionEnd;i++)if(isDateLine(lines[i]))dates.push(i);
+     const selected=dates[dayNumber-1];
+     if(selected!==undefined)return selected;
+    }
+    return -1;
+   };
+   const resolveReferenceBlock=(blockStart,depth,visited)=>{
+    if(depth>8||visited.has(blockStart))return null;
+    const nextVisited=new Set(visited);nextVisited.add(blockStart);
+    const blockEnd=blockStart===targetIndex?targetEnd:findDateBlockEnd(blockStart);
+    const blockLines=lines.slice(blockStart+1,blockEnd);
+    const blockText=blockLines.map(line=>clean(line)).join(' ');
+    const localSongs=extractSongs(blockLines);
+    const encoreAt=blockLines.findIndex(line=>/アンコール|ENCORE/i.test(clean(line)));
+    const doubleEncoreAt=blockLines.findIndex(line=>/ダブルアンコール|DOUBLE\s*ENCORE/i.test(clean(line)));
+    const localEncoreSongs=encoreAt>=0?extractSongs(blockLines.slice(encoreAt+1)): [];
+    const localDoubleEncoreSongs=doubleEncoreAt>=0?extractSongs(blockLines.slice(doubleEncoreAt+1)): [];
+    const localMainSongs=encoreAt>=0?extractSongs(blockLines.slice(0,encoreAt)):localSongs;
+    const nestedMatch=blockText.match(referencePattern);
+    if(!nestedMatch){
+     const encoreIndex=blockLines.findIndex(line=>/アンコール|ENCORE/i.test(clean(line)));
+     const mainSongs=encoreIndex>=0?extractSongs(blockLines.slice(0,encoreIndex)):localSongs;
+     const encoreSongs=encoreIndex>=0?extractSongs(blockLines.slice(encoreIndex+1)):[];
+     if(!localSongs.length)return null;
+     return {songs:[...mainSongs,...encoreSongs],mainSongs,encoreSongs,sourceDate:clean(lines[blockStart]),chain:[]};
+    }
+    const nestedVenue=String(nestedMatch[2]||'').trim(),nestedDay=Number(nestedMatch[3]);
+    const nestedMainOnly=/本編/.test(nestedMatch[1]);
+    const nestedStart=findReferenceStart(nestedVenue,nestedDay);
+    if(nestedStart<0)return null;
+    const base=resolveReferenceBlock(nestedStart,depth+1,nextVisited);
+    if(!base)return null;
+    referenceTrace.push(clean(lines[nestedStart])+' ← '+nestedVenue+' DAY'+nestedDay);
+    if(nestedMainOnly){
+     if(!localEncoreSongs.length)return null;
+     if(localMainSongs.length)return null;
+     const songs=[...base.mainSongs,...localEncoreSongs];
+     return {songs,mainSongs:base.mainSongs.slice(),encoreSongs:localEncoreSongs,sourceDate:clean(lines[blockStart]),chain:[...base.chain, ...referenceTrace]};
+    }
+    if(localEncoreSongs.length){
+     if(localMainSongs.length)return null;
+     const songs=[...base.mainSongs,...localEncoreSongs];
+     return {songs,mainSongs:base.mainSongs.slice(),encoreSongs:localEncoreSongs,sourceDate:clean(lines[blockStart]),chain:[...base.chain, ...referenceTrace]};
+    }
+    if(localDoubleEncoreSongs.length){
+     const songs=[...base.songs,...localDoubleEncoreSongs];
+     return {songs,mainSongs:base.mainSongs.slice(),encoreSongs:[...base.encoreSongs,...localDoubleEncoreSongs],sourceDate:clean(lines[blockStart]),chain:[...base.chain, ...referenceTrace]};
+    }
+    if(!localSongs.length)return {...base,sourceDate:clean(lines[blockStart]),chain:[...base.chain,...referenceTrace]};
+    return null;
+   };
+   const referenceStart=findReferenceStart(referenceVenue,referenceDay);
+   const referenceResult=referenceStart>=0?resolveReferenceBlock(targetIndex,0,new Set()):null;
+   if(referenceResult&&referenceResult.songs.length){
+    const mergeType=mainOnlyReference?'本編基準＋対象公演のアンコール差分':'基準公演セットリストを継承';
+    setoliDiag('48pedia参照差分復元',articleTitle+'／'+dateText+'／参照先 '+referenceVenue+' DAY'+referenceDay+'／'+mergeType+'／復元 '+referenceResult.songs.length+'曲／参照経路 '+(referenceResult.chain.join(' → ')||'直接参照'));
+    setoliDiag('48pedia復元後の全曲順',referenceResult.songs.map((x,i)=>(i+1)+'. '+x).join(' → '));
+    return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:referenceResult.songs,isPartial:false,restoredFromReference:true,referenceVenue,referenceDay,referenceDate:referenceResult.sourceDate,detail:'参照先の全曲順を復元し、対象公演に記載されたアンコール等の差分を合成しました。'};
    }
+   const failureReason=referenceStart<0?referenceVenue+' DAY'+referenceDay+'の参照先を記事内で特定できません。':'参照先または対象公演の差分を完全な曲順に合成できません。';
+   setoliDiag('48pedia参照差分復元不可',failureReason+'／対象欄 '+targetSongs.length+'曲／本編のみ参照 '+(mainOnlyReference?'はい':'いいえ'));
+   partialFallback=partialFallback||{url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:targetSongs,isPartial:true,detail:failureReason+' 完全復元できないため比較候補としては未確定です。'};
+   continue;
   }
   // 差分注記は対象日の直前に置かれることがあるため、同じ会場内の直前30行も調べる。
   let venueStart=0;
