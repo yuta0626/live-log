@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.108</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.109</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.108</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.109</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2646,6 +2646,24 @@ function parseSakamichiCsv(text){
   const obj={};headers.forEach((h,i)=>obj[h]=values[i]??'');return obj;
  });
 }
+let sakamichiSnapshotPromise=null;
+async function fetchSakamichiSnapshot(){
+ if(!sakamichiSnapshotPromise){
+  sakamichiSnapshotPromise=(async()=>{
+   const url='./data/sakamichi-nsetlist.csv?v='+Date.now();
+   setoliDiag('Sakamichi Universe同期データ取得','GitHub Actionsが取得した公開CSVをLIVE LOGと同じサイト内から読み込みます。');
+   const response=await fetch(url,{cache:'no-store'});
+   setoliDiag('Sakamichi Universe同期データ取得','GitHub保存CSV HTTP '+response.status);
+   if(!response.ok)throw new Error('GitHubに保存したSakamichi Universe CSVを取得できません（HTTP '+response.status+'）。同期処理とPages公開状態を確認してください。');
+   const csv=await response.text();
+   const rows=parseSakamichiCsv(csv);
+   if(rows.length<1000||!rows.some(x=>String(x.livedate||'').startsWith('2022-07-30')))throw new Error('GitHub保存CSVの内容確認に失敗しました（'+rows.length+'行）。古いファイルや不完全なデータの可能性があります。');
+   setoliDiag('Sakamichi Universe同期データ確認','CSV '+rows.length+'行を検証しました。');
+   return rows;
+  })().catch(error=>{sakamichiSnapshotPromise=null;throw error;});
+ }
+ return sakamichiSnapshotPromise;
+}
 async function testSakadbPortal(){
  const button=document.getElementById('sakadbTestBtn');
  const targetDate=String(document.getElementById('setoliDate').value||'').trim();
@@ -3669,21 +3687,17 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const setoliResult=await fetchAndParseSetlistSource(source,artistInput,date);
   setoliDiag('せとりもんすたー取得成功',setoliResult.data.liveName+'／'+setoliResult.data.songs.length+'曲／'+setoliResult.data.venue);
   setoliStatus.textContent='せとりもんすたー取得完了。残り3サイトを照合しています…';
-  const openData=await readViaJina('https://meaning-of-goodbye.com/sakamichi-search/?view=open-data');
-  const csvLinks=[],linkRe=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
-  for(const m of openData.matchAll(linkRe))if(/Nsetlist/i.test(m[1])||/sheet=Nsetlist/i.test(m[2]))csvLinks.push(m[2]);
-  const csvUrl=[...new Set(csvLinks)][0];
-  if(!csvUrl)throw new Error('Sakamichi UniverseのNsetlist CSVリンクが見つかりません。片方だけで誤転記しないため、今回は登録していません。');
-  const csvRows=parseSakamichiCsv(await readViaJina(csvUrl));
-  setoliDiag('Sakamichi CSV取得成功',csvRows.length+'行');
+  const csvUrl='https://docs.google.com/spreadsheets/d/1DTmlTKMhkiEeiPmVng1uRJEDp1og7KzoN-HMMW3m8V4/gviz/tq?sheet=Nsetlist&tqx=out%3Acsv';
+  const csvRows=await fetchSakamichiSnapshot();
+  setoliDiag('Sakamichi Universe取得成功','GitHub Actions同期CSV '+csvRows.length+'行を読み込みました。');
   const dayRows=csvRows.filter(x=>String(x.livedate||'').trim().slice(0,10)===date);
-  if(!dayRows.length)throw new Error('Sakamichi Universeに指定日の公演がありません。2サイト比較ができないため、今回は登録していません。');
+  if(!dayRows.length)throw new Error('Sakamichi Universeに指定日の公演がありません。同期CSVを確認してください。');
   const groups=new Map();
   dayRows.forEach(x=>{const key=String(x.liveid||x.setlistid||'unknown');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x);});
   const candidates=[...groups.entries()].map(([liveid,items])=>{
    items.sort((a,b)=>{const an=Number(a.kyokume||0),bn=Number(b.kyokume||0);return an-bn;});
    const first=items[0],sourceSongs=items.map(x=>String(x.title||'').trim()).filter(Boolean);
-   const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim());
+   const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\\s*$/,'').replace(/\\[[^\\]]*\\]\\s*$/,'').trim());
    const songs=normalizedSongs.filter(x=>!isSetlistPlaceholder(x));
    return {liveid,items,first,sourceSongs,songs,placeholderCount:normalizedSongs.length-songs.length,name:String(first.liveseries||first.title||'').trim()};
   });
