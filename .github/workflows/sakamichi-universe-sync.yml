@@ -12,10 +12,19 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,6 +67,7 @@ jobs:
           PY
 
       - name: Commit updated data snapshot
+        id: commit
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -65,7 +75,45 @@ jobs:
           git add data/sakamichi-nsetlist.csv
           if git diff --cached --quiet; then
             echo "Sakamichi CSV is unchanged."
-            exit 0
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update Sakamichi Universe Nsetlist snapshot"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-          git commit -m "Update Sakamichi Universe Nsetlist snapshot"
-          git push
+
+      - name: Configure GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Build Pages site
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Verify published CSV is included
+        if: steps.commit.outputs.changed == 'true'
+        shell: bash
+        run: |
+          test -s ./_site/data/sakamichi-nsetlist.csv
+          python - <<'PY'
+          import csv
+          with open("./_site/data/sakamichi-nsetlist.csv", encoding="utf-8-sig", newline="") as f:
+              rows = list(csv.DictReader(f))
+          assert len(rows) >= 1000, f"Published CSV is too small: {len(rows)} rows"
+          assert any(r.get("livedate") == "2022-07-30" for r in rows), "Expected test date missing from published CSV"
+          print(f"Pages artifact includes Sakamichi CSV: {len(rows)} rows")
+          PY
+
+      - name: Upload Pages artifact
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy updated Pages site
+        if: steps.commit.outputs.changed == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
