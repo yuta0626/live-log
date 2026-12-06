@@ -3003,7 +3003,12 @@ async function read48pediaArticle(url){
  for(const node of nodes){
   const clone=node.cloneNode(true);
   clone.querySelectorAll('ul,ol,dl,script,style').forEach(child=>child.remove());
-  const value=String(clone.textContent||'').replace(/\s+/g,' ').trim();
+  let value=String(clone.textContent||'').replace(/\s+/g,' ').trim();
+  if(node.tagName==='LI'&&node.parentElement){
+   const siblings=[...node.parentElement.children].filter(child=>child.tagName==='LI');
+   const number=siblings.indexOf(node)+1;
+   if(number>0&&!/^(?:M|EN)\s*0?\d+/i.test(value))value=number+'. '+value;
+  }
   if(value&&(!lines.length||lines[lines.length-1]!==value))lines.push(value);
  }
  const result=lines.join('\\n');
