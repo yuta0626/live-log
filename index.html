@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.73</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.74</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.73</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.74</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3114,7 +3114,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     const encoreLines=encoreIndex>=0?baseLines.slice(encoreIndex+1):[];
     const mainSongs=extractSongs(mainLines),encoreSongs=extractSongs(encoreLines);
     const allSongs=[...mainSongs,...encoreSongs];
-    if(allSongs.length)baselines.push({mainSongs,encoreSongs,allSongs,baseStart});
+    if(allSongs.length)baselines.push({mainSongs,encoreSongs,allSongs,baseStart,baseEnd});
    }
    baselines.sort((a,b)=>b.allSongs.length-a.allSongs.length);
    const base=baselines[0];
@@ -3155,7 +3155,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
       if(current&&current.songs.length)blocks.push(current);
       return blocks;
      };
-     const baseLines=lines.slice(base.baseStart+1,targetIndex);
+     const baseLines=lines.slice(base.baseStart+1,base.baseEnd);
      const baseBlocks=parseBlocks(baseLines),diffBlocks=parseBlocks(targetLines);
      setoliDiag('48pedia差分ブロック解析','基準日 '+clean(lines[base.baseStart])+'／基準ブロック '+baseBlocks.map((x,i)=>(i+1)+'['+(x.header||'見出しなし')+']'+x.songs.length+'曲').join('・')+'／対象ブロック '+diffBlocks.map((x,i)=>(i+1)+'['+(x.header||'見出しなし')+']'+x.songs.length+'曲').join('・'));
      if(!baseBlocks.length||!diffBlocks.length)reason='基準日または対象日の曲目ブロックを解析できませんでした。';
