@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.95</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.96</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.95</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.96</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3118,7 +3118,9 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
   const refDayToken=referenceMatch?(sameSetlistMatch?sameSetlistMatch[3]:(referenceMatch[2]||referenceMatch[3]||'1')):'';
   const referenceDay= /初日/.test(refDayToken)?1:/二日目/.test(refDayToken)?2:/三日目/.test(refDayToken)?3:/四日目/.test(refDayToken)?4:/五日目/.test(refDayToken)?5:Number(String(refDayToken).replace(/日目/,''))||1;
   if(referenceMatch){
-   const referenceVenue=String(sameSetlistMatch?sameSetlistMatch[2]:referenceMatch[1]||'').trim();
+   const referenceVenueRaw=String(sameSetlistMatch?sameSetlistMatch[2]:referenceMatch[1]||'').trim();
+   const referenceVenueTokens=referenceVenueRaw.split(/[\\s　、。:：]+/).filter(x=>/(?:公演|会場|ドーム|アリーナ|ホール|体育館|スタジアム|武道館|メッセ)/.test(x));
+   const referenceVenue=referenceVenueTokens.length?referenceVenueTokens[referenceVenueTokens.length-1]:referenceVenueRaw;
    const mainOnlyReference=!!(sameSetlistMatch&&/本編/.test(sameSetlistMatch[1]));
    const referenceTrace=[];
    const findDateBlockEnd=start=>{
@@ -3130,13 +3132,18 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
    };
    const findReferenceStart=(venueName,dayNumber)=>{
     const venueKey=comparisonSongKey(venueName);
+    if(!venueKey||!Number.isInteger(dayNumber)||dayNumber<1)return -1;
     const headings=[];
     for(let i=0;i<lines.length;i++){
-     if(isVenueHeading(lines[i])&&comparisonSongKey(clean(lines[i])).includes(venueKey))headings.push(i);
+     const value=clean(lines[i]);
+     if((isVenueHeading(lines[i])||/^\\s*#{1,6}\\s+/.test(lines[i]))&&comparisonSongKey(value).includes(venueKey))headings.push(i);
     }
     for(const headingIndex of headings){
      let sectionEnd=lines.length;
-     for(let i=headingIndex+1;i<lines.length;i++)if(isVenueHeading(lines[i])){sectionEnd=i;break;}
+     for(let i=headingIndex+1;i<lines.length;i++){
+      if(isVenueHeading(lines[i])){sectionEnd=i;break;}
+      if(/^\\s*#{1,2}\\s+(?:主な出来事|脚注|注釈|出典|外部サイト|関連項目|参考文献)/.test(lines[i])){sectionEnd=i;break;}
+     }
      const dates=[];
      for(let i=headingIndex+1;i<sectionEnd;i++)if(isDateLine(lines[i]))dates.push(i);
      const selected=dates[dayNumber-1];
@@ -3159,27 +3166,26 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
     const nestedMatch=blockText.match(referencePattern);
     if(!nestedMatch&&blockStart===targetIndex&&differentialReferenceMatch){
      const base=resolveReferenceBlock(referenceStart,depth+1,nextVisited);
-     const locate=(songs,expected)=>{const indexes=[];let cursor=0;for(const song of songs){let found=-1;for(let i=cursor;i<expected.length;i++){if(comparisonSongKey(expected[i])===comparisonSongKey(song)){found=i;break;}}if(found<0)return null;indexes.push(found);cursor=found+1;}return indexes;};
-     const sourceLists=(Array.isArray(alignmentSources)?alignmentSources:[]).filter(x=>Array.isArray(x)&&x.length).map(x=>x.filter(Boolean));
-     const votes=new Map();
-     for(const sourceSongs of sourceLists){
-      const indexes=locate(localSongs,sourceSongs);
-      if(!indexes||sourceSongs.length!==base.songs.length)continue;
-      const key=indexes.join(',');votes.set(key,{indexes,count:(votes.get(key)?.count||0)+1,sourceSongs});
+     const positionList=[];
+     const positionPattern=/(M|EN)\\s*0?(\\d+)\\s*(?:[-–—〜～~−ー]\\s*(?:M|EN)?\\s*0?(\\d+))?/gi;
+     for(const match of blockText.matchAll(positionPattern)){
+      const kind=match[1].toUpperCase(),first=Number(match[2]),last=match[3]?Number(match[3]):first;
+      if(last<first||last-first>40)continue;
+      for(let n=first;n<=last;n++)positionList.push({kind,n});
      }
-     const winner=[...votes.values()].sort((a,b)=>b.count-a.count)[0];
-     if(base&&localSongs.length&&winner&&winner.count>=2){
-      const flat=[...base.mainSongs,...base.encoreSongs];
-      for(let i=0;i<winner.indexes.length;i++)flat[winner.indexes[i]]=localSongs[i];
-      const exactSupport=sourceLists.filter(sourceSongs=>sourceSongs.length===flat.length&&sourceSongs.every((song,i)=>comparisonSongKey(song)===comparisonSongKey(flat[i]))).length;
-      if(exactSupport>=2){
-       const rebuiltMain=flat.slice(0,base.mainSongs.length),rebuiltEncore=flat.slice(base.mainSongs.length);
-       setoliDiag('48pedia差分位置照合','対象差分 '+localSongs.length+'曲／複数サイトで一致した位置 '+winner.indexes.map(x=>x+1).join('・')+'／復元後の全曲順も '+exactSupport+'サイトが完全一致');
-       return {songs:flat,mainSongs:rebuiltMain,encoreSongs:rebuiltEncore,sourceDate:clean(lines[blockStart]),chain:[...base.chain,'複数サイトの曲順・曲名一致で差分位置を復元']};
-      }
+     const uniquePositions=positionList.filter((p,i,a)=>a.findIndex(x=>x.kind===p.kind&&x.n===p.n)===i);
+     if(!base){setoliDiag('48pedia差分位置照合不可','参照先 '+referenceVenue+' DAY'+referenceDay+' の基準セットリストを記事内から取得できません。');return null;}
+     if(!uniquePositions.length){setoliDiag('48pedia差分位置照合不可','記事内に差し替え位置M/ENの明記がないため、曲順を推測せず復元を中止しました。');return null;}
+     if(uniquePositions.length!==localMainSongs.length){setoliDiag('48pedia差分位置照合不可','位置指定 '+uniquePositions.length+'件と本編差分 '+localMainSongs.length+'曲の数が一致しません。');return null;}
+     const main=base.mainSongs.slice(),encore=localEncoreSongs.length?localEncoreSongs.slice():base.encoreSongs.slice();
+     for(let i=0;i<uniquePositions.length;i++){
+      const p=uniquePositions[i],arr=p.kind==='M'?main:encore,index=p.n-1;
+      if(index<0||index>=arr.length){setoliDiag('48pedia差分位置照合不可',p.kind+p.n+'が参照先の曲数を超えています。');return null;}
+      arr[index]=localMainSongs[i];
      }
-     setoliDiag('48pedia差分位置照合不可','差分曲の位置または復元後の全曲順を複数サイトで裏付けできませんでした。');
-     return null;
+     const songs=[...main,...encore];
+     setoliDiag('48pedia差分位置照合','記事内の基準曲順 '+base.songs.length+'曲／明示位置 '+uniquePositions.map(p=>p.kind+p.n).join('・')+'／本編差分 '+localMainSongs.length+'曲／アンコール '+(localEncoreSongs.length?'対象公演の記載を採用':'基準公演を継承'));
+     return {songs,mainSongs:main,encoreSongs:encore,sourceDate:clean(lines[blockStart]),chain:[...base.chain,...referenceTrace,'48pedia記事内のM/EN位置指定で差分反映']};
     }
     if(!nestedMatch){
      const encoreIndex=blockLines.findIndex(line=>/アンコール|ENCORE/i.test(clean(line)));
@@ -3310,24 +3316,6 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
       if(!reason)restored=[...main,...encore];
      }
     }else{
-     // 明示的なM/EN番号がなくても、複数サイトの完全版セットリストが同じ位置を示す場合は、その一致位置で差分曲を復元する。
-     if(base&&targetSongs.length){
-      const locate=(songs,expected)=>{const indexes=[];let cursor=0;for(const song of songs){let found=-1;for(let i=cursor;i<expected.length;i++){if(comparisonSongKey(expected[i])===comparisonSongKey(song)){found=i;break;}}if(found<0)return null;indexes.push(found);cursor=found+1;}return indexes;};
-      const lists=(Array.isArray(alignmentSources)?alignmentSources:[]).filter(x=>Array.isArray(x)&&x.length);
-      const votes=new Map();
-      for(const list of lists){if(list.length!==base.allSongs.length)continue;const ix=locate(targetSongs,list);if(!ix)continue;const k=ix.join(',');votes.set(k,(votes.get(k)||0)+1);}
-      const best=[...votes.entries()].sort((a,b)=>b[1]-a[1])[0];
-      if(best&&best[1]>=2){
-       const ix=best[0].split(',').map(Number),candidate=base.allSongs.slice();
-       ix.forEach((pos,i)=>candidate[pos]=targetSongs[i]);
-       const support=lists.filter(list=>list.length===candidate.length&&list.every((song,i)=>comparisonSongKey(song)===comparisonSongKey(candidate[i]))).length;
-       if(support>=2){
-        restored=candidate;
-        blockMergeSummary='複数サイトの曲順照合 '+ix.length+'箇所／復元後全曲順 '+support+'サイト一致';
-        setoliDiag('48pedia差分位置照合','対象差分 '+targetSongs.length+'曲／一致位置 '+ix.map(x=>x+1).join('・')+'／全曲順 '+support+'サイト一致');
-       }
-      }
-     }
      if(restored){/* 複数サイトの曲順一致により復元済み */}
      else {
      // M/EN番号がない差分は、記事内の番号リセットを使って区分ごとに基準セトリへ合成する。
