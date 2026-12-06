@@ -3023,7 +3023,8 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
   const songs=[];
   for(const line of sectionLines){
    const normalized=clean(line).replace(/^\s*(?:[*+•-]\s*)?/,'').trim();
-   const m=normalized.match(/^\s*(?:\d{1,3})\s*[.．、)）]\s*(.+?)\s*$/);
+   // 48pedia等の「M06. 曲名」「EN01. 曲名」と通常の「1. 曲名」の両方を読む。
+   const m=normalized.match(/^\s*(?:(?:M|EN)\s*0?\d{1,3}|\d{1,3})\s*[.．、)）:：]\s*(.+?)\s*$/i);
    if(!m)continue;
    let title=m[1].trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'').replace(/\s*／\s*.+$/,'').trim();
    const emphasized=title.match(/\*\*(.+?)\*\*|__(.+?)__/);
@@ -3120,21 +3121,26 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
   }
   const targetLines=lines.slice(targetIndex+1,targetEnd);
   const targetPositionedSongs=extractPositionedSongs(targetLines);
+  if(targetPositionedSongs.length)setoliDiag('48pediaM/EN位置番号抽出',targetPositionedSongs.map(x=>x.kind+String(x.position).padStart(2,'0')+'. '+x.song).join('／'));
   const targetSongs=targetPositionedSongs.length?targetPositionedSongs.map(x=>x.song):extractSongs(targetLines);
   // 48pediaの「別公演と同じ」「本編は別公演と同じ」形式を解決し、対象公演の差分を合成してから比較へ渡す。
   const articleTitle=(page.match(/^#\s+(.+)$/m)||[])[1]||candidate.title;
-  const targetTextForReference=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,'')).join(' ');
+  const targetReferenceLines=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,''));
+  const targetTextForReference=targetReferenceLines.join(' ');
   const referencePattern=/(本編(?:の)?\s*セットリスト|セットリスト\s*本編|セットリスト|セトリ|本編)\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*(?:と同じ|と同一|と同様|を基準(?:に)?|をベース(?:に)?|を元(?:に)?|から変更|を踏襲)/i;
-  const sameSetlistMatch=targetTextForReference.match(referencePattern);
-  // 記事ごとの表現差を吸収：「○○公演DAY1と異なる部分」「○○公演初日から変更」などを参照先として認識。
-  const referenceDescriptorMatch=targetTextForReference.match(/(.{1,45}?(?:公演|会場))\s*(?:の)?\s*(?:DAY\s*0?(\d+)|(初日|二日目|2日目|三日目|3日目|四日目|4日目|五日目|5日目|\d+日目))\s*(?:と(?:同じ|同一|同様|異なる|違う|共通)|から(?:変更|一部変更)|を(?:基準|ベース|元)|の(?:セットリスト|セトリ))/i);
-  const differentialReferenceMatch=targetTextForReference.match(/(.{1,45}?(?:公演|会場))\s*(?:の)?\s*(?:DAY\s*0?(\d+)|(初日|二日目|2日目|三日目|3日目|四日目|4日目|五日目|5日目|\d+日目))[^。\n]{0,80}(?:異なる部分|異なる箇所|違う部分|変更点|差分|のみ(?:記載|掲載)|一部変更|変更された曲)/i);
+  // 参照先の抽出は必ず1行ずつ行う。影ナレ等の前行を参照先名に取り込まない。
+  const sameSetlistMatch=targetReferenceLines.map(line=>line.match(referencePattern)).find(Boolean)||null;
+  // 記事ごとの表現差を吸収：「○○公演DAY1と異なる部分」「○○公演初日から変更」などを認識。
+  const referenceDescriptorPattern=/(.{1,45}?(?:公演|会場))\s*(?:の)?\s*(?:DAY\s*0?(\d+)|(初日|二日目|2日目|三日目|3日目|四日目|4日目|五日目|5日目|\d+日目))\s*(?:と(?:同じ|同一|同様|異なる|違う|共通)|から(?:変更|一部変更)|を(?:基準|ベース|元)|の(?:セットリスト|セトリ))/i;
+  const referenceDescriptorMatch=targetReferenceLines.map(line=>line.match(referenceDescriptorPattern)).find(Boolean)||null;
+  const differentialReferencePattern=/(.{1,45}?(?:公演|会場))\s*(?:の)?\s*(?:DAY\s*0?(\d+)|(初日|二日目|2日目|三日目|3日目|四日目|4日目|五日目|5日目|\d+日目))[^。\n]{0,80}(?:異なる部分|異なる箇所|違う部分|変更点|差分|のみ(?:記載|掲載)|一部変更|変更された曲)/i;
+  const differentialReferenceMatch=targetReferenceLines.map(line=>line.match(differentialReferencePattern)).find(Boolean)||null;
   const referenceMatch=sameSetlistMatch||referenceDescriptorMatch||differentialReferenceMatch;
   const refDayToken=referenceMatch?(sameSetlistMatch?sameSetlistMatch[3]:(referenceMatch[2]||referenceMatch[3]||'1')):'';
   const referenceDay= /初日/.test(refDayToken)?1:/二日目/.test(refDayToken)?2:/三日目/.test(refDayToken)?3:/四日目/.test(refDayToken)?4:/五日目/.test(refDayToken)?5:Number(String(refDayToken).replace(/日目/,''))||1;
   if(referenceMatch){
    const referenceVenueRaw=String(sameSetlistMatch?sameSetlistMatch[2]:referenceMatch[1]||'').trim();
-   const referenceVenueTokens=referenceVenueRaw.split(/[\\s　、。:：]+/).filter(x=>/(?:公演|会場|ドーム|アリーナ|ホール|体育館|スタジアム|武道館|メッセ)/.test(x));
+   const referenceVenueTokens=referenceVenueRaw.split(/[\s　、。:：]+/).filter(x=>/(?:公演|会場|ドーム|アリーナ|ホール|体育館|スタジアム|武道館|メッセ)/.test(x));
    const referenceVenue=referenceVenueTokens.length?referenceVenueTokens[referenceVenueTokens.length-1]:referenceVenueRaw;
    const mainOnlyReference=!!(sameSetlistMatch&&/本編/.test(sameSetlistMatch[1]));
    const referenceTrace=[];
