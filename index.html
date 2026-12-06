@@ -3202,7 +3202,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   for(let i=targetEnd;i<lines.length;i++)if(isVenueHeading(lines[i])){venueEnd=i;break;}
   const preface=lines.slice(Math.max(venueStart,targetIndex-30),targetIndex).join('\n');
   const targetText=targetLines.join('\n');
-  const diffNote=(preface+'\n'+targetText).split(/\r?\n/).filter(line=>/異なる部分|異なる箇所|差分|変更点|のみ記載|初回公演/.test(line)).join(' ');
+  const diffNote=(preface+'\n'+targetText).split(/\r?\n/).filter(line=>/異なる部分|異なる箇所|差分|変更点|のみ記載|初回公演|本編のみ|アンコールのみ|異なる|変更|追加|差し替え|入れ替え|同じ|同一|同様|共通|ベース|基準|踏襲|(?:^|\\s)(?:M|EN)\\s*0?\\d+/i.test(line)).join(' ');
   const isDifferential=/異なる部分|異なる箇所|差分|変更点|のみ記載|本編のみ|アンコールのみ|異なる|変更|追加|差し替え|入れ替え|同じ|同一|同様|と共通|ベース|基準|踏襲|(?:^|\\s)(?:M|EN)\\s*0?\\d+/i.test(diffNote);
   setoliDiag('48pedia対象日検出',articleTitle+'／'+dateText+'／対象ブロック '+targetLines.length+'行／抽出 '+targetSongs.length+'曲／差分注記 '+(isDifferential?'あり':'なし'));
   if(isDifferential){
