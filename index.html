@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.68</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.69</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.68</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.69</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2997,17 +2997,18 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
  setoliDiag('48pedia公演記事候補','対象年='+year+'年／候補 '+ranked.length+'件：'+ranked.slice(0,5).map(x=>x.title+'／'+x.url).join(' | '));
  const failures=[];
  let scheduleMentionsDate=false;
- const clean=line=>String(line||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').replace(/[​-‍﻿]/g,'').replace(/\u00a0/g,' ').trim().replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').replace(/^__(.*?)__$/,'$1').trim();
- const dateLineRe=/^\s*(?:[*_\`]+\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(].{0,80}[）)])?\s*(?:[*_\`]+)?\s*$/;
- const parseDateHeading=line=>{const value=clean(line).replace(/[*_\`]/g,'').replace(/\s+/g,' ').trim();const m=value.match(dateLineRe);return m?{month:Number(m[1]),day:Number(m[2])}:null;};
+ const clean=line=>String(line||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').replace(/&amp;/g,'&').replace(/[​-‍﻿]/g,'').replace(/\u00a0/g,' ').trim().replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').replace(/^__(.*?)__$/,'$1').trim();
+ const dateLineRe=/^\s*(?:[*_\`]+\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(].{0,100}[）)])?\s*(?:[*_\`]+)?\s*$/;
+ const parseDateHeading=line=>{const value=clean(line).replace(/[*_\`]/g,'').replace(/\s+/g,' ').trim();const m=value.match(dateLineRe)||value.match(/(?:^|\s)(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*[（(]\s*DAY\s*0?\d+\s*[）)]/i);return m?{month:Number(m[1]),day:Number(m[2])}:null;};
  const scheduleRange=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
  const scheduleList=new RegExp(month+'月\\s*(\\d{1,2}(?:\\s*[・、,／/]\\s*\\d{1,2})*)日');
  const isDateLine=line=>!!parseDateHeading(line);
- const isVenueHeading=line=>/^\s*#{2,4}\s+.*(?:公演|会場)/.test(line);
+ const isVenueHeading=line=>{const v=clean(line).replace(/[*_]/g,'').trim();return /^#{1,6}\s*.*(?:公演|会場)/.test(line)||/^(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)(?:公演|会場)$/.test(v)||/^(?:\*\*)?(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)公演(?:\*\*)?$/.test(String(line||'').trim());};
  function extractSongs(sectionLines){
   const songs=[];
   for(const line of sectionLines){
-   const m=line.match(/^\s*(?:[*-]\s*)?(?:\d{1,3})[.．、]\s*(.+?)\s*$/);
+   const normalized=clean(line).replace(/^\s*(?:[*+•-]\s*)?/,'').trim();
+   const m=normalized.match(/^\s*(?:\d{1,3})\s*[.．、)）]\s*(.+?)\s*$/);
    if(!m)continue;
    let title=m[1].trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'').replace(/\s*／\s*.+$/,'').trim();
    const emphasized=title.match(/\*\*(.+?)\*\*|__(.+?)__/);
@@ -3032,13 +3033,23 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   }
   // 対象日を日付見出しから特定。日付行にDAY表記が付く記事も許容する。
   let targetIndex=-1,targetDayNo=0;
+  const dateHeadingDiagnostics=[];
   for(let i=0;i<lines.length;i++){
    const heading=parseDateHeading(lines[i]);
+   if(heading){const d=clean(lines[i]).match(/DAY\s*0?(\d+)/i);dateHeadingDiagnostics.push((i+1)+':'+heading.month+'/'+heading.day+(d?' DAY'+d[1]:''));}
    if(heading&&heading.month===month&&heading.day===day){
     targetIndex=i;
     const d=clean(lines[i]).match(/DAY\s*0?(\d+)/i);
     if(d)targetDayNo=Number(d[1]);
     break;
+   }
+  }
+  // 日付とDAYが同一行の装飾・HTML構造で分割されていても、影アナ行を伴う見出しを補助的に検出。
+  if(targetIndex<0){
+   const targetPattern=new RegExp(month+'\\s*月\\s*'+day+'\\s*日[^\\n]{0,100}DAY\\s*0?(\\d+)','i');
+   for(let i=0;i<lines.length;i++){
+    const hit=clean(lines[i]).match(targetPattern);
+    if(hit){targetIndex=i;targetDayNo=Number(hit[1]);break;}
    }
   }
   // 日付行がない場合は、開催日程からDAY番号を求めてDAY見出しを探す。
@@ -3057,7 +3068,8 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     targetIndex=lines.findIndex(line=>re.test(clean(line)));
    }
   }
-  if(targetIndex<0)continue;
+  if(targetIndex<0){setoliDiag('48pedia日付見出し診断',candidate.title+'／対象 '+dateText+'／検出見出し '+(dateHeadingDiagnostics.slice(0,24).join('、')||'なし'));continue;}
+  setoliDiag('48pedia日付見出し診断',candidate.title+'／対象 '+dateText+'／行 '+(targetIndex+1)+'／DAY'+(targetDayNo||'不明'));
   // 対象日の前後を、次の日付行または次の会場見出しまでに限定する。
   let targetEnd=lines.length;
   for(let i=targetIndex+1;i<lines.length;i++){
