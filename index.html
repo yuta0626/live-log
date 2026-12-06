@@ -3111,7 +3111,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
   const targetTextForReference=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,'')).join(' ');
   const referencePattern=/(本編(?:の)?\s*セットリスト|セットリスト\s*本編|セットリスト|セトリ|本編)\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*(?:と同じ|と同一|と同様|を基準(?:に)?|をベース(?:に)?|を元(?:に)?|から変更|を踏襲)/i;
   const sameSetlistMatch=targetTextForReference.match(referencePattern);
-  const differentialReferenceMatch=targetTextForReference.match(/(.+?公演)\\s*DAY\\s*0?(\\d+)\\s*と異なる部分のみ(?:記述|掲載)/i);
+  const differentialReferenceMatch=targetTextForReference.match(/(.+?公演)\s*DAY\s*0?(\d+)\s*と異なる部分のみ(?:記述|掲載)/i);
   if(sameSetlistMatch||differentialReferenceMatch){
    const referenceVenue=String(sameSetlistMatch?sameSetlistMatch[2]:differentialReferenceMatch[1]||'').trim(),referenceDay=Number(sameSetlistMatch?sameSetlistMatch[3]:differentialReferenceMatch[2]);
    const mainOnlyReference=!!(sameSetlistMatch&&/本編/.test(sameSetlistMatch[1]));
