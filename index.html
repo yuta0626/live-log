@@ -3092,8 +3092,9 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     let baseEnd=targetIndex;
     for(let i=baseStart+1;i<targetIndex;i++)if(isDateLine(lines[i])){baseEnd=i;break;}
     const baseLines=lines.slice(baseStart+1,baseEnd);
-    const baseText=baseLines.join('\n');
-    if(/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(baseText))continue;
+    const firstBaseSong=baseLines.findIndex(line=>/^\s*(?:[*-]\s*)?\d{1,3}[.．、]/.test(line));
+    const baseIntro=baseLines.slice(0,firstBaseSong<0?baseLines.length:firstBaseSong).join('\n');
+    if(/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(baseIntro))continue;
     const encoreIndex=baseLines.findIndex(line=>/アンコール|ENCORE/i.test(line));
     const mainLines=encoreIndex>=0?baseLines.slice(0,encoreIndex):baseLines;
     const encoreLines=encoreIndex>=0?baseLines.slice(encoreIndex+1):[];
