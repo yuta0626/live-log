@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.107</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.108</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.107</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.108</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3669,38 +3669,31 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const setoliResult=await fetchAndParseSetlistSource(source,artistInput,date);
   setoliDiag('せとりもんすたー取得成功',setoliResult.data.liveName+'／'+setoliResult.data.songs.length+'曲／'+setoliResult.data.venue);
   setoliStatus.textContent='せとりもんすたー取得完了。残り3サイトを照合しています…';
-  let csvUrl='',sakamichi={name:'',first:{},liveid:'',songs:[],placeholderCount:0},sakamichiError='';
-  try{
-   const openData=await readViaJina('https://meaning-of-goodbye.com/sakamichi-search/?view=open-data');
-   const csvLinks=[],linkRe=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
-   for(const m of openData.matchAll(linkRe))if(/Nsetlist/i.test(m[1])||/sheet=Nsetlist/i.test(m[2]))csvLinks.push(m[2]);
-   csvUrl=[...new Set(csvLinks)][0]||'';
-   if(!csvUrl)throw new Error('Nsetlist CSVリンクを特定できません。');
-   const csvRows=parseSakamichiCsv(await readViaJina(csvUrl));
-   setoliDiag('Sakamichi CSV取得成功',csvRows.length+'行');
-   const dayRows=csvRows.filter(x=>String(x.livedate||'').trim().slice(0,10)===date);
-   if(!dayRows.length)throw new Error('Nsetlist CSVに '+date+' の公演データがありません。');
-   const groups=new Map();
-   dayRows.forEach(x=>{const key=String(x.liveid||x.setlistid||'unknown');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x);});
-   const candidates=[...groups.entries()].map(([liveid,items])=>{
-    items.sort((a,b)=>{const an=Number(a.kyokume||0),bn=Number(b.kyokume||0);return an-bn;});
-    const first=items[0],sourceSongs=items.map(x=>String(x.title||'').trim()).filter(Boolean);
-    const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim());
-    const songs=normalizedSongs.filter(x=>!isSetlistPlaceholder(x));
-    return {liveid,items,first,sourceSongs,songs,placeholderCount:normalizedSongs.length-songs.length,name:String(first.liveseries||first.title||'').trim()};
-   });
-   const setoliVenue=setoliNormalize(setoliResult.data.venue||'');
-   const ranked=candidates.map(x=>({...x,venueScore:setoliVenue&&x.first.stage?((setoliNormalize(x.first.stage).includes(setoliVenue)||setoliVenue.includes(setoliNormalize(x.first.stage)))?1:0):0}))
+  const openData=await readViaJina('https://meaning-of-goodbye.com/sakamichi-search/?view=open-data');
+  const csvLinks=[],linkRe=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
+  for(const m of openData.matchAll(linkRe))if(/Nsetlist/i.test(m[1])||/sheet=Nsetlist/i.test(m[2]))csvLinks.push(m[2]);
+  const csvUrl=[...new Set(csvLinks)][0];
+  if(!csvUrl)throw new Error('Sakamichi UniverseのNsetlist CSVリンクが見つかりません。片方だけで誤転記しないため、今回は登録していません。');
+  const csvRows=parseSakamichiCsv(await readViaJina(csvUrl));
+  setoliDiag('Sakamichi CSV取得成功',csvRows.length+'行');
+  const dayRows=csvRows.filter(x=>String(x.livedate||'').trim().slice(0,10)===date);
+  if(!dayRows.length)throw new Error('Sakamichi Universeに指定日の公演がありません。2サイト比較ができないため、今回は登録していません。');
+  const groups=new Map();
+  dayRows.forEach(x=>{const key=String(x.liveid||x.setlistid||'unknown');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x);});
+  const candidates=[...groups.entries()].map(([liveid,items])=>{
+   items.sort((a,b)=>{const an=Number(a.kyokume||0),bn=Number(b.kyokume||0);return an-bn;});
+   const first=items[0],sourceSongs=items.map(x=>String(x.title||'').trim()).filter(Boolean);
+   const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim());
+   const songs=normalizedSongs.filter(x=>!isSetlistPlaceholder(x));
+   return {liveid,items,first,sourceSongs,songs,placeholderCount:normalizedSongs.length-songs.length,name:String(first.liveseries||first.title||'').trim()};
+  });
+  const setoliVenue=setoliNormalize(setoliResult.data.venue||'');
+  const ranked=candidates.map(x=>({...x,venueScore:setoliVenue&&x.first.stage?((setoliNormalize(x.first.stage).includes(setoliVenue)||setoliVenue.includes(setoliNormalize(x.first.stage)))?1:0):0}))
     .sort((a,b)=>b.venueScore-a.venueScore);
-   if(ranked.length>1&&ranked[0].venueScore===ranked[1].venueScore)throw new Error('同日の公演が複数あり、会場情報から1公演に特定できません。');
-   if(!ranked.length)throw new Error('対象日の公演候補がありません。');
-   sakamichi=ranked[0];
-  }catch(error){
-   sakamichiError=String(error&&error.message||error);
-   csvUrl='';
-   sakamichi={name:'',first:{},liveid:'',songs:[],placeholderCount:0};
-   setoliDiag('Sakamichi Universe比較対象外',sakamichiError+'。このサイトだけを除外し、ほかのサイトの取得・比較を続行します。');
+  if(ranked.length>1&&ranked[0].venueScore===ranked[1].venueScore){
+   throw new Error('Sakamichi Universeに同日の公演が複数あり、会場情報から1公演に特定できません。誤転記防止のため登録していません。');
   }
+  const sakamichi=ranked[0];
   const smRawSongs=setoliResult.data.songs.map(x=>String(x).trim()).filter(Boolean);
   const smHasPlaceholder=smRawSongs.some(isSetlistPlaceholder);
   const suHasPlaceholder=(sakamichi.placeholderCount||0)>0;
@@ -3786,8 +3779,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const fullSources=[];
   if(!smHasPlaceholder)fullSources.push({key:'setoli',name:'せとりもんすたー',songs:smSongs,data:{...setoliResult.data},priority:1});
   else setoliDiag('せとりもんすたーの扱い','省略表記を含むため、完全なセトリ候補・採用投票から除外します。');
-  if(sakamichi.songs.length&&!suHasPlaceholder)fullSources.push({key:'sakamichi',name:'Sakamichi Universe',songs:suSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl},priority:2});
-  else if(sakamichiError)setoliDiag('Sakamichi Universeの扱い','取得失敗のため比較対象から除外。ほかのサイトの比較は継続します。');
+  if(!suHasPlaceholder)fullSources.push({key:'sakamichi',name:'Sakamichi Universe',songs:suSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:sakamichi.name,prefecture:String(sakamichi.first.region||''),venue:String(sakamichi.first.stage||''),songs:suSongs,url:csvUrl},priority:2});
   else setoliDiag('Sakamichi Universeの扱い','省略表記を含むため、完全なセトリ候補・採用投票から除外します。');
   if(sakadbResult&&!(sakadbResult.placeholderCount>0)&&sakadbSongs.length){
    fullSources.push({key:'sakadb',name:'SAKAMICHI PORTAL',songs:sakadbSongs,data:{...sakadbResult},priority:3});
