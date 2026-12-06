@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.105</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.106</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.105</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.106</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3197,9 +3197,36 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
       if(last<first||last-first>40)continue;
       for(let n=first;n<=last;n++)rangePositions.push({kind,position:n});
      }
-     const positions=positioned.length?positioned:rangePositions.map(p=>({...p,song:null}));
-     const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
+     // 記事にM/EN番号が明記されない場合は、他サイトの全曲セトリと差分曲の連続一致位置を照合する。
+     // 2サイト以上が同じ開始位置を示した場合だけ位置を確定し、推測だけで基準曲順を書き換えない。
      const unpositionedMain=localMainSongs.slice();
+     let inferredPositions=[];
+     if(!positioned.length&&!rangePositions.length&&targetSongs.length){
+      const targetKeys=targetSongs.map(comparisonSongKey);
+      const evidence=[];
+      for(const source of alignmentSources){
+       const sourceSongs=Array.isArray(source)?source:(Array.isArray(source?.songs)?source.songs:[]);
+       if(!sourceSongs.length)continue;
+       const sourceKeys=sourceSongs.map(comparisonSongKey);
+       const starts=[];
+       for(let i=0;i<=sourceKeys.length-targetKeys.length;i++){
+        if(targetKeys.every((key,j)=>key&&sourceKeys[i+j]===key))starts.push(i+1);
+       }
+       if(starts.length===1)evidence.push(starts[0]);
+      }
+      const counts=new Map();
+      for(const start of evidence)counts.set(start,(counts.get(start)||0)+1);
+      const rankedStarts=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+      if(rankedStarts.length&&rankedStarts[0][1]>=2&&(!rankedStarts[1]||rankedStarts[0][1]>rankedStarts[1][1])){
+       const start=rankedStarts[0][0];
+       inferredPositions=targetSongs.map((song,i)=>({kind:'M',position:start+i,song}));
+       setoliDiag('48pedia差分位置推定','差分 '+targetSongs.length+'曲が他サイトの全曲セトリ '+rankedStarts[0][1]+'件でM'+String(start).padStart(2,'0')+'〜M'+String(start+targetSongs.length-1).padStart(2,'0')+'に連続一致。独立照合により位置を確定しました。');
+      }else{
+       setoliDiag('48pedia差分位置推定不可','他サイトの全曲セトリで同一の連続位置を2サイト以上確認できませんでした。');
+      }
+     }
+     const positions=positioned.length?positioned:(rangePositions.length?rangePositions:inferredPositions);
+     const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
      const changes=positioned.length?positioned.map(p=>({kind:p.kind,position:p.position,song:p.song})):
       (positions.length===unpositionedMain.length?positions.map((p,i)=>({...p,song:unpositionedMain[i]})):[]);
      if(!changes.length){setoliDiag('48pedia差分位置照合不可','曲ごとのM/EN番号または差し替え位置の範囲を特定できません。記事内情報だけでは曲順を確定できないため復元を中止しました。');return null;}
