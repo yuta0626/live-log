@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.93</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.94</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.93</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.94</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3233,6 +3233,42 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
     return null;
    };
    const referenceStart=findReferenceStart(referenceVenue,referenceDay);
+   // 参照公演が48pedia記事内にない場合も、他サイトの全曲版を基準に差分曲の位置を照合する。
+   // 差分曲が複数サイトで同じ位置に現れ、復元後の全曲順も複数サイトと一致した場合だけ採用する。
+   let externalReferenceResult=null;
+   if(referenceStart<0&&targetSongs.length&&Array.isArray(alignmentSources)){
+    const fullLists=alignmentSources.filter(x=>Array.isArray(x)&&x.length>=targetSongs.length).map(x=>x.filter(Boolean));
+    const locatePositions=(partial,full)=>{
+     const indexes=[];let cursor=0;
+     for(const song of partial){
+      let found=-1;
+      for(let i=cursor;i<full.length;i++)if(comparisonSongKey(full[i])===comparisonSongKey(song)){found=i;break;}
+      if(found<0)return null;
+      indexes.push(found);cursor=found+1;
+     }
+     return indexes;
+    };
+    const positionVotes=new Map();
+    for(const full of fullLists){
+     const positions=locatePositions(targetSongs,full);
+     if(!positions)continue;
+     const key=full.length+':'+positions.join(',');
+     const entry=positionVotes.get(key)||{count:0,positions,base:full};
+     entry.count++;positionVotes.set(key,entry);
+    }
+    const positionWinner=[...positionVotes.values()].sort((a,b)=>b.count-a.count)[0];
+    if(positionWinner&&positionWinner.count>=2){
+     const reconstructed=positionWinner.base.slice();
+     positionWinner.positions.forEach((pos,i)=>{reconstructed[pos]=targetSongs[i];});
+     const completeSupport=fullLists.filter(full=>full.length===reconstructed.length&&full.every((song,i)=>comparisonSongKey(song)===comparisonSongKey(reconstructed[i]))).length;
+     if(completeSupport>=2)externalReferenceResult={songs:reconstructed,positions:positionWinner.positions,support:completeSupport};
+    }
+   }
+   if(externalReferenceResult){
+    setoliDiag('48pedia外部基準による差分復元',articleTitle+'／参照先 '+referenceVenue+' DAY'+referenceDay+'は記事内にありませんが、他サイト全曲版で差分 '+targetSongs.length+'曲の位置が複数一致／復元 '+externalReferenceResult.songs.length+'曲／全曲順 '+externalReferenceResult.support+'サイト一致');
+    setoliDiag('48pedia復元後の全曲順',externalReferenceResult.songs.map((x,i)=>(i+1)+'. '+x).join(' → '));
+    return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:externalReferenceResult.songs,isPartial:false,restoredFromDifferential:true,referenceVenue,referenceDay,detail:'他サイトの完全版セットリストを基準に、48pediaの差分曲を位置照合して復元しました。'};
+   }
    const referenceResult=referenceStart>=0?resolveReferenceBlock(targetIndex,0,new Set()):null;
    if(referenceResult&&referenceResult.songs.length){
     const mergeType=mainOnlyReference?'本編基準＋対象公演のアンコール差分':'基準公演セットリストを継承';
@@ -3240,7 +3276,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
     setoliDiag('48pedia復元後の全曲順',referenceResult.songs.map((x,i)=>(i+1)+'. '+x).join(' → '));
     return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:referenceResult.songs,isPartial:false,restoredFromReference:true,referenceVenue,referenceDay,referenceDate:referenceResult.sourceDate,detail:'参照先の全曲順を復元し、対象公演に記載されたアンコール等の差分を合成しました。'};
    }
-   const failureReason=referenceStart<0?referenceVenue+' DAY'+referenceDay+'の参照先を記事内で特定できません。':'参照先または対象公演の差分を完全な曲順に合成できません。';
+   const failureReason=referenceStart<0?referenceVenue+' DAY'+referenceDay+'の参照先は記事内にありません。ほかの全曲版サイトとも差分位置・復元後の全曲順が複数一致しませんでした。':'参照先または対象公演の差分を完全な曲順に合成できません。';
    setoliDiag('48pedia参照差分復元不可',failureReason+'／対象欄 '+targetSongs.length+'曲／本編のみ参照 '+(mainOnlyReference?'はい':'いいえ'));
    partialFallback=partialFallback||{url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:targetSongs,isPartial:true,detail:failureReason+' 完全復元できないため比較候補としては未確定です。'};
    continue;
