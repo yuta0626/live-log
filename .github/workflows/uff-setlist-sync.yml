@@ -83,6 +83,9 @@ jobs:
 
           if not performances:
               excerpt = soup.get_text(" ", strip=True)
+              heading_debug = [(h.name, h.get_text(" ", strip=True)) for h in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]) if "福岡" in h.get_text(" ", strip=True)]
+              print("DEBUG headings containing 福岡:", heading_debug[:30])
+              print("DEBUG contains date:", "2022年7月31日" in excerpt, "M01 count:", len(re.findall(r"M01", excerpt)))
               raise SystemExit("Could not extract the 2022-07-31 Day2 setlist from the article. Page chars=" + str(len(html)) + "; excerpt=" + excerpt[:500])
 
           best = max(performances, key=lambda x: len(x["songs"]))
