@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.96</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.97</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -3033,6 +3033,20 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
   }
   return songs;
  }
+ // 曲行に付いたM/EN番号を、曲名と位置の組として抽出する。番号付きの差分リストと混在しても位置情報を優先する。
+ function extractPositionedSongs(sectionLines){
+  const result=[];
+  for(const line of sectionLines){
+   const value=clean(line).replace(/^\\s*(?:[*+•-]\\s*)?/,'').trim();
+   const m=value.match(/^(M|EN)\\s*0?(\\d+)\\s*(?:[.．、:：)）-]\\s*)?(.+?)\\s*$/i);
+   if(!m)continue;
+   const kind=m[1].toUpperCase(),position=Number(m[2]);
+   if(!position)continue;
+   const synthetic=extractSongs(['1. '+m[3]]);
+   if(synthetic.length)result.push({kind,position,song:synthetic[0]});
+  }
+  return result;
+ }
  // カテゴリに同一年の記事が複数ある場合も、上位候補を広めに確認する。
  for(const candidate of ranked.slice(0,8)){
   let page;
@@ -3166,26 +3180,35 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName='',alignmentSo
     const nestedMatch=blockText.match(referencePattern);
     if(!nestedMatch&&blockStart===targetIndex&&differentialReferenceMatch){
      const base=resolveReferenceBlock(referenceStart,depth+1,nextVisited);
-     const positionList=[];
+     if(!base){setoliDiag('48pedia差分位置照合不可','参照先 '+referenceVenue+' DAY'+referenceDay+' の基準セットリストを記事内から取得できません。');return null;}
+     const positioned=extractPositionedSongs(blockLines);
+     const rangePositions=[];
      const positionPattern=/(M|EN)\\s*0?(\\d+)\\s*(?:[-–—〜～~−ー]\\s*(?:M|EN)?\\s*0?(\\d+))?/gi;
      for(const match of blockText.matchAll(positionPattern)){
       const kind=match[1].toUpperCase(),first=Number(match[2]),last=match[3]?Number(match[3]):first;
       if(last<first||last-first>40)continue;
-      for(let n=first;n<=last;n++)positionList.push({kind,n});
+      for(let n=first;n<=last;n++)rangePositions.push({kind,position:n});
      }
-     const uniquePositions=positionList.filter((p,i,a)=>a.findIndex(x=>x.kind===p.kind&&x.n===p.n)===i);
-     if(!base){setoliDiag('48pedia差分位置照合不可','参照先 '+referenceVenue+' DAY'+referenceDay+' の基準セットリストを記事内から取得できません。');return null;}
-     if(!uniquePositions.length){setoliDiag('48pedia差分位置照合不可','記事内に差し替え位置M/ENの明記がないため、曲順を推測せず復元を中止しました。');return null;}
-     if(uniquePositions.length!==localMainSongs.length){setoliDiag('48pedia差分位置照合不可','位置指定 '+uniquePositions.length+'件と本編差分 '+localMainSongs.length+'曲の数が一致しません。');return null;}
-     const main=base.mainSongs.slice(),encore=localEncoreSongs.length?localEncoreSongs.slice():base.encoreSongs.slice();
-     for(let i=0;i<uniquePositions.length;i++){
-      const p=uniquePositions[i],arr=p.kind==='M'?main:encore,index=p.n-1;
-      if(index<0||index>=arr.length){setoliDiag('48pedia差分位置照合不可',p.kind+p.n+'が参照先の曲数を超えています。');return null;}
-      arr[index]=localMainSongs[i];
+     const positions=positioned.length?positioned:rangePositions.map(p=>({...p,song:null}));
+     const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
+     const unpositionedMain=localMainSongs.slice();
+     const changes=positioned.length?positioned.map(p=>({kind:p.kind,position:p.position,song:p.song})):
+      (positions.length===unpositionedMain.length?positions.map((p,i)=>({...p,song:unpositionedMain[i]})):[]);
+     if(!changes.length){setoliDiag('48pedia差分位置照合不可','曲ごとのM/EN番号または差し替え位置の範囲を特定できません。記事内情報だけでは曲順を確定できないため復元を中止しました。');return null;}
+     const seen=new Set();
+     for(const change of changes){
+      const key=change.kind+':'+change.position,arr=change.kind==='M'?main:encore,index=change.position-1;
+      if(seen.has(key)){setoliDiag('48pedia差分位置照合不可','位置 '+key+' が重複しています。');return null;}
+      seen.add(key);
+      if(index<0||index>=arr.length){setoliDiag('48pedia差分位置照合不可',key+'が記事内の基準セットリストの曲数を超えています。');return null;}
+      if(!change.song){setoliDiag('48pedia差分位置照合不可','位置 '+key+' に対応する差分曲名を特定できません。');return null;}
+      arr[index]=change.song;
      }
+     // 対象公演側にアンコールの完全な記載がある場合は、基準公演のアンコールを置き換える。
+     if(localEncoreSongs.length&&!positioned.some(p=>p.kind==='EN')){encore.splice(0,encore.length,...localEncoreSongs);}
      const songs=[...main,...encore];
-     setoliDiag('48pedia差分位置照合','記事内の基準曲順 '+base.songs.length+'曲／明示位置 '+uniquePositions.map(p=>p.kind+p.n).join('・')+'／本編差分 '+localMainSongs.length+'曲／アンコール '+(localEncoreSongs.length?'対象公演の記載を採用':'基準公演を継承'));
-     return {songs,mainSongs:main,encoreSongs:encore,sourceDate:clean(lines[blockStart]),chain:[...base.chain,...referenceTrace,'48pedia記事内のM/EN位置指定で差分反映']};
+     setoliDiag('48pedia差分位置照合','記事内の基準曲順 '+base.songs.length+'曲／曲ごとの位置指定 '+changes.map(p=>p.kind+String(p.position).padStart(2,'0')).join('・')+'／差分 '+changes.length+'曲');
+     return {songs,mainSongs:main,encoreSongs:encore,sourceDate:clean(lines[blockStart]),chain:[...base.chain,...referenceTrace,'48pedia記事内の曲ごとのM/EN位置指定で差分反映']};
     }
     if(!nestedMatch){
      const encoreIndex=blockLines.findIndex(line=>/アンコール|ENCORE/i.test(clean(line)));
