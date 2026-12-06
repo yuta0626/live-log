@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.58</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.59</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.58</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.59</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3372,19 +3372,15 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    setoliDiag('乃木坂46まとめ採用判定',uffConfirmsSetoli?'せとりもんすたーと曲数・曲名・曲順が完全一致しました。':uffConfirmsSakamichi?'Sakamichi Universeと曲数・曲名・曲順が完全一致しました。':'主要2サイトのいずれとも完全一致しないため、参考比較にとどめます。');
   }
   const sakadbSongs=sakadbResult?sakadbResult.songs:[];
-  const sakadbIsPartial=!!(sakadbResult&&sakadbSongs.length<Math.min(smSongs.length,suSongs.length)&&isOrderedSubsequence(sakadbSongs,smSongs)&&isOrderedSubsequence(sakadbSongs,suSongs));
+  // PORTALも曲数の大小や順序列だけで部分掲載とは判定しない。
   if(sakadbResult){
    const smPortal=setlistSearchSimilarity(smSongs.map(comparisonSongKey),sakadbSongs.map(comparisonSongKey)),suPortal=setlistSearchSimilarity(suSongs.map(comparisonSongKey),sakadbSongs.map(comparisonSongKey));
    const exactSm=smSongs.length===sakadbSongs.length&&smSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(sakadbSongs[i]));
    const exactSu=suSongs.length===sakadbSongs.length&&suSongs.every((x,i)=>comparisonSongKey(x)===comparisonSongKey(sakadbSongs[i]));
    setoliDiag('3サイト比較概要','せとりもんすたー='+smSongs.length+'曲／Sakamichi Universe='+suSongs.length+'曲／SAKAMICHI PORTAL='+sakadbSongs.length+'曲／PORTALとの一致度：せとりもんすたー '+(smPortal*100).toFixed(1)+'%・Sakamichi '+(suPortal*100).toFixed(1)+'%');
-   if(sakadbIsPartial){
-    setoliDiag('SAKAMICHI PORTAL採用判定','取得曲が両サイトより少なく、両方の曲順に含まれる部分セットリストと判定しました。参考情報として記録し、完全なセトリ候補・投票対象から除外します。');
-   }else if(exactSm||exactSu){
-    setoliDiag('SAKAMICHI PORTAL採用判定','他サイトのいずれかと曲数・曲名・曲順が完全一致しました。3サイト目の裏付けとして使用します。');
-   }else{
-    setoliDiag('SAKAMICHI PORTAL採用判定','曲数・曲順が他サイトと完全一致しないため、参考比較にとどめ、自動採用の根拠にはしません。');
-   }
+   setoliDiag('SAKAMICHI PORTAL採用判定',exactSm||exactSu
+    ?'他サイトのいずれかと曲数・曲名・曲順が完全一致しました。3サイト目の裏付けとして使用します。'
+    :'他サイトと差異があります。曲数の差だけでは部分掲載と断定せず、全候補の比較対象に含めます。');
    setoliDiag('SAKAMICHI PORTAL全曲順',sakadbSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
   }else{
    setoliDiag('3サイト比較状況','SAKAMICHI PORTALは取得できませんでした。既存2サイトの照合結果で処理を続けます。');
@@ -3412,7 +3408,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   else setoliDiag('Sakamichi Universeの扱い','省略表記を含むため、完全なセトリ候補・採用投票から除外します。');
   if(sakadbResult&&!(sakadbResult.placeholderCount>0)&&sakadbSongs.length){
    fullSources.push({key:'sakadb',name:'SAKAMICHI PORTAL',songs:sakadbSongs,data:{...sakadbResult},priority:3});
-   setoliDiag('SAKAMICHI PORTALの全曲候補判定','主要2サイトと同等以上の曲数があり、部分掲載ではないため、全曲候補・投票対象に加えます。');
+   setoliDiag('SAKAMICHI PORTALの全曲候補判定','省略表記がなく曲が取得できたため、曲数にかかわらず候補に加えます。');
   }
   if(uffResult&&!uffHasPlaceholder&&uffSongs.length){
    fullSources.push({key:'uff',name:'乃木坂46まとめ',songs:uffSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:uffResult.liveName||uffResult.articleTitle,prefecture:'',venue:uffResult.venue||'',songs:uffSongs,url:uffResult.url},priority:4});
@@ -3420,10 +3416,10 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   if(dataMatomeResult&&!(dataMatomeResult.placeholderCount>0)&&dataMatomeSongs.length){
    fullSources.push({key:'dataMatome',name:'乃木坂46データまとめ',songs:dataMatomeSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:dataMatomeResult.liveName,prefecture:'',venue:'',songs:dataMatomeSongs,url:dataMatomeResult.url},priority:6});
   }else if(dataMatomeResult){setoliDiag('乃木坂46データまとめの扱い','省略表記を含むため参考比較に残し、全曲候補の投票対象から除外しました。');}
-  if(pediaResult&&!pediaResult.isPartial&&pediaSongs.length>=Math.ceil(Math.max(smSongs.length,suSongs.length)*0.7)){
+  if(pediaResult&&!pediaResult.isPartial&&pediaSongs.length){
    fullSources.push({key:'48pedia',name:'48pedia',songs:pediaSongs,data:{artist:resolveLivelogArtist(artistInput),requestedArtist:artistInput,date,liveName:pediaResult.liveName||pediaResult.articleTitle,prefecture:'',venue:'',songs:pediaSongs,url:pediaResult.url},priority:5});
   }else if(pediaResult){
-   setoliDiag('48pediaの扱い',pediaResult.isPartial?'変更点のみの掲載なので、比較表には表示しますが、全曲セトリ候補・採用投票から除外します。':'取得曲数が少ないため、全曲候補ではなく参考情報として扱います。');
+   setoliDiag('48pediaの扱い',pediaResult.isPartial?'変更点のみの掲載なので、比較表には表示しますが、全曲セトリ候補・採用投票から除外します。' :'変更点のみの掲載、または有効な曲が取得できないため参考情報として扱います。');
   }
   const smSet=new Set(smKeys),suSet=new Set(suKeys);
   const onlySetoli=smSongs.filter(x=>!suSet.has(comparisonSongKey(x)));
