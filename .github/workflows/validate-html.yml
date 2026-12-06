@@ -41,10 +41,10 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const ids = new Set([...html.matchAll(/\\bid\\s*=\\s*["']([^"']+)["']/g)].map(match => match[1]));
+          const ids = new Set([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].map(match => match[1]));
           const optionalIds = new Set(['sakadbTestBtn', 'sakamichiTestBtn', 'uffTestBtn', 'sakamichiTransferBtn']);
           const missing = new Set();
-          const pattern = /getElementById\\(\\s*["']([^"']+)["']\\s*\\)/g;
+          const pattern = /getElementById\(\s*["']([^"']+)["']\s*\)/g;
           for (const match of html.matchAll(pattern)) {
             if (!ids.has(match[1]) && !optionalIds.has(match[1])) missing.add(match[1]);
           }
