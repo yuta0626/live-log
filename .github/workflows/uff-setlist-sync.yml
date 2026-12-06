@@ -44,47 +44,63 @@ jobs:
               raise SystemExit("Unexpected page: the verified 2022 tour article title was not found")
 
           article_text = soup.get_text("\n", strip=True)
-          heading_pattern = re.compile(r"真夏の全国ツアー2022\s+福岡\s*[（(]Day2[)）]\s+セトリ")
-          heading_matches = list(heading_pattern.finditer(article_text))
-          target_heading = heading_matches[-1] if heading_matches else None
-          if target_heading is None:
-              raise SystemExit("Could not locate the Day2 heading followed by the 2022-07-31 date. Matches=" + str(len(heading_matches)))
-
-          section_start = target_heading.start()
-          next_heading = re.search(
-              r"真夏の全国ツアー2022\s+[^\n]+\s+セトリ",
-              article_text[target_heading.end():],
-          )
-          section_end = target_heading.end() + next_heading.start() if next_heading else len(article_text)
-          section_text = article_text[section_start:section_end]
-          if "2022年7月31日" not in section_text and "2022-07-31" not in section_text:
-              raise SystemExit("Day2 section date validation failed. Section excerpt=" + section_text[:1200])
-
-          entries = []
-          seen = set()
-          for match in re.finditer(r"(?m)^\s*(M\d{1,2}|EN\d{1,2})\s*[.．:：、]?\s*『([^』]+)』", section_text):
-              marker, song = match.group(1).upper(), match.group(2).strip()
-              if marker in seen or not song:
+          performances = []
+          for heading in soup.find_all("h2"):
+              heading_text = heading.get_text(" ", strip=True)
+              if not re.search(r"真夏の全国ツアー2022\s+.+\s+セトリ", heading_text):
                   continue
-              seen.add(marker)
-              if marker == "M00" or song.upper() in ("OVERTURE", "オーバーチュア"):
+              # The same heading appears in the table of contents; rfind selects the actual article section.
+              section_start = article_text.rfind(heading_text)
+              if section_start < 0:
                   continue
-              entries.append({"position": marker, "title": song})
+              next_heading = re.search(
+                  r"真夏の全国ツアー2022\s+[^\n]+\s+セトリ",
+                  article_text[section_start + len(heading_text):],
+              )
+              section_end = section_start + len(heading_text) + next_heading.start() if next_heading else len(article_text)
+              section_text = article_text[section_start:section_end]
+              date_match = re.search(r"日程\s*[:：]\s*2022年(\d{1,2})月(\d{1,2})日", section_text)
+              venue_match = re.search(r"会場\s*[:：]\s*([^\n]+)", section_text)
+              if not date_match:
+                  continue
+              month, day = int(date_match.group(1)), int(date_match.group(2))
+              date = f"2022-{month:02d}-{day:02d}"
+              entries = []
+              seen = set()
+              for match in re.finditer(r"(?m)^\s*(M\d{1,2}|EN\d{1,2})\s*[.．:：、]?\s*『([^』]+)』", section_text):
+                  marker, song = match.group(1).upper(), match.group(2).strip()
+                  if marker in seen or not song:
+                      continue
+                  seen.add(marker)
+                  if marker == "M00" or song.upper() in ("OVERTURE", "オーバーチュア"):
+                      continue
+                  entries.append({"position": marker, "title": song})
+              if entries:
+                  performances.append({
+                      "date": date,
+                      "heading": heading_text,
+                      "venue": venue_match.group(1).strip() if venue_match else "",
+                      "songs": [x["title"] for x in entries]
+                  })
 
-          if len(entries) != 26:
-              raise SystemExit("Validation failed: expected 26 songs for 2022-07-31, extracted " + str(len(entries)) + ". Refusing to publish. Extracted=" + " / ".join(x["title"] for x in entries))
-
-          best = {
-              "date": "2022-07-31",
-              "heading": target_heading.group(0),
-              "venue": "マリンメッセ福岡",
-              "songs": [x["title"] for x in entries]
-          }
+          if len(performances) != 15:
+              raise SystemExit("Validation failed: expected 15 tour performances, extracted " + str(len(performances)) + ". Refusing to publish.")
+          target = next((x for x in performances if x["date"] == "2022-07-31"), None)
+          if not target or len(target["songs"]) != 26 or target["venue"] != "マリンメッセ福岡":
+              raise SystemExit("Validation failed for 2022-07-31: expected 26 songs at マリンメッセ福岡.")
+          if any(len(x["songs"]) != 26 for x in performances):
+              details = ", ".join(x["date"] + ":" + str(len(x["songs"])) for x in performances)
+              raise SystemExit("One or more performances do not have 26 songs: " + details + ". Refusing to publish.")
+          performances.sort(key=lambda x: x["date"])
+          print("Validated u-ff tour article: " + str(len(performances)) + " performances")
+          for item in performances:
+              print(item["date"] + " " + item["venue"] + " " + str(len(item["songs"])) + " songs")
+          best = target
           output = {
               "source": url,
               "articleTitle": title,
               "fetchedAt": datetime.now(timezone.utc).isoformat(),
-              "performances": [best]
+              "performances": performances
           }
           import os
           os.makedirs("data", exist_ok=True)
