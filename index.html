@@ -2994,7 +2994,7 @@ async function read48pediaArticle(url){
  const raw=await response.text();
  let html=raw;
  try{const wrapper=JSON.parse(raw),data=wrapper&&wrapper.data;html=typeof data==='string'?data:String(data&&(data.content||data.html||data.text)||wrapper.content||wrapper.html||wrapper.text||'');}catch(_){}
- if(!/<(?:html|body|div|article|li|h[1-6])\\b/i.test(html))throw new Error('48pedia HTML本文を確認できません（'+html.length+'文字）');
+ if(!/<(?:html|body|div|article|li|h[1-6])\b/i.test(html))throw new Error('48pedia HTML本文を確認できません（'+html.length+'文字）');
  const doc=new DOMParser().parseFromString(html,'text/html');
  const root=doc.querySelector('#mw-content-text .mw-parser-output')||doc.querySelector('#mw-content-text')||doc.querySelector('article')||doc.body;
  if(!root)throw new Error('48pedia記事本文の領域が見つかりません。');
@@ -3003,12 +3003,12 @@ async function read48pediaArticle(url){
  for(const node of nodes){
   const clone=node.cloneNode(true);
   clone.querySelectorAll('ul,ol,dl,script,style').forEach(child=>child.remove());
-  const value=String(clone.textContent||'').replace(/\\s+/g,' ').trim();
+  const value=String(clone.textContent||'').replace(/\s+/g,' ').trim();
   if(value&&(!lines.length||lines[lines.length-1]!==value))lines.push(value);
  }
  const result=lines.join('\\n');
  if(result.length<100)throw new Error('48pedia記事本文が短すぎます（'+result.length+'文字）');
- setoliDiag('48pedia HTML本文解析','HTML '+html.length+'文字／抽出 '+result.length+'文字／M番号候補 '+((result.match(/\\b(?:M|EN)\\s*0?\\d{1,3}\\b/gi)||[]).join('・')||'なし'));
+ setoliDiag('48pedia HTML本文解析','HTML '+html.length+'文字／抽出 '+result.length+'文字／M番号候補 '+((result.match(/\b(?:M|EN)\s*0?\\d{1,3}\b/gi)||[]).join('・')||'なし'));
  return result;
 }
 async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
@@ -3286,7 +3286,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     }
     // 「初日と異なる部分のみ記述」のDAY2は、同じ会場のDAY1を基準にM番号で差し替える。
     // 参照元の差分公演を全曲セットリストと誤認しないよう、位置付き差分を先に解決する。
-    if(!nestedMatch&&blockStart!==targetIndex&&/(?:初日|DAY\\s*0?1)と異なる部分|初日と異なる箇所/i.test(blockText)){
+    if(!nestedMatch&&blockStart!==targetIndex&&/(?:初日|DAY\s*0?1)と異なる部分|初日と異なる箇所/i.test(blockText)){
      const positionedChanges=extractPositionedSongs(blockLines);
      if(positionedChanges.length){
       const firstDayStart=findReferenceStart(referenceVenue,1);
