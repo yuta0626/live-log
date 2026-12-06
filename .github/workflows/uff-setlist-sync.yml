@@ -46,12 +46,7 @@ jobs:
           article_text = soup.get_text("\n", strip=True)
           heading_pattern = re.compile(r"真夏の全国ツアー2022\s+福岡\s*[（(]Day2[)）]\s+セトリ")
           heading_matches = list(heading_pattern.finditer(article_text))
-          target_heading = None
-          for candidate in heading_matches:
-              preview = article_text[candidate.start():candidate.start() + 500]
-              if "2022年7月31日" in preview or "2022-07-31" in preview:
-                  target_heading = candidate
-                  break
+          target_heading = heading_matches[-1] if heading_matches else None
           if target_heading is None:
               raise SystemExit("Could not locate the Day2 heading followed by the 2022-07-31 date. Matches=" + str(len(heading_matches)))
 
@@ -63,7 +58,7 @@ jobs:
           section_end = target_heading.end() + next_heading.start() if next_heading else len(article_text)
           section_text = article_text[section_start:section_end]
           if "2022年7月31日" not in section_text and "2022-07-31" not in section_text:
-              raise SystemExit("Day2 section date validation failed.")
+              raise SystemExit("Day2 section date validation failed. Section excerpt=" + section_text[:1200])
 
           entries = []
           seen = set()
