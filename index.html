@@ -3551,7 +3551,8 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
      return null;
     }
     // 参照元が差分掲載の場合も、上で記事内から検出した会場・DAY番号を使って再帰的に解決する。
-    // 特定会場のDAY1を固定基準にしない。    if(!nestedMatch){
+    // 特定会場のDAY1を固定基準にしない。
+    if(!nestedMatch){
      const encoreIndex=blockLines.findIndex(line=>/アンコール|ENCORE/i.test(clean(line)));
      const mainSongs=encoreIndex>=0?extractSongs(blockLines.slice(0,encoreIndex)):localSongs;
      const encoreSongs=encoreIndex>=0?extractSongs(blockLines.slice(encoreIndex+1)):[];
