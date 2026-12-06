@@ -35,3 +35,21 @@ jobs:
           });
           console.log('All inline scripts passed syntax validation.');
           NODE
+
+      - name: Check event listeners target existing HTML elements
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ids = new Set([...html.matchAll(/\\bid\\s*=\\s*["']([^"']+)["']/g)].map(match => match[1]));
+          const missing = new Set();
+          const pattern = /getElementById\\(\\s*["']([^"']+)["']\\s*\\)\\s*\\.addEventListener/g;
+          for (const match of html.matchAll(pattern)) {
+            if (!ids.has(match[1])) missing.add(match[1]);
+          }
+          if (missing.size) {
+            console.error('Event listeners reference missing HTML IDs: ' + [...missing].join(', '));
+            process.exit(1);
+          }
+          console.log('All direct event-listener targets exist in the HTML.');
+          NODE
