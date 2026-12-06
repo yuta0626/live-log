@@ -3011,9 +3011,9 @@ async function read48pediaArticle(url){
   }
   if(value&&(!lines.length||lines[lines.length-1]!==value))lines.push(value);
  }
- const result=lines.join('\\n');
+ const result=lines.join('\n');
  if(result.length<100)throw new Error('48pedia記事本文が短すぎます（'+result.length+'文字）');
- setoliDiag('48pedia HTML本文解析','HTML '+html.length+'文字／抽出 '+result.length+'文字／M番号候補 '+((result.match(/\b(?:M|EN)\s*0?\\d{1,3}\b/gi)||[]).join('・')||'なし'));
+ setoliDiag('48pedia HTML本文解析','HTML '+html.length+'文字／抽出 '+result.length+'文字／M番号候補 '+((result.match(/\b(?:M|EN)\s*0?\d{1,3}\b/gi)||[]).join('・')||'なし'));
  return result;
 }
 async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
