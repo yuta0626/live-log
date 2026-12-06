@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.66</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.67</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.66</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.67</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2976,7 +2976,6 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
  const categoryUrl='https://48pedia.org/カテゴリ:乃木坂46のライブ・コンサート';
  setoliDiag('48pediaカテゴリ検索','乃木坂46のライブ・コンサートカテゴリを検索しています。');
  const category=await readViaJina(categoryUrl);
- // URL内の括弧を含むMarkdownリンクも、対応する括弧まで読み取る。
  const links=[],linkRe=/\[([^\]\n]{1,240})\]\((https?:\/\/(?:[^()]|\([^()]*\))*)\)/g;
  for(const m of category.matchAll(linkRe)){
   let url=m[2].replace(/&amp;/g,'&').replace(/\\([()])/g,'$1').replace(/[.,;]+$/,'');
@@ -2991,154 +2990,156 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   const yearMatch=(x.title+' '+x.decoded).includes(String(year));
   let score=yearMatch?100:0;
   if(coreKey&&titleKey.includes(coreKey))score+=30;
-  else if(coreKey){
-   const chunks=core.split(/[\\s　!！・:：（）()「」『』【】]+/).filter(t=>t.length>=2);
-   for(const token of chunks)if(titleKey.includes(comparisonSongKey(token)))score+=5;
-  }
+  else if(coreKey)for(const token of core.split(/[\s　!！・:：（）()「」『』【】]+/).filter(t=>t.length>=2))if(titleKey.includes(comparisonSongKey(token)))score+=5;
   return {...x,score,yearMatch};
  }).filter(x=>x.yearMatch).sort((a,b)=>b.score-a.score);
  if(!ranked.length)throw new Error('48pediaカテゴリ内に'+year+'年の記事候補が見つかりませんでした。対象年の異なる過去記事は検索対象から除外しました。');
  setoliDiag('48pedia公演記事候補','対象年='+year+'年／候補 '+ranked.length+'件：'+ranked.slice(0,5).map(x=>x.title+'／'+x.url).join(' | '));
  const failures=[];
  let scheduleMentionsDate=false;
- const dateHeading=new RegExp('^\\s*(?:#{1,6}\\s*)?'+month+'月'+day+'日(?:\\s*[（(].{0,40}[）)])?\\s*$');
- const cleanPediaHeading=line=>String(line||'').trim().replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').replace(/^__(.*?)__$/,'$1').trim();
+ const clean=line=>String(line||'').trim().replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').replace(/^__(.*?)__$/,'$1').trim();
+ const dateLineRe=/^\s*(?:#{1,6}\s*)?(\d{1,2})月(\d{1,2})日(?:\s*[（(].{0,60}[）)])?\s*$/;
+ const scheduleRange=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
+ const scheduleList=new RegExp(month+'月\\s*(\\d{1,2}(?:\\s*[・、,／/]\\s*\\d{1,2})*)日');
+ const isDateLine=line=>dateLineRe.test(clean(line));
+ const isVenueHeading=line=>/^\s*#{2,4}\s+.*(?:公演|会場)/.test(line);
+ function extractSongs(sectionLines){
+  const songs=[];
+  for(const line of sectionLines){
+   const m=line.match(/^\s*(?:[*-]\s*)?(?:\d{1,3})[.．、]\s*(.+?)\s*$/);
+   if(!m)continue;
+   let title=m[1].trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'').replace(/\s*／\s*.+$/,'').trim();
+   const emphasized=title.match(/\*\*(.+?)\*\*|__(.+?)__/);
+   if(emphasized)title=(emphasized[1]||emphasized[2]).trim();
+   else title=title.replace(/\s*(?:センター\s*[：:]|参加メンバー\s*[：:]|出演\s*[：:]|歌唱\s*[：:]).*$/,'').replace(/\s*[（(].*?[）)]\s*$/,'').replace(/\s*\*+$/,'').replace(/^\*+|\*+$/g,'').trim();
+   if(title&&!/^(?:OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))songs.push(title);
+  }
+  return songs;
+ }
  for(const candidate of ranked.slice(0,3)){
   let page;
   try{page=await readViaJina(candidate.url)}catch(e){failures.push(candidate.title+': '+String(e.message||e));continue}
-  const lines=page.split(/\r?\n/),starts=[];
-  // 開催日程に対象日が含まれるかを記録し、日程だけ掲載・セトリ未掲載のケースを技術的な取得失敗と区別する。
-  const scheduleText=lines.slice(0,Math.min(lines.length,100)).join('\n');
+  const lines=page.split(/\r?\n/);
+  const scheduleText=lines.slice(0,Math.min(lines.length,120)).join('\n');
   if(new RegExp(month+'月\\s*'+day+'日').test(scheduleText))scheduleMentionsDate=true;
-  const scheduleRange=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
-  for(const line of lines.slice(0,100)){
+  for(const line of lines.slice(0,120)){
    const range=line.match(scheduleRange);
    if(range&&day>=Number(range[1])&&day<=Number(range[2]))scheduleMentionsDate=true;
+   const list=line.match(scheduleList);
+   if(list&&list[1].split(/[・、,／/]/).map(x=>Number(x.trim())).includes(day))scheduleMentionsDate=true;
   }
-  // まず「2月24日」など、単日見出しで区切られた記事に対応する。
-  for(let i=0;i<lines.length;i++)if(dateHeading.test(cleanPediaHeading(lines[i])))starts.push({index:i,type:'date'});
-  // 48pediaのように開催日をまとめ、セットリストをDAY1～DAY4で分けた記事にも対応。
-  if(!starts.length){
-   let targetDayNo=0;
-   const listPattern=new RegExp(month+'月\\s*(\\d{1,2}(?:\\s*[・、,／/]\\s*\\d{1,2})*)日');
-   const rangePattern=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
-   for(const line of lines){
-    const listMatch=line.match(listPattern);
-    if(listMatch){
-     const listed=listMatch[1].split(/[・、,／/]/).map(x=>Number(x.trim())).filter(Number.isFinite);
-     targetDayNo=listed.indexOf(day)+1;
-     if(targetDayNo>0)break;
+  // 対象日を日付見出しから特定。日付行にDAY表記が付く記事も許容する。
+  let targetIndex=-1,targetDayNo=0;
+  for(let i=0;i<lines.length;i++){
+   const m=clean(lines[i]).match(/^(\d{1,2})月(\d{1,2})日(?:\s*[（(](.*?)[）)])?$/);
+   if(m&&Number(m[1])===month&&Number(m[2])===day){
+    targetIndex=i;
+    const d=(m[3]||'').match(/DAY\s*0?(\d+)/i);
+    if(d)targetDayNo=Number(d[1]);
+    break;
+   }
+  }
+  // 日付行がない場合は、開催日程からDAY番号を求めてDAY見出しを探す。
+  if(targetIndex<0){
+   for(const line of lines.slice(0,120)){
+    const list=line.match(scheduleList);
+    if(list){
+     const days=list[1].split(/[・、,／/]/).map(x=>Number(x.trim()));
+     const idx=days.indexOf(day);if(idx>=0){targetDayNo=idx+1;break;}
     }
-    const rangeMatch=line.match(rangePattern);
-    if(rangeMatch){
-     const first=Number(rangeMatch[1]),last=Number(rangeMatch[2]);
-     if(day>=first&&day<=last){targetDayNo=day-first+1;break}
-    }
+    const range=line.match(scheduleRange);
+    if(range&&day>=Number(range[1])&&day<=Number(range[2])){targetDayNo=day-Number(range[1])+1;break;}
    }
    if(targetDayNo){
-    const dayHeading=new RegExp('^\\s*(?:#{1,6}\\s*)?DAY\\s*0?'+targetDayNo+'\\b','i');
-    for(let i=0;i<lines.length;i++)if(dayHeading.test(cleanPediaHeading(lines[i])))starts.push({index:i,type:'day',dayNo:targetDayNo});
-    if(starts.length)setoliDiag('48pedia開催日対応','記事の開催日一覧から'+month+'月'+day+'日をDAY'+targetDayNo+'として特定しました。DAY'+targetDayNo+'のセットリストを抽出します。');
+    const re=new RegExp('^\\s*(?:#{1,6}\\s*)?DAY\\s*0?'+targetDayNo+'\\b','i');
+    targetIndex=lines.findIndex(line=>re.test(clean(line)));
    }
   }
-  if(!starts.length)continue;
-  const extracted=[];
-  for(const item of starts){
-   const start=item.index;
-   let end=lines.length;
-   for(let i=start+1;i<lines.length;i++){
-    if(item.type==='date'&&(/^\s*(?:#{1,6}\s*)?\d{1,2}月\d{1,2}日(?:\s|（|\(|$)/.test(lines[i])||/^\s*#{1,3}\s+(?:主な出来事|脚注|注釈|出典|外部サイト|関連項目|参考文献)/.test(lines[i]))){end=i;break}
-    if(item.type==='day'&&/^\s*#{1,6}\s+/.test(lines[i])){end=i;break}
-   }
-   const sectionLines=lines.slice(start+1,end),section=sectionLines.join('\n');
-   const nearbyContext=lines.slice(Math.max(0,start-8),Math.min(lines.length,start+4)).join('\n');
-   const partial=/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(section+'\n'+nearbyContext);
-   const songs=[];
-   for(const line of sectionLines){
-    const m=line.match(/^\s*(?:[*-]\s*)?(?:\d{1,3})[.．、]\s*(.+?)\s*$/);
-    if(!m)continue;
-    if(/^\s*\^/.test(m[1]))break;
-    let title=m[1].trim()
-     .replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')
-     .replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'')
-     .replace(/\s*／\s*.+$/,'').trim();
-    // Jina Readerが太字曲名＋センター／参加メンバーを連結する場合、太字部分だけを曲名として採用。
-    const emphasized=title.match(/\*\*(.+?)\*\*|__(.+?)__/);
-    if(emphasized)title=(emphasized[1]||emphasized[2]).trim();
-    else title=title
-     .replace(/\s*(?:センター\s*[：:]|参加メンバー\s*[：:]|出演\s*[：:]|歌唱\s*[：:]).*$/,'')
-     .replace(/\s*[（(].*?[）)]\s*$/,'')
-     .replace(/\s*\*+$/,'').replace(/^\*+|\*+$/g,'').trim();
-    if(title&&!/^(?:OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))songs.push(title);
-   }
-   if(songs.length)extracted.push({songs,isPartial:partial,section});
+  if(targetIndex<0)continue;
+  // 対象日の前後を、次の日付行または次の会場見出しまでに限定する。
+  let targetEnd=lines.length;
+  for(let i=targetIndex+1;i<lines.length;i++){
+   if(isDateLine(lines[i])||isVenueHeading(lines[i])||/^\s*#{1,2}\s+(?:主な出来事|脚注|注釈|出典|外部サイト|関連項目|参考文献)/.test(lines[i])){targetEnd=i;break;}
   }
-  if(!extracted.length)continue;
-  extracted.sort((a,b)=>b.songs.length-a.songs.length);
-  const result=extracted[0],articleTitle=(page.match(/^#\s+(.+)$/m)||[])[1]||candidate.title;
-  if(result.isPartial){
-   const notes=result.section.split(/\r?\n/).filter(x=>/差し替え|カット|変更|移動|異なる部分|異なる箇所|差分|のみ記載/.test(x)).map(x=>x.trim().replace(/^[* -]+/,'')).join(' ');
-   const positionText=result.section+'\n'+lines.slice(Math.max(0,starts[0].index-10),starts[0].index).join('\n');
+  const targetLines=lines.slice(targetIndex+1,targetEnd);
+  const targetSongs=extractSongs(targetLines);
+  // 差分注記は対象日の直前に置かれることがあるため、同じ会場内の直前30行も調べる。
+  let venueStart=0;
+  for(let i=targetIndex-1;i>=0;i--)if(isVenueHeading(lines[i])){venueStart=i;break;}
+  let venueEnd=lines.length;
+  for(let i=targetEnd;i<lines.length;i++)if(isVenueHeading(lines[i])){venueEnd=i;break;}
+  const preface=lines.slice(Math.max(venueStart,targetIndex-30),targetIndex).join('\n');
+  const targetText=targetLines.join('\n');
+  const diffNote=(preface+'\n'+targetText).split(/\r?\n/).filter(line=>/異なる部分|異なる箇所|差分|変更点|のみ記載|初回公演/.test(line)).join(' ');
+  const isDifferential=/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(diffNote);
+  const articleTitle=(page.match(/^#\s+(.+)$/m)||[])[1]||candidate.title;
+  setoliDiag('48pedia対象日検出',articleTitle+'／'+dateText+'／対象ブロック '+targetLines.length+'行／抽出 '+targetSongs.length+'曲／差分注記 '+(isDifferential?'あり':'なし'));
+  if(isDifferential){
+   const positionText=diffNote;
    const positions=[];
-   const posRe=/(M|EN)\s*0?(\d+)\s*(?:[-–〜~]\s*(?:M|EN)?\s*0?(\d+))?/gi;
+   const posRe=/(M|EN)\s*0?(\d+)\s*(?:[-–—〜～~−ー]\s*(?:M|EN)?\s*0?(\d+))?/gi;
    for(const m of positionText.matchAll(posRe)){
     const kind=m[1].toUpperCase(),first=Number(m[2]),last=m[3]?Number(m[3]):first;
-    if(last<first||last-first>30)continue;
+    if(last<first||last-first>40)continue;
     for(let n=first;n<=last;n++)positions.push({kind,n});
    }
    const uniquePositions=positions.filter((p,i,a)=>a.findIndex(x=>x.kind===p.kind&&x.n===p.n)===i);
-   let restored=null,restoreReason='';
-   if(starts[0].type==='day'){
-    const day1Re=/^\s*(?:#{1,6}\s*)?DAY\s*0?1\b/i;
-    const baseStart=lines.findIndex(line=>day1Re.test(cleanPediaHeading(line)));
-    if(baseStart>=0){
-     let baseEnd=lines.length;
-     for(let i=baseStart+1;i<lines.length;i++)if(/^\s*#{1,6}\s+DAY\s*0?\d+\b/i.test(lines[i])){baseEnd=i;break}
-     const baseLines=lines.slice(baseStart+1,baseEnd);
-     const baseSongs=[];
-     let mainCount=null,afterEncore=false;
-     for(const line of baseLines){
-      if(/アンコール|ENCORE/i.test(line))afterEncore=true;
-      const m=line.match(/^\s*(?:[*-]\s*)?(?:\d{1,3})[.．、]\s*(.+?)\s*$/);
-      if(!m)continue;
-      let title=m[1].trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s*\^\{?\[注釈[^}]*\}?.*$/,'').replace(/\s*／\s*.+$/,'').trim();
-      const emphasized=title.match(/\*\*(.+?)\*\*|__(.+?)__/);
-      if(emphasized)title=(emphasized[1]||emphasized[2]).trim();
-      else title=title.replace(/\s*(?:センター\s*[：:]|参加メンバー\s*[：:]|出演\s*[：:]|歌唱\s*[：:]).*$/,'').replace(/\s*[（(].*?[）)]\s*$/,'').replace(/\s*\*+$/,'').replace(/^\*+|\*+$/g,'').trim();
-      if(title&&!/^(?:OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))baseSongs.push(title);
-      if(!afterEncore&&title&&!/^(?:OVERTURE|オーバーチュア|MC|VTR)$/i.test(title))mainCount=baseSongs.length;
-     }
-     if(mainCount!==null&&baseSongs.length&&uniquePositions.length===result.songs.length&&uniquePositions.length){
-      const next=baseSongs.slice();
-      uniquePositions.forEach((p,i)=>{
-       const index=p.kind==='M'?p.n-1:mainCount+p.n-1;
-       if(index<0||index>=next.length)restoreReason='差し替え位置が基準セットリストの曲数を超えています。';
-       else next[index]=result.songs[i];
-      });
-      if(!restoreReason)restored=next;
-     }else restoreReason='基準曲順・差し替え位置・差分曲数を一意に対応できませんでした。';
-    }else restoreReason='同じ記事内にDAY1の基準セットリストが見つかりませんでした。';
-   }else restoreReason='日別見出し形式ではないため、基準セットリストを特定できませんでした。';
-   if(restored){
-    setoliDiag('48pedia差分復元成功',articleTitle+'／'+dateText+'／基準DAY1 '+restored.length+'曲／差し替え '+uniquePositions.length+'箇所');
-    setoliDiag('48pedia復元後の全曲順',restored.map((x,i)=>(i+1)+'. '+x).join(' → '));
-    return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:restored,isPartial:false,restoredFromDifferential:true,detail:'DAY1の基準曲順に対象日の差分を反映して復元しました。'};
+   // 基準は同じ会場ブロック内で対象日より前にある、最も曲数の多い日別セトリ。
+   const priorDateIndexes=[];
+   for(let i=venueStart+1;i<targetIndex;i++)if(isDateLine(lines[i]))priorDateIndexes.push(i);
+   const baselines=[];
+   for(const baseStart of priorDateIndexes){
+    let baseEnd=targetIndex;
+    for(let i=baseStart+1;i<targetIndex;i++)if(isDateLine(lines[i])){baseEnd=i;break;}
+    const baseLines=lines.slice(baseStart+1,baseEnd);
+    const baseText=baseLines.join('\n');
+    if(/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(baseText))continue;
+    const encoreIndex=baseLines.findIndex(line=>/アンコール|ENCORE/i.test(line));
+    const mainLines=encoreIndex>=0?baseLines.slice(0,encoreIndex):baseLines;
+    const encoreLines=encoreIndex>=0?baseLines.slice(encoreIndex+1):[];
+    const mainSongs=extractSongs(mainLines),encoreSongs=extractSongs(encoreLines);
+    const allSongs=[...mainSongs,...encoreSongs];
+    if(allSongs.length)baselines.push({mainSongs,encoreSongs,allSongs,baseStart});
    }
-   setoliDiag('48pedia差分復元不可',restoreReason+'／抽出差分 '+result.songs.length+'曲／位置 '+(uniquePositions.map(p=>p.kind+p.n).join('、')||'特定不可'));
-   return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:result.songs,isPartial:true,detail:'差分掲載は確認できましたが全曲順を復元できませんでした。'+restoreReason+'。抽出曲：'+result.songs.join('、')+(notes?'。補足：'+notes:'')};
+   baselines.sort((a,b)=>b.allSongs.length-a.allSongs.length);
+   const base=baselines[0];
+   let reason='';
+   if(!targetSongs.length)reason='対象日の差分曲を番号付きリストから取得できませんでした。';
+   else if(!uniquePositions.length)reason='差分注記からM/ENの差し替え位置を読み取れませんでした。';
+   else if(uniquePositions.length!==targetSongs.length)reason='差し替え位置 '+uniquePositions.length+'件と差分曲 '+targetSongs.length+'曲の数が一致しません。';
+   else if(!base)reason='同じ会場ブロック内に全曲掲載された基準日のセットリストが見つかりません。';
+   let restored=null;
+   if(!reason){
+    const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
+    for(let i=0;i<uniquePositions.length;i++){
+     const p=uniquePositions[i],arr=p.kind==='M'?main:encore,index=p.n-1;
+     if(index<0||index>=arr.length){reason=p.kind+p.n+'が基準セトリの曲数を超えています。';break;}
+     arr[index]=targetSongs[i];
+    }
+    if(!reason)restored=[...main,...encore];
+   }
+   if(restored){
+    setoliDiag('48pedia差分復元成功',articleTitle+'／'+dateText+'／基準日 '+clean(lines[base.baseStart])+'／基準 '+base.allSongs.length+'曲／差し替え '+uniquePositions.length+'箇所');
+    setoliDiag('48pedia復元後の全曲順',restored.map((x,i)=>(i+1)+'. '+x).join(' → '));
+    return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:restored,isPartial:false,restoredFromDifferential:true,detail:'同じ会場の基準公演に対象日の差分を反映して復元しました。'};
+   }
+   setoliDiag('48pedia差分復元不可',reason+'／差分曲 '+targetSongs.length+'曲／位置 '+(uniquePositions.map(p=>p.kind+p.n).join('、')||'特定不可'));
+   return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:targetSongs,isPartial:true,detail:'差分掲載は確認できましたが全曲順を復元できませんでした。'+reason+'。差分曲：'+targetSongs.join('、')};
   }
-  setoliDiag('48pedia取得成功',articleTitle+'／'+dateText+'／'+result.songs.length+'曲／'+candidate.url);
-  setoliDiag('48pedia全曲順',result.songs.map((x,i)=>(i+1)+'. '+x).join(' → '));
-  return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:result.songs,isPartial:false};
+  if(targetSongs.length){
+   setoliDiag('48pedia取得成功',articleTitle+'／'+dateText+'／'+targetSongs.length+'曲／'+candidate.url);
+   setoliDiag('48pedia全曲順',targetSongs.map((x,i)=>(i+1)+'. '+x).join(' → '));
+   return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:targetSongs,isPartial:false};
+  }
+  // 日程だけで個別セトリ欄がない場合と、本文構造の解析に失敗した場合を区別する。
+  setoliDiag('48pedia対象日ブロック確認','対象日の日付は検出しましたが、番号付きの曲目はありません。差分注記 '+(isDifferential?'あり':'なし')+'／同一会場の基準日候補 '+(lines.slice(venueStart,targetIndex).filter(isDateLine).length)+'件');
+  if(isDifferential)return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:[],isPartial:true,detail:'差分注記はありますが、対象日の差分曲を取得できませんでした。'};
  }
  if(scheduleMentionsDate&&!failures.length){
-  throw new Error('48pediaの記事に'+dateText+'を含む開催日程はありますが、対象日の個別セットリスト欄は掲載されていません。取得処理の失敗ではなく、48pedia側の未掲載・更新待ちの可能性があります。');
+  throw new Error('48pediaの記事に'+dateText+'を含む開催日程はありますが、対象日の個別セットリスト欄・差分掲載欄は確認できませんでした。日程のみの掲載状態です。');
  }
  throw new Error(dateText+'の個別公演欄を抽出できませんでした。'+(failures.length?'取得エラー：'+failures.join(' | '):'候補記事に対象日が見つかりませんでした。'));
 }
-
-
-
 async function readNogizakaDataMatomeHtml(url){
  const target='https://r.jina.ai/'+url;
  const attempts=[
