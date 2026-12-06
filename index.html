@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.77</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.78</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.77</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.78</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2985,7 +2985,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
  // 公演名・ツアー名の揺れを吸収して記事URL候補を複数作る。
  // DAY表記・会場別の日目表記・括弧注記だけを落とし、年を含む正式名称も候補に残す。
  const directRaw=String(referenceLiveName||'').replace(/乃木坂46/g,' ')
-  .replace(/(?:名古屋|大阪|東京|福岡|宮城|北海道|広島|愛知|神奈川)\s*0?\d+日目/gi,' ')
+  .replace(/(?:(?:名古屋|大阪|東京|福岡|宮城|北海道|広島|愛知|神奈川|沖縄|静岡|宮崎)\s*)?0?\d+日目/gi,' ')
   .replace(/\bDAY\s*0?\d+\b/gi,' ')
   .replace(/[［\[（(].*?[］\]）)]/g,' ')
   .replace(/\s+/g,' ').trim();
@@ -3013,14 +3013,14 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
  let partialFallback=null;
  let scheduleMentionsDate=false;
  const clean=line=>String(line||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').replace(/&amp;/g,'&').replace(/[​-‍﻿]/g,'').replace(/\u00a0/g,' ').trim().replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').replace(/^__(.*?)__$/,'$1').trim();
- const dateLineRe=/^\s*(?:[*_\`]+\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(].{0,100}[）)])?\s*(?:[*_\`]+)?\s*$/;
+ const dateLineRe=/^\s*(?:20\d{2}\s*年\s*)?(?:[*_\`]+\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(].{0,100}[）)])?\s*(?:[*_\`]+)?\s*$/;
  const parseDateHeading=line=>{const value=clean(line).replace(/[*_\`]/g,'').replace(/\s+/g,' ').trim();const m=value.match(dateLineRe)||value.match(/(?:^|\s)(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*[（(]\s*DAY\s*0?\d+\s*[）)]/i);return m?{month:Number(m[1]),day:Number(m[2])}:null;};
  const scheduleRange=new RegExp(month+'月\\s*(\\d{1,2})日?\\s*[～〜~\\-−ー]\\s*(\\d{1,2})日');
  const scheduleList=new RegExp(month+'月\\s*(\\d{1,2}(?:\\s*[・、,／/]\\s*\\d{1,2})*)日');
  const isDateLine=line=>!!parseDateHeading(line);
  const parseDayNumber=line=>{const m=clean(line).replace(/[*_]/g,'').match(/\bDAY\s*0?(\d+)\b/i);return m?Number(m[1]):0;};
  const isDayHeading=line=>/^\s*(?:#{1,6}\s*)?(?:\*\*)?DAY\s*0?\d+\b/i.test(String(line||'').replace(/[*_]/g,'').trim());
- const isVenueHeading=line=>{const v=clean(line).replace(/[*_]/g,'').trim();return /^#{1,6}\s*.*(?:公演|会場)/.test(line)||/^(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)(?:公演|会場)$/.test(v)||/^(?:\*\*)?(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)公演(?:\*\*)?$/.test(String(line||'').trim());};
+ const isVenueHeading=line=>{const v=clean(line).replace(/[*_]/g,'').trim();return /^#{1,6}\s*.*(?:公演|会場|ドーム|アリーナ|ホール|会館|体育館|スタジアム|武道館|メッセ|Zepp)/i.test(line)||/^(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)(?:公演|会場)$/.test(v)||/^(?:\*\*)?(?:福井|神奈川|北海道|広島|大阪|宮城|福岡|東京)公演(?:\*\*)?$/.test(String(line||'').trim());};
  function extractSongs(sectionLines){
   const songs=[];
   for(const line of sectionLines){
@@ -3102,7 +3102,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
    if(isDateLine(lines[i])||isVenueHeading(lines[i])||/^\s*#{1,2}\s+(?:主な出来事|脚注|注釈|出典|外部サイト|関連項目|参考文献)/.test(lines[i])){targetEnd=i;break;}
    if(isDayHeading(lines[i])){
     const nextDayNo=parseDayNumber(lines[i]);
-    if(targetDayNo&&nextDayNo===targetDayNo)continue;
+    if((targetDayNo&&nextDayNo===targetDayNo)||(!targetDayNo&&i<=targetIndex+2))continue;
     targetEnd=i;break;
    }
   }
