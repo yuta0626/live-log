@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.133</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.134</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.133</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.134</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3031,17 +3031,35 @@ async function read48pediaArticle(url){
   }
   if(value&&(!lines.length||lines[lines.length-1]!==value))lines.push(value);
  }
- // 48pediaの位置番号がDOM属性・本文・別要素のどこに存在するかを、対象記事の生HTMLから診断する。
- // 正規表現は実際の空白・数字に一致する形で評価し、曲行はタグ種別を限定せず探す。
+ // 48pediaの位置番号がHTML本文・曲行・隣接行のどこに存在するかを診断する。
+ // 単語境界を付け、ナビゲーション内の「CGM48」等をM48と誤認しない。
  if(/真夏の全国ツアー2022/.test(url)){
-  const rawPositionMatches=[...html.matchAll(/(?:M|EN)\s*0?\d{1,3}/gi)].slice(0,32).map(m=>html.slice(Math.max(0,m.index-120),Math.min(html.length,m.index+160)).replace(/\s+/g,' '));
+  const rawPositionMatches=[...html.matchAll(/\\b(?:M|EN)\\s*0?\\d{1,3}\\b/gi)].slice(0,48).map(m=>html.slice(Math.max(0,m.index-180),Math.min(html.length,m.index+220)).replace(/\\s+/g,' '));
   const targetSongNames=['太陽に口説かれて','涙がまだ悲しみだった頃','設定温度','かき氷の片想い','13日の金曜日','マシンガンレイン','羽根の記憶','ひと夏の長さより','絶望の一秒前','バンドエイド剥がすような別れ方','自由の彼方'];
-  const targetSongNodes=[...root.querySelectorAll('*')].filter(node=>{
-   const value=String(node.textContent||'').replace(/\s+/g,' ').trim();
-   return value.length<=260&&targetSongNames.some(name=>value.includes(name));
-  }).sort((a,b)=>String(a.outerHTML||'').length-String(b.outerHTML||'').length).slice(0,24).map(node=>node.outerHTML.slice(0,700).replace(/\s+/g,' '));
-  setoliDiag('48pedia M番号HTML生データ診断','生HTML M/EN候補 '+rawPositionMatches.length+'件／'+rawPositionMatches.join(' || ').slice(0,4200));
-  setoliDiag('48pedia曲行HTML構造','本文領域='+root.tagName+'／対象曲の最小要素 '+targetSongNodes.length+'件／'+targetSongNodes.join(' || ').slice(0,5200));
+  const rawSongContexts=targetSongNames.map(name=>{
+   const at=html.indexOf(name);
+   return at<0?name+'：HTML本文内になし':name+'：'+html.slice(Math.max(0,at-360),Math.min(html.length,at+name.length+220)).replace(/\\s+/g,' ');
+  });
+  const findSongElements=scope=>[...scope.querySelectorAll('*')].filter(node=>{
+   const value=String(node.textContent||'').replace(/\\s+/g,' ').trim();
+   return value.length<=320&&targetSongNames.some(name=>value.includes(name));
+  }).sort((a,b)=>String(a.outerHTML||'').length-String(b.outerHTML||'').length).slice(0,36).map(node=>{
+   const attrs=[...node.attributes].map(a=>a.name+'='+a.value).join(' ');
+   return '<'+node.tagName.toLowerCase()+(attrs?' '+attrs:'')+'>'+String(node.textContent||'').replace(/\\s+/g,' ').trim()+'</'+node.tagName.toLowerCase()+'> HTML='+String(node.outerHTML||'').slice(0,900).replace(/\\s+/g,' ');
+  });
+  const rootSongNodes=findSongElements(root);
+  const bodySongNodes=doc.body&&doc.body!==root?findSongElements(doc.body):[];
+  const linePositionEvidence=[];
+  for(let i=0;i<lines.length;i++){
+   if(targetSongNames.some(name=>String(lines[i]).includes(name))){
+    const nearby=lines.slice(Math.max(0,i-2),Math.min(lines.length,i+2)).map(x=>String(x).replace(/\\s+/g,' ').trim()).join(' | ');
+    if(/\\b(?:M|EN)\\s*0?\\d{1,3}\\b/i.test(nearby))linePositionEvidence.push(nearby);
+   }
+  }
+  setoliDiag('48pedia M番号HTML生データ診断','単語境界付きM/EN候補 '+rawPositionMatches.length+'件／'+rawPositionMatches.join(' || ').slice(0,5200));
+  setoliDiag('48pedia曲行HTML構造','本文領域='+root.tagName+'／本文内候補 '+rootSongNodes.length+'件／ページ内候補 '+bodySongNodes.length+'件／'+rootSongNodes.concat(bodySongNodes).join(' || ').slice(0,6500));
+  setoliDiag('48pedia曲名周辺HTML生データ',rawSongContexts.join(' || ').slice(0,6500));
+  setoliDiag('48pedia曲行と位置番号の隣接関係','候補 '+linePositionEvidence.length+'件／'+linePositionEvidence.join(' || ').slice(0,3600));
  }
  const result=lines.join('\n');
  if(result.length<100)throw new Error('48pedia記事本文が短すぎます（'+result.length+'文字）');
