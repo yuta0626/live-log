@@ -1,0 +1,71 @@
+name: Sync Sakamichi Universe CSV
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/sakamichi-universe-sync.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and validate public Nsetlist CSV
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          import io
+          import os
+          import urllib.request
+
+          url = "https://docs.google.com/spreadsheets/d/1DTmlTKMhkiEeiPmVng1uRJEDp1og7KzoN-HMMW3m8V4/gviz/tq?sheet=Nsetlist&tqx=out%3Acsv"
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "Mozilla/5.0 LIVE-LOG-Sakamichi-Sync/1.0"}
+          )
+          with urllib.request.urlopen(request, timeout=60) as response:
+              raw = response.read()
+
+          text = raw.decode("utf-8-sig")
+          reader = csv.DictReader(io.StringIO(text))
+          headers = set(reader.fieldnames or [])
+          required = {"liveid", "livedate", "liveseries", "region", "stage", "kyokume", "title"}
+          missing = required - headers
+          if missing:
+              raise SystemExit("CSV header validation failed; missing: " + ", ".join(sorted(missing)))
+
+          rows = list(reader)
+          if len(rows) < 1000:
+              raise SystemExit(f"CSV row count unexpectedly small: {len(rows)}")
+          if not any(str(row.get("livedate", "")).startswith("2022-07-30") for row in rows):
+              raise SystemExit("CSV validation failed: expected historical date 2022-07-30 not found")
+
+          os.makedirs("data", exist_ok=True)
+          with open("data/sakamichi-nsetlist.csv", "wb") as output:
+              output.write(raw)
+          print(f"Validated Sakamichi Universe Nsetlist: {len(rows)} rows, {len(raw)} bytes")
+          PY
+
+      - name: Commit updated data snapshot
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sakamichi-nsetlist.csv
+          if git diff --cached --quiet; then
+            echo "Sakamichi CSV is unchanged."
+            exit 0
+          fi
+          git commit -m "Update Sakamichi Universe Nsetlist snapshot"
+          git push
