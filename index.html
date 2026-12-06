@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.62</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.63</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.62</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.63</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3511,7 +3511,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    {name:'Sakamichi Universe',url:'https://meaning-of-goodbye.com/sakamichi-search/?view=open-data',songs:suSongs},
    sakadbResult?{name:'SAKAMICHI PORTAL',url:sakadbResult.url,songs:sakadbSongs}:{name:'SAKAMICHI PORTAL',url:'https://sakadb.com/setlist_view_data.json',songs:[],error:sakadbError||'取得できませんでした'},
    uffResult?{name:'乃木坂46まとめ',url:uffResult.url,songs:uffSongs}:{name:'乃木坂46まとめ',url:'https://nogizaka46.u-ff.com/setlist/',songs:[],error:uffError||'取得できませんでした'},
-   pediaResult?(pediaResult.isPartial?{name:'48pedia',url:pediaResult.url,songs:pediaSongs,statusOverride:'差分のみ',detailOverride:pediaResult.detail}:{name:'48pedia',url:pediaResult.url,songs:pediaSongs}):{name:'48pedia',url:'https://48pedia.org/カテゴリ:乃木坂46のライブ・コンサート',songs:[],error:pediaError||'取得できませんでした'},
+   pediaResult?(pediaResult.isPartial?{name:'48pedia',url:pediaResult.url,songs:pediaSongs,statusOverride:'差分のみ',detailOverride:pediaResult.detail}:{name:'48pedia',url:pediaResult.url,songs:pediaSongs}):{name:'48pedia',url:'https://48pedia.org/カテゴリ:乃木坂46のライブ・コンサート',songs:[],statusOverride:pediaError.includes('開催日程はありますが')?'日程のみ・セトリ未掲載':'取得失敗',detailOverride:pediaError||'取得できませんでした'},
     dataMatomeResult?{name:'乃木坂46データまとめ',url:dataMatomeResult.url,songs:dataMatomeSongs}:{name:'乃木坂46データまとめ',url:'https://nogizaka46data.blogspot.com/search/label/ライブ',songs:[],error:dataMatomeError||'取得できませんでした'}
   ]);
   setoliDiag('サイト別比較表','6サイトそれぞれの取得ページリンク・採用セトリとの一致判定・相違点を比較表に表示します。');
@@ -3528,7 +3528,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   }
   setoliDiag('転記実行','比較結果から選択されたセットリストをLIVE LOGへ転記します。');
   transferSetoliRecord(chosen);
-  setoliDiag('比較元情報','せとりもんすたー='+setoliResult.url+'／Sakamichi Universe='+csvUrl+'／liveid='+sakamichi.liveid+'／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.url:'取得失敗')+'／乃木坂46まとめ='+(uffResult?uffResult.url:'取得失敗')+'／48pedia='+(pediaResult?pediaResult.url:'取得失敗')+'／乃木坂46データまとめ='+(dataMatomeResult?dataMatomeResult.url:'取得失敗'));
+  setoliDiag('比較元情報','せとりもんすたー='+setoliResult.url+'／Sakamichi Universe='+csvUrl+'／liveid='+sakamichi.liveid+'／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.url:'取得失敗')+'／乃木坂46まとめ='+(uffResult?uffResult.url:'取得失敗')+'／48pedia='+(pediaResult?pediaResult.url:(pediaError.includes('開催日程はありますが')?'日程のみ・セトリ未掲載':'取得失敗'))+'／乃木坂46データまとめ='+(dataMatomeResult?dataMatomeResult.url:'取得失敗'));
   showSetoliDiagnostic(null,true,'6サイト比較・転記結果');
  }catch(error){
   setoliDiag('複数サイト比較失敗',String(error?.message||error));
