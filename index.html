@@ -3108,7 +3108,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   // 48pediaの「別公演と同じ」「本編は別公演と同じ」形式を解決し、対象公演の差分を合成してから比較へ渡す。
   const articleTitle=(page.match(/^#\s+(.+)$/m)||[])[1]||candidate.title;
   const targetTextForReference=targetLines.map(line=>clean(line).replace(/^\s*[*•+–-]\s*/,'')).join(' ');
-  const referencePattern=/(本編(?:の)?\s*セットリスト|セットリスト\s*本編|セットリスト|セトリ)\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*(?:と同じ|と同一|と同様)/i;
+  const referencePattern=/(本編(?:の)?\s*セットリスト|セットリスト\s*本編|セットリスト|セトリ|本編)\s*(?:は|が)\s*(.+?公演)\s*DAY\s*0?(\d+)\s*(?:と同じ|と同一|と同様|を基準(?:に)?|をベース(?:に)?|を元(?:に)?|から変更|を踏襲)/i;
   const sameSetlistMatch=targetTextForReference.match(referencePattern);
   if(sameSetlistMatch){
    const referenceVenue=String(sameSetlistMatch[2]||'').trim(),referenceDay=Number(sameSetlistMatch[3]);
@@ -3203,7 +3203,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
   const preface=lines.slice(Math.max(venueStart,targetIndex-30),targetIndex).join('\n');
   const targetText=targetLines.join('\n');
   const diffNote=(preface+'\n'+targetText).split(/\r?\n/).filter(line=>/異なる部分|異なる箇所|差分|変更点|のみ記載|初回公演/.test(line)).join(' ');
-  const isDifferential=/異なる部分|異なる箇所|差分|変更点|のみ記載/.test(diffNote);
+  const isDifferential=/異なる部分|異なる箇所|差分|変更点|のみ記載|本編のみ|アンコールのみ|異なる|変更|追加|差し替え|入れ替え|同じ|同一|同様|と共通|ベース|基準|踏襲|(?:^|\\s)(?:M|EN)\\s*0?\\d+/i.test(diffNote);
   setoliDiag('48pedia対象日検出',articleTitle+'／'+dateText+'／対象ブロック '+targetLines.length+'行／抽出 '+targetSongs.length+'曲／差分注記 '+(isDifferential?'あり':'なし'));
   if(isDifferential){
    const positionText=diffNote;
