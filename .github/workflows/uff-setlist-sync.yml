@@ -43,55 +43,48 @@ jobs:
           if "真夏の全国ツアー2022" not in title and "真夏の全国ツアー2022" not in soup.get_text(" ", strip=True):
               raise SystemExit("Unexpected page: the verified 2022 tour article title was not found")
 
-          performances = []
-          headings = soup.find_all(["h2", "h3", "h4", "h5", "h6"])
-          for heading in headings:
-              heading_text = heading.get_text(" ", strip=True)
-              if not re.search(r"福岡\s*[(（]\s*Day\s*2\s*[)）]", heading_text, re.I):
+          article_text = soup.get_text("\n", strip=True)
+          heading_pattern = re.compile(r"真夏の全国ツアー2022\s+福岡\s*[（(]Day2[)）]\s+セトリ")
+          heading_matches = list(heading_pattern.finditer(article_text))
+          target_heading = None
+          for candidate in heading_matches:
+              preview = article_text[candidate.start():candidate.start() + 500]
+              if "2022年7月31日" in preview or "2022-07-31" in preview:
+                  target_heading = candidate
+                  break
+          if target_heading is None:
+              raise SystemExit("Could not locate the Day2 heading followed by the 2022-07-31 date. Matches=" + str(len(heading_matches)))
+
+          section_start = target_heading.start()
+          next_heading = re.search(
+              r"真夏の全国ツアー2022\s+[^\n]+\s+セトリ",
+              article_text[target_heading.end():],
+          )
+          section_end = target_heading.end() + next_heading.start() if next_heading else len(article_text)
+          section_text = article_text[section_start:section_end]
+          if "2022年7月31日" not in section_text and "2022-07-31" not in section_text:
+              raise SystemExit("Day2 section date validation failed.")
+
+          entries = []
+          seen = set()
+          for match in re.finditer(r"(?m)^\s*(M\d{1,2}|EN\d{1,2})\s*[.．:：、]?\s*『([^』]+)』", section_text):
+              marker, song = match.group(1).upper(), match.group(2).strip()
+              if marker in seen or not song:
                   continue
-              chunks = [heading_text]
-              for node in heading.find_all_next():
-                  if node.name in ("h2", "h3", "h4", "h5", "h6"):
-                      break
-                  if node.name in ("p", "li", "tr", "td", "th"):
-                      value = node.get_text(" ", strip=True)
-                      if value:
-                          chunks.append(value)
-              section_text = "\n".join(chunks)
-              if "2022年7月31日" not in section_text and "2022-07-31" not in section_text:
+              seen.add(marker)
+              if marker == "M00" or song.upper() in ("OVERTURE", "オーバーチュア"):
                   continue
-              entries = []
-              seen = set()
-              for match in re.finditer(r"(?<![A-Za-z0-9])(M\d{1,2}|EN\d{1,2})\s*[.．:：、]?\s*([^\n]+)", section_text, re.I):
-                  marker, raw_song = match.group(1).upper(), match.group(2).strip()
-                  title_match = re.search(r"『([^』]+)』", raw_song)
-                  song = title_match.group(1).strip() if title_match else raw_song
-                  song = re.sub(r"\s+", " ", song).strip()
-                  if marker in seen or not song:
-                      continue
-                  seen.add(marker)
-                  if marker == "M00" or song.upper() in ("OVERTURE", "オーバーチュア"):
-                      continue
-                  entries.append({"position": marker, "title": song})
-              if len(entries) >= 20:
-                  performances.append({
-                      "date": "2022-07-31",
-                      "heading": heading_text,
-                      "venue": "マリンメッセ福岡",
-                      "songs": [x["title"] for x in entries]
-                  })
+              entries.append({"position": marker, "title": song})
 
-          if not performances:
-              excerpt = soup.get_text(" ", strip=True)
-              heading_debug = [(h.name, h.get_text(" ", strip=True)) for h in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]) if "福岡" in h.get_text(" ", strip=True)]
-              print("DEBUG headings containing 福岡:", heading_debug[:30])
-              print("DEBUG contains date:", "2022年7月31日" in excerpt, "M01 count:", len(re.findall(r"M01", excerpt)))
-              raise SystemExit("Could not extract the 2022-07-31 Day2 setlist from the article. Page chars=" + str(len(html)) + "; excerpt=" + excerpt[:500])
+          if len(entries) != 26:
+              raise SystemExit("Validation failed: expected 26 songs for 2022-07-31, extracted " + str(len(entries)) + ". Refusing to publish. Extracted=" + " / ".join(x["title"] for x in entries))
 
-          best = max(performances, key=lambda x: len(x["songs"]))
-          if len(best["songs"]) != 26:
-              raise SystemExit("Validation failed: expected 26 songs for 2022-07-31, extracted " + str(len(best["songs"])) + ". Refusing to publish.")
-
+          best = {
+              "date": "2022-07-31",
+              "heading": target_heading.group(0),
+              "venue": "マリンメッセ福岡",
+              "songs": [x["title"] for x in entries]
+          }
           output = {
               "source": url,
               "articleTitle": title,
