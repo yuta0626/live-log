@@ -3672,7 +3672,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   let csvUrl='',sakamichi={name:'',first:{},liveid:'',songs:[],placeholderCount:0},sakamichiError='';
   try{
    const openData=await readViaJina('https://meaning-of-goodbye.com/sakamichi-search/?view=open-data');
-   const csvLinks=[],linkRe=/\\[([^\\]\\n]{1,200})\\]\\((https?:\\/\\/[^\\s)]+)\\)/g;
+   const csvLinks=[],linkRe=/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
    for(const m of openData.matchAll(linkRe))if(/Nsetlist/i.test(m[1])||/sheet=Nsetlist/i.test(m[2]))csvLinks.push(m[2]);
    csvUrl=[...new Set(csvLinks)][0]||'';
    if(!csvUrl)throw new Error('Nsetlist CSVリンクを特定できません。');
@@ -3685,7 +3685,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    const candidates=[...groups.entries()].map(([liveid,items])=>{
     items.sort((a,b)=>{const an=Number(a.kyokume||0),bn=Number(b.kyokume||0);return an-bn;});
     const first=items[0],sourceSongs=items.map(x=>String(x.title||'').trim()).filter(Boolean);
-    const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\\s*$/,'').replace(/\\[[^\\]]*\\]\\s*$/,'').trim());
+    const normalizedSongs=sourceSongs.map(x=>x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim());
     const songs=normalizedSongs.filter(x=>!isSetlistPlaceholder(x));
     return {liveid,items,first,sourceSongs,songs,placeholderCount:normalizedSongs.length-songs.length,name:String(first.liveseries||first.title||'').trim()};
    });
