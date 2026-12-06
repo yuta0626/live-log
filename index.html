@@ -3164,6 +3164,23 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     const base=resolveReferenceBlock(nestedStart,depth+1,nextVisited);
     if(!base)return null;
     referenceTrace.push(clean(lines[nestedStart])+' ← '+nestedVenue+' DAY'+nestedDay);
+    // M/EN番号で指定された曲差し替えは、参照先の該当位置へ反映する。
+    const positionList=[];
+    const positionPattern=/(M|EN)\s*0?(\d+)\s*(?:[-–—〜～~−ー]\s*(?:M|EN)?\s*0?(\d+))?/gi;
+    for(const match of blockText.matchAll(positionPattern)){
+     const kind=match[1].toUpperCase(),first=Number(match[2]),last=match[3]?Number(match[3]):first;
+     if(last<first||last-first>40)continue;
+     for(let n=first;n<=last;n++)positionList.push({kind,n});
+    }
+    if(positionList.length&&localSongs.length===positionList.length&&!nestedMainOnly){
+     const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();let valid=true;
+     for(let i=0;i<positionList.length;i++){
+      const p=positionList[i],arr=p.kind==='M'?main:encore,index=p.n-1;
+      if(index<0||index>=arr.length){valid=false;break;}
+      arr[index]=localSongs[i];
+     }
+     if(valid)return {songs:[...main,...encore],mainSongs:main,encoreSongs:encore,sourceDate:clean(lines[blockStart]),chain:[...base.chain,...referenceTrace]};
+    }
     if(nestedMainOnly){
      if(!localEncoreSongs.length)return null;
      if(localMainSongs.length)return null;
@@ -3172,8 +3189,10 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     }
     if(localEncoreSongs.length){
      if(localMainSongs.length)return null;
-     const songs=[...base.mainSongs,...localEncoreSongs];
-     return {songs,mainSongs:base.mainSongs.slice(),encoreSongs:localEncoreSongs,sourceDate:clean(lines[blockStart]),chain:[...base.chain, ...referenceTrace]};
+     const appendEncore=!nestedMainOnly&&/(?:追加|加えて|さらに|追加曲)/.test(blockText);
+     const finalEncore=appendEncore?[...base.encoreSongs,...localEncoreSongs]:localEncoreSongs;
+     const songs=[...base.mainSongs,...finalEncore];
+     return {songs,mainSongs:base.mainSongs.slice(),encoreSongs:finalEncore,sourceDate:clean(lines[blockStart]),chain:[...base.chain, ...referenceTrace]};
     }
     if(localDoubleEncoreSongs.length){
      const songs=[...base.songs,...localDoubleEncoreSongs];
