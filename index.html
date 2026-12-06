@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.70</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.71</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.70</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.71</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3118,22 +3118,70 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
    }
    baselines.sort((a,b)=>b.allSongs.length-a.allSongs.length);
    const base=baselines[0];
-   let reason='';
-   if(!targetSongs.length)reason='対象日の差分曲を番号付きリストから取得できませんでした。';
-   else if(!uniquePositions.length)reason='差分注記からM/ENの差し替え位置を読み取れませんでした。';
-   else if(uniquePositions.length!==targetSongs.length)reason='差し替え位置 '+uniquePositions.length+'件と差分曲 '+targetSongs.length+'曲の数が一致しません。';
-   else if(!base)reason='同じ会場ブロック内に全曲掲載された基準日のセットリストが見つかりません。';
-   let restored=null;
-   if(!reason){
-    const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
-    for(let i=0;i<uniquePositions.length;i++){
-     const p=uniquePositions[i],arr=p.kind==='M'?main:encore,index=p.n-1;
-     if(index<0||index>=arr.length){reason=p.kind+p.n+'が基準セトリの曲数を超えています。';break;}
-     arr[index]=targetSongs[i];
+   let reason='',restored=null;
+    if(!targetSongs.length)reason='対象日の差分曲を番号付きリストから取得できませんでした。';
+    else if(!base)reason='同じ会場ブロック内に全曲掲載された基準日のセットリストが見つかりません。';
+    else if(uniquePositions.length){
+     if(uniquePositions.length!==targetSongs.length)reason='差し替え位置 '+uniquePositions.length+'件と差分曲 '+targetSongs.length+'曲の数が一致しません。';
+     else{
+      const main=base.mainSongs.slice(),encore=base.encoreSongs.slice();
+      for(let i=0;i<uniquePositions.length;i++){
+       const p=uniquePositions[i],arr=p.kind==='M'?main:encore,index=p.n-1;
+       if(index<0||index>=arr.length){reason=p.kind+p.n+'が基準セトリの曲数を超えています。';break;}
+       arr[index]=targetSongs[i];
+      }
+      if(!reason)restored=[...main,...encore];
+     }
+    }else{
+     // M/EN番号がない差分は、記事内の番号リセットを使って区分ごとに基準セトリへ合成する。
+     const parseBlocks=sectionLines=>{
+      const blocks=[];let current=null,header='';
+      const isHeader=x=>/^(?:アンコール|ダブルアンコール|MC|VTR|Dance Track|コーナー|Encore|Double Encore)(?:\\s|$|[（(])/i.test(x);
+      for(const line of sectionLines){
+       const value=clean(line),m=value.match(/^\\s*(\\d{1,3})\\s*[.．、)）]\\s*(.+?)\\s*$/);
+       if(m){
+        const n=Number(m[1]);
+        if(!current||n===1||n!==current.songs.length+1){
+         if(current&&current.songs.length)blocks.push(current);
+         current={header,songs:[]};header='';
+        }
+        const song=extractSongs([line])[0];if(song)current.songs.push(song);
+       }else if(isHeader(value)){
+        if(current&&current.songs.length){blocks.push(current);current=null;}
+        header=value;
+       }
+      }
+      if(current&&current.songs.length)blocks.push(current);
+      return blocks;
+     };
+     const baseLines=lines.slice(base.baseStart+1,targetIndex);
+     const baseBlocks=parseBlocks(baseLines),diffBlocks=parseBlocks(targetLines);
+     if(!baseBlocks.length||!diffBlocks.length)reason='基準日または対象日の曲目ブロックを解析できませんでした。';
+     else{
+      let cursor=0,failed='';
+      const extra=[];
+      for(let bi=0;bi<diffBlocks.length;bi++){
+       const d=diffBlocks[bi],h=d.header||'';
+       if(/ダブルアンコール|Double Encore/i.test(h)){extra.push(...d.songs);continue;}
+       if(/アンコール|Encore/i.test(h)){
+        const ix=baseBlocks.findIndex((b,i)=>i>=cursor&&/アンコール|Encore/i.test(b.header)&&!/ダブル/i.test(b.header));
+        if(ix<0||d.songs.length>baseBlocks[ix].songs.length){failed='アンコール差分に対応する基準区分を特定できません。';break;}
+        baseBlocks[ix].songs.splice(0,d.songs.length,...d.songs);cursor=ix+1;continue;
+       }
+       let ix=-1;
+       if(bi===0&&cursor===0&&d.songs.length<baseBlocks[0].songs.length){
+        baseBlocks[0].songs.splice(baseBlocks[0].songs.length-d.songs.length,d.songs.length,...d.songs);cursor=1;continue;
+       }
+       ix=baseBlocks.findIndex((b,i)=>i>=cursor&&b.songs.length===d.songs.length&&!/アンコール|Encore/i.test(b.header));
+       if(ix<0){failed='差分'+(bi+1)+'ブロック（'+d.songs.length+'曲）に対応する基準区分がありません。';break;}
+       baseBlocks[ix].songs=d.songs.slice();cursor=ix+1;
+      }
+      if(failed)reason=failed;
+      else restored=[...baseBlocks.flatMap(b=>b.songs),...extra];
+      setoliDiag('48pedia差分ブロック診断','差分 '+diffBlocks.map((b,i)=>(i+1)+'['+(b.header||'見出しなし')+']'+b.songs.length+'曲').join('／')+'／復元 '+(restored?restored.length:0)+'曲');
+     }
     }
-    if(!reason)restored=[...main,...encore];
-   }
-   if(restored){
+    if(restored){
     setoliDiag('48pedia差分復元成功',articleTitle+'／'+dateText+'／基準日 '+clean(lines[base.baseStart])+'／基準 '+base.allSongs.length+'曲／差し替え '+uniquePositions.length+'箇所');
     setoliDiag('48pedia復元後の全曲順',restored.map((x,i)=>(i+1)+'. '+x).join(' → '));
     return {url:candidate.url,articleTitle,liveName:articleTitle,venue:'',songs:restored,isPartial:false,restoredFromDifferential:true,detail:'同じ会場の基準公演に対象日の差分を反映して復元しました。'};
