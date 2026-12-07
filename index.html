@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.149</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.150</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.149</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.150</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3473,7 +3473,9 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     const blockEnd=blockStart===targetIndex?targetEnd:findDateBlockEnd(blockStart);
     const blockLines=lines.slice(blockStart+1,blockEnd);
     let contextStart=blockStart-1;
-    while(contextStart>=0&&blockStart-contextStart<=40&&!isDateLine(lines[contextStart])&&!isVenueHeading(lines[contextStart]))contextStart--;
+    // 日付見出しの直前にある短い注記だけを参照する。
+    // 40行さかのぼると、前日の別公演の注記まで現在公演の参照先として誤認する。
+    while(contextStart>=0&&blockStart-contextStart<=6&&!isDateLine(lines[contextStart])&&!isVenueHeading(lines[contextStart]))contextStart--;
     const blockContextLines=lines.slice(contextStart+1,blockStart);
     const blockContextText=blockContextLines.map(line=>clean(line)).join(' ');
     const blockText=blockLines.map(line=>clean(line)).join(' ');
@@ -3484,13 +3486,15 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     const localDoubleEncoreSongs=doubleEncoreAt>=0?extractSongs(blockLines.slice(doubleEncoreAt+1)):[];
     const localMainSongs=encoreAt>=0?extractSongs(blockLines.slice(0,encoreAt)):localSongs;
     const description=blockContextText+' '+blockText;
-    let nestedMatch=blockContextText.match(referencePattern)||blockText.match(referencePattern);
+    // 現在の日付ブロック内の注記を最優先する。
+    // 直前文脈は、その日付ブロック内に説明がない場合だけ補助的に使う。
+    let nestedMatch=blockText.match(referencePattern)||blockContextText.match(referencePattern);
     if(!nestedMatch){
-     const diffRef=description.match(differentialReferencePattern);
+     const diffRef=blockText.match(differentialReferencePattern)||blockContextText.match(differentialReferencePattern);
      if(diffRef)nestedMatch=[diffRef[0],'',diffRef[1],diffRef[2]||diffRef[3]||'1'];
     }
     if(!nestedMatch){
-     const descriptor=description.match(referenceDescriptorPattern);
+     const descriptor=blockText.match(referenceDescriptorPattern)||blockContextText.match(referenceDescriptorPattern);
      if(descriptor)nestedMatch=[descriptor[0],'',descriptor[1],descriptor[2]||descriptor[3]||'1'];
     }
     let nestedStart=-1,nestedVenue='',nestedDay=0,nestedMainOnly=false,nestedDifferentialOnly=false;
