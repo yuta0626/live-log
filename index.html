@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.141</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.142</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.141</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.142</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3503,7 +3503,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
      if(venueStart>=0){
       const dates=[];
       for(let i=venueStart+1;i<blockStart;i++)if(isDateLine(lines[i]))dates.push(i);
-      if(dates.length>1){nestedStart=dates[0];nestedVenue=clean(lines[venueStart]);nestedDay=1;}
+      if(dates.length>=1){nestedStart=dates[0];nestedVenue=clean(lines[venueStart]);nestedDay=1;}
      }
     }
     if(nestedStart>=0){
@@ -3515,42 +3515,34 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
      for(const p of positioned)changes.push({kind:p.kind,position:p.position,song:p.song});
      // 記事内の曲名とM/EN番号の対応表を利用する。別サイトの曲順は参照しない。
      if(changes.length!==changeSongs.length){
-      const mapped=changeSongs.map(song=>{
-       const entries=articlePositionMap.get(comparisonSongKey(song))||[];
-       const unique=entries.filter((entry,i,array)=>array.findIndex(x=>x.kind===entry.kind&&x.position===entry.position)===i);
-       return unique.length===1?{kind:unique[0].kind,position:unique[0].position,song}:null;
-      });
-      if(mapped.length&&mapped.every(Boolean)){
-       changes.length=0;changes.push(...mapped);
+      // 他公演の同名曲に付いたM番号を流用しない。位置はこの公演ブロック内のM/EN表記か、
+      // この公演の差分説明に明記された位置範囲だけから決定する。
+      const positionLines=[...blockContextLines,...blockLines].map(line=>clean(line));
+      const ranges=[];
+      const rangePattern=/(M|EN)\s*0?(\d+)\s*[-–—〜～~−ー]\s*(?:M|EN)?\s*0?(\d+)/gi;
+      for(const line of positionLines){
+       if(extractPositionedSongs([line]).length)continue;
+       for(const match of line.matchAll(rangePattern)){
+        const kind=match[1].toUpperCase(),first=Number(match[2]),last=Number(match[3]);
+        if(last<first||last-first>40)continue;
+        for(let n=first;n<=last;n++)ranges.push({kind,position:n});
+       }
+      }
+      const uniqueRanges=ranges.filter((p,i,array)=>array.findIndex(x=>x.kind===p.kind&&x.position===p.position)===i);
+      const mainRanges=uniqueRanges.filter(p=>p.kind==='M');
+      const encoreRanges=uniqueRanges.filter(p=>p.kind==='EN');
+      if(localMainSongs.length&&mainRanges.length===localMainSongs.length&&(!localEncoreSongs.length||encoreRanges.length===localEncoreSongs.length)){
+       changes.length=0;
+       localMainSongs.forEach((song,i)=>changes.push({...mainRanges[i],song}));
+       localEncoreSongs.forEach((song,i)=>changes.push({...encoreRanges[i],song}));
+      }else if(!localMainSongs.length&&!localEncoreSongs.length){
+       // 差分曲がなく「アンコールは基準公演と同じ」等だけの場合は基準曲順を継承する。
+       return {songs:base.songs.slice(),mainSongs:base.mainSongs.slice(),encoreSongs:base.encoreSongs.slice(),sourceDate:clean(lines[blockStart]),chain:[...(base.chain||[]),nestedVenue+' DAY'+(nestedDay||'?')]};
+      }else if(!localMainSongs.length&&localEncoreSongs.length&&nestedMainOnly){
+       return {songs:[...base.mainSongs,...localEncoreSongs],mainSongs:base.mainSongs.slice(),encoreSongs:localEncoreSongs.slice(),sourceDate:clean(lines[blockStart]),chain:[...(base.chain||[]),nestedVenue+' DAY'+(nestedDay||'?')]};
       }else{
-       // 記事内に「M06-M15」のような差分位置範囲がある場合は、その順序に差分曲を対応させる。
-       const positionLines=[...blockContextLines,...blockLines].map(line=>clean(line));
-       const ranges=[];
-       const rangePattern=/(M|EN)\s*0?(\d+)\s*[-–—〜～~−ー]\s*(?:M|EN)?\s*0?(\d+)/gi;
-       for(const line of positionLines){
-        if(extractPositionedSongs([line]).length)continue;
-        for(const match of line.matchAll(rangePattern)){
-         const kind=match[1].toUpperCase(),first=Number(match[2]),last=Number(match[3]);
-         if(last<first||last-first>40)continue;
-         for(let n=first;n<=last;n++)ranges.push({kind,position:n});
-        }
-       }
-       const uniqueRanges=ranges.filter((p,i,array)=>array.findIndex(x=>x.kind===p.kind&&x.position===p.position)===i);
-       const mainRanges=uniqueRanges.filter(p=>p.kind==='M');
-       const encoreRanges=uniqueRanges.filter(p=>p.kind==='EN');
-       if(localMainSongs.length&&mainRanges.length===localMainSongs.length&&(!localEncoreSongs.length||encoreRanges.length===localEncoreSongs.length)){
-        changes.length=0;
-        localMainSongs.forEach((song,i)=>changes.push({...mainRanges[i],song}));
-        localEncoreSongs.forEach((song,i)=>changes.push({...encoreRanges[i],song}));
-       }else if(!localMainSongs.length&&!localEncoreSongs.length){
-        // 差分曲がなく「アンコールは基準公演と同じ」等だけの場合は基準曲順を継承する。
-        return {songs:base.songs.slice(),mainSongs:base.mainSongs.slice(),encoreSongs:base.encoreSongs.slice(),sourceDate:clean(lines[blockStart]),chain:[...(base.chain||[]),nestedVenue+' DAY'+(nestedDay||'?')]};
-       }else if(!localMainSongs.length&&localEncoreSongs.length&&nestedMainOnly){
-        return {songs:[...base.mainSongs,...localEncoreSongs],mainSongs:base.mainSongs.slice(),encoreSongs:localEncoreSongs.slice(),sourceDate:clean(lines[blockStart]),chain:[...(base.chain||[]),nestedVenue+' DAY'+(nestedDay||'?')]};
-       }else{
-        setoliDiag('48pedia差分位置照合不可',clean(lines[blockStart])+'／基準 '+nestedVenue+' DAY'+(nestedDay||'?')+'／差分 '+changeSongs.length+'曲に対する記事内M/EN位置を確定できません。');
-        return null;
-       }
+       setoliDiag('48pedia差分位置照合不可',clean(lines[blockStart])+'／基準 '+nestedVenue+' DAY'+(nestedDay||'?')+'／差分 '+changeSongs.length+'曲に対する、この公演内のM/EN位置を確定できません。');
+       return null;
       }
      }
      const main=base.mainSongs.slice(),encore=base.encoreSongs.slice(),seen=new Set();
