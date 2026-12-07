@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.145</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.146</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -194,7 +194,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 }
 
 
-/* ver.145: 演奏曲ヘッダーの統一感・列境界・高さ揃え、統計の列位置を固定 */
+/* ver.146: 演奏曲ヘッダーの統一感・列境界・高さ揃え、統計の列位置を固定 */
 .matrixwrap thead th.live-name-group{
   background:#263a56!important;
   color:#f1f6ff!important;
@@ -239,7 +239,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 }
 
 
-/* ver.145: 統計の列位置を全行で統一し、会場グラフの合計値と演奏曲ヘッダー罫線を調整 */
+/* ver.146: 統計の列位置を全行で統一し、会場グラフの合計値と演奏曲ヘッダー罫線を調整 */
 .summary-financial-row{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 4.5ch 4.5ch 4ch minmax(6ch,8ch) 2ch 7ch minmax(6ch,8ch) 2ch!important;
@@ -279,7 +279,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
 .matrixwrap thead th.live-name-group .live-title{display:flex!important;align-items:center;justify-content:center;min-height:100%;border-bottom:1px solid #34445c;padding-bottom:4px;box-sizing:border-box}
 
 
-/* ver.145: 備考欄・統計列・演奏曲ヘッダーの共通レイアウト */
+/* ver.146: 備考欄・統計列・演奏曲ヘッダーの共通レイアウト */
 .live-records-wrap .live-note-cell{white-space:pre!important;min-width:max-content!important;width:max-content!important;max-width:none!important;overflow:visible!important}
 .live-records-wrap table{width:max-content;min-width:100%}
 .summary-financial-row{display:grid!important;grid-template-columns:minmax(0,1fr) 4.5ch 4.5ch minmax(6ch,8ch) 2ch 7ch minmax(6ch,8ch) 2ch!important;column-gap:3px!important;align-items:baseline!important}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.145</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.146</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3495,7 +3495,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     }
     let nestedStart=-1,nestedVenue='',nestedDay=0,nestedMainOnly=false;
     if(nestedMatch){
-     nestedVenue=String(nestedMatch[2]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
+     nestedVenue=String(nestedMatch[2]||'').replace(/^\s*[*•+–-]\s*/,'').trim();
      const dayToken=String(nestedMatch[3]||'1');
      nestedDay=/初日/.test(dayToken)?1:/二日目/.test(dayToken)?2:/三日目/.test(dayToken)?3:/四日目/.test(dayToken)?4:/五日目/.test(dayToken)?5:Number(dayToken.replace(/日目/g,''))||1;
      nestedMainOnly=/本編/.test(nestedMatch[1]);
@@ -3542,7 +3542,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
         const evidenceLine=clean(lines[evidenceIndex]);
         const evidenceRef=evidenceLine.match(differentialReferencePattern);
         if(!evidenceRef)continue;
-        const evidenceVenue=String(evidenceRef[1]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
+        const evidenceVenue=String(evidenceRef[1]||'').replace(/^\s*[*•+–-]\s*/,'').trim();
         const evidenceDay=Number(evidenceRef[2]||String(evidenceRef[3]||'1').replace(/日目/g,''))||1;
         if(comparisonSongKey(evidenceVenue)!==comparisonSongKey(nestedVenue)||evidenceDay!==nestedDay)continue;
         const evidencePositions=[];
@@ -3574,7 +3574,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
         for(const evidenceLine of lines){
          const evidenceRef=clean(evidenceLine).match(differentialReferencePattern);
          if(!evidenceRef)continue;
-         const evidenceVenue=String(evidenceRef[1]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
+         const evidenceVenue=String(evidenceRef[1]||'').replace(/^\s*[*•+–-]\s*/,'').trim();
          const evidenceDay=Number(evidenceRef[2]||String(evidenceRef[3]||'1').replace(/日目/g,''))||1;
          if(comparisonSongKey(evidenceVenue)!==comparisonSongKey(nestedVenue)||evidenceDay!==nestedDay)continue;
          const evidencePositions=[];
