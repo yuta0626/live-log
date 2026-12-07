@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.153</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.154</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.153</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.154</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4239,13 +4239,9 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const registered=chosen.songs.filter(x=>catalogueKeys.has(setoliNormalize(x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim())));
   const unregistered=chosen.songs.filter(x=>!catalogueKeys.has(setoliNormalize(x.replace(/［[^］]*］\s*$/,'').replace(/\[[^\]]*\]\s*$/,'').trim())));
   const existing=allExpenses.find(x=>x.artist===chosen.artist&&normalizeDate(x.date)===date);
-  const confirmText='複数サイトの比較が完了しました。次の内容で転記します。\n\n採用元：'+chosenSourceLabel+'（'+consensusDescription+'）'+'\n公演名：'+(chosen.liveName||'（公式情報未取得）')+'\n公演日：'+date+'\n会場：'+(chosen.prefecture||'')+' '+(chosen.venue||'')+'\n取得曲：'+chosen.songs.length+'曲\n楽曲一覧登録済み：'+registered.length+'曲\n未登録のため転記対象外：'+unregistered.length+'曲'+(existing?'\n\n同日・同アーティストの既存実績を更新します。費用・備考等は保持します。':'')+'\n\n続行しますか？';
-  if(!window.confirm(confirmText)){
-   setoliDiag('転記キャンセル','最終確認でキャンセルされました。既存データは変更していません。');
-   setoliStatus.textContent='転記をキャンセルしました。既存データは変更していません。';
-   showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
-  }
-  setoliDiag('転記実行','比較結果から選択されたセットリストをLIVE LOGへ転記します。');
+  setoliDiag('自動転記判定','比較結果から採用セトリが決定したため、最終確認を挟まず自動転記します。採用元='+chosenSourceLabel+'／取得曲='+chosen.songs.length+'曲／楽曲一覧登録済み='+registered.length+'曲／未登録='+unregistered.length+'曲'+(existing?'／既存実績を更新（費用・備考等は保持）':''));
+  setoliStatus.textContent='採用セトリが決定しました。LIVE LOGへ自動転記しています…';
+  setoliDiag('転記実行','比較結果から選択されたセットリストをLIVE LOGへ自動転記します。');
   transferSetoliRecord(chosen);
   setoliDiag('比較元情報','せとりもんすたー='+setoliResult.url+'／Sakamichi Universe='+csvUrl+'／liveid='+sakamichi.liveid+'／SAKAMICHI PORTAL='+(sakadbResult?sakadbResult.url:'取得失敗')+'／乃木坂46まとめ='+(uffResult?uffResult.url:'取得失敗')+'／乃木坂46データまとめ='+(dataMatomeResult?dataMatomeResult.url:'取得失敗'));
   showSetoliDiagnostic(null,true,'5サイト比較・転記結果');
