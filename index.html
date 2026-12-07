@@ -3002,12 +3002,22 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
  }
  if(!links.length)throw new Error(dateLabel+'を含む個別記事を特定できませんでした。ライブ一覧取得='+indexError+'／REST検索・サイトマップにも候補がありません。');
  // 他サイトで確認できた公演名を使い、REST検索結果の新着順に引きずられず対象公演の記事を先に読む。
- const titleTokens=String(expectedLiveName||'').replace(/[［］【】()（）「」『』]/g,' ').split(/[\\s　・:：／/]+/).map(x=>x.trim()).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演|DAY[0-9]+)$/i.test(x));
+ // expectedLiveNameは「齋藤飛鳥卒業コンサート［DAY2］」のように空白なし・DAY表記付きで渡る。
+ // 空白除去用の正規表現を正しく適用し、DAY番号や一般語を除いた公演固有名で記事タイトルを照合する。
+ const normalizeArticleTitle=value=>String(value||'')
+  .normalize('NFKC')
+  .replace(/DAY\\s*\\d+/ig,'')
+  .replace(/乃木坂\\s*46|ライブ|セットリスト|公演|\\d{4}年|\\d{1,2}月|\\d{1,2}日/ig,'')
+  .replace(/[\\s　!！・:：／/「」『』【】［］()（）「」『』]/g,'')
+  .toLowerCase();
+ const expectedTitleKey=normalizeArticleTitle(expectedLiveName);
  const rankedLinks=links.map((link,index)=>{
-  const titleKey=link.title.replace(/[\\s　!！・:：／/「」『』【】［］()（）]/g,'').toLowerCase();
-  const matched=titleTokens.filter(token=>titleKey.includes(token.replace(/[\\s　!！・:：／/「」『』【】［］()（）]/g,'').toLowerCase()));
+  const titleKey=normalizeArticleTitle(link.title);
+  const titleMatch=expectedTitleKey.length>=4&&titleKey.includes(expectedTitleKey);
+  const expectedParts=String(expectedLiveName||'').normalize('NFKC').replace(/DAY\\s*\\d+/ig,'').split(/[\\s　・:：／/「」『』【】［］()（）]+/).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演)$/i.test(x));
+  const matched=expectedParts.filter(token=>titleKey.includes(normalizeArticleTitle(token)));
   const yearHit=link.title.includes(String(year))||link.url.includes(String(year));
-  return {...link,index,rankScore:matched.length*100+(yearHit?10:0)};
+  return {...link,index,rankScore:(titleMatch?10000:0)+matched.length*100+(yearHit?10:0)};
  }).sort((a,b)=>b.rankScore-a.rankScore||a.index-b.index);
  const fetchCandidates=rankedLinks.slice(0,8);
  setoliDiag('乃木坂46まとめ記事候補','候補 '+links.length+'件を公演名で優先順位付け。取得対象 '+fetchCandidates.length+'件：'+fetchCandidates.map(x=>x.title+' ['+x.source+'／一致語'+x.rankScore+'] '+x.url).join('／'));
