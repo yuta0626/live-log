@@ -3495,7 +3495,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
     }
     let nestedStart=-1,nestedVenue='',nestedDay=0,nestedMainOnly=false;
     if(nestedMatch){
-     nestedVenue=String(nestedMatch[2]||'').trim();
+     nestedVenue=String(nestedMatch[2]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
      const dayToken=String(nestedMatch[3]||'1');
      nestedDay=/初日/.test(dayToken)?1:/二日目/.test(dayToken)?2:/三日目/.test(dayToken)?3:/四日目/.test(dayToken)?4:/五日目/.test(dayToken)?5:Number(dayToken.replace(/日目/g,''))||1;
      nestedMainOnly=/本編/.test(nestedMatch[1]);
@@ -3542,7 +3542,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
         const evidenceLine=clean(lines[evidenceIndex]);
         const evidenceRef=evidenceLine.match(differentialReferencePattern);
         if(!evidenceRef)continue;
-        const evidenceVenue=String(evidenceRef[1]||'').trim();
+        const evidenceVenue=String(evidenceRef[1]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
         const evidenceDay=Number(evidenceRef[2]||String(evidenceRef[3]||'1').replace(/日目/g,''))||1;
         if(comparisonSongKey(evidenceVenue)!==comparisonSongKey(nestedVenue)||evidenceDay!==nestedDay)continue;
         const evidencePositions=[];
@@ -3574,7 +3574,7 @@ async function fetch48pediaNogizakaSetlist(date,referenceLiveName=''){
         for(const evidenceLine of lines){
          const evidenceRef=clean(evidenceLine).match(differentialReferencePattern);
          if(!evidenceRef)continue;
-         const evidenceVenue=String(evidenceRef[1]||'').trim();
+         const evidenceVenue=String(evidenceRef[1]||'').replace(/^\\s*[*•+–-]\\s*/,'').trim();
          const evidenceDay=Number(evidenceRef[2]||String(evidenceRef[3]||'1').replace(/日目/g,''))||1;
          if(comparisonSongKey(evidenceVenue)!==comparisonSongKey(nestedVenue)||evidenceDay!==nestedDay)continue;
          const evidencePositions=[];
