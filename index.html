@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.163</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.164</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.163</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.164</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4089,12 +4089,20 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   setoliStatus.textContent='複数サイトから同じ公演のセットリストを取得しています…';
   setoliStatus.textContent='せとりもんすたーの乃木坂46公演一覧から指定日を直接検索しています…';
   const setoliSources=await searchSetoliCandidates(artistInput,date);
+  if(!setoliSources.length)throw new Error('せとりもんすたーに指定日の公演候補がありません。');
   setoliDiag('せとりもんすたー公演候補','指定日一致 '+setoliSources.length+'件：'+setoliSources.map(x=>x.url+' '+x.label).join('／'));
-  if(setoliSources.length!==1)throw new Error('せとりもんすたーで指定日の公演候補が'+setoliSources.length+'件見つかりました。誤った公演を選ばないため転記を中止しました。');
-  const source={...setoliSources[0],domain:'setoli.monster',title:setoliSources[0].label||'せとりもんすたー公演'};
-  const setoliResult=await fetchAndParseSetlistSource(source,artistInput,date);
-  setoliDiag('せとりもんすたー取得成功',setoliResult.data.liveName+'／'+setoliResult.data.songs.length+'曲／'+setoliResult.data.venue);
-  setoliStatus.textContent='せとりもんすたー取得完了。残り4サイトを照合しています…';
+  // 同日昼夜など複数候補がある場合も、各公演のセトリを取得して他サイトの公演IDと照合する。
+  const setoliParsed=[];
+  for(let i=0;i<setoliSources.length;i++){
+   const candidate=setoliSources[i],source={...candidate,domain:'setoli.monster',title:candidate.label||'せとりもんすたー公演'};
+   try{
+    const parsed=await fetchAndParseSetlistSource(source,artistInput,date);
+    setoliParsed.push({...parsed,candidateLabel:candidate.label||'',candidateUrl:candidate.url});
+    setoliDiag('せとりもんすたー候補取得成功',(i+1)+'/'+setoliSources.length+'：'+(parsed.data.liveName||candidate.label)+'／'+parsed.data.songs.length+'曲／'+(parsed.data.venue||'会場不明'));
+   }catch(error){setoliDiag('せとりもんすたー候補取得失敗',(candidate.url||'')+'：'+String(error&&error.message||error));}
+  }
+  if(!setoliParsed.length)throw new Error('せとりもんすたーの候補ページからセットリストを取得できませんでした。');
+  setoliStatus.textContent='せとりもんすたー候補取得完了。Sakamichi Universeの同日公演と照合しています…';
   const csvUrl='https://docs.google.com/spreadsheets/d/1DTmlTKMhkiEeiPmVng1uRJEDp1og7KzoN-HMMW3m8V4/gviz/tq?sheet=Nsetlist&tqx=out%3Acsv';
   const csvRows=await fetchSakamichiSnapshot();
   setoliDiag('Sakamichi Universe取得成功','GitHub Actions同期CSV '+csvRows.length+'行を読み込みました。');
@@ -4109,13 +4117,27 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    const songs=normalizedSongs.filter(x=>!isSetlistPlaceholder(x));
    return {liveid,items,first,sourceSongs,songs,placeholderCount:normalizedSongs.length-songs.length,name:String(first.liveseries||first.title||'').trim()};
   });
-  const setoliVenue=setoliNormalize(setoliResult.data.venue||'');
-  const ranked=candidates.map(x=>({...x,venueScore:setoliVenue&&x.first.stage?((setoliNormalize(x.first.stage).includes(setoliVenue)||setoliVenue.includes(setoliNormalize(x.first.stage)))?1:0):0}))
-    .sort((a,b)=>b.venueScore-a.venueScore);
-  if(ranked.length>1&&ranked[0].venueScore===ranked[1].venueScore){
-   throw new Error('Sakamichi Universeに同日の公演が複数あり、会場情報から1公演に特定できません。誤転記防止のため登録していません。');
+  if(!candidates.length)throw new Error('Sakamichi Universeに指定日の有効な公演候補がありません。');
+  const pairings=[];
+  for(const setoliCandidate of setoliParsed){
+   for(const sakamichiCandidate of candidates){
+    const venueA=setoliNormalize(setoliCandidate.data.venue||''),venueB=setoliNormalize(sakamichiCandidate.first.stage||'');
+    const venueMatch=!!(venueA&&venueB&&(venueA.includes(venueB)||venueB.includes(venueA)));
+    const similarity=setlistSearchSimilarity(setoliCandidate.data.songs,sakamichiCandidate.songs);
+    pairings.push({setoliCandidate,sakamichiCandidate,venueMatch,similarity,score:similarity+(venueMatch?0.08:0)});
+   }
   }
-  const sakamichi=ranked[0];
+  pairings.sort((a,b)=>b.score-a.score||b.similarity-a.similarity);
+  pairings.forEach((x,i)=>setoliDiag('同日公演の照合候補',(i+1)+'. '+(x.setoliCandidate.candidateLabel||x.setoliCandidate.candidateUrl)+' ↔ '+(x.sakamichiCandidate.name||'公演名不明')+'／liveid='+x.sakamichiCandidate.liveid+'／曲順類似度='+(x.similarity*100).toFixed(1)+'%／会場一致='+(x.venueMatch?'はい':'いいえ')));
+  const best=pairings[0],second=pairings[1];
+  if(!best||best.similarity<0.55||(second&&best.score-second.score<0.025)){
+   throw new Error('同日の複数公演を他サイトと照合しましたが、昼夜を一意に特定できませんでした。誤転記防止のため登録していません。');
+  }
+  const setoliResult=best.setoliCandidate;
+  const sakamichi=best.sakamichiCandidate;
+  setoliDiag('同日公演の特定結果','曲順類似度='+(best.similarity*100).toFixed(1)+'%／会場一致='+(best.venueMatch?'はい':'いいえ')+'／せとりもんすたー='+setoliResult.candidateLabel+'／Sakamichi liveid='+sakamichi.liveid);
+  setoliDiag('せとりもんすたー取得成功',setoliResult.data.liveName+'／'+setoliResult.data.songs.length+'曲／'+setoliResult.data.venue);
+  setoliStatus.textContent='同日公演を特定しました。残り3サイトを照合しています…';
   const smRawSongs=setoliResult.data.songs.map(x=>String(x).trim()).filter(Boolean);
   const smHasPlaceholder=smRawSongs.some(isSetlistPlaceholder);
   const suHasPlaceholder=(sakamichi.placeholderCount||0)>0;
