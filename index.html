@@ -2233,7 +2233,7 @@ function showSetoliDiagnostic(error, success=false, headingOverride=''){
   const finalResult=success?(headingOverride==='Sakamichi Universe 指定日検索結果'?'指定日検索が完了しました（実績データは変更していません）。':headingOverride==='Sakamichi Universe 転記キャンセル'?'転記をキャンセルしました（実績データは変更していません）。':(selectedSource?'転記元：'+selectedSource+'。転記処理が完了しました。':'転記処理が完了しました。')) : String(error&&error.message||error||'不明');
   // 公式サイトURLは処理履歴の途中に埋もれないよう、診断ログ冒頭に一覧化する。
   const officialUrlEvents=setoliDiagnostic.events.filter(e=>/公式URL確認|公式情報参照URL/.test(e.stage));
-  const extractOfficialUrls=value=>[...String(value||'').matchAll(/https?:\\/\\/[^\\s、；;\\]）)]+/g)].map(m=>m[0].replace(/[.,。]+$/,''));
+  const extractOfficialUrls=value=>[...String(value||'').matchAll(/https?:\/\/[^\s、；;\]）)]+/g)].map(m=>m[0].replace(/[.,。]+$/,''));
   const officialUrls=[...new Set(officialUrlEvents.flatMap(e=>extractOfficialUrls(e.detail)))];
   const adoptedOfficialEvent=officialUrlEvents.find(e=>e.stage==='公式情報参照URL'&&/採用した公式ページURL/.test(e.detail));
   const adoptedOfficialUrl=adoptedOfficialEvent?extractOfficialUrls(adoptedOfficialEvent.detail).find(url=>!/(?:なし|URL情報なし)/.test(url)):'';
