@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.177</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.178</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.177</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.178</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2957,10 +2957,13 @@ function isSetlistPlaceholder(value){
  return /^(?:あと\s*(?:○|〇|◯|？|\?)\s*曲|残り\s*\d+\s*曲|\d+\s*曲\s*省略|以下略|省略)$/i.test(text);
 }
 function comparisonSongKey(value){
- // データまとめ等で曲名末尾に付く「（アーティスト名）」は比較時だけ除外する。
- // 曲名そのものの括弧書きは残し、既知のカバー元表記だけを対象にする。
+ // 比較時はカバー元表記と、曲名末尾に付くアレンジ・演奏バージョン表記を除外する。
+ // 例：「錆びたコンパス フラッグバージョン」「三角の空き地 Jazzバージョン」。
  const performerSuffix=/\s*[（(](?:サンボマスター|ゴールデンボンバー|CHiCO\s*with\s*HoneyWorks|SHISHAMO|加藤ミリヤ|平井大|椎名林檎|杏沙子|asaco|Hump\s*Back|福山雅治|MAHO堂|BENNIE\s*K|一青窈|B\.?B\.?クィーンズ)[）)]\s*$/i;
- const title=String(value||'').replace(/^EN[：:]\s*/i,'').replace(performerSuffix,'');
+ const arrangementSuffix=/\s*(?:フラッグ|旗|Jazz|JAZZ|ジャズ|ステッキ|トリプルドラム|アコースティック|アコースティックギター|ピアノ|オーケストラ|バンド|弾き語り|ストリングス|ダンス|リミックス|Remix|リアレンジ|アレンジ)(?:\s*(?:バージョン|版|ver(?:sion)?\.?))?\s*$/i;
+ const versionSuffix=/\s*(?:アレンジ|アレンジ版|バージョン|version|ver\.?|別バージョン)\s*$/i;
+ let title=String(value||'').replace(/^EN[：:]\s*/i,'').replace(performerSuffix,'').trim();
+ title=title.replace(arrangementSuffix,'').replace(versionSuffix,'').trim();
  return setoliNormalize(title).replace(/[\s\p{P}\p{S}]/gu,'');
 }
 function registeredComparisonSongTitle(value,artistOverride=''){
