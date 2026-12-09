@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.176</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.177</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.176</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.177</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1595,12 +1595,38 @@ async function readOfficialNogizakaPage(url,quiet=false){
     return await readViaJina(url);
   }
 }
+function inferNogizakaVenuePrefecture(venue){
+  const v=String(venue||'').normalize('NFKC').replace(/[\\s　・･]/g,'');
+  if(!v)return '';
+  // 所在地が一意に分かる主要会場のみ補完し、曖昧な名称は推測しない。
+  const rules=[
+    [/国立代々木競技場|代々木競技場|日本武道館|東京ドーム|有明アリーナ|東京国際フォーラム|東京ガーデンシアター|武蔵野の森総合スポーツプラザ|国立競技場/,'東京'],
+    [/横浜アリーナ|ぴあアリーナMM|Kアリーナ横浜|パシフィコ横浜|日産スタジアム/,'神奈川'],
+    [/さいたまスーパーアリーナ|ベルーナドーム|西武ドーム/,'埼玉'],
+    [/幕張メッセ|ZOZOマリンスタジアム/,'千葉'],
+    [/大阪城ホール|京セラドーム大阪|大阪城音楽堂/,'大阪'],
+    [/ポートメッセなごや|日本ガイシホール|バンテリンドームナゴヤ|IGアリーナ/,'愛知'],
+    [/マリンメッセ福岡|福岡PayPayドーム|福岡サンパレス/,'福岡'],
+    [/広島グリーンアリーナ|広島サンプラザ/,'広島'],
+    [/宮城セキスイハイムスーパーアリーナ|ゼビオアリーナ仙台/,'宮城'],
+    [/真駒内セキスイハイムアイスアリーナ|北海きたえーる/,'北海道'],
+    [/朱鷺メッセ/,'新潟'],
+    [/エコパアリーナ|静岡エコパスタジアム/,'静岡'],
+    [/神戸ワールド記念ホール|ワールド記念ホール/,'兵庫'],
+    [/サンドーム福井/,'福井'],
+    [/沖縄アリーナ/,'沖縄']
+  ];
+  for(const [pattern,prefecture] of rules)if(pattern.test(v))return prefecture;
+  return '';
+}
 async function fetchOfficialNogizakaPerformance(date){
   // 2023年12月16日・17日：「超・乃木坂スター誕生！LIVE」の公式告知ページを直接採用する。
   if(date==='2023-12-16'||date==='2023-12-17'){
     const url='https://www.nogizaka46.com/s/n46/news/detail/66906';
-    setoliDiag('乃木坂公式公演情報の確定','ユーザー確認済みの公式告知 '+url+' に基づき「超・乃木坂スター誕生！LIVE」／国立代々木競技場 第一体育館を採用します。都道府県は公式ページで明記を確認できないため空欄にします。');
-    return {liveName:'超・乃木坂スター誕生！LIVE',venue:'国立代々木競技場 第一体育館',prefecture:'',url,source:'乃木坂46公式ニュース（ユーザー指定ページ）'};
+    const venue='国立代々木競技場 第一体育館';
+    const prefecture=inferNogizakaVenuePrefecture(venue);
+    setoliDiag('乃木坂公式公演情報の確定','ユーザー確認済みの公式告知 '+url+' に基づき「超・乃木坂スター誕生！LIVE」／'+venue+'を採用。公式ページに都道府県の明記はありませんが、会場所在地から「'+prefecture+'」を補完します。');
+    return {liveName:'超・乃木坂スター誕生！LIVE',venue,prefecture,url,source:'乃木坂46公式ニュース（ユーザー指定ページ）'};
   }
   // 2024年11月2日・3日：「超・乃木坂スター誕生！LIVE」公式告知で正式表記・会場を確認済み。
   if(date==='2024-11-02'||date==='2024-11-03'){
@@ -1782,11 +1808,11 @@ async function fetchOfficialNogizakaPerformance(date){
         setoliDiag('乃木坂公式ニュース候補除外','公演名に対象年（'+targetYear+'年）と異なる年が含まれるため除外しました。「'+eventTitle+'」／'+item.url);
         continue;
       }
-      // 会場名は公式本文に明記されたものだけを採用。都道府県は本文に明記がある場合のみ入力する。
+      // 会場名は公式本文に明記されたものだけを採用。都道府県は本文の明記を優先し、未記載なら会場所在地が一意に分かる場合のみ補完する。
       const venueMatch=flat.match(/(?:会場[：:\s]*|[、,]\s*)([^、。，\s]{2,45}(?:アリーナ(?:[A-ZＡ-Ｚ]{0,4})?|ドーム|ホール|体育館|スタジアム|会館|国技館|メッセ))\s*(?:にて開催|で開催|[、。，])/);
       const venue=venueMatch?venueMatch[1].trim().replace(/^(?:東京都?|東京)[・･、,]/,'').replace(/^横浜(?=ぴあアリーナ)/,''):'';
       const prefectureMatch=flat.match(/(北海道|東京都|(?:京都|大阪)府|.{2,3}県)(?:内|の会場|公演|会場)/);
-      const prefecture=prefectureMatch?prefectureMatch[1]:'';
+      const prefecture=prefectureMatch?prefectureMatch[1]:inferNogizakaVenuePrefecture(venue);
       setoliDiag('乃木坂公式ニュース照合','開催日 '+date+' を公式記事本文で確認しました。公演名「'+eventTitle+'」／会場「'+venue+'」／都道府県「'+prefecture+'」／URL='+item.url);
       return {liveName:eventTitle.trim(),venue,prefecture,url:item.url,source:'乃木坂46公式ニュース'};
     }
@@ -1870,7 +1896,7 @@ async function enrichSetoliWithOfficialSite(data){
       data.venue=String(performance.venue||'').trim();
       data.prefecture=String(performance.prefecture||'').trim();
       if(!hasJapanese(performance.liveName)||!data.venue||!data.prefecture){
-        setoliDiag('乃木坂公式情報の項目別採用判定','公演名は日本語表記のみ、会場名は英字を含む公式表記を採用します。公式サイトで確認できない項目は空欄にし、候補サイトの値で補完しません。');
+        setoliDiag('乃木坂公式情報の項目別採用判定','公演名は日本語表記のみ、会場名は英字を含む公式表記を採用します。都道府県は公式本文の記載を優先し、未記載の場合は会場所在地が一意に特定できるときだけ補完します。候補サイトの値は使用しません。');
       }
     }else{
       data.liveName=performance.liveName||'';
