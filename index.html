@@ -1810,7 +1810,9 @@ async function fetchOfficialNogizakaPerformance(date){
         continue;
       }
       // 会場名は公式本文に明記されたものだけを採用。都道府県は本文の明記を優先し、未記載なら会場所在地が一意に分かる場合のみ補完する。
-      const venueMatch=flat.match(/(?:会場[：:\s]*|[、,]\s*)([^、。，\s]{2,45}(?:アリーナ(?:[A-ZＡ-Ｚ]{0,4})?|ドーム|ホール|体育館|スタジアム|会館|国技館|メッセ))\s*(?:にて開催|で開催|[、。，])/);
+      const venuePattern=/(?:会場[：:\s]*|[、,]\s*)([^、。，\s]{2,45}(?:アリーナ(?:[A-ZＡ-Ｚ]{0,4})?|ドーム|ホール|体育館|スタジアム|会館|国技館|メッセ))\s*(?:にて開催|で開催|[、。，])/;
+      const venueMatch=flat.match(venuePattern)
+        ||flat.match(/([^、。，\s]{2,45}(?:アリーナ(?:[A-ZＡ-Ｚ]{0,4})?|ドーム|ホール|体育館|スタジアム|会館|国技館|メッセ))(?=\s*(?:にて開催|で開催|に開催|[、。，]|住所))/);
       const venue=venueMatch?venueMatch[1].trim().replace(/^(?:東京都?|東京)[・･、,]/,'').replace(/^横浜(?=ぴあアリーナ)/,''):'';
       const prefectureMatch=flat.match(/(北海道|東京都|(?:京都|大阪)府|.{2,3}県)(?:内|の会場|公演|会場)/);
       const prefecture=prefectureMatch?prefectureMatch[1]:inferNogizakaVenuePrefecture(venue);
