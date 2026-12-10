@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.178</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.179</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.178</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.179</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2537,7 +2537,7 @@ function findLiveUrlsInArtistHTML(html,date){
     if(setoliDateISO(year+' '+md)!==target)continue;
     const a=row.querySelector('a.event-row-main-link[href],a[href*="/live/"]');
     if(!a)continue;
-    try{const u=new URL(a.getAttribute('href'),'https://www.setoli.monster');const id=(u.pathname.match(/^\/live\/(\d+)/)||[])[1];if(id)add(id,row.textContent);}catch(_){}
+    try{const u=new URL(a.getAttribute('href'),'https://www.setoli.monster');const id=(u.pathname.match(/^\/live\/(\d+)/)||[])[1];if(id){\n        const cleanRow=row.cloneNode(true);\n        cleanRow.querySelectorAll('style,script,noscript,svg').forEach(node=>node.remove());\n        const titleNode=cleanRow.querySelector('.event-row-title,.event-title,.event-name,.event-row-main-link');\n        const label=String(titleNode?.textContent||a.textContent||'').replace(/\\s+/g,' ').trim();\n        add(id,label);\n      }}catch(_){}
   }
   if(found.length)return found;
   const anchors=[...doc.querySelectorAll('a[href]')].map(a=>{
@@ -4212,7 +4212,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    try{
     const parsed=await fetchAndParseSetlistSource(source,artistInput,date);
     setoliParsed.push({...parsed,candidateLabel:candidate.label||'',candidateUrl:candidate.url});
-    setoliDiag('せとりもんすたー候補取得成功',(i+1)+'/'+setoliSources.length+'：'+(parsed.data.liveName||candidate.label)+'／'+parsed.data.songs.length+'曲／'+(parsed.data.venue||'会場不明'));
+    setoliDiag(parsed.data.songs.length?'せとりもんすたー候補取得成功':'せとりもんすたー公演情報のみ取得',(i+1)+'/'+setoliSources.length+'：'+(parsed.data.liveName||candidate.label)+'／'+parsed.data.songs.length+'曲'+(parsed.data.songs.length?'':'（セットリスト未掲載・比較対象外）')+'／'+(parsed.data.venue||'会場不明'));
    }catch(error){setoliDiag('せとりもんすたー候補取得失敗',(candidate.url||'')+'：'+String(error&&error.message||error));}
   }
   if(!setoliParsed.length)throw new Error('せとりもんすたーの候補ページからセットリストを取得できませんでした。');
@@ -4251,13 +4251,13 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
     const venueA=setoliNormalize(setoliCandidate.data.venue||''),venueB=setoliNormalize(sakamichiCandidate.first.stage||'');
     const venueMatch=!!(venueA&&venueB&&(venueA.includes(venueB)||venueB.includes(venueA)));
     const similarity=setlistSearchSimilarity(setoliCandidate.data.songs,sakamichiCandidate.songs);
-    pairings.push({setoliCandidate,sakamichiCandidate,venueMatch,similarity,score:similarity+(venueMatch?0.08:0)});
+    const setoliIdentity=setoliNormalize([setoliCandidate.candidateLabel,setoliCandidate.data.liveName].filter(Boolean).join(' '));\n    const sakamichiIdentity=setoliNormalize(sakamichiCandidate.name||'');\n    const titleMatch=!!(setoliIdentity&&sakamichiIdentity&&(setoliIdentity.includes(sakamichiIdentity)||sakamichiIdentity.includes(setoliIdentity)));\n    pairings.push({setoliCandidate,sakamichiCandidate,venueMatch,similarity,titleMatch,score:similarity+(titleMatch?0.7:0)+(venueMatch?0.08:0)});
    }
   }
   pairings.sort((a,b)=>b.score-a.score||b.similarity-a.similarity);
-  pairings.forEach((x,i)=>setoliDiag('同日公演の照合候補',(i+1)+'. '+(x.setoliCandidate.candidateLabel||x.setoliCandidate.candidateUrl)+' ↔ '+(x.sakamichiCandidate.name||'公演名不明')+'／liveid='+x.sakamichiCandidate.liveid+'／曲順類似度='+(x.similarity*100).toFixed(1)+'%／会場一致='+(x.venueMatch?'はい':'いいえ')));
+  pairings.forEach((x,i)=>setoliDiag('同日公演の照合候補',(i+1)+'. '+(x.setoliCandidate.candidateLabel||x.setoliCandidate.candidateUrl)+' ↔ '+(x.sakamichiCandidate.name||'公演名不明')+'／liveid='+x.sakamichiCandidate.liveid+'／曲順類似度='+(x.similarity*100).toFixed(1)+'%／公演名一致='+(x.titleMatch?'はい':'いいえ')+'／会場一致='+(x.venueMatch?'はい':'いいえ')));
   let best=pairings[0],second=pairings[1];
-  if(!best||best.similarity<0.55)throw new Error('選択した公演とSakamichi Universeの候補を十分に照合できませんでした。誤転記防止のため登録していません。');
+  if(!best||(best.similarity<0.55&&!best.titleMatch))throw new Error('選択した公演とSakamichi Universeの候補を、曲順または公演名で十分に照合できませんでした。誤転記防止のため登録していません。');
   if(second&&best.score-second.score<0.025){
    const choices=pairings.slice(0,Math.min(pairings.length,8)).map((x,i)=>(i+1)+'. '+(x.sakamichiCandidate.name||'公演名不明')+'／'+(x.sakamichiCandidate.first.region||'')+' '+(x.sakamichiCandidate.first.stage||'会場不明')+'／'+(x.sakamichiCandidate.songs.length)+'曲／曲順一致度 '+(x.similarity*100).toFixed(1)+'%／liveid='+x.sakamichiCandidate.liveid).join('\n\n');
    const answer=window.prompt('Sakamichi Universeにも同日の候補が複数ありました。選択した公演に対応する候補を選んでください。\n\n'+choices+'\n\n番号を入力してください。キャンセルすると転記しません。','1');
