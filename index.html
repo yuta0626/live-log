@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.208</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.209</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -970,8 +970,12 @@ body.nogizaka-global-photo-bg>main .chartbox,body.nogizaka-global-photo-bg>main 
 @media(max-width:700px){#globalPhotoCollage img{display:block!important;}}
 #globalPhotoCollage img{object-fit:cover!important;opacity:.46!important;border:1px solid rgba(235,240,250,.32)!important;border-radius:6px!important;box-shadow:0 3px 10px rgba(0,0,0,.42)!important;filter:saturate(.96) brightness(.98)!important;}
 
-/* 修正ver.208：写真追加・ページ全体の配置密度向上・重なりの不透明化 */
-#globalPhotoCollage img{opacity:.98!important;border:3px solid rgba(255,255,255,.94)!important;border-radius:8px!important;box-shadow:0 12px 28px rgba(0,0,0,.78),0 2px 8px rgba(255,255,255,.34),inset 0 0 0 1px rgba(10,15,25,.22)!important;filter:saturate(1.08) brightness(1.02)!important;animation:none!important;}
+/* 修正ver.209：散らばる配置・文字の可読性優先・小さなランダム移動 */
+#globalPhotoCollage img{opacity:.16!important;border:2px solid rgba(255,255,255,.72)!important;border-radius:7px!important;box-shadow:0 5px 16px rgba(0,0,0,.55)!important;filter:saturate(.9) brightness(.82)!important;object-fit:contain!important;background:rgba(5,10,18,.72)!important;animation:photoRandomDrift var(--drift-duration,38s) ease-in-out var(--drift-delay,0s) infinite alternate!important;will-change:transform;}
+@keyframes photoRandomDrift{0%{transform:rotate(var(--drift-rotation,0deg)) translate(0,0)}100%{transform:rotate(calc(var(--drift-rotation,0deg) + var(--drift-turn,2deg))) translate(var(--drift-x,18px),var(--drift-y,-15px))}}
+body.nogizaka-global-photo-bg>header{background:linear-gradient(120deg,rgba(29,43,64,.84),rgba(17,26,41,.82),rgba(23,26,34,.84))!important}
+body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{background:linear-gradient(145deg,rgba(23,35,55,.91),rgba(16,24,39,.93) 72%)!important}
+@media(max-width:700px){#globalPhotoCollage img{opacity:.12!important}}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1028,8 +1032,14 @@ body.nogizaka-global-photo-bg>main .chartbox,body.nogizaka-global-photo-bg>main 
 <img src="https://www.nikkansports.com/entertainment/news/img/202308280001451-w1300_7.jpg" alt="" loading="lazy">
 <img src="https://www.nikkansports.com/entertainment/news/img/202308280001029-w1300_11.jpg" alt="" loading="lazy">
 <img src="https://www.nikkansports.com/entertainment/news/img/202308280001523-w1300_10.jpg" alt="" loading="lazy">
+<img src="https://billboard-japan.com/scale/news/00000125/125392/800x_image.jpg" alt="" loading="lazy" title="齋藤飛鳥ソロステージ">
+<img src="https://japan-newslounge.com/wp-content/uploads/2025/01/20250130tomisato01.jpg" alt="" loading="lazy" title="冨里奈央ソロ歌唱">
+<img src="https://www.crank-in.net/img/db/223127079165054_1200.jpg" alt="" loading="lazy" title="乃木坂46 5期生ソロ歌唱">
+<img src="https://livedoor.blogimg.jp/dqmsl2-11/imgs/7/f/7ffd1bdf.jpg" alt="" loading="lazy" title="乃木坂46ソロアーティスト写真">
+<img src="https://48pedia.org/images/5/5d/2025%E5%B9%B4%E4%B9%83%E6%9C%A8%E5%9D%8246%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB_%E5%A2%97%E7%94%B0%E4%B8%89%E8%8E%89%E9%9F%B3_4.jpg" alt="" loading="lazy" title="増田三莉音ソロプロフィール">
+<img src="https://nogiarea.weebly.com/uploads/1/2/9/7/129766896/ichimiku_orig.jpg" alt="" loading="lazy" title="一ノ瀬美空ソロプロフィール">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.208</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.209</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1243,33 +1253,33 @@ function syncNogizakaPhotoCollage(){
    const src=String(img.getAttribute('src')||'').trim();
    if(!src||seen.has(src)){img.remove();return;}
    seen.add(src);
+   img.addEventListener('error',()=>{img.remove();}, {once:true});
   });
   collage.dataset.uniqueReady='1';
  }
  const imgs=[...collage.querySelectorAll('img')];
  const mobile=window.matchMedia('(max-width:700px)').matches;
  const viewWidth=Math.max(1,document.documentElement.clientWidth);
- let state=20826;
+ let state=20926;
  const rand=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
- // 写真をページ全体の縦方向に均等な密度で割り振り、ランダム配置による大きな空白を抑える。
- const columns=mobile?2:3;
- const rows=Math.max(1,Math.ceil(imgs.length/columns));
- const rowStep=pageHeight/rows;
+ // 行・列を使わず、ページ全域にランダム散布。余白を保つための均等グリッドは作らない。
  imgs.forEach((img,i)=>{
-  const row=Math.floor(i/columns),col=i%columns;
-  const width=Math.round(mobile?(rand()<.25?130+rand()*45:165+rand()*75):(rand()<.25?190+rand()*90:260+rand()*150));
-  const height=Math.round(width*(.62+rand()*.42));
-  const cellWidth=viewWidth/columns;
-  const left=col*cellWidth+(cellWidth-width)*.5+(rand()-.5)*cellWidth*.34;
-  const top=row*rowStep+(rowStep-height)*.5+(rand()-.5)*Math.min(70,rowStep*.22);
-  const rotation=rand()*14-7;
+  const width=Math.round(mobile?(rand()<.38?105+rand()*55:150+rand()*90):(rand()<.38?155+rand()*105:245+rand()*175));
+  const height=Math.round(width*(.58+rand()*.72));
+  const left=(rand()*1.12-.06)*viewWidth;
+  const top=(rand()*1.08-.04)*pageHeight;
+  const rotation=rand()*24-12;
   img.style.left=(left/viewWidth*100)+'%';
-  img.style.top=Math.max(-height*.35,top)+'px';
+  img.style.top=top+'px';
   img.style.right='auto';img.style.bottom='auto';
   img.style.width=width+'px';img.style.height=height+'px';
-  img.style.transform='rotate('+rotation.toFixed(2)+'deg)';
-  // 不透明写真を重ね、写真同士の透過混色でごちゃつかないようにする。
-  img.style.zIndex=String(3+Math.floor(rand()*30));
+  img.style.setProperty('--drift-rotation',rotation.toFixed(2)+'deg');
+  img.style.setProperty('--drift-turn',(rand()*8-4).toFixed(2)+'deg');
+  img.style.setProperty('--drift-x',(rand()*64-32).toFixed(1)+'px');
+  img.style.setProperty('--drift-y',(rand()*64-32).toFixed(1)+'px');
+  img.style.setProperty('--drift-duration',(28+rand()*35).toFixed(1)+'s');
+  img.style.setProperty('--drift-delay',(-rand()*40).toFixed(1)+'s');
+  img.style.zIndex=String(1+Math.floor(rand()*12));
  });
 }
 window.addEventListener('resize',syncNogizakaPhotoCollage,{passive:true});
