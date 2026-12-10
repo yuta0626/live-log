@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.198</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.199</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -933,6 +933,12 @@ body.nogizaka-global-photo-bg .bartrack{background:rgba(37,52,74,.42)!important}
 #globalPhotoCollage img{opacity:1!important;filter:saturate(.88) brightness(.78)!important}
 #globalPhotoCollage::after{content:"";position:absolute;inset:0;z-index:100;pointer-events:none;background:rgba(8,13,23,.28)}
 @media(max-width:700px){#globalPhotoCollage img{opacity:1!important;filter:saturate(.85) brightness(.72)!important}}
+
+/* ver.199: 写真をページ全体に配置し、スクロールで次々に見えるようにする */
+#globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:var(--nogi-photo-page-height,100vh)!important;min-height:100vh;overflow:hidden!important}
+#globalPhotoCollage img{position:absolute!important;display:block!important;object-fit:cover!important;opacity:1!important;border-radius:4px!important;box-shadow:0 3px 13px #0008!important;filter:saturate(.88) brightness(.78)!important;animation:none!important}
+#globalPhotoCollage::after{content:"";position:absolute;inset:0;z-index:100;pointer-events:none;background:rgba(8,13,23,.28)}
+@media(max-width:700px){#globalPhotoCollage img{filter:saturate(.85) brightness(.72)!important}}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -974,7 +980,7 @@ body.nogizaka-global-photo-bg .bartrack{background:rgba(37,52,74,.42)!important}
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/14/45b35c08/img_001.jpg.webp" alt="" loading="lazy">
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/11/e59ddf9e/img_001.jpg.webp" alt="" loading="lazy">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.198</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.199</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1175,9 +1181,36 @@ const form=document.getElementById('liveForm');
 const formFields={date:document.getElementById('lfDate'),artist:document.getElementById('lfArtist'),prefecture:document.getElementById('lfPref'),liveName:document.getElementById('lfName'),venue:document.getElementById('lfVenue'),ticket:document.getElementById('lfTicket'),transport:document.getElementById('lfTransport'),tour:document.getElementById('lfTour'),lodging:document.getElementById('lfLodging'),setlist:document.getElementById('lfSetlist'),note:document.getElementById('lfNote')};
 const closeLiveForm=()=>{form.classList.add('hidden');form.reset();editingLiveId=null;editingGroupId=null;document.getElementById('liveFormTitle').textContent='ライブ情報を編集';document.getElementById('lfSave').textContent='保存';document.getElementById('lfHint').textContent=''};
 const openLiveForm=(item=null)=>{form.reset();editingLiveId=item?item._id:null;editingGroupId=item?item._groupId||null:null;document.getElementById('liveFormTitle').textContent=editingGroupId?'まとめた公演の共通情報を編集':'ライブ情報を編集';document.getElementById('lfSave').textContent='変更を保存';if(item){formFields.date.value=normalizeDate(item.date);formFields.artist.value=item.artist||'';formFields.prefecture.value=item.prefecture||'';formFields.liveName.value=item.liveName||'';formFields.venue.value=item.venue||'';formFields.ticket.value=item.ticket??'';formFields.tour.value=item.tour??item.transportLodging??'';formFields.transport.value=item.transport??'';formFields.lodging.value=item.lodging??'';formFields.setlist.value=item.setlist||'';formFields.note.value=item.note||'';}form.classList.remove('hidden');form.scrollIntoView({behavior:'smooth',block:'nearest'});};
+
+function syncNogizakaPhotoCollage(){
+ const collage=document.getElementById('globalPhotoCollage');
+ if(!collage||!document.body.classList.contains('nogizaka-global-photo-bg'))return;
+ const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);
+ collage.style.setProperty('--nogi-photo-page-height',pageHeight+'px');
+ const imgs=[...collage.querySelectorAll('img')];
+ const mobile=window.matchMedia('(max-width:700px)').matches;
+ const cols=mobile?3:5;
+ const rows=Math.max(1,Math.ceil(imgs.length/cols));
+ const step=pageHeight/rows;
+ imgs.forEach((img,i)=>{
+  const row=Math.floor(i/cols),col=i%cols;
+  const seed=(i*37+19)%101;
+  const left=Math.max(1,Math.min(88,col*(100/cols)+(seed%13)-6));
+  const top=Math.max(0,Math.min(pageHeight-150,row*step+(seed%71)-35));
+  const width=(mobile?72:92)+(seed% (mobile?42:66));
+  const height=Math.round(width*(.66+((seed%17)/100)));
+  img.style.left=left+'%';img.style.top=top+'px';img.style.right='auto';img.style.bottom='auto';
+  img.style.width=width+'px';img.style.height=height+'px';
+  img.style.transform='rotate('+(((seed%15)-7)*.7)+'deg)';
+  img.style.zIndex=String(1+(seed%3));
+ });
+}
+window.addEventListener('resize',syncNogizakaPhotoCollage,{passive:true});
+
 function renderLive(){
  const q=document.getElementById('liveSearch').value.toLowerCase(),a=document.getElementById('artistFilter').value;
  document.body.classList.toggle('nogizaka-global-photo-bg',a==='乃木坂');
+ syncNogizakaPhotoCollage();
  let rows=allExpenses.filter(x=>(!a||(a==='__OTHER__'?!['BUMP','乃木坂'].includes(x.artist):x.artist===a))&&[x.date,x.artist,x.prefecture,x.venue,x.liveName].join(' ').toLowerCase().includes(q));
  const units=[],seenGroups=new Set();
  rows.forEach(x=>{if(x._groupId){if(seenGroups.has(x._groupId))return;seenGroups.add(x._groupId);const members=rows.filter(y=>y._groupId===x._groupId).sort((u,v)=>normalizeDate(u.date).localeCompare(normalizeDate(v.date)));if(members.length)units.push({date:normalizeDate(members[0].date),rows:members});}else units.push({date:normalizeDate(x.date),rows:[x]});});
