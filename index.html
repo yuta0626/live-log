@@ -2530,14 +2530,24 @@ function findLiveUrlsInArtistHTML(html,date){
     const url='https://www.setoli.monster/live/'+id;
     if(!found.some(x=>x.url===url))found.push({url,label:String(label||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,500)});
   };
-  // Setoli's actual event-row structure: year and month/day are separate elements.
+  // Setoliの公演一覧は日付と公演リンクを別要素で持つ。行全体ではなく公演リンクの文字だけを使う。
   for(const row of doc.querySelectorAll('.event-row')){
     const year=row.querySelector('.event-date-year')?.textContent?.trim()||'';
     const md=row.querySelector('.event-date-md')?.textContent?.trim()||'';
     if(setoliDateISO(year+' '+md)!==target)continue;
     const a=row.querySelector('a.event-row-main-link[href],a[href*="/live/"]');
     if(!a)continue;
-    try{const u=new URL(a.getAttribute('href'),'https://www.setoli.monster');const id=(u.pathname.match(/^\/live\/(\d+)/)||[])[1];if(id){\n        const cleanRow=row.cloneNode(true);\n        cleanRow.querySelectorAll('style,script,noscript,svg').forEach(node=>node.remove());\n        const titleNode=cleanRow.querySelector('.event-row-title,.event-title,.event-name,.event-row-main-link');\n        const label=String(titleNode?.textContent||a.textContent||'').replace(/\\s+/g,' ').trim();\n        add(id,label);\n      }}catch(_){}
+    try{
+      const u=new URL(a.getAttribute('href'),'https://www.setoli.monster');
+      const id=(u.pathname.match(/^\/live\/(\d+)/)||[])[1];
+      if(id){
+        const cleanRow=row.cloneNode(true);
+        cleanRow.querySelectorAll('style,script,noscript,svg').forEach(node=>node.remove());
+        const titleNode=cleanRow.querySelector('.event-row-title,.event-title,.event-name,.event-row-main-link');
+        const label=String(titleNode?.textContent||a.textContent||'').replace(/\s+/g,' ').trim();
+        add(id,label);
+      }
+    }catch(_){}
   }
   if(found.length)return found;
   const anchors=[...doc.querySelectorAll('a[href]')].map(a=>{
@@ -2548,7 +2558,9 @@ function findLiveUrlsInArtistHTML(html,date){
       const year=node.querySelector?.('.event-date-year')?.textContent?.trim()||'';
       const md=node.querySelector?.('.event-date-md')?.textContent?.trim()||'';
       if(setoliDateISO(year+' '+md)!==target)continue;
-      add(item.id,node.textContent);break;
+      const cleanNode=node.cloneNode(true);
+      cleanNode.querySelectorAll('style,script,noscript,svg').forEach(el=>el.remove());
+      add(item.id,cleanNode.textContent);break;
     }
   }
   return found;
@@ -4251,7 +4263,10 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
     const venueA=setoliNormalize(setoliCandidate.data.venue||''),venueB=setoliNormalize(sakamichiCandidate.first.stage||'');
     const venueMatch=!!(venueA&&venueB&&(venueA.includes(venueB)||venueB.includes(venueA)));
     const similarity=setlistSearchSimilarity(setoliCandidate.data.songs,sakamichiCandidate.songs);
-    const setoliIdentity=setoliNormalize([setoliCandidate.candidateLabel,setoliCandidate.data.liveName].filter(Boolean).join(' '));\n    const sakamichiIdentity=setoliNormalize(sakamichiCandidate.name||'');\n    const titleMatch=!!(setoliIdentity&&sakamichiIdentity&&(setoliIdentity.includes(sakamichiIdentity)||sakamichiIdentity.includes(setoliIdentity)));\n    pairings.push({setoliCandidate,sakamichiCandidate,venueMatch,similarity,titleMatch,score:similarity+(titleMatch?0.7:0)+(venueMatch?0.08:0)});
+    const setoliIdentity=setoliNormalize([setoliCandidate.candidateLabel,setoliCandidate.data.liveName].filter(Boolean).join(' '));
+    const sakamichiIdentity=setoliNormalize(sakamichiCandidate.name||'');
+    const titleMatch=!!(setoliIdentity&&sakamichiIdentity&&(setoliIdentity.includes(sakamichiIdentity)||sakamichiIdentity.includes(setoliIdentity)));
+    pairings.push({setoliCandidate,sakamichiCandidate,venueMatch,similarity,titleMatch,score:similarity+(titleMatch?0.7:0)+(venueMatch?0.08:0)});
    }
   }
   pairings.sort((a,b)=>b.score-a.score||b.similarity-a.similarity);
