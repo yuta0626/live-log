@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.205</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.206</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -969,6 +969,9 @@ body.nogizaka-global-photo-bg>main .chartbox,body.nogizaka-global-photo-bg>main 
 /* 修正ver.204：スマホでも背景写真を隠さず表示 */
 @media(max-width:700px){#globalPhotoCollage img{display:block!important;opacity:.46!important;}}
 #globalPhotoCollage img{object-fit:cover!important;opacity:.46!important;border:1px solid rgba(235,240,250,.32)!important;border-radius:6px!important;box-shadow:0 3px 10px rgba(0,0,0,.42)!important;filter:saturate(.96) brightness(.98)!important;}
+
+/* 修正ver.206：格子配置を廃止し、ランダムな散らばりと控えめな重なりでコラージュ化 */
+#globalPhotoCollage img{opacity:.43!important;border:1px solid rgba(255,255,255,.58)!important;border-radius:7px!important;box-shadow:0 8px 22px rgba(0,0,0,.62),0 1px 4px rgba(255,255,255,.16)!important;filter:saturate(.94) brightness(.92)!important;animation:none!important;}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1014,7 +1017,7 @@ body.nogizaka-global-photo-bg>main .chartbox,body.nogizaka-global-photo-bg>main 
 <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2026_%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E9%87%8E%E7%90%83%E5%A0%B4_2026%E5%B9%B48%E6%9C%8823%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202608231347_IMG_3901.jpg" alt="" loading="lazy" title="撮影：ウィ貴公子 / CC BY-SA 4.0 / Wikimedia Commons">
 <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2026_%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E9%87%8E%E7%90%83%E5%A0%B4_2026%E5%B9%B48%E6%9C%8821%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202608211310_IMG_2745.jpg" alt="" loading="lazy" title="撮影：ウィ貴公子 / CC BY-SA 4.0 / Wikimedia Commons">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.205</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.206</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1222,7 +1225,7 @@ function syncNogizakaPhotoCollage(){
  const main=document.querySelector('body>main');
  const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight,main?Math.ceil(main.getBoundingClientRect().bottom+window.scrollY+80):0);
  collage.style.setProperty('--nogi-photo-page-height',pageHeight+'px');
- // 同じ画像URLの重複を除去し、別々の写真だけを背景に使用する。複製画像は作らない。
+ // URLが異なる写真だけを残し、写真の複製は行わない。
  if(!collage.dataset.uniqueReady){
   const seen=new Set();
   [...collage.querySelectorAll('img')].forEach(img=>{
@@ -1234,26 +1237,42 @@ function syncNogizakaPhotoCollage(){
  }
  const imgs=[...collage.querySelectorAll('img')];
  const mobile=window.matchMedia('(max-width:700px)').matches;
- const cols=mobile?3:6;
- const rows=Math.ceil(imgs.length/cols);
- const rowGap=Math.max(150,pageHeight/Math.max(1,rows));
+ const viewWidth=Math.max(1,document.documentElement.clientWidth);
+ // 乱数は固定シードで生成し、再描画・画面回転のたびに写真が跳ね回らないようにする。
+ let state=20526;
+ const rand=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
+ const placed=[];
  imgs.forEach((img,i)=>{
-  // 行・列を基本に、少しだけずらして整った重なりにする
-  const seed=(i*7919+137)%1009;
-  const seed2=(i*3571+503)%1013;
-  const col=i%cols, row=Math.floor(i/cols);
-  const width=(mobile?[112,132,152][col%3]:[176,202,228,254,280,306][col%6])+(seed%7);
-  const ratio=[.62,.70,.78][col%3];
-  const height=Math.round(width*(ratio+((seed2%5)/100)));
-  const usableWidth=Math.max(1,document.documentElement.clientWidth-width-12);
-  const cellWidth=usableWidth/cols;
-  const left=6+col*cellWidth+(seed%Math.max(1,Math.floor(cellWidth*.16)));
-  const top=Math.max(0,Math.min(pageHeight-height-8,row*rowGap+(seed2%Math.max(1,Math.floor(rowGap*.22)))));
-  img.style.left=Math.min(100-width/Math.max(1,document.documentElement.clientWidth)*100,left)+'%';
-  img.style.top=top+'px';img.style.right='auto';img.style.bottom='auto';
+  const width=Math.round(mobile?96+rand()*76:150+rand()*190);
+  const height=Math.round(width*(.58+rand()*.30));
+  const maxLeft=Math.max(0,viewWidth-width-4),maxTop=Math.max(0,pageHeight-height-6);
+  let candidate=null,bestScore=Infinity;
+  // 写真の位置をランダムに散らしつつ、重なりが一箇所に集中しないよう試行する。
+  for(let attempt=0;attempt<28;attempt++){
+   const left=4+rand()*Math.max(0,maxLeft-4);
+   const top=rand()*maxTop;
+   const rect={left,top,width,height};
+   let score=0;
+   for(const p of placed){
+    const ix=Math.max(0,Math.min(rect.left+rect.width,p.left+p.width)-Math.max(rect.left,p.left));
+    const iy=Math.max(0,Math.min(rect.top+rect.height,p.top+p.height)-Math.max(rect.top,p.top));
+    const overlap=ix*iy/(rect.width*rect.height);
+    // 小さな重なりは自然なレイヤー感として許容、深い重なりは避ける。
+    score+=overlap*overlap*5;
+   }
+   score+=rand()*.20;
+   if(score<bestScore){bestScore=score;candidate=rect;}
+   if(score<.18)break;
+  }
+  if(!candidate)candidate={left:rand()*maxLeft,top:rand()*maxTop,width,height};
+  const rotation=(rand()*12-6);
+  img.style.left=Math.max(0,Math.min(100-width/viewWidth*100,candidate.left/viewWidth*100))+'%';
+  img.style.top=Math.max(0,Math.min(maxTop,candidate.top))+'px';
+  img.style.right='auto';img.style.bottom='auto';
   img.style.width=width+'px';img.style.height=height+'px';
-  img.style.transform='rotate('+(((seed2%9)-4)*.65)+'deg)';
-  img.style.zIndex=String(1+(i%4));
+  img.style.transform='rotate('+rotation.toFixed(2)+'deg)';
+  img.style.zIndex=String(2+Math.floor(rand()*20));
+  placed.push(candidate);
  });
 }
 window.addEventListener('resize',syncNogizakaPhotoCollage,{passive:true});
