@@ -3109,7 +3109,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
   setoliDiag('乃木坂46まとめ検索効率化','ライブ一覧に対象日の記事候補がないため、WordPress REST検索・サイトマップを予備検索します。');
   // WordPress標準REST検索。ライブ一覧がブロックされても、記事タイトルから個別URLを得る。
   try{
-   const eventQuery=String(expectedLiveName||'').replace(/［?DAY\\s*\\d+］?/ig,'').replace(/[［］【】]/g,' ').replace(/\\s+/g,' ').trim();
+   const eventQuery=String(expectedLiveName||'').replace(/［?DAY\s*\d+］?/ig,'').replace(/[［］【】]/g,' ').replace(/\s+/g,' ').trim();
    const queries=[...new Set([eventQuery,eventQuery+' '+year+' セットリスト','乃木坂 '+year+' セットリスト'].filter(x=>x.length>=2))];
    let totalResults=0,parsedQueries=0;
    for(const query of queries){
@@ -3118,7 +3118,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
      const body=await readViaJina(api);
      let parsed=null;
      try{parsed=JSON.parse(body);}catch(_){
-      const match=body.match(/(\\[\\s*\\{[\\s\\S]*\\}\\s*\\])/);
+      const match=body.match(/(\[\s*\{[\s\S]*\}\s*\])/);
       if(match)try{parsed=JSON.parse(match[1]);}catch(__){}
      }
      if(Array.isArray(parsed)){
@@ -3130,7 +3130,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
    }
    setoliDiag('乃木坂46まとめREST検索集計','検索語 '+queries.length+'件／正常応答 '+parsedQueries+'件／取得結果合計 '+totalResults+'件／重複除外後候補 '+links.length+'件');
   }catch(error){setoliDiag('乃木坂46まとめ記事検索失敗',String(error&&error.message||error));}
-  // WordPressサイトマップ。URLにsetlistと対象年が含まれる記事を候補に追加する。
+  // WordPressサイトマップ。URLにsetlist・live・tour等を含む記事を候補に追加し、本文の日付で絞り込む。
   try{
    const sitemap=await readViaJina('https://nogizaka46.u-ff.com/wp-sitemap-posts-post-1.xml');
    const locRe=/<loc>\s*(https?:\/\/[^<]+)\s*<\/loc>/gi;
@@ -3139,10 +3139,10 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
     const url=m[1].trim();
     if(/setlist|live|tour|graduation/i.test(url)){addLink(url,url,'WordPressサイトマップ');count++;}
    }
-   setoliDiag('乃木坂46まとめサイトマップ','取得成功／対象年・ライブ関連URL '+count+'件');
+   setoliDiag('乃木坂46まとめサイトマップ','取得成功／ライブ関連URL '+count+'件');
   }catch(error){setoliDiag('乃木坂46まとめサイトマップ取得失敗',String(error&&error.message||error));}
  }else{
-  setoliDiag('乃木坂46まとめ検索効率化','ライブ一覧で対象日の記事候補を'+links.length+'件特定したため、REST検索42件取得・サイトマップ全件確認を省略します。');
+  setoliDiag('乃木坂46まとめ検索効率化','ライブ一覧で対象日の記事候補を'+links.length+'件特定したため、REST検索・サイトマップの予備検索を省略します。');
  }
  // 2022年の真夏の全国ツアー記事は、個別記事URLと掲載期間を本文で確認済み。
  // 一覧・REST・サイトマップが使えない場合に限り候補化し、本文の日付照合を必須とする。
@@ -3170,7 +3170,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
   const urlKey=normalizeArticleTitle(link.url);
   const combinedKey=titleKey+' '+urlKey;
   const titleMatch=expectedTitleKey.length>=4&&combinedKey.includes(expectedTitleKey);
-  const expectedParts=String(expectedLiveName||'').normalize('NFKC').replace(/DAY\\s*\\d+/ig,'').split(/[\\s　・:：／/「」『』【】［］()（）]+/).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演)$/i.test(x));
+  const expectedParts=String(expectedLiveName||'').normalize('NFKC').replace(/DAY\s*\d+/ig,'').split(/[\s　・:：／/「」『』【】［］()（）]+/).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演)$/i.test(x));
   const matched=expectedParts.filter(token=>combinedKey.includes(normalizeArticleTitle(token)));
   const yearHit=link.title.includes(String(year))||link.url.includes(String(year));
   return {...link,index,rankScore:(titleMatch?10000:0)+matched.length*100+(yearHit?10:0)};
