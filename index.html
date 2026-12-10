@@ -4573,6 +4573,12 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
     showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
    }
   }
+  // 本編・アンコール境界は曲目一致とは別に、独立した複数サイトの明示情報で照合する。
+  const boundaryVotes=fullSources.map(source=>({name:source.name,index:Number.isInteger(source.data?.encoreStartIndex)?source.data.encoreStartIndex:null})).filter(x=>x.index!==null);
+  const boundaryCounts=new Map();boundaryVotes.forEach(v=>boundaryCounts.set(v.index,(boundaryCounts.get(v.index)||0)+1));
+  const verifiedBoundary=[...boundaryCounts.entries()].filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1])[0];
+  if(verifiedBoundary){chosen.encoreStartIndex=verifiedBoundary[0];setoliDiag('本編・アンコール境界の複数サイト照合','独立した'+verifiedBoundary[1]+'サイトが本編'+verifiedBoundary[0]+'曲で一致。照合元：'+boundaryVotes.filter(v=>v.index===verifiedBoundary[0]).map(v=>v.name).join('・')+'。');}
+  else{chosen.encoreStartIndex=null;setoliDiag('本編・アンコール境界の複数サイト照合','境界を明示する取得元が2サイト以上で一致しなかったため、誤表示を避けてアンコール区切りを付けません。確認できた情報：'+(boundaryVotes.map(v=>v.name+'='+v.index+'曲').join('、')||'なし')+'。');}
   setoliDiag('採用候補の根拠',consensusDescription+'／採用元='+chosenSourceLabel+'／取得曲数='+chosen.songs.length+'曲');
   setoliComparisonReport=buildComparisonRows(chosen,[
    {name:'せとりもんすたー',url:setoliResult.url,songs:smSongs,rawSongs:smRawSongs,notListed:smRawSongs.length===0},
