@@ -2158,16 +2158,18 @@ function transferSetoliRecord(data) {
   const catalogue=imported.songs[artist]||[];
   const songMap=new Map(catalogue.map(song=>[setoliNormalize(song.title),song]));
   const matched=[],unmatched=[];
+  const sourceEncoreStart=Number.isInteger(data.encoreStartIndex)?data.encoreStartIndex:null;
+  let matchedBeforeEncore=0;
   data.songs=data.songs.map(title=>/^torch$/i.test(String(title||'').trim())?'トーチ':/^colony$/i.test(String(title||'').trim())?'コロニー':title);
-  data.songs.forEach(title=>{
+  data.songs.forEach((title,index)=>{
     const canonicalTitle=registeredComparisonSongTitle(title,artist);
     const song=canonicalTitle?songMap.get(setoliNormalize(canonicalTitle)):null;
-    if(song){savedSongMarks[artist+'::'+song.title+'::'+data.date]=true;matched.push(song.title)}
+    if(song){savedSongMarks[artist+'::'+song.title+'::'+data.date]=true;matched.push(song.title);if(sourceEncoreStart!==null&&index<sourceEncoreStart)matchedBeforeEncore++;}
     else unmatched.push(title);
   });
   // 楽曲一覧に登録済みの曲だけを実績のセットリストへ転記する。
   const transferSongs=matched; // 同じ曲が同一公演で複数回演奏された場合も、演奏順・回数を保持する
-  const encoreStart=Number.isInteger(data.encoreStartIndex)?data.encoreStartIndex:null;
+  const encoreStart=sourceEncoreStart!==null&&matchedBeforeEncore>0&&matchedBeforeEncore<matched.length?matchedBeforeEncore:null;
   const setlistLines=transferSongs.map((song,index)=>(encoreStart!==null&&index===encoreStart?'ENCORE\n':'')+song);
   const transferredSetlist=setlistLines.join('\n');
   let record=allExpenses.find(x=>x.artist===artist && normalizeDate(x.date)===data.date);
