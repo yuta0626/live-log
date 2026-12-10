@@ -3086,6 +3086,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
   setoliDiag('乃木坂46まとめ同期データ取得失敗',String(error&&error.message||error)+'。従来の個別記事検索へ切り替えます。');
  }
  setoliDiag('乃木坂46まとめ検索','GitHub同期データに対象公演がないため、ライブ一覧・WordPress記事検索から個別記事を探します。');
+ let eventTokens=[];
  const links=[],addLink=(title,url,source)=>{
   try{url=new URL(url,'https://nogizaka46.u-ff.com/').href;}catch(_){return;}
   if(!/^https:\/\/nogizaka46\.u-ff\.com\//i.test(url))return;
