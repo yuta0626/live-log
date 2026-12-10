@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.211</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.212</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -983,6 +983,9 @@ body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{backgro
 #globalPhotoCollage::after{content:"";position:absolute;inset:0;z-index:100;pointer-events:none;background:rgba(8,13,23,.44)!important}
 @media(max-width:700px){#globalPhotoCollage img{opacity:1!important}#globalPhotoCollage::after{background:rgba(8,13,23,.56)!important}}
 @keyframes photoRandomDrift{0%{transform:translate3d(0,0,0) rotate(var(--drift-rotation,0deg)) scale(1)}50%{transform:translate3d(var(--drift-x,16px),var(--drift-y,-12px),0) rotate(calc(var(--drift-rotation,0deg) + var(--drift-turn,2deg))) scale(1.02)}100%{transform:translate3d(calc(var(--drift-x,16px) * -0.65),calc(var(--drift-y,-12px) * -0.65),0) rotate(calc(var(--drift-rotation,0deg) - var(--drift-turn,2deg))) scale(.99)}}
+
+/* 修正ver.212：各写真の移動ベクトルを固定。スクロール起因の再配置を防止 */
+#globalPhotoCollage img{animation-direction:alternate!important;animation-timing-function: ease-in-out!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -5012,25 +5015,31 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* 写真配置：シャッフルした区画を使い、均一な行列に見せず画面全体に密度を配分 */
+/* 写真配置：初回だけランダム配置。個別の移動方向は各写真で固定し、スクロールによる再配置は行わない */
 (function(){
  const root=document.getElementById('globalPhotoCollage');
  if(!root)return;
  const imgs=Array.from(root.querySelectorAll('img'));
  imgs.forEach(img=>img.addEventListener('error',()=>{img.remove();},{once:true}));
+ let laidOut=false;
+ let initialWidth=0;
  function layout(){
+  if(laidOut)return;
+  laidOut=true;
   const width=Math.max(document.documentElement.clientWidth,320);
+  initialWidth=width;
   const pageHeight=Math.max(document.body.scrollHeight,window.innerHeight);
   root.style.setProperty('--nogi-photo-page-height',pageHeight+'px');
   root.style.position='absolute';root.style.top='0';root.style.left='0';root.style.width='100%';root.style.height=pageHeight+'px';
   const mobile=width<=700;
   const cols=mobile?3:5;
-  const rows=Math.ceil(imgs.filter(img=>img.isConnected).length/cols);
+  const alive=imgs.filter(img=>img.isConnected);
+  const rows=Math.ceil(alive.length/cols);
   const cells=[];
   for(let row=0;row<rows;row++)for(let col=0;col<cols;col++)cells.push({row,col});
   for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
-  imgs.filter(img=>img.isConnected).forEach((img,i)=>{
-   const cell=cells[i]||{row:Math.floor(Math.random()*rows),col:Math.floor(Math.random()*cols)};
+  alive.forEach((img,i)=>{
+   const cell=cells[i];
    const cellW=width/cols,cellH=pageHeight/Math.max(rows,1);
    const w=(mobile?125:165)+Math.random()*(mobile?95:155);
    const h=w*(.62+Math.random()*.36);
@@ -5041,6 +5050,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    img.style.width=w+'px';img.style.height=h+'px';
    img.style.setProperty('--drift-duration',(19+Math.random()*13)+'s');
    img.style.setProperty('--drift-delay',(-Math.random()*30)+'s');
+   /* 固定ベクトル：初期化後に方向・距離を再抽選しない */
    img.style.setProperty('--drift-x',(-28+Math.random()*56)+'px');
    img.style.setProperty('--drift-y',(-25+Math.random()*50)+'px');
    img.style.setProperty('--drift-rotation',(-9+Math.random()*18)+'deg');
@@ -5049,8 +5059,11 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',layout,{once:true});else layout();
- window.addEventListener('load',layout,{once:true});
- window.addEventListener('resize',layout);
-})();
-</script>
+ /* iOSのアドレスバー表示変化等で発生するresizeでは再配置しない。
+    横幅が変わった場合（画面回転・ブレークポイント変更）も位置を保ち、配置のパッとした切替を避ける。 */
+ window.addEventListener('resize',()=>{
+  const width=Math.max(document.documentElement.clientWidth,320);
+  if(Math.abs(width-initialWidth)>700){ /* 保険：極端なviewport変更時もリロード以外では再抽選しない */ }
+ });
+})();</script>
 </body></html>
