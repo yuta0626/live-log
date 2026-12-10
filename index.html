@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.200</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.201</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -948,6 +948,17 @@ body.nogizaka-global-photo-bg .chartbox,body.nogizaka-global-photo-bg .summary-g
 body.nogizaka-global-photo-bg .vchart-stack{background:rgba(38,53,75,.24)!important}
 #globalPhotoCollage img{opacity:1!important}
 @media(max-width:700px){#globalPhotoCollage img{opacity:1!important}}
+
+
+/* ver.201: 背景写真をbodyの背景塗りより前面に置き、グラフ領域にも確実に透過表示 */
+html{background:#080d17}
+body.nogizaka-global-photo-bg{position:relative!important;isolation:isolate!important;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%)!important}
+body.nogizaka-global-photo-bg>#globalPhotoCollage{position:absolute!important;z-index:0!important;inset:0 auto auto 0!important;width:100%!important;height:var(--nogi-photo-page-height,100vh)!important;min-height:100vh!important;display:block!important}
+body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position:relative!important;z-index:1!important}
+body.nogizaka-global-photo-bg>main .panel,body.nogizaka-global-photo-bg>main .stat{background:rgba(16,24,39,.08)!important}
+body.nogizaka-global-photo-bg .chartbox,body.nogizaka-global-photo-bg .vchart,body.nogizaka-global-photo-bg .venue-chart-scroll,body.nogizaka-global-photo-bg .song-vchart-wrap,body.nogizaka-global-photo-bg .song-vchart,body.nogizaka-global-photo-bg .summary-grid,body.nogizaka-global-photo-bg .summary-card,body.nogizaka-global-photo-bg .summary-section,body.nogizaka-global-photo-bg .venue-stack-chart{background:rgba(8,14,25,.025)!important;background-color:rgba(8,14,25,.025)!important}
+body.nogizaka-global-photo-bg .vchart-stack{background:rgba(38,53,75,.16)!important}
+body.nogizaka-global-photo-bg .bartrack,body.nogizaka-global-photo-bg .song-vbar-track{background:rgba(37,52,74,.22)!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -988,8 +999,12 @@ body.nogizaka-global-photo-bg .vchart-stack{background:rgba(38,53,75,.24)!import
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/03/28/4ef8cbb4/img_001.jpg.webp" alt="" loading="lazy">
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/14/45b35c08/img_001.jpg.webp" alt="" loading="lazy">
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/11/e59ddf9e/img_001.jpg.webp" alt="" loading="lazy">
+
+<!-- Wikimedia Commons additions: photographer ウィ貴公子; CC BY-SA 4.0; attribution and license links: https://creativecommons.org/licenses/by-sa/4.0/ ; source pages: https://commons.wikimedia.org/wiki/File:乃木坂46_真夏の全国ツアー2026_明治神宮野球場_2026年8月23日の東京_202608231347_IMG_3901.jpg and https://commons.wikimedia.org/wiki/File:乃木坂46_真夏の全国ツアー2026_明治神宮野球場_2026年8月21日の東京_202608211310_IMG_2745.jpg -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2026_%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E9%87%8E%E7%90%83%E5%A0%B4_2026%E5%B9%B48%E6%9C%8823%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202608231347_IMG_3901.jpg" alt="" loading="lazy" title="撮影：ウィ貴公子 / CC BY-SA 4.0 / Wikimedia Commons">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2026_%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E9%87%8E%E7%90%83%E5%A0%B4_2026%E5%B9%B48%E6%9C%8821%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202608211310_IMG_2745.jpg" alt="" loading="lazy" title="撮影：ウィ貴公子 / CC BY-SA 4.0 / Wikimedia Commons">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.200</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.201</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
