@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.187</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.188</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -841,7 +841,7 @@ h2{font-size:17px;margin:0 0 10px}.notice{font-size:12px;color:var(--muted);marg
  }
 }
 </style></head><body>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.187</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.188</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3109,8 +3109,21 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
   setoliDiag('乃木坂46まとめ検索効率化','ライブ一覧に対象日の記事候補がないため、WordPress REST検索・サイトマップを予備検索します。');
   // WordPress標準REST検索。ライブ一覧がブロックされても、記事タイトルから個別URLを得る。
   try{
-   const eventQuery=String(expectedLiveName||'').replace(/［?DAY\s*\d+］?/ig,'').replace(/[［］【】]/g,' ').replace(/\s+/g,' ').trim();
-   const queries=[...new Set([eventQuery,eventQuery+' '+year+' セットリスト','乃木坂 '+year+' セットリスト'].filter(x=>x.length>=2))];
+   const eventQuery=String(expectedLiveName||'').normalize('NFKC').replace(/DAY\s*\d+/ig,'').replace(/[［］【】「」『』]/g,' ').replace(/\s+/g,' ').trim();
+   // 日本語の公演名は空白なしで連結されるため、人名部分と公演種別部分を分けて短い検索語を作る。
+   const eventTokens=[];
+   const addEventToken=value=>{const token=String(value||'').trim();if(token.length>=2&&!eventTokens.includes(token))eventTokens.push(token);};
+   const suffixPatterns=['卒業コンサート','卒業セレモニー','アンダーライブ','真夏の全国ツアー','全国ツアー','バースデーライブ','BIRTHDAY LIVE','生誕祭','クリスマスライブ','アニバーサリーライブ','スタ誕LIVE'];
+   let tokenRemainder=eventQuery;
+   for(const suffix of suffixPatterns){
+    const at=tokenRemainder.toLowerCase().indexOf(suffix.toLowerCase());
+    if(at>=0){addEventToken(tokenRemainder.slice(0,at));addEventToken(tokenRemainder.slice(at,at+suffix.length));tokenRemainder=tokenRemainder.split(suffix).join(' ').split(suffix.toLowerCase()).join(' ');}
+   }
+   tokenRemainder.split(/[\s　・:：／/]+/).forEach(addEventToken);
+   if(eventTokens.length===0)addEventToken(eventQuery);
+   const queryCandidates=[...eventTokens,...eventTokens.slice(0,2).map((token,index)=>eventTokens.length>1?token+' '+eventTokens[(index+1)%eventTokens.length]:token),eventQuery,eventQuery+' '+year+' セットリスト','乃木坂 '+year+' セットリスト'];
+   const queries=[...new Set(queryCandidates.map(x=>x.trim()).filter(x=>x.length>=2))].slice(0,8);
+   setoliDiag('乃木坂46まとめ検索語','公演名を分割：'+eventTokens.join('／')+'。検索語 '+queries.length+'件：'+queries.join('／'));
    let totalResults=0,parsedQueries=0;
    for(const query of queries){
     try{
@@ -3170,14 +3183,17 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
   const urlKey=normalizeArticleTitle(link.url);
   const combinedKey=titleKey+' '+urlKey;
   const titleMatch=expectedTitleKey.length>=4&&combinedKey.includes(expectedTitleKey);
-  const expectedParts=String(expectedLiveName||'').normalize('NFKC').replace(/DAY\s*\d+/ig,'').split(/[\s　・:：／/「」『』【】［］()（）]+/).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演)$/i.test(x));
-  const matched=expectedParts.filter(token=>combinedKey.includes(normalizeArticleTitle(token)));
+  const expectedParts=eventTokens.length?eventTokens:String(expectedLiveName||'').normalize('NFKC').replace(/DAY\s*\d+/ig,'').split(/[\s　・:：／/「」『』【】［］()（）]+/).filter(x=>x.length>=2&&!/^(乃木坂46?|ライブ|セットリスト|公演)$/i.test(x));
+  const matched=expectedParts.filter(token=>{const key=normalizeArticleTitle(token);return key.length>=2&&(titleKey.includes(key)||urlKey.includes(key));});
   const yearHit=link.title.includes(String(year))||link.url.includes(String(year));
-  return {...link,index,rankScore:(titleMatch?10000:0)+matched.length*100+(yearHit?10:0)};
+  const titleTokenHits=matched.filter(token=>titleKey.includes(normalizeArticleTitle(token))).length;
+  return {...link,index,matchedTokens:matched,rankScore:(titleMatch?10000:0)+titleTokenHits*500+matched.length*250+(yearHit?10:0)};
  }).sort((a,b)=>b.rankScore-a.rankScore||a.index-b.index);
  const verifiedCandidates=rankedLinks.filter(x=>x.source==='確認済み個別記事URL');
- const fetchCandidates=verifiedCandidates.length?verifiedCandidates:rankedLinks.slice(0,12);
- setoliDiag('乃木坂46まとめ記事候補','検索候補 '+links.length+'件／実際の取得対象 '+fetchCandidates.length+'件。公演名との一致度順：'+fetchCandidates.map(x=>x.title+' ['+x.source+'／一致語'+x.rankScore+'] '+x.url).join('／'));
+ // 公演固有語が2つ以上一致する記事を優先し、無関係な年号一致記事を大量取得しない。
+ const strongCandidates=rankedLinks.filter(x=>x.matchedTokens&&x.matchedTokens.length>=2);
+ const fetchCandidates=verifiedCandidates.length?verifiedCandidates:(strongCandidates.length?strongCandidates.slice(0,16):rankedLinks.slice(0,12));
+ setoliDiag('乃木坂46まとめ記事候補','検索候補 '+links.length+'件／公演固有語2語以上一致 '+strongCandidates.length+'件／実際の取得対象 '+fetchCandidates.length+'件。上位候補：'+rankedLinks.slice(0,20).map(x=>x.title+' ['+x.source+'／一致語 '+(x.matchedTokens||[]).join('+')+'／点 '+x.rankScore+'] '+x.url).join('／'));
  const results=[],failures=[];
  let fetchedArticleCount=0;
  for(const link of fetchCandidates){
