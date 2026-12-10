@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.199</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.200</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -939,6 +939,15 @@ body.nogizaka-global-photo-bg .bartrack{background:rgba(37,52,74,.42)!important}
 #globalPhotoCollage img{position:absolute!important;display:block!important;object-fit:cover!important;opacity:1!important;border-radius:4px!important;box-shadow:0 3px 13px #0008!important;filter:saturate(.88) brightness(.78)!important;animation:none!important}
 #globalPhotoCollage::after{content:"";position:absolute;inset:0;z-index:100;pointer-events:none;background:rgba(8,13,23,.28)}
 @media(max-width:700px){#globalPhotoCollage img{filter:saturate(.85) brightness(.72)!important}}
+
+/* ver.200: 乃木坂写真をページ全体に追従させ、グラフ・表の背面でも見えるようにする */
+#globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:var(--nogi-photo-page-height,100vh)!important;min-height:100vh;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
+body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position:relative;z-index:1}
+body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{background:rgba(16,24,39,.12)!important}
+body.nogizaka-global-photo-bg .chartbox,body.nogizaka-global-photo-bg .summary-grid,body.nogizaka-global-photo-bg .summary-card,body.nogizaka-global-photo-bg .summary-section,body.nogizaka-global-photo-bg .vchart,body.nogizaka-global-photo-bg .song-vchart-wrap,body.nogizaka-global-photo-bg .venue-stack-chart{background:rgba(8,14,25,.035)!important;background-color:rgba(8,14,25,.035)!important}
+body.nogizaka-global-photo-bg .vchart-stack{background:rgba(38,53,75,.24)!important}
+#globalPhotoCollage img{opacity:1!important}
+@media(max-width:700px){#globalPhotoCollage img{opacity:1!important}}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -980,7 +989,7 @@ body.nogizaka-global-photo-bg .bartrack{background:rgba(37,52,74,.42)!important}
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/14/45b35c08/img_001.jpg.webp" alt="" loading="lazy">
 <img src="https://donadona.jp/storage/nogizaka/_thumbs/2025/02/11/e59ddf9e/img_001.jpg.webp" alt="" loading="lazy">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.199</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.200</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1189,7 +1198,7 @@ function syncNogizakaPhotoCollage(){
  collage.style.setProperty('--nogi-photo-page-height',pageHeight+'px');
  const imgs=[...collage.querySelectorAll('img')];
  const mobile=window.matchMedia('(max-width:700px)').matches;
- const cols=mobile?3:5;
+ const cols=mobile?3:4;
  const rows=Math.max(1,Math.ceil(imgs.length/cols));
  const step=pageHeight/rows;
  imgs.forEach((img,i)=>{
@@ -1197,7 +1206,7 @@ function syncNogizakaPhotoCollage(){
   const seed=(i*37+19)%101;
   const left=Math.max(1,Math.min(88,col*(100/cols)+(seed%13)-6));
   const top=Math.max(0,Math.min(pageHeight-150,row*step+(seed%71)-35));
-  const width=(mobile?72:92)+(seed% (mobile?42:66));
+  const width=(mobile?112:145)+(seed% (mobile?48:70));
   const height=Math.round(width*(.66+((seed%17)/100)));
   img.style.left=left+'%';img.style.top=top+'px';img.style.right='auto';img.style.bottom='auto';
   img.style.width=width+'px';img.style.height=height+'px';
