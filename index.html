@@ -1797,7 +1797,10 @@ async function fetchOfficialNogizakaPerformance(date){
       }
       // 段落構造を保持した本文で開催日を判定し、公開日と開催日を混同しない。
       if(!hasTargetEventDate(page)&&item.url!==officialStarLive)continue;
-      const eventTitle=(flat.match(/[「『]([^「」『』]{2,160}(?:LIVE|ライブ|コンサート|公演)[^「」『』]{0,50})[」』]/i)||[])[1]
+      // 公式見出し「乃木坂46が『イベント正式名称』に出演決定」のように、
+      // 公演名自体にLIVE/ライブ等を含まないイベントも、括弧内の正式名称を優先する。
+      const eventTitle=(flat.match(/(?:が|は)[「『]([^「」『』]{2,160})[」』](?:に|の)/)||[])[1]
+        ||(flat.match(/[「『]([^「」『』]{2,160}(?:LIVE|ライブ|コンサート|公演)[^「」『』]{0,50})[」』]/i)||[])[1]
         ||(page.match(/^#\s+([^\r\n]+)/m)||[])[1]?.replace(/^#\s*/,'');
       if(!eventTitle)continue;
       // 公演名に別年の開催年が明記されている記事は、本文中に対象日が引用されていても別公演として除外する。
