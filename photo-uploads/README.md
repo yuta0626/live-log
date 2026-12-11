@@ -27,7 +27,7 @@ ZIPをコミットすると「Process uploaded LIVE LOG photos」が自動実行
 - `photos/*.webp`：最適化された画像
 - `photos/manifest.json`：LIVE LOGが読み込む画像一覧
 
-処理が終わると、アップロードした元ZIPはリポジトリ容量を節約するため削除されます。元ZIPは念のためPCにも保管してください。
+処理が終わると、アップロードした元ZIPは現在のファイル一覧から削除されます。元ZIPは念のためPCにも保管してください。なお、Gitのコミット履歴にはアップロード時のZIPが残るため、削除しても履歴容量は減りません。繰り返し大量のZIPを登録する場合は、ZIPをGitの履歴に含めないGitHub Releases経由の方式に切り替える方が適しています。
 
 GitHubの **Actions** タブでワークフローが緑色のチェックになっていることを確認してください。その後、GitHub Pagesの更新完了を待ち、LIVE LOGを再読み込みします。
 
