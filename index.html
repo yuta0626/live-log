@@ -5222,7 +5222,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  let history={seen:[],last:[]};
  try{const saved=JSON.parse(localStorage.getItem(historyKey)||'null');if(Array.isArray(saved)){history.last=saved;history.seen=saved;}else if(saved&&typeof saved==='object'){history.seen=Array.isArray(saved.seen)?saved.seen:[];history.last=Array.isArray(saved.last)?saved.last:[];}}catch(_){}
  const mobile=Math.max(document.documentElement.clientWidth,320)<=700;
- const targetCount=Math.min(pool.length,Math.ceil((width*pageHeight)/(960*1080)*26));
+ const targetCount=Math.min(pool.length,Math.ceil((Math.max(document.documentElement.clientWidth,320)*Math.max(document.body.scrollHeight,window.innerHeight))/(960*1080)*26));
  let fresh=pool.filter(img=>!history.seen.includes(img.getAttribute('src')));
  if(fresh.length<targetCount){fresh=pool.filter(img=>!history.last.includes(img.getAttribute('src')));history.seen=[];}
  for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]];}
