@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.243</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.244</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1265,7 +1265,7 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 #setlistModal .setlist-section-heading{margin:16px 0 9px!important;padding:7px 10px!important;background:linear-gradient(90deg,rgba(198,169,107,.28),rgba(198,169,107,.04))!important;border-top:1px solid rgba(198,169,107,.75)!important;border-bottom:1px solid rgba(198,169,107,.75)!important}
 #setlistModal .setlist-section-heading:first-child{margin-top:0!important}
 </style><style>
-/* ver.243：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
+/* ver.244：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
 #globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;isolation:isolate!important;visibility:hidden!important}
 #globalPhotoCollage[data-layout-ready="238"]{visibility:visible!important}
 #globalPhotoCollage img.photo-one-way{position:absolute!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;opacity:.28!important;filter:saturate(1.02) brightness(1.02)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:center center!important;will-change:transform!important;pointer-events:none!important}
@@ -1289,7 +1289,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-
 #liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:1px solid rgba(120,145,175,.35)!important}
 @media(max-width:700px){#globalPhotoCollage img.photo-one-way{filter:saturate(.98) brightness(1.0)!important}}
 
-/* ver.243: photo compositing and live table readability */
+/* ver.244: photo compositing and live table readability */
 #globalPhotoCollage{opacity:.43!important;isolation:isolate!important}
 #globalPhotoCollage img.photo-one-way{opacity:1!important;object-fit:cover!important;background:#101827!important}
 #liveRecordsWrap.live-records-wrap th.live-fixed-col-4,#liveRecordsWrap.live-records-wrap td.live-fixed-col-4{width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
@@ -1301,13 +1301,13 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap table{backgroun
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:not(:first-child):not(:nth-child(2)):not(.live-fixed-col-3):not(.live-fixed-col-4){background:rgba(10,17,29,.12)!important}
 body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.06)!important}
 
-/* ver.243 */
+/* ver.244 */
 body:has(#live.hidden) #globalPhotoCollage{display:none!important}
 body:has(#live.hidden) #photoCredits{display:none!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(10,17,29,.28)!important;box-shadow:none!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(35,53,77,.45)!important}
 
-/* ver.243 */
+/* ver.244 */
 #globalPhotoCollage{opacity:.32!important}
 .summary-financial-row{column-gap:1px!important;font-variant-numeric:tabular-nums}
 .summary-financial-count{text-align:right!important;white-space:nowrap!important}
@@ -1319,6 +1319,15 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover 
 #liveRecordsWrap.live-records-wrap thead th.live-fixed-col-3,#liveRecordsWrap.live-records-wrap thead th.live-fixed-col-4{position:sticky!important;left:auto!important;z-index:151!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-3,body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-4{background:rgba(10,17,29,.12)!important}
 }
+
+/* ver.244 */
+body.photo-disabled #globalPhotoCollage{display:none!important}
+.venue-chart-scroll{padding-top:30px!important}
+.venue-prefecture-dividers{display:none!important}
+.venue-prefecture-band{top:2px!important;height:24px!important}
+.venue-prefecture-group{background:rgba(100,125,160,.22)!important;border-radius:4px!important;height:22px!important}
+.vchart-col[data-chart-field]{cursor:pointer}
+.vchart-col[data-chart-field]:focus-visible{outline:2px solid #90b4e4}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1585,7 +1594,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-f
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.243</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.244</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1610,7 +1619,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-f
     </label>
     <button type="button" class="secondary-btn" id="setoliConfirmBtn" style="margin-top:8px">選択した公演を転記</button>
   </div>
-  </div><div class="toolbar"><input id="liveSearch" placeholder="アーティスト・会場・日付で検索"><select id="artistFilter"><option value="">全アーティスト</option><option value="BUMP">BUMP</option><option value="乃木坂">乃木坂</option><option value="__OTHER__">その他</option></select></div><div class="toolbar data-toolbar"><button type="button" class="secondary-btn" id="exportDataBtn">データ書き出し</button><button type="button" class="secondary-btn" id="importDataBtn">データ読み込み</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><form id="liveForm" class="live-form hidden"><h3 id="liveFormTitle">ライブ情報を編集</h3><label>日付<input type="date" min="0001-01-01" max="9999-12-31" id="lfDate" required></label><label>アーティスト<input id="lfArtist" list="artistOptions" required placeholder="例：BUMP"><datalist id="artistOptions"><option value="BUMP"><option value="乃木坂"><option value="小田和正"></datalist></label><label>都道府県<input id="lfPref" placeholder="例：東京"></label><label>会場<input id="lfVenue" placeholder="会場名"></label><label>ライブ名<input id="lfName" placeholder="ライブ・ツアー名"></label><label class="setlist-field">セットリスト（1曲1行）<textarea id="lfSetlist" rows="8" placeholder="曲名を1曲ずつ改行して入力
+  </div><div class="toolbar"><input id="liveSearch" placeholder="アーティスト・会場・日付で検索"><select id="artistFilter"><option value="">全アーティスト</option><option value="BUMP">BUMP</option><option value="乃木坂">乃木坂</option><option value="__OTHER__">その他</option></select></div><div class="toolbar data-toolbar"><button type="button" class="secondary-btn" id="exportDataBtn">データ書き出し</button><span id="backupTime" class="muted"></span><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn hidden" id="chartFilterClear"></button><button type="button" class="secondary-btn" id="importDataBtn">データ読み込み</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><form id="liveForm" class="live-form hidden"><h3 id="liveFormTitle">ライブ情報を編集</h3><label>日付<input type="date" min="0001-01-01" max="9999-12-31" id="lfDate" required></label><label>アーティスト<input id="lfArtist" list="artistOptions" required placeholder="例：BUMP"><datalist id="artistOptions"><option value="BUMP"><option value="乃木坂"><option value="小田和正"></datalist></label><label>都道府県<input id="lfPref" placeholder="例：東京"></label><label>会場<input id="lfVenue" placeholder="会場名"></label><label>ライブ名<input id="lfName" placeholder="ライブ・ツアー名"></label><label class="setlist-field">セットリスト（1曲1行）<textarea id="lfSetlist" rows="8" placeholder="曲名を1曲ずつ改行して入力
 例：
 天体観測
 カルマ"></textarea></label><div class="form-actions"><button type="button" class="secondary-btn" id="lfSetlistSearch">セットリスト掲載サイトを検索</button><span class="muted">検索結果を確認し、セットリストをフォームへ入力して保存します。</span></div><label>チケット代<input type="number" min="0" step="1" id="lfTicket"></label><label>ツアー代<input type="number" min="0" step="1" id="lfTour" placeholder="交通・宿泊セット"><small class="muted">入力時は交通費・宿泊費を合計に含めません</small></label><label>交通費<input type="number" min="0" step="1" id="lfTransport"></label><label>宿泊費<input type="number" min="0" step="1" id="lfLodging"></label><label>備考<textarea id="lfNote" rows="2" placeholder="補足・メモ"></textarea></label><div class="form-actions"><button type="submit" class="primary-btn" id="lfSave">保存</button><button type="button" class="secondary-btn" id="lfCancel">キャンセル</button><span class="muted" id="lfHint"></span></div></form><h2 class="section-subtitle">実績一覧</h2>
@@ -1797,11 +1806,13 @@ function syncNogizakaPhotoCollage(){
 }
 // Resize is handled by the photo layout scheduler.
 
+let chartRecordFilter=null;
 function renderLive(){
  const q=document.getElementById('liveSearch').value.toLowerCase(),a=document.getElementById('artistFilter').value;
  document.body.classList.toggle('nogizaka-global-photo-bg',a==='乃木坂');
  syncNogizakaPhotoCollage();
  let rows=allExpenses.filter(x=>(!a||(a==='__OTHER__'?!['BUMP','乃木坂'].includes(x.artist):x.artist===a))&&[x.date,x.artist,x.prefecture,x.venue,x.liveName].join(' ').toLowerCase().includes(q));
+ if(chartRecordFilter){const {field,value}=chartRecordFilter;rows=rows.filter(x=>(field==='year'?normalizeDate(x.date).slice(0,4):field==='venue'?canonicalVenue(x.venue):String(x[field]||'').trim())===value);}
  const units=[],seenGroups=new Set();
  rows.forEach(x=>{if(x._groupId){if(seenGroups.has(x._groupId))return;seenGroups.add(x._groupId);const members=rows.filter(y=>y._groupId===x._groupId).sort((u,v)=>normalizeDate(u.date).localeCompare(normalizeDate(v.date)));if(members.length)units.push({date:normalizeDate(members[0].date),rows:members});}else units.push({date:normalizeDate(x.date),rows:[x]});});
  units.sort((u,v)=>u.date.localeCompare(v.date));rows=units.flatMap(unit=>unit.rows);
@@ -1856,7 +1867,7 @@ function renderSummaries(){
   const venueMobile=window.matchMedia('(max-width:560px)').matches,venueStep=venueMobile?57:53,venueHalf=venueMobile?26:25;const venueLabelStartX=index=>{const left=Math.ceil(venueLabelChars*2.5+4);return index<venueLabelWidths.length?left+index*venueStep+venueHalf-venueLabelWidths[index]*.5-7.8:left+index*venueStep;};const venueBoundaryX=index=>venueLabelStartX(index)-(index>0?5:0);const venueClose=chartClass==='venue-stack-chart'?'<div class="venue-prefecture-dividers">'+venueGroups.map((g,gi)=>(gi>0?'<i class="venue-prefecture-divider" style="left:'+venueBoundaryX(g.startIndex).toFixed(1)+'px"></i>':'')+(gi<venueGroups.length-1?'<i class="venue-prefecture-divider" style="left:'+venueBoundaryX(g.endIndex+1).toFixed(1)+'px"></i>':'')).join('')+'</div><div class="venue-prefecture-band" style="left:'+(venueGroups.length?venueBoundaryX(venueGroups[0].startIndex):0).toFixed(1)+'px;margin-left:0;padding-left:0">'+venueGroups.map(g=>'<span class="venue-prefecture-group" style="width:'+(venueBoundaryX(g.endIndex+1)-venueBoundaryX(g.startIndex)).toFixed(1)+'px">'+esc(g.label)+'</span>').join('')+'</div></div>':'';
   return venueOpen+items.map((item,i)=>{
    const pair=vals[i];
-   return '<div class="vchart-col"><span class="vchart-value">'+esc(yenOrCount(totals[i],metric))+'</span><div class="vchart-stack">'+pair.map((v,j)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[j])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div>'+(chartClass==='venue-stack-chart'?'<span class="venue-vlabel-slot"><span class="venue-vlabel" title="'+esc(item.displayName||item.name)+'">'+esc(item.displayName||item.name)+'</span></span>':'<span class="vchart-label" title="'+esc(item.name)+'">'+esc(item.name)+'</span>')+'</div>';
+   return '<div class="vchart-col" role="button" tabindex="0" data-chart-field="'+esc(item.field)+'" data-chart-value="'+esc(item.name)+'"><span class="vchart-value">'+esc(yenOrCount(totals[i],metric))+'</span><div class="vchart-stack">'+pair.map((v,j)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[j])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div>'+(chartClass==='venue-stack-chart'?'<span class="venue-vlabel-slot"><span class="venue-vlabel" title="'+esc(item.displayName||item.name)+'">'+esc(item.displayName||item.name)+'</span></span>':'<span class="vchart-label" title="'+esc(item.name)+'">'+esc(item.name)+'</span>')+'</div>';
   }).join('')+'</div>'+venueClose;
  };
  const stackedYears=metric=>{
@@ -1864,7 +1875,7 @@ function renderSummaries(){
   const max=Math.max(1,...totals);
   return '<div class="vchart">'+years.map((y,yi)=>{
    const vals=focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&normalizeDate(x.date).startsWith(y)),metric));
-   return '<div class="vchart-col"><span class="vchart-value">'+esc(yenOrCount(totals[yi],metric))+'</span><div class="vchart-stack">'+vals.map((v,i)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[i])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div><span class="vchart-label">'+esc(y)+'</span></div>';
+   return '<div class="vchart-col" role="button" tabindex="0" data-chart-field="year" data-chart-value="'+esc(y)+'"><span class="vchart-value">'+esc(yenOrCount(totals[yi],metric))+'</span><div class="vchart-stack">'+vals.map((v,i)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[i])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div><span class="vchart-label">'+esc(y)+'</span></div>';
   }).join('')+'</div>';
  };
  const yenOrCount=(v,fn)=>fn===ticketCost||fn===calcTotal?yen(v):v+'回';
@@ -1958,6 +1969,7 @@ document.getElementById('exportDataBtn').addEventListener('click',()=>{
  }};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='LIVE_LOG_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);
+ try{localStorage.setItem('liveLogLastBackupRequest',payload.createdAt);}catch(e){console.warn(e);}document.getElementById('backupTime').textContent='最終書き出し：'+new Date(payload.createdAt).toLocaleString('ja-JP');
 });
 document.getElementById('importDataBtn').addEventListener('click',()=>document.getElementById('importDataFile').click());
 document.getElementById('importDataFile').addEventListener('change',async e=>{
@@ -2075,6 +2087,15 @@ const renderSetlistModal=(value,item)=>{
 };
 document.getElementById('liveBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-setlist]');if(!b)return;const item=allExpenses.find(x=>x._id===b.dataset.viewSetlist);if(!item)return;renderSetlistModal(item.setlist,item);setlistModal.classList.add('open');document.getElementById('setlistModalClose').focus()});
 document.getElementById('liveSearch').addEventListener('input',renderLive);
+const chartClear=document.getElementById('chartFilterClear');
+function selectChartRecord(el){chartRecordFilter={field:el.dataset.chartField,value:el.dataset.chartValue};chartClear.textContent='絞り込み：'+chartRecordFilter.value+' ×';chartClear.classList.remove('hidden');renderLive();document.getElementById('liveRecordsWrap').scrollIntoView({block:'nearest',behavior:'smooth'});}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-chart-field]');if(el)selectChartRecord(el);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-chart-field]')){e.preventDefault();selectChartRecord(e.target);}});
+chartClear.addEventListener('click',()=>{chartRecordFilter=null;chartClear.classList.add('hidden');renderLive();});
+const photoToggle=document.getElementById('photoToggle');let photoOff=false;try{photoOff=localStorage.getItem('liveLogPhotoDisabled')==='1';}catch(e){}
+function applyPhotoToggle(){document.body.classList.toggle('photo-disabled',photoOff);photoToggle.textContent='背景写真：'+(photoOff?'OFF':'ON');}
+photoToggle.addEventListener('click',()=>{photoOff=!photoOff;try{localStorage.setItem('liveLogPhotoDisabled',photoOff?'1':'0');}catch(e){}applyPhotoToggle();});applyPhotoToggle();
+try{const stamp=localStorage.getItem('liveLogLastBackupRequest');document.getElementById('backupTime').textContent=stamp?'最終書き出し：'+new Date(stamp).toLocaleString('ja-JP'):'最終書き出し：未記録';}catch(e){}
 const artistFilter=document.getElementById('artistFilter');
 const artistFilterStorageKey='liveLogArtistFilter';
 try{
@@ -4620,7 +4641,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.243：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
+/* ver.244：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
 (async function(){
  const root=document.getElementById('globalPhotoCollage');if(!root)return;
  root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
