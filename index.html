@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.221</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.222</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1006,7 +1006,7 @@ body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{backgro
 #globalPhotoCollage img{border:0!important;border-radius:0!important;box-shadow:none!important;}
 </style>
 <style>
-/* ver.221：一方向移動のみ。往復・逆走なし */
+/* ver.222：画面外へ完全に抜ける移動距離＋写真をセル内ランダム配置して散らす */
 #globalPhotoCollage img.photo-gentle-drift,#globalPhotoCollage img.photo-edge-entry{animation:photoOneWayExit var(--drift-duration,70s) linear var(--drift-delay,0s) 1 forwards!important}
 @keyframes photoOneWayExit{from{transform:translate3d(0,0,0) rotate(var(--drift-rotation,0deg))}to{transform:translate3d(var(--travel-x,500px),var(--travel-y,0px),0) rotate(calc(var(--drift-rotation,0deg) + var(--drift-turn,4deg)))}}
 </style>
@@ -5122,18 +5122,19 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   const cell=cells[i],cellW=width/cols,cellH=pageHeight/Math.max(rows,1),ratio=.66+Math.random()*.30;
   /* ver.220：写真をセルの約38%に縮小し、写真同士の重なり面積を大幅に抑える */
   const w=Math.min(cellW*.38,cellH*.38/ratio),h=w*ratio;
-  img.style.left=(cell.col*cellW+(cellW-w)/2)+'px';
-  img.style.top=(cell.row*cellH+(cellH-h)/2)+'px';
+  /* セルの中央固定をやめ、セル内の位置をランダムにして写真を散らす */
+  img.style.left=(cell.col*cellW+Math.random()*Math.max(0,cellW-w))+'px';
+  img.style.top=(cell.row*cellH+Math.random()*Math.max(0,cellH-h))+'px';
   img.style.width=w+'px';img.style.height=h+'px';img.style.display='block';
-  /* ver.221：往復せず、一方向へ進んで枠外へ抜ける */
+  /* ver.222：往復せず、画面外へ完全に抜ける */
   const angle=Math.random()*Math.PI*2,turn=(Math.random()-.5)*14;
   img.style.setProperty('--drift-rotation',((Math.random()-.5)*16).toFixed(2)+'deg');
   img.style.setProperty('--drift-turn',turn.toFixed(2)+'deg');
   img.style.setProperty('--drift-duration',(55+Math.random()*35).toFixed(1)+'s');
   img.style.setProperty('--drift-delay',(-Math.random()*18).toFixed(1)+'s');
-  const x=cell.col*cellW+(cellW-w)/2,y=cell.row*cellH+(cellH-h)/2,vx=Math.cos(angle),vy=Math.sin(angle);
-  const tx=vx>0?(width-x-w)/vx:(0-x)/vx,ty=vy>0?(pageHeight-y-h)/vy:(0-y)/vy;
-  const travel=Math.max(0,Math.min(tx>0?tx:Infinity,ty>0?ty:Infinity))+Math.max(width,pageHeight)*.08;
+  const x=parseFloat(img.style.left),y=parseFloat(img.style.top),vx=Math.cos(angle),vy=Math.sin(angle);
+  /* 画面の対角線より十分長く移動し、途中で画面内・端に残らず完全に抜ける */
+  const travel=Math.hypot(width,pageHeight)+Math.max(w,h)*2+Math.max(width,pageHeight)*.25;
   img.style.setProperty('--travel-x',(vx*travel).toFixed(1)+'px');
   img.style.setProperty('--travel-y',(vy*travel).toFixed(1)+'px');
   /* 約4分の1は左右枠外から入って、同じ方向へ通り抜ける */
