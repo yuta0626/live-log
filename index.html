@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.240</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.241</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1265,7 +1265,7 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 #setlistModal .setlist-section-heading{margin:16px 0 9px!important;padding:7px 10px!important;background:linear-gradient(90deg,rgba(198,169,107,.28),rgba(198,169,107,.04))!important;border-top:1px solid rgba(198,169,107,.75)!important;border-bottom:1px solid rgba(198,169,107,.75)!important}
 #setlistModal .setlist-section-heading:first-child{margin-top:0!important}
 </style><style>
-/* ver.240：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
+/* ver.241：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
 #globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;isolation:isolate!important;visibility:hidden!important}
 #globalPhotoCollage[data-layout-ready="238"]{visibility:visible!important}
 #globalPhotoCollage img.photo-one-way{position:absolute!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;opacity:.28!important;filter:saturate(1.02) brightness(1.02)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:center center!important;will-change:transform!important;pointer-events:none!important}
@@ -1288,6 +1288,18 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-
 #liveRecordsWrap.live-records-wrap .live-name-single-line{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;line-height:1.35!important}
 #liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:1px solid rgba(120,145,175,.35)!important}
 @media(max-width:700px){#globalPhotoCollage img.photo-one-way{filter:saturate(.98) brightness(1.0)!important}}
+
+/* ver.241: photo compositing and live table readability */
+#globalPhotoCollage{opacity:.43!important;isolation:isolate!important}
+#globalPhotoCollage img.photo-one-way{opacity:1!important;object-fit:cover!important;background:#101827!important}
+#liveRecordsWrap.live-records-wrap th.live-fixed-col-4,#liveRecordsWrap.live-records-wrap td.live-fixed-col-4{width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
+#liveRecordsWrap.live-records-wrap .live-name-single-line{width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+body #liveRecordsWrap.live-records-wrap thead th{background:#1d2a3e!important;background-image:none!important;opacity:1!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:#101a2a!important;opacity:1!important;box-shadow:2px 0 5px #0008!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:#1b2a40!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap table{background:transparent!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:not(:first-child):not(:nth-child(2)):not(.live-fixed-col-3):not(.live-fixed-col-4){background:rgba(10,17,29,.12)!important}
+body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.06)!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1554,7 +1566,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.240</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.241</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4589,7 +4601,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.240：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
+/* ver.241：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
 (async function(){
  const root=document.getElementById('globalPhotoCollage');if(!root)return;
  root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
@@ -4605,13 +4617,13 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const urls=[],metadata=new Map(),seen=new Set();
  original.forEach(img=>{const src=String(img.getAttribute('src')||'').trim();if(!src||seen.has(src))return;seen.add(src);urls.push(src);metadata.set(src,{title:img.getAttribute('title')||''});});
  root.replaceChildren();if(!urls.length)return;
- const historyKey='liveLogNogizakaPhotoSetV224';
+ const historyKey='liveLogNogizakaPhotoSetV241';
  const shuffle=list=>{const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
  const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const pageWidth=()=>Math.max(320,window.innerWidth||document.documentElement.clientWidth||320);
  const pageHeight=()=>Math.max(480,document.documentElement.scrollHeight||document.body?.scrollHeight||window.innerHeight||480);
  const mobile=()=>pageWidth()<=700;
- const targetCount=()=>Math.min(mobile()?52:72,Math.max(mobile()?22:32,Math.ceil(pageHeight()/(mobile()?320:260))));
+ const targetCount=()=>Math.min(mobile()?85:115,Math.max(mobile()?38:55,Math.ceil(pageHeight()/(mobile()?190:150))));
  const getSize=()=>{
   const w=pageWidth(),h=pageHeight();
   const width=clamp(rand(w*(mobile()?.16:.105),w*(mobile()?.60:.39)),mobile()?64:105,Math.max(mobile()?230:520,w*.62));
@@ -4631,14 +4643,14 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   if(Array.isArray(saved.remaining))bag=saved.remaining.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i);
   else if(Array.isArray(saved.seen)){const used=new Set(saved.seen);bag=shuffle(urls.filter(src=>!used.has(src)));}
  }else if(Array.isArray(saved)){recent=saved.slice(-60);const used=new Set(saved);bag=shuffle(urls.filter(src=>!used.has(src)));}else bag=shuffle(urls);
- recent=recent.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i).slice(-60);
+ recent=recent.filter((src,i,list)=>seen.has(src)&&list.lastIndexOf(src)===i).slice(-urls.length);
  const activeSources=new Set();
- const remember=src=>{recent.push(src);if(recent.length>60)recent=recent.slice(-60);};
+ const remember=src=>{recent=recent.filter(x=>x!==src);recent.push(src);};
  const saveHistory=()=>{try{localStorage.setItem(historyKey,JSON.stringify({remaining:bag,last:recent.slice(-targetCount()),recent}));}catch(_){}};
  const takeNextSource=()=>{
   const recentSet=new Set(recent);let index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
   if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));}
-  if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src))));index=bag.findIndex(src=>!activeSources.has(src));}
+  if(index<0){const oldest=recent.find(src=>!activeSources.has(src));if(oldest){bag=bag.filter(src=>src!==oldest);bag.unshift(oldest);index=0;}}
   if(index<0)return null;const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
  };
  const makeTravel=(x,y,w,h,angle)=>{
@@ -4649,7 +4661,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  };
  const loadAndStart=(img,src)=>{
   let started=false;
-  const ready=()=>{if(started||!img.isConnected)return;started=true;if(!root.hasAttribute('data-layout-ready')){root.setAttribute('data-layout-ready','238');root.style.setProperty('visibility','visible','important');}startMovement(img);};
+  const ready=()=>{if(started||!img.isConnected)return;started=true;if(!root.hasAttribute('data-layout-ready')){root.setAttribute('data-layout-ready','241');root.style.setProperty('visibility','visible','important');}startMovement(img);};
   img.onload=ready;
   img.onerror=()=>{if(!img.isConnected)return;img.onerror=null;activeSources.delete(src);img._moving=false;const fallback=takeNextSource();
    if(fallback){img.dataset.src=fallback;const info=metadata.get(fallback);img.title=info?info.title:'';loadAndStart(img,fallback);}else img.remove();};
@@ -4658,7 +4670,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const startMovement=img=>{
   if(!img.isConnected||img._moving)return;img._moving=true;
   const x=parseFloat(img.style.left)||0,y=parseFloat(img.style.top)||0,width=parseFloat(img.style.width)||140,height=parseFloat(img.style.height)||100;
-  const angle=Number(img.dataset.angle)||0,speed=Number(img.dataset.speed)||rand(8,25),rotation=Number(img.dataset.rotation)||0;
+  const angle=Number(img.dataset.angle)||0,speed=Number(img.dataset.speed)||rand(3,9),rotation=Number(img.dataset.rotation)||0;
   const travel=makeTravel(x,y,width,height,angle),duration=Math.max(350,travel.distance/speed*1000);let animation;
   try{animation=img.animate([{transform:'translate3d(0,0,0) rotate('+rotation+'deg)'},{transform:'translate3d('+travel.dx+'px,'+travel.dy+'px,0) rotate('+rotation+'deg)'}],{duration,easing:'linear',fill:'forwards'});}
   catch(error){img.remove();activeSources.delete(img.dataset.src||'');return;}
@@ -4674,7 +4686,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    const entrySide=travel.side==='right'?'left':travel.side==='left'?'right':travel.side==='bottom'?'top':'bottom';
    img._moving=false;img.style.width=size.width+'px';img.style.height=size.height+'px';img.style.left=nx+'px';img.style.top=ny+'px';
    img.style.opacity=String(rand(.20,.38));img.style.zIndex=String(1+Math.floor(Math.random()*8));
-   img.dataset.angle=String(randomEntryAngle(entrySide));img.dataset.speed=String(rand(8,25));img.dataset.rotation=String(randomTilt());
+   img.dataset.angle=String(randomEntryAngle(entrySide));img.dataset.speed=String(rand(3,9));img.dataset.rotation=String(randomTilt());
    img.dataset.src=next;const info=metadata.get(next);img.title=info?info.title:'';loadAndStart(img,next);
   };
  };
@@ -4686,7 +4698,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   const img=document.createElement('img');img.className='photo-one-way';img.alt='';img.decoding='async';img.loading='eager';
   img.style.width=size.width+'px';img.style.height=size.height+'px';img.style.left=x+'px';img.style.top=y+'px';
   img.style.opacity=String(rand(.20,.38));img.style.zIndex=String(1+Math.floor(Math.random()*8));
-  img.dataset.src=src;img.dataset.angle=String(randomAngle());img.dataset.speed=String(rand(8,25));img.dataset.rotation=String(randomTilt());
+  img.dataset.src=src;img.dataset.angle=String(randomAngle());img.dataset.speed=String(rand(3,9));img.dataset.rotation=String(randomTilt());
   const info=metadata.get(src);img.title=info?info.title:'';root.appendChild(img);loadAndStart(img,src);
  });
  let syncQueued=false;const scheduleSync=()=>{if(syncQueued)return;syncQueued=true;requestAnimationFrame(()=>{syncQueued=false;syncNogizakaPhotoCollage();});};
