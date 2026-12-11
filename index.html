@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.241</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.242</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1265,7 +1265,7 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 #setlistModal .setlist-section-heading{margin:16px 0 9px!important;padding:7px 10px!important;background:linear-gradient(90deg,rgba(198,169,107,.28),rgba(198,169,107,.04))!important;border-top:1px solid rgba(198,169,107,.75)!important;border-bottom:1px solid rgba(198,169,107,.75)!important}
 #setlistModal .setlist-section-heading:first-child{margin-top:0!important}
 </style><style>
-/* ver.241：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
+/* ver.242：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
 #globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;isolation:isolate!important;visibility:hidden!important}
 #globalPhotoCollage[data-layout-ready="238"]{visibility:visible!important}
 #globalPhotoCollage img.photo-one-way{position:absolute!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;opacity:.28!important;filter:saturate(1.02) brightness(1.02)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:center center!important;will-change:transform!important;pointer-events:none!important}
@@ -1289,7 +1289,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-
 #liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:1px solid rgba(120,145,175,.35)!important}
 @media(max-width:700px){#globalPhotoCollage img.photo-one-way{filter:saturate(.98) brightness(1.0)!important}}
 
-/* ver.241: photo compositing and live table readability */
+/* ver.242: photo compositing and live table readability */
 #globalPhotoCollage{opacity:.43!important;isolation:isolate!important}
 #globalPhotoCollage img.photo-one-way{opacity:1!important;object-fit:cover!important;background:#101827!important}
 #liveRecordsWrap.live-records-wrap th.live-fixed-col-4,#liveRecordsWrap.live-records-wrap td.live-fixed-col-4{width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
@@ -1300,6 +1300,12 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover 
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap table{background:transparent!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:not(:first-child):not(:nth-child(2)):not(.live-fixed-col-3):not(.live-fixed-col-4){background:rgba(10,17,29,.12)!important}
 body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.06)!important}
+
+/* ver.242 */
+body:has(#live.hidden) #globalPhotoCollage{display:none!important}
+body:has(#live.hidden) #photoCredits{display:none!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(10,17,29,.28)!important;box-shadow:none!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(35,53,77,.45)!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1566,7 +1572,7 @@ body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.06)!importan
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.241</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.242</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4601,7 +4607,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.241：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
+/* ver.242：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
 (async function(){
  const root=document.getElementById('globalPhotoCollage');if(!root)return;
  root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
@@ -4691,14 +4697,26 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   };
  };
  const count=Math.min(targetCount(),urls.length),initial=[];
- while(initial.length<count){const src=takeNextSource();if(!src)break;initial.push(src);}saveHistory();
  const pw=pageWidth(),ph=pageHeight();syncNogizakaPhotoCollage();
- initial.forEach(src=>{
-  const size=getSize(),x=rand(0,Math.max(0,pw-size.width)),y=rand(0,Math.max(0,ph-size.height));
+ const occupied=[];
+ for(let n=0;n<count;n++){
+  let placement=null;
+  for(let attempt=0;attempt<160;attempt++){
+   const size=getSize(),rotation=randomTilt(),a=Math.abs(rotation)*Math.PI/180;
+   const bw=size.width*Math.cos(a)+size.height*Math.sin(a),bh=size.width*Math.sin(a)+size.height*Math.cos(a);
+   if(bw+8>pw||bh+8>ph)continue;
+   const cx=rand(bw/2+4,pw-bw/2-4),cy=rand(bh/2+4,ph-bh/2-4);
+   const box={l:cx-bw/2-3,r:cx+bw/2+3,t:cy-bh/2-3,b:cy+bh/2+3};
+   if(occupied.some(o=>box.l<o.r&&box.r>o.l&&box.t<o.b&&box.b>o.t))continue;
+   placement={size,rotation,x:cx-size.width/2,y:cy-size.height/2,box};break;
+  }
+  if(!placement)continue;const src=takeNextSource();if(!src)break;occupied.push(placement.box);initial.push({src,...placement});
+ }saveHistory();
+ initial.forEach(({src,size,x,y,rotation})=>{
   const img=document.createElement('img');img.className='photo-one-way';img.alt='';img.decoding='async';img.loading='eager';
   img.style.width=size.width+'px';img.style.height=size.height+'px';img.style.left=x+'px';img.style.top=y+'px';
   img.style.opacity=String(rand(.20,.38));img.style.zIndex=String(1+Math.floor(Math.random()*8));
-  img.dataset.src=src;img.dataset.angle=String(randomAngle());img.dataset.speed=String(rand(3,9));img.dataset.rotation=String(randomTilt());
+  img.dataset.src=src;img.dataset.angle=String(randomAngle());img.dataset.speed=String(rand(3,9));img.dataset.rotation=String(rotation);img.style.transform='rotate('+rotation+'deg)';
   const info=metadata.get(src);img.title=info?info.title:'';root.appendChild(img);loadAndStart(img,src);
  });
  let syncQueued=false;const scheduleSync=()=>{if(syncQueued)return;syncQueued=true;requestAnimationFrame(()=>{syncQueued=false;syncNogizakaPhotoCollage();});};
@@ -4745,4 +4763,34 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 <li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(9)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (9).jpg</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(10)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (10).jpg</a></li></ul>
 </details>
+<script>
+(function(){
+ const wrap=document.getElementById('liveRecordsWrap');if(!wrap)return;
+ let queued=false;
+ function update(){
+  queued=false;
+  const boundary=wrap.getBoundingClientRect().left;
+  const fixed=wrap.querySelector('thead th.live-fixed-col-4');
+  if(!fixed)return;
+  const edge=Math.max(boundary,fixed.getBoundingClientRect().right);
+  wrap.querySelectorAll('tbody tr').forEach(tr=>{
+   Array.from(tr.cells).forEach(td=>{
+    if(td.matches('.live-fixed-col-3,.live-fixed-col-4')||td.cellIndex<2&&!td.matches('.live-fixed-col-5,.live-fixed-col-6')&&td.matches(':first-child,:nth-child(2)')&&!td.closest('tr').querySelector('.live-fixed-col-3')){ 
+     // Group continuation rows need column identification by their explicit classes or sticky positioning.
+    }
+    const sticky=getComputedStyle(td).position==='sticky';
+    if(sticky||td.colSpan>1){td.style.removeProperty('clip-path');return;}
+    const rect=td.getBoundingClientRect();
+    const cut=Math.max(0,Math.min(rect.width,edge-rect.left));
+    td.style.clipPath=cut>0?'inset(0 0 0 '+cut+'px)':'';
+   });
+  });
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+ wrap.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
+ if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(wrap,{childList:true,subtree:true});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(wrap);
+ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',schedule));schedule();
+})();
+</script>
 </body></html>
