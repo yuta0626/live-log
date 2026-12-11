@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.232</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.233</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1093,6 +1093,80 @@ body.nogizaka-global-photo-bg>header.app-header{
  }
 }
 </style>
+<style>
+/* ver.233：背景写真を画面内に限定。初期枚数を増やし、文字の視認性を優先 */
+#globalPhotoCollage{
+ position:fixed!important;inset:0 auto auto 0!important;
+ width:100vw!important;height:100dvh!important;
+ overflow:hidden!important;z-index:0!important;pointer-events:none!important;
+}
+body.nogizaka-global-photo-bg>header.app-header{
+ position:relative!important;z-index:4!important;
+ background:linear-gradient(120deg,#1d2b40 0%,#111a29 58%,#171a22 100%)!important;
+ background-color:#111a29!important;
+}
+#globalPhotoCollage img.photo-one-way{
+ position:absolute!important;display:block!important;
+ object-fit:contain!important;opacity:.085!important;
+ filter:saturate(.58) brightness(.70)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ transform-origin:center center!important;pointer-events:none!important;
+}
+@media(max-width:700px){
+ #globalPhotoCollage img.photo-one-way{opacity:.072!important}
+}
+
+/* ver.233：横スクロール列の固定を解除。選択・日付だけを固定する */
+.live-records-wrap{isolation:isolate!important}
+.live-records-wrap table{border-collapse:separate!important;border-spacing:0!important}
+.live-records-wrap th:first-child,.live-records-wrap td:first-child{
+ position:sticky!important;left:0!important;
+ box-sizing:border-box!important;width:40px!important;min-width:40px!important;max-width:40px!important;
+ z-index:38!important;background:#101a2a!important;background-image:none!important;
+ padding-left:2px!important;padding-right:2px!important;
+}
+.live-records-wrap th:nth-child(2),.live-records-wrap td:nth-child(2){
+ position:sticky!important;left:40px!important;
+ box-sizing:border-box!important;width:82px!important;min-width:82px!important;max-width:82px!important;
+ z-index:37!important;background:#101a2a!important;background-image:none!important;
+}
+.live-records-wrap thead th:first-child{z-index:48!important;background:#1d2a3e!important}
+.live-records-wrap thead th:nth-child(2){z-index:47!important;background:#1d2a3e!important}
+.live-records-wrap tbody td.live-fixed-col-3,
+.live-records-wrap tbody td.live-fixed-col-4,
+.live-records-wrap tbody td.live-fixed-col-5,
+.live-records-wrap tbody td.live-fixed-col-6{
+ position:relative!important;left:auto!important;right:auto!important;
+ z-index:1!important;background:#101a2a!important;background-image:none!important;
+}
+.live-records-wrap thead th.live-fixed-col-3,
+.live-records-wrap thead th.live-fixed-col-4,
+.live-records-wrap thead th.live-fixed-col-5,
+.live-records-wrap thead th.live-fixed-col-6{
+ position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+ z-index:32!important;background:#1d2a3e!important;background-image:none!important;
+}
+.live-records-wrap tbody tr:hover td:first-child,
+.live-records-wrap tbody tr:hover td:nth-child(2),
+.live-records-wrap tbody tr:hover td.live-fixed-col-3,
+.live-records-wrap tbody tr:hover td.live-fixed-col-4,
+.live-records-wrap tbody tr:hover td.live-fixed-col-5,
+.live-records-wrap tbody tr:hover td.live-fixed-col-6{
+ background-color:#1b2a40!important;
+}
+@media(max-width:560px){
+ .live-records-wrap th:first-child,.live-records-wrap td:first-child{
+  width:28px!important;min-width:28px!important;max-width:28px!important;
+ }
+ .live-records-wrap th:nth-child(2),.live-records-wrap td:nth-child(2){left:28px!important}
+}
+.photo-credits{max-width:1100px;margin:8px auto 18px;padding:0 16px;color:#8797ad;font-size:11px}
+.photo-credits summary{cursor:pointer;color:#aab8ca}
+.photo-credits p{line-height:1.5}
+.photo-credits ul{columns:2;column-gap:24px;margin:6px 0;padding-left:18px}
+.photo-credits a{color:#a9c7ec}
+@media(max-width:560px){.photo-credits ul{columns:1}}
+</style>
 </head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1207,8 +1281,40 @@ body.nogizaka-global-photo-bg>header.app-header{
 <img src="https://ogre.natalie.mu/media/news/music/2025/0519/Nogizaka46_13thBDL_48.jpg?imdensity=1&impolicy=hq&imwidth=1460" alt="" loading="lazy">
 <img src="https://ogre.natalie.mu/media/news/music/2025/0519/Nogizaka46_13thBDL_49.jpg?imdensity=1&impolicy=hq&imwidth=1460" alt="" loading="lazy">
 <img src="https://ogre.natalie.mu/media/news/music/2025/0519/Nogizaka46_13thBDL_50.jpg?imdensity=1&impolicy=hq&imwidth=1460" alt="" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Nogizaka46_%2814488192740%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488192740).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Nogizaka46_%2814488194410%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488194410).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Nogizaka46_%2814488197499%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488197499).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Nogizaka46_%2814488205269%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488205269).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Nogizaka46_%2814488207539%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488207539).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Nogizaka46_%2814488208739%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488208739).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Nogizaka46_%2814488232568%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488232568).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Nogizaka46_%2814488233788%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488233788).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Nogizaka46_%2814488238168%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488238168).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Nogizaka46_%2814488240148%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488240148).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Nogizaka46_%2814488244018%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488244018).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Nogizaka46_%2814488244218%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488244218).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/62/Nogizaka46_%2814488411527%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488411527).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Nogizaka46_%2814488412647%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488412647).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Nogizaka46_%2814488417527%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488417527).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Nogizaka46_%2814488420517%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14488420517).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Nogizaka46_%2814651868336%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14651868336).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Nogizaka46_%2814671661821%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14671661821).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Nogizaka46_%2814671667251%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14671667251).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Nogizaka46_%2814671667771%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14671667771).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Nogizaka46_%2814671670011%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14671670011).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Nogizaka46_%2814672529574%29.jpg" alt="" title="Serwan Melk / Nogizaka46 (14672529574).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Nogizaka46_at_Japan_Expo_2014_%281%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (1).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Nogizaka46_at_Japan_Expo_2014_%282%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (2).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Nogizaka46_at_Japan_Expo_2014_%283%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (3).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Nogizaka46_at_Japan_Expo_2014_%284%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (4).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Nogizaka46_at_Japan_Expo_2014_%285%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (5).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Nogizaka46_at_Japan_Expo_2014_%286%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (6).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Nogizaka46_at_Japan_Expo_2014_%287%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (7).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Nogizaka46_at_Japan_Expo_2014_%288%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (8).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Nogizaka46_at_Japan_Expo_2014_%289%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (9).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Nogizaka46_at_Japan_Expo_2014_%2810%29.jpg" alt="" title="Serwan Melk / Nogizaka46 at Japan Expo 2014 (10).jpg / CC BY 2.0 / 表示用に縮小・半透明化・移動を加えています" loading="lazy">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.232</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.233</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1530,12 +1636,13 @@ const openLiveForm=(item=null)=>{form.reset();editingLiveId=item?item._id:null;e
 
 function syncNogizakaPhotoCollage(){
  const collage=document.getElementById('globalPhotoCollage');
- if(!collage||!document.body.classList.contains('nogizaka-global-photo-bg'))return;
- const main=document.querySelector('body>main');
- const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight,main?Math.ceil(main.getBoundingClientRect().bottom+window.scrollY+80):0);
- collage.style.setProperty('--nogi-photo-page-height',pageHeight+'px');
- collage.style.setProperty('height',pageHeight+'px');
- /* 写真の位置・速度・選択は起動時の専用処理で決定する。再描画や画面変更で上書きしない。 */
+ if(!collage)return;
+ collage.style.setProperty('position','fixed','important');
+ collage.style.setProperty('top','0','important');
+ collage.style.setProperty('left','0','important');
+ collage.style.setProperty('width','100vw','important');
+ collage.style.setProperty('height','100dvh','important');
+ /* 写真は常に画面上に重ねる。ページ全体の長さに応じた再配置は行わない。 */
 }
 window.addEventListener('resize',syncNogizakaPhotoCollage,{passive:true});
 
@@ -1551,8 +1658,7 @@ function renderLive(){
  const sharedCells=(x,span)=>'<td rowspan="'+span+'" class="live-fixed-col-3"><span class="artist-tag artist-'+esc(x.artist)+'">'+esc(x.artist)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-4">'+esc(cleanLiveName(x.liveName,x.artist,x.date)||'—')+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-5">'+esc(x.prefecture||'—')+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-6">'+esc(x.venue||'—')+'</td>';
  let previousYear='';
  document.getElementById('liveBody').innerHTML=rows.map((x,i)=>{const year=normalizeDate(x.date).slice(0,4),yearBoundary=previousYear&&year&&year!==previousYear;previousYear=year||previousYear;const first=!x._groupId||runs.get(x._groupId)?.[0]===i,span=x._groupId?(runs.get(x._groupId)?.length||1):1,shared=first?sharedCells(x,span):'',costs=first?'<td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.tour??x.transportLodging)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.transport)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.lodging)+'</td>':'',note=first?'<td rowspan="'+span+'" class="live-note-cell shared-edit-cell">'+esc(x.note||'—')+'</td>':'';return '<tr data-live-row="'+esc(x._id)+'" class="'+(x._groupId?'grouped-live-row ':'')+(yearBoundary?'year-boundary':'')+'"><td><input type="checkbox" class="live-select-check" data-live-select="'+esc(x._id)+'" '+(selectedLiveIds.has(x._id)?'checked ':'')+(liveRecordsLocked?'disabled ':'')+'aria-label="'+esc(dateJP(x.date))+'を選択"></td><td>'+esc(dateJP(x.date))+'</td>'+shared+'<td>'+(x.setlist&&x.setlist.trim()?'<button type="button" class="edit-btn" data-view-setlist="'+esc(x._id)+'">セトリ表示（'+x.setlist.trim().split(/\r?\n/).filter(Boolean).length+'曲）</button>':'—')+'</td><td class="num">'+yen(x.ticket)+'</td>'+costs+'<td class="num">'+yen(calcTotal(x))+'</td>'+note+'</tr>';}).join('')||'<tr><td colspan="13">該当する記録はありません</td></tr>'; 
-  const liveTable=document.querySelector('#liveRecordsWrap table'),liveHead=liveTable?.tHead?.rows?.[0];
-  if(liveHead){let stickyLeft=122;[...liveHead.cells].slice(2,6).forEach((th,index)=>{const col=index+3;liveTable.querySelectorAll('.live-fixed-col-'+col).forEach(cell=>cell.style.setProperty('--live-sticky-left',stickyLeft+'px'));stickyLeft+=th.getBoundingClientRect().width;});}
+  /* ver.233：アーティスト以降は固定せず横スクロール。動的な固定列位置計算を撤去 */
 
  const lock=document.getElementById('liveRecordsLock');lock.textContent=liveRecordsLocked?'🔒 ロック中':'🔓 ロック解除中';lock.setAttribute('aria-pressed',String(liveRecordsLocked));document.getElementById('groupSelectedLives').disabled=liveRecordsLocked||selectedLiveIds.size<2;document.getElementById('ungroupSelectedLives').disabled=liveRecordsLocked||!rows.some(x=>selectedLiveIds.has(x._id)&&x._groupId);
  // グラフ描画後にページ全体の高さを再計測し、PCでも下部のグラフまで写真を敷く
@@ -5257,101 +5363,215 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.230：初期配置は非重複。画面内で長時間ゆっくり移動し、未使用写真を優先 */
+/* ver.233：画面内に小さく配置し、端から端へ一方向に写真を循環 */
 (function(){
  const root=document.getElementById('globalPhotoCollage');
  if(!root)return;
- const all=[...root.querySelectorAll('img')],seen=new Set();
- const pool=all.filter(img=>{
-  const src=img.getAttribute('src');
-  if(!src||seen.has(src)){img.remove();return false;}
-  seen.add(src);img.style.display='none';
-  img.addEventListener('error',()=>{img.remove();},{once:true});
-  return true;
+ const original=[...root.querySelectorAll('img')];
+ const metadata=new Map(),urls=[],seen=new Set();
+ original.forEach(img=>{
+  const src=String(img.getAttribute('src')||'').trim();
+  if(!src||seen.has(src))return;
+  seen.add(src);urls.push(src);
+  metadata.set(src,{title:img.getAttribute('title')||''});
  });
+ if(!urls.length)return;
+ root.replaceChildren();
+ root.style.setProperty('position','fixed','important');
+ root.style.setProperty('inset','0 auto auto 0','important');
+ root.style.setProperty('width','100vw','important');
+ root.style.setProperty('height','100dvh','important');
+ root.style.setProperty('overflow','hidden','important');
+
  const historyKey='liveLogNogizakaPhotoSetV224';
- const urls=pool.map(img=>img.getAttribute('src'));
- const urlSet=new Set(urls);
  const shuffle=list=>{
   const copy=list.slice();
   for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
   return copy;
  };
- let saved=null,remaining=[],last=[];
+ let saved=null,bag=[],recent=[];
  try{saved=JSON.parse(localStorage.getItem(historyKey)||'null');}catch(_){}
  if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
-  last=Array.isArray(saved.last)?saved.last.filter(src=>urlSet.has(src)):[];
-  if(Array.isArray(saved.remaining)){
-   remaining=saved.remaining.filter((src,i,list)=>urlSet.has(src)&&list.indexOf(src)===i);
-  }else{
-   const used=Array.isArray(saved.seen)?new Set(saved.seen):new Set();
-   remaining=shuffle(urls.filter(src=>!used.has(src)));
-  }
+  recent=Array.isArray(saved.recent)?saved.recent:Array.isArray(saved.last)?saved.last:[];
+  if(Array.isArray(saved.remaining))bag=saved.remaining.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i);
+  else if(Array.isArray(saved.seen)){const used=new Set(saved.seen);bag=shuffle(urls.filter(src=>!used.has(src)));}
  }else if(Array.isArray(saved)){
-  last=saved.filter(src=>urlSet.has(src));
-  const used=new Set(saved);
-  remaining=shuffle(urls.filter(src=>!used.has(src)));
- }else{
-  remaining=shuffle(urls);
- }
- const mobile=Math.max(document.documentElement.clientWidth,320)<=700;
- const width=Math.max(document.documentElement.clientWidth,320);
- const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);
- const header=document.querySelector('header.app-header');
- const headerBottom=header?Math.ceil(header.getBoundingClientRect().bottom+window.scrollY)+18:112;
- const safeTop=Math.min(Math.max(0,headerBottom),Math.max(0,pageHeight-1));
- const availableHeight=Math.max(1,pageHeight-safeTop);
- const targetCount=Math.min(pool.length,Math.max(1,Math.ceil((width*availableHeight)/(960*1080)*26)));
- if(remaining.length<targetCount){
-  const inBag=new Set(remaining);
-  const next=shuffle(urls.filter(src=>!inBag.has(src)&&!last.includes(src)));
-  remaining=remaining.concat(next);
- }
- if(!remaining.length)remaining=shuffle(urls);
- /* 未使用分が目標枚数に満たない場合も、使い切ってから次の巡回へ進める */
- const chosenUrls=remaining.slice(0,targetCount);
- const nextRemaining=remaining.slice(chosenUrls.length);
- const chosenSet=new Set(chosenUrls);
- const chosen=pool.filter(img=>chosenSet.has(img.getAttribute('src')));
- try{localStorage.setItem(historyKey,JSON.stringify({remaining:nextRemaining,last:chosenUrls}));}catch(_){}
- root.style.setProperty('position','absolute','important');
- root.style.setProperty('top','0','important');
- root.style.setProperty('left','0','important');
- root.style.setProperty('width','100%','important');
- root.style.setProperty('height',pageHeight+'px','important');
+  recent=saved.slice(-60);
+  const used=new Set(saved);bag=shuffle(urls.filter(src=>!used.has(src)));
+ }else bag=shuffle(urls);
+ recent=recent.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i).slice(-60);
 
- /* 画面を区画分け。回転を含む外接範囲にも余白を残し、初期重なりを防止 */
- const columns=Math.max(mobile?2:3,Math.round(Math.sqrt(Math.max(1,chosen.length)*width/availableHeight)));
- const rows=Math.max(1,Math.ceil(chosen.length/columns));
- const cellW=width/columns,cellH=availableHeight/rows;
- chosen.forEach((img,i)=>{
-  const col=i%columns,row=Math.floor(i/columns);
-  const ratio=.66+Math.random()*.30;
-  const desiredW=mobile?width*(.21+Math.random()*.06):width*(.13+Math.random()*.045);
-  const w=Math.min(desiredW,cellW*.68,cellH*.62/ratio);
-  const h=w*ratio;
-  img.style.setProperty('width',w+'px','important');
-  img.style.setProperty('height',h+'px','important');
-  img.style.setProperty('display','block','important');
-  img.style.setProperty('right','auto','important');
-  img.style.setProperty('bottom','auto','important');
-  const jitterX=(Math.random()-.5)*cellW*.07;
-  const jitterY=(Math.random()-.5)*cellH*.07;
-  const x=col*cellW+(cellW-w)/2+jitterX;
-  const y=safeTop+row*cellH+(cellH-h)/2+jitterY;
-  img.style.setProperty('left',x+'px','important');
-  img.style.setProperty('top',y+'px','important');
-  const rotation=(Math.random()-.5)*7;
-  img.style.setProperty('--drift-rotation',rotation.toFixed(2)+'deg');
-  img.style.setProperty('--drift-turn',((Math.random()-.5)*2.4).toFixed(2)+'deg');
-  img.style.setProperty('--float-x',((Math.random()-.5)*92).toFixed(1)+'px');
-  img.style.setProperty('--float-y',((Math.random()-.5)*78).toFixed(1)+'px');
-  img.style.setProperty('--drift-duration',(125+Math.random()*65).toFixed(1)+'s');
-  img.style.setProperty('--drift-delay',(Math.random()*.6).toFixed(2)+'s');
-  img.classList.remove('photo-edge-entry');
-  img.classList.add('photo-gentle-drift');
-  img.loading='eager';
+ let viewWidth=Math.max(320,window.innerWidth);
+ let viewHeight=Math.max(480,window.innerHeight);
+ const mobile=viewWidth<=700;
+ const header=document.querySelector('header.app-header');
+ const safeTop=Math.min(header?Math.ceil(header.getBoundingClientRect().bottom)+10:92,viewHeight-160);
+ const usableHeight=Math.max(200,viewHeight-safeTop-10);
+ let targetCount=mobile
+  ?Math.max(10,Math.min(18,Math.round(12*(viewWidth*usableHeight)/(390*730))))
+  :Math.max(20,Math.min(34,Math.round(24*(viewWidth*usableHeight)/(960*980))));
+ if(bag.length<targetCount){
+  const bagSet=new Set(bag),recentSet=new Set(recent);
+  bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!recentSet.has(src))));
+ }
+ if(bag.length<targetCount)bag=bag.concat(shuffle(urls.filter(src=>!bag.includes(src))));
+ const initialSources=bag.splice(0,Math.min(targetCount,urls.length));
+ const activeSources=new Set(initialSources);
+ recent=recent.concat(initialSources).slice(-60);
+ const saveHistory=()=>{
+  try{localStorage.setItem(historyKey,JSON.stringify({remaining:bag,last:initialSources,recent}));}catch(_){}
+ };
+ saveHistory();
+
+ const columns=Math.max(mobile?3:4,Math.round(Math.sqrt(initialSources.length*viewWidth/usableHeight)));
+ const rows=Math.ceil(initialSources.length/columns);
+ const cellW=viewWidth/columns,cellH=usableHeight/rows;
+ const rand=(min,max)=>min+Math.random()*(max-min);
+ const pickY=height=>rand(safeTop+4,Math.max(safeTop+5,viewHeight-height-8));
+ const getSize=(cellWidth,cellHeight)=>{
+  const ratio=rand(.62,1.12);
+  const desired=viewWidth*(mobile?rand(.165,.195):rand(.105,.135));
+  const width=Math.min(desired,cellWidth*.64,cellHeight*.60/ratio);
+  return {width,height:width*ratio};
+ };
+ const takeNextSource=()=>{
+  const recentSet=new Set(recent);
+  let index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
+  if(index<0){
+   const bagSet=new Set(bag);
+   const refill=shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src)&&!recentSet.has(src)));
+   bag=bag.concat(refill);
+   index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
+  }
+  if(index<0){
+   const bagSet=new Set(bag);
+   bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src))));
+   index=bag.findIndex(src=>!activeSources.has(src));
+  }
+  if(index<0)return null;
+  const src=bag.splice(index,1)[0];
+  activeSources.add(src);
+  recent.push(src);if(recent.length>60)recent=recent.slice(-60);
+  saveHistory();
+  return src;
+ };
+ const startMovement=(img,initial)=>{
+  if(!img.isConnected)return;
+  const width=img.offsetWidth||parseFloat(img.style.width)||78;
+  const height=img.offsetHeight||parseFloat(img.style.height)||58;
+  const direction=Number(img.dataset.direction)||1;
+  const left=parseFloat(img.style.left)||0;
+  const startX=initial?left:(direction>0?-width-12:viewWidth+12);
+  const endX=direction>0?viewWidth+width+14:-width-14;
+  const dx=endX-startX;
+  const dy=rand(-16,16);
+  const rotation=Number(img.dataset.rotation)||0;
+  const drift=rand(-.7,.7);
+  const speed=rand(6.2,6.8);
+  const duration=Math.max(16000,Math.abs(dx)/speed*1000);
+  const animation=img.animate([
+   {transform:'translate3d(0,0,0) rotate('+rotation+'deg)'},
+   {transform:'translate3d('+dx+'px,'+dy+'px,0) rotate('+(rotation+drift)+'deg)'}
+  ],{duration,easing:'linear',fill:'forwards'});
+  img._photoAnimation=animation;
+  animation.onfinish=()=>{
+   if(!img.isConnected)return;
+   animation.cancel();
+   activeSources.delete(img.dataset.src||'');
+   const next=takeNextSource();
+   if(!next){img.remove();return;}
+   const size=getSize(viewWidth*.24,usableHeight*.22);
+   img.style.width=size.width+'px';
+   img.style.height=size.height+'px';
+   img.style.left=(direction>0?-size.width-14:viewWidth+14)+'px';
+   img.style.top=pickY(size.height)+'px';
+   img.dataset.src=next;
+   img.dataset.rotation=String(rand(-1.2,1.2));
+   const info=metadata.get(next);
+   img.title=info?info.title:'';
+   img.onload=()=>startMovement(img,false);
+   img.onerror=()=>{
+    img.onerror=null;
+    activeSources.delete(next);
+    const fallback=takeNextSource();
+    if(fallback){img.dataset.src=fallback;const f=metadata.get(fallback);img.title=f?f.title:'';img.src=fallback;}
+   };
+   img.src=next;
+   if(img.complete&&img.naturalWidth>0)startMovement(img,false);
+  };
+ };
+ const beginSource=(img,src,initial)=>{
+  img.dataset.src=src;
+  img.dataset.direction=Math.random()<.5?'1':'-1';
+  img.dataset.rotation=String(rand(-1.2,1.2));
+  const info=metadata.get(src);img.title=info?info.title:'';
+  img.className='photo-one-way';
+  img.decoding='async';img.loading='eager';img.alt='';
+  img.onerror=()=>{
+   img.onerror=null;
+   activeSources.delete(src);
+   const fallback=takeNextSource();
+   if(fallback){img.dataset.src=fallback;const f=metadata.get(fallback);img.title=f?f.title:'';img.src=fallback;img.onload=()=>startMovement(img,initial);if(img.complete&&img.naturalWidth>0)startMovement(img,initial);}
+  };
+  img.onload=()=>startMovement(img,initial);
+  img.src=src;
+  if(img.complete&&img.naturalWidth>0)startMovement(img,initial);
+ };
+ initialSources.forEach((src,index)=>{
+  const col=index%columns,row=Math.floor(index/columns);
+  const size=getSize(cellW,cellH);
+  const img=document.createElement('img');
+  img.style.width=size.width+'px';
+  img.style.height=size.height+'px';
+  img.style.left=(col*cellW+(cellW-size.width)/2+rand(-cellW*.025,cellW*.025))+'px';
+  img.style.top=(safeTop+row*cellH+(cellH-size.height)/2+rand(-cellH*.025,cellH*.025))+'px';
+  img.style.zIndex=String(1+Math.floor(Math.random()*8));
+  root.appendChild(img);
+  beginSource(img,src,true);
  });
- root.dataset.layoutReady='230';
+ window.addEventListener('resize',()=>{
+  viewWidth=Math.max(320,window.innerWidth);
+  viewHeight=Math.max(480,window.innerHeight);
+  root.style.setProperty('width','100vw','important');
+  root.style.setProperty('height','100dvh','important');
+ },{passive:true});
+ root.dataset.layoutReady='233';
 })();</script>
+
+<details id="photoCredits" class="photo-credits">
+ <summary>背景写真の出典・ライセンス（Wikimedia Commons）</summary>
+ <p>撮影者：Serwan Melk（Flickr）。ライセンス：<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 2.0（CC BY 2.0）</a>。表示用に縮小・半透明化し、移動を加えています。</p>
+ <ul><li><a href="https://commons.wikimedia.org/wiki/File:(14488192740)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488192740).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488194410)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488194410).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488197499)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488197499).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488205269)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488205269).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488207539)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488207539).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488208739)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488208739).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488232568)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488232568).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488233788)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488233788).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488238168)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488238168).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488240148)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488240148).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488244018)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488244018).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488244218)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488244218).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488411527)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488411527).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488412647)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488412647).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488417527)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488417527).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14488420517)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14488420517).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14651868336)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14651868336).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14671661821)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14671661821).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14671667251)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14671667251).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14671667771)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14671667771).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14671670011)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14671670011).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:(14672529574)" target="_blank" rel="noopener noreferrer">Nogizaka46 (14672529574).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(1)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (1).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(2)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (2).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(3)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (3).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(4)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (4).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(5)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (5).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(6)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (6).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(7)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (7).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(8)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (8).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(9)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (9).jpg</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:at_Japan_Expo_2014_(10)" target="_blank" rel="noopener noreferrer">Nogizaka46 at Japan Expo 2014 (10).jpg</a></li></ul>
+</details>
 </body></html>
