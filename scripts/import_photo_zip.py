@@ -115,6 +115,7 @@ def main() -> int:
 
         print(f"Processing {archive.name} ({archive_size:,} bytes)")
         archive_added = 0
+        valid_images = 0
         with zipfile.ZipFile(archive) as zf:
             infos = [info for info in zf.infolist() if not info.is_dir()]
             if len(infos) > MAX_ENTRIES_PER_ARCHIVE:
@@ -146,6 +147,7 @@ def main() -> int:
                 try:
                     raw = zf.read(info)
                     webp = safe_image_bytes(raw)
+                    valid_images += 1
                 except (
                     UnidentifiedImageError,
                     OSError,
@@ -192,8 +194,10 @@ def main() -> int:
                 archive_added += 1
                 print(f"  ADDED {relative_src} ({len(webp):,} bytes)")
 
-        if archive_added or infos:
+        if valid_images > 0:
             processed_archives.append(archive)
+        else:
+            print(f\"  No supported valid images in {archive.name}; ZIP kept for review.\")
 
     if added:
         manifest_photos.sort(key=lambda item: item["src"].casefold())
