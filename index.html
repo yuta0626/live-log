@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.228</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.229</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1125,7 +1125,7 @@ body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{backgro
 <img src="https://ogre.natalie.mu/media/news/music/2025/0519/Nogizaka46_13thBDL_49.jpg?imdensity=1&impolicy=hq&imwidth=1460" alt="" loading="lazy">
 <img src="https://ogre.natalie.mu/media/news/music/2025/0519/Nogizaka46_13thBDL_50.jpg?imdensity=1&impolicy=hq&imwidth=1460" alt="" loading="lazy">
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.228</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.229</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -5206,7 +5206,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.216：写真ごとのランダムな移動・回転を復元し、間隔を保つ */
+/* ver.229：画面を区画分けし、写真を均等配置。起動ごとの写真選択履歴は維持 */
 (function(){
  const root=document.getElementById('globalPhotoCollage');
  if(!root)return;
@@ -5222,55 +5222,53 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  let history={seen:[],last:[]};
  try{const saved=JSON.parse(localStorage.getItem(historyKey)||'null');if(Array.isArray(saved)){history.last=saved;history.seen=saved;}else if(saved&&typeof saved==='object'){history.seen=Array.isArray(saved.seen)?saved.seen:[];history.last=Array.isArray(saved.last)?saved.last:[];}}catch(_){}
  const mobile=Math.max(document.documentElement.clientWidth,320)<=700;
- const targetCount=Math.min(pool.length,Math.ceil((Math.max(document.documentElement.clientWidth,320)*Math.max(document.body.scrollHeight,window.innerHeight))/(960*1080)*26));
+ const width=Math.max(document.documentElement.clientWidth,320);
+ const pageHeight=Math.max(document.body.scrollHeight,window.innerHeight);
+ const targetCount=Math.min(pool.length,Math.ceil((width*pageHeight)/(960*1080)*26));
  let fresh=pool.filter(img=>!history.seen.includes(img.getAttribute('src')));
  if(fresh.length<targetCount){fresh=pool.filter(img=>!history.last.includes(img.getAttribute('src')));history.seen=[];}
  for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]];}
  const chosen=fresh.slice(0,targetCount);
  try{const batch=chosen.map(img=>img.getAttribute('src'));history.seen=history.seen.concat(batch);history.last=batch;localStorage.setItem(historyKey,JSON.stringify(history));}catch(_){}
- const width=Math.max(document.documentElement.clientWidth,320),pageHeight=Math.max(document.body.scrollHeight,window.innerHeight);
- root.style.position='absolute';root.style.top='0';root.style.left='0';root.style.width='100%';root.style.height=pageHeight+'px';
- const placed=[];
+ root.style.setProperty('position','absolute','important');
+ root.style.setProperty('top','0','important');
+ root.style.setProperty('left','0','important');
+ root.style.setProperty('width','100%','important');
+ root.style.setProperty('height',pageHeight+'px','important');
+ /* 画面の縦横比に合わせて区画数を決定。各写真は必ず別区画に置く */
+ const columns=Math.max(mobile?2:3,Math.round(Math.sqrt(targetCount*width/pageHeight)));
+ const rows=Math.ceil(targetCount/columns);
+ const cellW=width/columns,cellH=pageHeight/rows;
  chosen.forEach((img,i)=>{
+  const col=i%columns,row=Math.floor(i/columns);
   const ratio=.66+Math.random()*.30;
-  /* ver.227：写真のサイズと枚数を増やし、空白の偏りを緩和 */
-  const w=mobile?width*(.21+Math.random()*.06):width*(.13+Math.random()*.045),h=w*ratio;
-  img.style.width=w+'px';img.style.height=h+'px';img.style.display='block';
-  /* 画面全体から候補座標を多めに抽選し、既存写真との重なりをより厳しく抑えて配置 */
-  let bestX=Math.random()*Math.max(0,width-w),bestY=Math.random()*Math.max(0,pageHeight-h),bestScore=Infinity;
-  for(let attempt=0;attempt<100;attempt++){
-   const cx=Math.random()*Math.max(0,width-w),cy=Math.random()*Math.max(0,pageHeight-h);
-   let score=0;
-   for(const p of placed){
-    const overlapW=Math.max(0,Math.min(cx+w,p.x+p.w)-Math.max(cx,p.x));
-    const overlapH=Math.max(0,Math.min(cy+h,p.y+p.h)-Math.max(cy,p.y));
-    score=Math.max(score,(overlapW*overlapH)/(w*h));
-   }
-   if(score<bestScore){bestScore=score;bestX=cx;bestY=cy;}
-   if(score<=.025)break;
-  }
-  img.style.left=bestX+'px';img.style.top=bestY+'px';placed.push({x:bestX,y:bestY,w,h});
-  /* ver.227：自由配置、往復せず画面外へ完全に抜ける */
-  const angle=Math.random()*Math.PI*2,turn=(Math.random()-.5)*14;
-  img.style.setProperty('--drift-rotation',((Math.random()-.5)*16).toFixed(2)+'deg');
-  img.style.setProperty('--drift-turn',turn.toFixed(2)+'deg');
-  img.style.setProperty('--drift-duration',(55+Math.random()*35).toFixed(1)+'s');
-  img.style.setProperty('--drift-delay',(-Math.random()*18).toFixed(1)+'s');
-  const x=parseFloat(img.style.left),y=parseFloat(img.style.top),vx=Math.cos(angle),vy=Math.sin(angle);
-  /* 画面の対角線より十分長く移動し、途中で画面内・端に残らず完全に抜ける */
-  const travel=Math.hypot(width,pageHeight)+Math.max(w,h)*2+Math.max(width,pageHeight)*.25;
-  img.style.setProperty('--travel-x',(vx*travel).toFixed(1)+'px');
-  img.style.setProperty('--travel-y',(vy*travel).toFixed(1)+'px');
-  /* 約4分の1は左右枠外から入って、同じ方向へ通り抜ける */
-  if(i%4===0){
-   const side=Math.random()<.5?'left':'right';
-   img.style.top=(Math.random()*pageHeight)+'px';img.style.left=(side==='left'?-w:width+w)+'px';
-   img.style.setProperty('--travel-x',(side==='left'?width+2*w:-(width+2*w)).toFixed(1)+'px');
-   img.style.setProperty('--travel-y',((Math.random()-.5)*pageHeight*.35).toFixed(1)+'px');
-   img.classList.add('photo-edge-entry');
-  }else img.classList.add('photo-gentle-drift');
+  const desiredW=mobile?width*(.21+Math.random()*.06):width*(.13+Math.random()*.045);
+  const w=Math.min(desiredW,cellW*.82,cellH*.70/ratio);
+  const h=w*ratio;
+  img.style.setProperty('width',w+'px','important');
+  img.style.setProperty('height',h+'px','important');
+  img.style.setProperty('display','block','important');
+  img.style.setProperty('right','auto','important');
+  img.style.setProperty('bottom','auto','important');
+  /* 区画中央を基準に小さくランダム移動。写真の外周が隣の区画へ出ない */
+  const spareX=Math.max(0,cellW-w),spareY=Math.max(0,cellH-h);
+  const x=col*cellW+spareX*(.15+Math.random()*.70);
+  const y=row*cellH+spareY*(.15+Math.random()*.70);
+  img.style.setProperty('left',x+'px','important');
+  img.style.setProperty('top',y+'px','important');
+  const turn=(Math.random()-.5)*10;
+  img.style.setProperty('--drift-rotation',turn.toFixed(2)+'deg');
+  img.style.setProperty('--drift-turn',((Math.random()-.5)*5).toFixed(2)+'deg');
+  img.style.setProperty('--drift-duration',(65+Math.random()*35).toFixed(1)+'s');
+  img.style.setProperty('--drift-delay',(-Math.random()*12).toFixed(1)+'s');
+  const angle=Math.random()*Math.PI*2;
+  const travel=Math.hypot(width,pageHeight)+Math.max(w,h)*2;
+  img.style.setProperty('--travel-x',(Math.cos(angle)*travel).toFixed(1)+'px');
+  img.style.setProperty('--travel-y',(Math.sin(angle)*travel).toFixed(1)+'px');
+  img.classList.remove('photo-edge-entry');
+  img.classList.add('photo-gentle-drift');
   img.loading='lazy';
  });
- /* 画面回転・スクロール・iOSのアドレスバー変化では再抽選・再配置しない */
+ /* 記録・セットリスト・統計の保存領域には触れない */
 })();</script>
 </body></html>
