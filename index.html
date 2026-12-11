@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.237</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.238</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1264,6 +1264,30 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 #setlistModal .setlist-line,#setlistModal .setlist-section-heading{position:relative!important;z-index:2!important}
 #setlistModal .setlist-section-heading{margin:16px 0 9px!important;padding:7px 10px!important;background:linear-gradient(90deg,rgba(198,169,107,.28),rgba(198,169,107,.04))!important;border-top:1px solid rgba(198,169,107,.75)!important;border-bottom:1px solid rgba(198,169,107,.75)!important}
 #setlistModal .setlist-section-heading:first-child{margin-top:0!important}
+</style><style>
+/* ver.238：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
+#globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;isolation:isolate!important;visibility:hidden!important}
+#globalPhotoCollage[data-layout-ready="238"]{visibility:visible!important}
+#globalPhotoCollage img.photo-one-way{position:absolute!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;opacity:.28!important;filter:saturate(1.02) brightness(1.02)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:center center!important;will-change:transform!important;pointer-events:none!important}
+body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position:relative!important;z-index:1!important}
+body.nogizaka-global-photo-bg>header.app-header{z-index:5!important}
+body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.20)!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap{background:rgba(8,14,25,.06)!important;border-color:rgba(120,145,175,.22)!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td{background:rgba(10,17,29,.30)!important;background-image:none!important;border-bottom-color:rgba(120,145,175,.20)!important;border-right:0!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:first-child,
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:nth-child(2),
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-3,
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-4{background:rgba(10,17,29,.40)!important;background-image:none!important;box-shadow:none!important;border-right:0!important}
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover td,
+body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-hover td{background:rgba(35,53,77,.58)!important}
+#liveRecordsWrap.live-records-wrap th:first-child,#liveRecordsWrap.live-records-wrap td:first-child,
+#liveRecordsWrap.live-records-wrap th:nth-child(2),#liveRecordsWrap.live-records-wrap td:nth-child(2),
+#liveRecordsWrap.live-records-wrap th.live-fixed-col-3,#liveRecordsWrap.live-records-wrap td.live-fixed-col-3,
+#liveRecordsWrap.live-records-wrap th.live-fixed-col-4,#liveRecordsWrap.live-records-wrap td.live-fixed-col-4{box-shadow:none!important;border-right:0!important}
+#liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-4{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:keep-all!important;line-break:strict!important}
+#liveRecordsWrap.live-records-wrap .live-name-single-line{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;line-height:1.35!important}
+#liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:1px solid rgba(120,145,175,.35)!important}
+@media(max-width:700px){#globalPhotoCollage img.photo-one-way{filter:saturate(.98) brightness(1.0)!important}}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
 <img src="https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mob6HqG5x.jpg" alt="">
@@ -1530,7 +1554,7 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.237</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.238</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1733,14 +1757,13 @@ const closeLiveForm=()=>{form.classList.add('hidden');form.reset();editingLiveId
 const openLiveForm=(item=null)=>{form.reset();editingLiveId=item?item._id:null;editingGroupId=item?item._groupId||null:null;document.getElementById('liveFormTitle').textContent=editingGroupId?'まとめた公演の共通情報を編集':'ライブ情報を編集';document.getElementById('lfSave').textContent='変更を保存';if(item){formFields.date.value=normalizeDate(item.date);formFields.artist.value=item.artist||'';formFields.prefecture.value=item.prefecture||'';formFields.liveName.value=item.liveName||'';formFields.venue.value=item.venue||'';formFields.ticket.value=item.ticket??'';formFields.tour.value=item.tour??item.transportLodging??'';formFields.transport.value=item.transport??'';formFields.lodging.value=item.lodging??'';formFields.setlist.value=item.setlist||'';formFields.note.value=item.note||'';}form.classList.remove('hidden');form.scrollIntoView({behavior:'smooth',block:'nearest'});};
 
 function syncNogizakaPhotoCollage(){
- const collage=document.getElementById('globalPhotoCollage');
- if(!collage)return;
- collage.style.setProperty('position','fixed','important');
- collage.style.setProperty('top','0','important');
- collage.style.setProperty('left','0','important');
- collage.style.setProperty('width','100vw','important');
- collage.style.setProperty('height','100dvh','important');
- /* 写真は常に画面上に重ねる。ページ全体の長さに応じた再配置は行わない。 */
+ const collage=document.getElementById('globalPhotoCollage');if(!collage)return;
+ const width=Math.max(320,window.innerWidth||document.documentElement.clientWidth||320);
+ const height=Math.max(document.documentElement.scrollHeight||0,document.body?.scrollHeight||0,document.documentElement.clientHeight||0);
+ collage.style.setProperty('position','absolute','important');collage.style.setProperty('top','0','important');collage.style.setProperty('left','0','important');
+ collage.style.setProperty('right','auto','important');collage.style.setProperty('bottom','auto','important');
+ collage.style.setProperty('width',width+'px','important');collage.style.setProperty('height',Math.max(480,height)+'px','important');
+ return {width,height:Math.max(480,height)};
 }
 window.addEventListener('resize',syncNogizakaPhotoCollage,{passive:true});
 
@@ -1753,7 +1776,7 @@ function renderLive(){
  rows.forEach(x=>{if(x._groupId){if(seenGroups.has(x._groupId))return;seenGroups.add(x._groupId);const members=rows.filter(y=>y._groupId===x._groupId).sort((u,v)=>normalizeDate(u.date).localeCompare(normalizeDate(v.date)));if(members.length)units.push({date:normalizeDate(members[0].date),rows:members});}else units.push({date:normalizeDate(x.date),rows:[x]});});
  units.sort((u,v)=>u.date.localeCompare(v.date));rows=units.flatMap(unit=>unit.rows);
  const runs=new Map();rows.forEach((x,i)=>{if(x._groupId){if(!runs.has(x._groupId))runs.set(x._groupId,[]);runs.get(x._groupId).push(i);}});
- const sharedCells=(x,span)=>{const liveName=cleanLiveName(x.liveName,x.artist,x.date)||'—';return '<td rowspan="'+span+'" class="live-fixed-col-3"><span class="artist-tag artist-'+esc(x.artist)+'">'+esc(x.artist)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-4" title="'+esc(liveName)+'" aria-label="'+esc(liveName)+'">'+esc(liveName)+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-5">'+esc(x.prefecture||'—')+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-6">'+esc(x.venue||'—')+'</td>';};
+ const sharedCells=(x,span)=>{const liveName=cleanLiveName(x.liveName,x.artist,x.date)||'—';return '<td rowspan="'+span+'" class="live-fixed-col-3"><span class="artist-tag artist-'+esc(x.artist)+'">'+esc(x.artist)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-4" title="'+esc(liveName)+'" aria-label="'+esc(liveName)+'"><span class="live-name-single-line">'+esc(liveName)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-5">'+esc(x.prefecture||'—')+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-6">'+esc(x.venue||'—')+'</td>';};
  let previousYear='';
  document.getElementById('liveBody').innerHTML=rows.map((x,i)=>{const year=normalizeDate(x.date).slice(0,4),yearBoundary=previousYear&&year&&year!==previousYear;previousYear=year||previousYear;const first=!x._groupId||runs.get(x._groupId)?.[0]===i,span=x._groupId?(runs.get(x._groupId)?.length||1):1,shared=first?sharedCells(x,span):'',costs=first?'<td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.tour??x.transportLodging)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.transport)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.lodging)+'</td>':'',note=first?'<td rowspan="'+span+'" class="live-note-cell shared-edit-cell">'+esc(x.note||'—')+'</td>':'';return '<tr data-live-row="'+esc(x._id)+'" class="'+(x._groupId?'grouped-live-row ':'')+(yearBoundary?'year-boundary':'')+'"><td><input type="checkbox" class="live-select-check" data-live-select="'+esc(x._id)+'" '+(selectedLiveIds.has(x._id)?'checked ':'')+(liveRecordsLocked?'disabled ':'')+'aria-label="'+esc(dateJP(x.date))+'を選択"></td><td>'+esc(dateJP(x.date))+'</td>'+shared+'<td>'+(x.setlist&&x.setlist.trim()?'<button type="button" class="edit-btn" data-view-setlist="'+esc(x._id)+'">セトリ表示（'+x.setlist.trim().split(/\r?\n/).filter(Boolean).length+'曲）</button>':'—')+'</td><td class="num">'+yen(x.ticket)+'</td>'+costs+'<td class="num">'+yen(calcTotal(x))+'</td>'+note+'</tr>';}).join('')||'<tr><td colspan="13">該当する記録はありません</td></tr>'; 
   /* ver.233：アーティスト以降は固定せず横スクロール。動的な固定列位置計算を撤去 */
@@ -5484,40 +5507,40 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.236：写真ごとに方向・速度・サイズ・傾きをランダム化。画面外から継続補充 */
+/* ver.238：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
 (async function(){
- const root=document.getElementById('globalPhotoCollage');
- if(!root)return;
+ const root=document.getElementById('globalPhotoCollage');if(!root)return;
+ root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
  const original=[...root.querySelectorAll('img')];
- /* ZIPアップロードから生成された追加写真一覧を読み込む */
  try{
-  const manifestUrl=new URL('photos/manifest.json',document.baseURI);
-  const response=await fetch(manifestUrl.href,{cache:'no-store'});
-  if(response.ok){
-   const manifest=await response.json();
-   for(const entry of Array.isArray(manifest?.photos)?manifest.photos:[]){
-    if(!entry||typeof entry.src!=='string'||!entry.src.startsWith('photos/'))continue;
-    const image=document.createElement('img');
-    image.setAttribute('src',new URL(entry.src,document.baseURI).href);
-    image.setAttribute('alt','');
-    image.setAttribute('title',String(entry.title||''));
-    original.push(image);
-   }
-  }
+  const response=await fetch(new URL('photos/manifest.json',document.baseURI).href,{cache:'no-store'});
+  if(response.ok){const manifest=await response.json();for(const entry of Array.isArray(manifest?.photos)?manifest.photos:[]){
+   if(!entry||typeof entry.src!=='string'||!entry.src.startsWith('photos/'))continue;
+   const image=document.createElement('img');image.setAttribute('src',new URL(entry.src,document.baseURI).href);
+   image.setAttribute('alt','');image.setAttribute('title',String(entry.title||''));original.push(image);
+  }}
  }catch(error){console.info('追加写真一覧はまだありません。',error);}
  const urls=[],metadata=new Map(),seen=new Set();
- original.forEach(img=>{
-  const src=String(img.getAttribute('src')||'').trim();
-  if(!src||seen.has(src))return;
-  seen.add(src);urls.push(src);metadata.set(src,{title:img.getAttribute('title')||''});
- });
- if(!urls.length)return;
- root.replaceChildren();
+ original.forEach(img=>{const src=String(img.getAttribute('src')||'').trim();if(!src||seen.has(src))return;seen.add(src);urls.push(src);metadata.set(src,{title:img.getAttribute('title')||''});});
+ root.replaceChildren();if(!urls.length)return;
  const historyKey='liveLogNogizakaPhotoSetV224';
- const shuffle=list=>{
-  const copy=list.slice();
-  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
-  return copy;
+ const shuffle=list=>{const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
+ const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const pageWidth=()=>Math.max(320,window.innerWidth||document.documentElement.clientWidth||320);
+ const pageHeight=()=>Math.max(480,document.documentElement.scrollHeight||document.body?.scrollHeight||window.innerHeight||480);
+ const mobile=()=>pageWidth()<=700;
+ const targetCount=()=>Math.min(mobile()?52:72,Math.max(mobile()?22:32,Math.ceil(pageHeight()/(mobile()?320:260))));
+ const getSize=()=>{
+  const w=pageWidth(),h=pageHeight();
+  const width=clamp(rand(w*(mobile()?.16:.105),w*(mobile()?.60:.39)),mobile()?64:105,Math.max(mobile()?230:520,w*.62));
+  const aspect=rand(.56,1.62),height=clamp(width*aspect,52,Math.max(170,Math.min(h*.24,window.innerHeight*.68)));
+  return {width,height};
+ };
+ const randomTilt=()=>Math.random()<.30?0:rand(-15,15);
+ const randomAngle=()=>rand(0,Math.PI*2);
+ const randomEntryAngle=side=>{
+  if(side==='left')return rand(-1.02,1.02);if(side==='right')return rand(Math.PI-1.02,Math.PI+1.02);
+  if(side==='top')return rand(.48,Math.PI-.48);return rand(Math.PI+.48,Math.PI*2-.48);
  };
  let saved=null,bag=[],recent=[];
  try{saved=JSON.parse(localStorage.getItem(historyKey)||'null');}catch(_){}
@@ -5525,118 +5548,71 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   recent=Array.isArray(saved.recent)?saved.recent:Array.isArray(saved.last)?saved.last:[];
   if(Array.isArray(saved.remaining))bag=saved.remaining.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i);
   else if(Array.isArray(saved.seen)){const used=new Set(saved.seen);bag=shuffle(urls.filter(src=>!used.has(src)));}
- }else if(Array.isArray(saved)){
-  recent=saved.slice(-60);const used=new Set(saved);bag=shuffle(urls.filter(src=>!used.has(src)));
- }else bag=shuffle(urls);
+ }else if(Array.isArray(saved)){recent=saved.slice(-60);const used=new Set(saved);bag=shuffle(urls.filter(src=>!used.has(src)));}else bag=shuffle(urls);
  recent=recent.filter((src,i,list)=>seen.has(src)&&list.indexOf(src)===i).slice(-60);
  const activeSources=new Set();
- let viewWidth=Math.max(320,window.innerWidth),viewHeight=Math.max(480,window.innerHeight);
- const mobile=viewWidth<=700;
- const header=document.querySelector('header.app-header');
- const safeTop=Math.min(header?Math.ceil(header.getBoundingClientRect().bottom)+12:100,viewHeight-180);
- const availableHeight=Math.max(220,viewHeight-safeTop-10);
- const columns=mobile?2:3;
- const targetCount=mobile?10:15;
- const rows=Math.ceil(targetCount/columns);
- const cellW=viewWidth/columns,cellH=availableHeight/rows;
- const rand=(min,max)=>min+Math.random()*(max-min);
- const randomDirection=()=>Math.random()<.5?1:-1;
  const remember=src=>{recent.push(src);if(recent.length>60)recent=recent.slice(-60);};
- const saveHistory=()=>{try{localStorage.setItem(historyKey,JSON.stringify({remaining:bag,last:recent.slice(-targetCount),recent}));}catch(_){}};
+ const saveHistory=()=>{try{localStorage.setItem(historyKey,JSON.stringify({remaining:bag,last:recent.slice(-targetCount()),recent}));}catch(_){}};
  const takeNextSource=()=>{
-  const recentSet=new Set(recent);
-  let index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
-  if(index<0){
-   const bagSet=new Set(bag);
-   bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));
-   index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
-  }
-  if(index<0){
-   const bagSet=new Set(bag);
-   bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src))));
-   index=bag.findIndex(src=>!activeSources.has(src));
-  }
-  if(index<0)return null;
-  const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
+  const recentSet=new Set(recent);let index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));
+  if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));index=bag.findIndex(src=>!activeSources.has(src)&&!recentSet.has(src));}
+  if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!activeSources.has(src))));index=bag.findIndex(src=>!activeSources.has(src));}
+  if(index<0)return null;const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
  };
- const getSize=()=>{
-  const ratio=rand(.66,1.18);
-  const desired=cellW*rand(.80,.91);
-  const maxByHeight=cellH*rand(.80,.88)/ratio;
-  const width=Math.min(desired,cellW*.92,maxByHeight);
-  return {width,height:width*ratio};
- };
- const randomTop=height=>rand(safeTop+4,Math.max(safeTop+5,viewHeight-height-6));
- const startMovement=(img)=>{
-  if(!img.isConnected||img._moving)return;
-  img._moving=true;
-  const width=img.offsetWidth||parseFloat(img.style.width)||140;
-  const left=parseFloat(img.style.left)||0;
-  const direction=Number(img.dataset.direction)||randomDirection();
-  const dx=direction>0?viewWidth+width+20-left:-width-20-left;
-  const duration=Math.abs(dx)/rand(4.8,6.2)*1000;
-  const rotation=Number(img.dataset.rotation)||0;
-  const animation=img.animate([
-   {transform:'translate3d(0,0,0) rotate('+rotation+'deg)'},
-   {transform:'translate3d('+dx+'px,0,0) rotate('+(rotation+rand(-1.3,1.3))+'deg)'}
-  ],{duration,easing:'linear',fill:'forwards'});
-  img._photoAnimation=animation;
-  animation.onfinish=()=>{
-   if(!img.isConnected)return;
-   animation.cancel();
-   activeSources.delete(img.dataset.src||'');
-   const next=takeNextSource();
-   if(!next){img.remove();return;}
-   const size=getSize();
-   const nextDirection=randomDirection();
-   img._moving=false;
-   img.style.width=size.width+'px';
-   img.style.height=size.height+'px';
-   img.style.left=(nextDirection>0?-size.width-20:viewWidth+20)+'px';
-   img.style.top=randomTop(size.height)+'px';
-   img.dataset.direction=String(nextDirection);
-   img.dataset.src=next;
-   img.dataset.rotation=String(rand(-5.5,5.5));
-   img.style.zIndex=String(1+Math.floor(Math.random()*10));
-   const info=metadata.get(next);img.title=info?info.title:'';
-   loadAndStart(img,next);
-  };
+ const makeTravel=(x,y,w,h,angle)=>{
+  const pw=pageWidth(),ph=pageHeight(),vx=Math.cos(angle),vy=Math.sin(angle);
+  const tx=vx>0?(pw-x)/vx:vx<0?(-w-x)/vx:Infinity,ty=vy>0?(ph-y)/vy:vy<0?(-h-y)/vy:Infinity;
+  const distance=Math.max(12,Math.min(tx>0?tx:Infinity,ty>0?ty:Infinity));
+  const side=tx<=ty?(vx>0?'right':'left'):(vy>0?'bottom':'top');return {dx:vx*distance,dy:vy*distance,side,distance};
  };
  const loadAndStart=(img,src)=>{
   let started=false;
-  const ready=()=>{if(started||!img.isConnected)return;started=true;startMovement(img);};
+  const ready=()=>{if(started||!img.isConnected)return;started=true;if(!root.hasAttribute('data-layout-ready'))root.setAttribute('data-layout-ready','238');startMovement(img);};
   img.onload=ready;
-  img.onerror=()=>{
-   if(!img.isConnected)return;
-   img.onerror=null;activeSources.delete(src);img._moving=false;
-   const fallback=takeNextSource();
-   if(fallback){img.dataset.src=fallback;const info=metadata.get(fallback);img.title=info?info.title:'';loadAndStart(img,fallback);}
-   else img.remove();
-  };
-  img.src=src;
-  if(img.complete&&img.naturalWidth>0)ready();
+  img.onerror=()=>{if(!img.isConnected)return;img.onerror=null;activeSources.delete(src);img._moving=false;const fallback=takeNextSource();
+   if(fallback){img.dataset.src=fallback;const info=metadata.get(fallback);img.title=info?info.title:'';loadAndStart(img,fallback);}else img.remove();};
+  img.src=src;if(img.complete&&img.naturalWidth>0)ready();
  };
- const initialSources=[];
- while(initialSources.length<Math.min(targetCount,urls.length)){const src=takeNextSource();if(!src)break;initialSources.push(src);}
- saveHistory();
- initialSources.forEach((src,index)=>{
-  const col=index%columns,row=Math.floor(index/columns);
-  const size=getSize(),direction=randomDirection();
-  const img=document.createElement('img');
-  img.className='photo-one-way';img.alt='';img.decoding='async';img.loading='eager';
-  img.style.width=size.width+'px';img.style.height=size.height+'px';
-  img.style.left=(col*cellW+(cellW-size.width)/2+rand(-cellW*.012,cellW*.012))+'px';
-  img.style.top=(safeTop+row*cellH+(cellH-size.height)/2+rand(-cellH*.012,cellH*.012))+'px';
-  img.style.zIndex=String(1+Math.floor(Math.random()*10));
-  img.dataset.src=src;img.dataset.direction=String(direction);img.dataset.rotation=String(rand(-5.5,5.5));
-  const info=metadata.get(src);img.title=info?info.title:'';
-  root.appendChild(img);loadAndStart(img,src);
+ const startMovement=img=>{
+  if(!img.isConnected||img._moving)return;img._moving=true;
+  const x=parseFloat(img.style.left)||0,y=parseFloat(img.style.top)||0,width=parseFloat(img.style.width)||140,height=parseFloat(img.style.height)||100;
+  const angle=Number(img.dataset.angle)||0,speed=Number(img.dataset.speed)||rand(8,25),rotation=Number(img.dataset.rotation)||0;
+  const travel=makeTravel(x,y,width,height,angle),duration=Math.max(350,travel.distance/speed*1000);let animation;
+  try{animation=img.animate([{transform:'translate3d(0,0,0) rotate('+rotation+'deg)'},{transform:'translate3d('+travel.dx+'px,'+travel.dy+'px,0) rotate('+rotation+'deg)'}],{duration,easing:'linear',fill:'forwards'});}
+  catch(error){img.remove();activeSources.delete(img.dataset.src||'');return;}
+  img._photoAnimation=animation;
+  animation.onfinish=()=>{
+   if(!img.isConnected)return;animation.cancel();activeSources.delete(img.dataset.src||'');
+   const next=takeNextSource();if(!next){img.remove();return;}
+   const size=getSize(),pw=pageWidth(),ph=pageHeight();let nx,ny;
+   if(travel.side==='right'){nx=-size.width-3;ny=clamp(y+travel.dy,8,Math.max(8,ph-size.height-8));}
+   else if(travel.side==='left'){nx=pw+3;ny=clamp(y+travel.dy,8,Math.max(8,ph-size.height-8));}
+   else if(travel.side==='bottom'){nx=clamp(x+travel.dx,8,Math.max(8,pw-size.width-8));ny=-size.height-3;}
+   else{nx=clamp(x+travel.dx,8,Math.max(8,pw-size.width-8));ny=ph+3;}
+   const entrySide=travel.side==='right'?'left':travel.side==='left'?'right':travel.side==='bottom'?'top':'bottom';
+   img._moving=false;img.style.width=size.width+'px';img.style.height=size.height+'px';img.style.left=nx+'px';img.style.top=ny+'px';
+   img.style.opacity=String(rand(.20,.38));img.style.zIndex=String(1+Math.floor(Math.random()*8));
+   img.dataset.angle=String(randomEntryAngle(entrySide));img.dataset.speed=String(rand(8,25));img.dataset.rotation=String(randomTilt());
+   img.dataset.src=next;const info=metadata.get(next);img.title=info?info.title:'';loadAndStart(img,next);
+  };
+ };
+ const count=Math.min(targetCount(),urls.length),initial=[];
+ while(initial.length<count){const src=takeNextSource();if(!src)break;initial.push(src);}saveHistory();
+ const pw=pageWidth(),ph=pageHeight();syncNogizakaPhotoCollage();
+ initial.forEach(src=>{
+  const size=getSize(),x=rand(0,Math.max(0,pw-size.width)),y=rand(0,Math.max(0,ph-size.height));
+  const img=document.createElement('img');img.className='photo-one-way';img.alt='';img.decoding='async';img.loading='eager';
+  img.style.width=size.width+'px';img.style.height=size.height+'px';img.style.left=x+'px';img.style.top=y+'px';
+  img.style.opacity=String(rand(.20,.38));img.style.zIndex=String(1+Math.floor(Math.random()*8));
+  img.dataset.src=src;img.dataset.angle=String(randomAngle());img.dataset.speed=String(rand(8,25));img.dataset.rotation=String(randomTilt());
+  const info=metadata.get(src);img.title=info?info.title:'';root.appendChild(img);loadAndStart(img,src);
  });
- window.addEventListener('resize',()=>{
-  viewWidth=Math.max(320,window.innerWidth);viewHeight=Math.max(480,window.innerHeight);
-  root.style.setProperty('width','100vw','important');root.style.setProperty('height','100dvh','important');
- },{passive:true});
- root.dataset.layoutReady='236';
+ let syncQueued=false;const scheduleSync=()=>{if(syncQueued)return;syncQueued=true;requestAnimationFrame(()=>{syncQueued=false;syncNogizakaPhotoCollage();});};
+ window.addEventListener('resize',scheduleSync,{passive:true});
+ if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(scheduleSync);const main=document.querySelector('main');if(main)observer.observe(main);if(document.body)observer.observe(document.body);}
+ const main=document.querySelector('main');
+ if(main&&typeof MutationObserver!=='undefined'){const observer=new MutationObserver(scheduleSync);observer.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}
+ scheduleSync();setTimeout(scheduleSync,350);
 })();</script>
 
 <details id="photoCredits" class="photo-credits">
