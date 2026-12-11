@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.222</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.223</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1006,7 +1006,7 @@ body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{backgro
 #globalPhotoCollage img{border:0!important;border-radius:0!important;box-shadow:none!important;}
 </style>
 <style>
-/* ver.222：画面外へ完全に抜ける移動距離＋写真をセル内ランダム配置して散らす */
+/* ver.223：セル・列の制約撤廃、自由配置と重なり最小化 */
 #globalPhotoCollage img.photo-gentle-drift,#globalPhotoCollage img.photo-edge-entry{animation:photoOneWayExit var(--drift-duration,70s) linear var(--drift-delay,0s) 1 forwards!important}
 @keyframes photoOneWayExit{from{transform:translate3d(0,0,0) rotate(var(--drift-rotation,0deg))}to{transform:translate3d(var(--travel-x,500px),var(--travel-y,0px),0) rotate(calc(var(--drift-rotation,0deg) + var(--drift-turn,4deg)))}}
 </style>
@@ -5115,18 +5115,27 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  try{const batch=chosen.map(img=>img.getAttribute('src'));history.seen=history.seen.concat(batch);history.last=batch;localStorage.setItem(historyKey,JSON.stringify(history));}catch(_){}
  const width=Math.max(document.documentElement.clientWidth,320),pageHeight=Math.max(document.body.scrollHeight,window.innerHeight);
  root.style.position='absolute';root.style.top='0';root.style.left='0';root.style.width='100%';root.style.height=pageHeight+'px';
- const cols=mobile?3:5,rows=Math.ceil(chosen.length/cols),cells=[];
- for(let row=0;row<rows;row++)for(let col=0;col<cols;col++)cells.push({row,col});
- for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
+ const placed=[];
  chosen.forEach((img,i)=>{
-  const cell=cells[i],cellW=width/cols,cellH=pageHeight/Math.max(rows,1),ratio=.66+Math.random()*.30;
-  /* ver.220：写真をセルの約38%に縮小し、写真同士の重なり面積を大幅に抑える */
-  const w=Math.min(cellW*.38,cellH*.38/ratio),h=w*ratio;
-  /* セルの中央固定をやめ、セル内の位置をランダムにして写真を散らす */
-  img.style.left=(cell.col*cellW+Math.random()*Math.max(0,cellW-w))+'px';
-  img.style.top=(cell.row*cellH+Math.random()*Math.max(0,cellH-h))+'px';
+  const ratio=.66+Math.random()*.30;
+  /* ver.223：セル・列の制約を撤廃。写真サイズは画面幅基準で個別に決める */
+  const w=Math.min(width*(mobile?.12:.14),Math.max(36,width*.18)),h=w*ratio;
   img.style.width=w+'px';img.style.height=h+'px';img.style.display='block';
-  /* ver.222：往復せず、画面外へ完全に抜ける */
+  /* 画面全体から候補座標を抽選。既存写真との重なりが最小の候補を採用し、密集を緩和 */
+  let bestX=Math.random()*Math.max(0,width-w),bestY=Math.random()*Math.max(0,pageHeight-h),bestScore=Infinity;
+  for(let attempt=0;attempt<36;attempt++){
+   const cx=Math.random()*Math.max(0,width-w),cy=Math.random()*Math.max(0,pageHeight-h);
+   let score=0;
+   for(const p of placed){
+    const overlapW=Math.max(0,Math.min(cx+w,p.x+p.w)-Math.max(cx,p.x));
+    const overlapH=Math.max(0,Math.min(cy+h,p.y+p.h)-Math.max(cy,p.y));
+    score=Math.max(score,(overlapW*overlapH)/(w*h));
+   }
+   if(score<bestScore){bestScore=score;bestX=cx;bestY=cy;}
+   if(score<=.08)break;
+  }
+  img.style.left=bestX+'px';img.style.top=bestY+'px';placed.push({x:bestX,y:bestY,w,h});
+  /* ver.223：自由配置、往復せず画面外へ完全に抜ける */
   const angle=Math.random()*Math.PI*2,turn=(Math.random()-.5)*14;
   img.style.setProperty('--drift-rotation',((Math.random()-.5)*16).toFixed(2)+'deg');
   img.style.setProperty('--drift-turn',turn.toFixed(2)+'deg');
