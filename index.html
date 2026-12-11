@@ -5567,7 +5567,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  };
  const loadAndStart=(img,src)=>{
   let started=false;
-  const ready=()=>{if(started||!img.isConnected)return;started=true;if(!root.hasAttribute('data-layout-ready'))root.setAttribute('data-layout-ready','238');startMovement(img);};
+  const ready=()=>{if(started||!img.isConnected)return;started=true;if(!root.hasAttribute('data-layout-ready')){root.setAttribute('data-layout-ready','238');root.style.setProperty('visibility','visible','important');}startMovement(img);};
   img.onload=ready;
   img.onerror=()=>{if(!img.isConnected)return;img.onerror=null;activeSources.delete(src);img._moving=false;const fallback=takeNextSource();
    if(fallback){img.dataset.src=fallback;const info=metadata.get(fallback);img.title=info?info.title:'';loadAndStart(img,fallback);}else img.remove();};
