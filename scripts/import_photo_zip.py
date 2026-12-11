@@ -57,6 +57,8 @@ def load_manifest() -> list[dict[str, str]]:
 
 def safe_image_bytes(data: bytes) -> bytes:
     with Image.open(io.BytesIO(data)) as source:
+        if source.width * source.height > MAX_IMAGE_PIXELS:
+            raise ValueError("image pixel count exceeds the configured safety limit")
         source.verify()
     with Image.open(io.BytesIO(data)) as source:
         image = ImageOps.exif_transpose(source)
@@ -197,7 +199,7 @@ def main() -> int:
         if valid_images > 0:
             processed_archives.append(archive)
         else:
-            print(f\"  No supported valid images in {archive.name}; ZIP kept for review.\")
+            print(f"  No supported valid images in {archive.name}; ZIP kept for review.")
 
     if added:
         manifest_photos.sort(key=lambda item: item["src"].casefold())
