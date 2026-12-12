@@ -740,13 +740,33 @@ jobs:
           if search_name=='BUMP OF CHICKEN':
               official_status='not found'
               try:
-                  q=f'site:bumpofchicken.com/live_information "{date.year}" "{date.month}月{date.day}日"'
-                  params=dict(engine='google',q=q,hl='ja',gl='jp',api_key=os.environ['SERPAPI_KEY'])
-                  with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=15) as response:
-                      found=json.load(response)
-                  official_trace.append('search results: '+str(len(found.get('organic_results',[]))))
+                  index_url='https://www.bumpofchicken.com/live_information'
+                  candidates=[]
+                  try:
+                      try: robots,_=read_public(index_url.rsplit('/',1)[0]+'/robots.txt',200000)
+                      except urllib.error.HTTPError as e:
+                          if e.code!=404: raise
+                          robots='User-agent: *\nDisallow:'
+                      rp=urllib.robotparser.RobotFileParser()
+                      rp.parse(robots.splitlines())
+                      if rp.can_fetch(agent,index_url):
+                          listing,_=read_public(index_url,8000000)
+                          for href,label in re.findall(r'<a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',listing,re.I|re.S):
+                              url=urllib.parse.urljoin(index_url,href)
+                              if re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url) and str(date.year) in re.sub(r'<[^>]+>',' ',label):
+                                  if url not in candidates: candidates.append(url)
+                          official_trace.append('official index year candidates: '+str(len(candidates)))
+                  except Exception as e:
+                      official_trace.append('official index: '+type(e).__name__)
+                  if not candidates:
+                      q=f'site:bumpofchicken.com/live_information "{date.year}" "{date.month}月{date.day}日"'
+                      params=dict(engine='google',q=q,hl='ja',gl='jp',api_key=os.environ['SERPAPI_KEY'])
+                      with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=15) as response:
+                          found=json.load(response)
+                      candidates=[row.get('link','') for row in found.get('organic_results',[])[:5]]
+                      official_trace.append('search results: '+str(len(candidates)))
                   matches=[]
-                  for row in found.get('organic_results',[])[:5]:
+                  for row in [dict(link=u) for u in candidates[:30]]:
                       url=row.get('link','')
                       if not re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url): continue
                       try:
@@ -783,7 +803,7 @@ jobs:
                               official_status='official heading not found'; continue
                           from html import unescape
                           title=unescape(re.sub(r'<[^>]+>','',title_match[1])).strip()
-                          if not artist_evidence(title):
+                          if not title or title.upper()=='LIVE':
                               official_status='official heading artist mismatch'; continue
                           if not rows: official_status='official date or venue not found'
                           stage='venue extraction'
@@ -791,7 +811,16 @@ jobs:
                               if not pref or not venue: continue
                               venue=' '.join(venue.split())
                               if 0<len(venue)<100:
-                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
+                                  logos=[]
+                                  for tag in re.findall(r'<img\b[^>]*>',html,re.I):
+                                      attrs=dict((k.lower(),unescape(v)) for k,_,v in re.findall(r'([\w-]+)\s*=\s*(["\x27])(.*?)\2',tag,re.S))
+                                      alt=attrs.get('alt','').strip()
+                                      src=urllib.parse.urljoin(url,attrs.get('src',''))
+                                      if alt and (title.casefold() in alt.casefold() or ('公演ロゴ' in alt)) and src.startswith('https://') and src!=url:
+                                          logos.append(src)
+                                  logos=list(dict.fromkeys(logos))
+                                  official_trace.append('explicit concert image candidates: '+str(len(logos)))
+                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
                       except Exception as e:
                           official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
