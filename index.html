@@ -4637,7 +4637,7 @@ async function fetchSetoliAndTransfer(){
  const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;
  if(button.disabled)return;
  if(!artist||!date){setoliStatus.textContent='アーティスト名と日時を入力してください。';return;}
- if(/乃木坂/.test(artist)){button.disabled=true;try{await compareNogizakaSourcesAndTransfer(artist,date);}finally{button.disabled=false;}return;}
+ if(resolveLivelogArtist(artist)==='乃木坂'){button.disabled=true;try{await compareNogizakaSourcesAndTransfer(artist,date);}finally{button.disabled=false;}return;}
  button.disabled=true;document.getElementById('setoliCandidates').classList.add('hidden');document.getElementById('setoliDiagnosticBox').classList.remove('open');
  setoliDiagnostic={startedAt:Date.now(),artist,date,stage:'入力確認',events:[]};
  try{
@@ -4657,14 +4657,12 @@ async function fetchSetoliAndTransfer(){
   for(let i=0;i<sources.length;i+=3){setoliStatus.textContent='検索結果 '+(i+1)+'～'+Math.min(i+3,sources.length)+'/'+sources.length+' サイトを調査中…';await Promise.all(sources.slice(i,i+3).map(async source=>{try{parsed.push(await fetchAndParseSetlistSource(source,artist,date));}catch(error){failed.push({source,error:String(error?.message||error)});setoliDiag('検索サイト取得・解析失敗',source.domain+'：'+String(error?.message||error));}}));}
   if(!parsed.length)throw new Error('検索上位サイトからセットリストを取得できませんでした。診断ログに各サイトの失敗理由を記録しました。');
   const unique=[];for(const item of parsed)if(!unique.some(x=>x.domain===item.domain))unique.push(item);
-  const ranked=unique.map(item=>{const scores=unique.filter(x=>x!==item).map(x=>setlistSearchSimilarity(item.data.songs,x.data.songs)),support=scores.filter(x=>x>=.55).length,mean=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0;return {...item,support,mean,score:support*2+mean};}).sort((a,b)=>b.score-a.score||b.data.songs.length-a.data.songs.length);
-  let chosen=ranked[0];
-  const exact=ranked.filter(x=>externalSequenceEqual263(x.data.songs,chosen.data.songs));
-  if(exact.length<2||ranked.some(x=>x!==chosen&&x.support===chosen.support&&x.mean===chosen.mean&&!externalSequenceEqual263(x.data.songs,chosen.data.songs))){
-   setoliComparisonReport=buildComparisonRows(chosen.data,ranked.map(x=>({name:x.domain,url:x.url,songs:x.data.songs,rawSongs:x.data.songs})));
-   throw new Error('外部サイトの全曲・曲順の一致が不足しています。既存実績を変更せず転記を保留します。');
-  }
+  const rawKey=songs=>Array.isArray(songs)&&songs.length&&!songs.some(isSetlistPlaceholder)?JSON.stringify(songs.map(x=>String(x).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '))):null;
+  const ranked=unique.map(item=>{const key=rawKey(item.data.songs);const support=key?unique.filter(x=>x!==item&&rawKey(x.data.songs)===key).length:0;return {...item,key,support,mean:0,score:support};}).sort((a,b)=>b.support-a.support);
+  const chosen=ranked[0];
+  ranked.forEach(x=>{x.mean=x.key&&x.key===chosen.key?1:0;});
   setoliComparisonReport=buildComparisonRows(chosen.data,[...ranked.map(x=>({name:x.domain,url:x.url,songs:x.data.songs,rawSongs:x.data.songs})),...failed.map(x=>({name:x.source.domain,url:x.source.url,songs:[],rawSongs:[],error:x.error}))]);
+  if(!chosen.key||chosen.support<1||ranked.some(x=>x.key!==chosen.key&&x.support>=chosen.support))throw new Error('未登録曲を含む全曲順について独立した2ドメイン以上の明確な一致を確認できません。既存実績は変更しません。');
   setoliDiag('比較結果','検索結果'+sources.length+'件／解析成功'+parsed.length+'件／独立ドメイン'+unique.length+'件／取得失敗'+failed.length+'件。採用='+chosen.domain+'、曲数='+chosen.data.songs.length+'、類似支持='+chosen.support+'サイト。');
   ranked.forEach((x,i)=>setoliDiag('候補比較',(i+1)+'. '+x.domain+'：'+x.data.songs.length+'曲／支持'+x.support+'サイト／一致度'+(x.mean*100).toFixed(1)+'%／'+x.data.songs.join(' → ')));
   failed.forEach(x=>setoliDiag('未取得サイト',x.source.domain+' '+x.source.url+'：'+x.error));
