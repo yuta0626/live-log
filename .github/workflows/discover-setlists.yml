@@ -1083,6 +1083,9 @@ jobs:
                       da,db=a['diagnosticSequence'],b['diagnosticSequence']
                       la=da['rows'][int(da['openingOverture']):]
                       lb=db['rows'][int(db['openingOverture']):]
+                      expanded=align_sequences([(x['encore'],x['key']) for x in la],[(x['encore'],x['key']) for x in lb])
+                      if expanded and expanded['splits']:
+                          match,method=expanded,'normalized-medley'
                       if len(la)==len(lb) and all(x['key']==y['key'] for x,y in zip(la,lb)):
                           boundary='unknown' if not (da['encoreKnown'] and db['encoreKnown']) else ('same' if all(x['encore']==y['encore'] for x,y in zip(la,lb)) else 'different')
                           diagnostic=dict(status='song-order-aligned',count=len(la),openingOverture=[da['openingOverture'],db['openingOverture']],encoreBoundary=boundary,differences=[dict(index=k,left=x['raw'],right=y['raw']) for k,(x,y) in enumerate(zip(la,lb)) if x['raw']!=y['raw']])
