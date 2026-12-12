@@ -754,28 +754,31 @@ jobs:
                           rp=urllib.robotparser.RobotFileParser()
                           rp.parse(robots.splitlines())
                           if not rp.can_fetch(agent,url): continue
-                          html,_=read_public(url,2000000)
+                          html,_=read_public(url,8000000)
                           parser=PageText()
                           parser.feed(html)
-                          body=unicodedata.normalize('NFKC',' '.join(parser.parts))
+                          body=unicodedata.normalize('NFKC',''.join(parser.parts))
                           pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\s*(.+?)(?=\s*(?:OPEN|START|20\d{2}年|$))'
                           rows=re.findall(pattern,body,re.I)
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
-                          if not title_match: continue
+                          if not title_match:
+                              official_status='official heading not found'; continue
                           from html import unescape
                           title=unescape(re.sub(r'<[^>]+>','',title_match[1])).strip()
-                          if not artist_evidence(title): continue
+                          if not artist_evidence(title):
+                              official_status='official heading artist mismatch'; continue
+                          if not rows: official_status='official date or venue not found'
                           for pref,venue in rows:
                               venue=' '.join(venue.split())
                               if 0<len(venue)<100:
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
                       except Exception as e:
-                          official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
+                          official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and str(e) in ('Unsupported URL','Non-public address','Response too large') else ''))
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
                       official_performance=matches[0]
                       official_status='verified date'
               except Exception as e:
-                  official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
+                  official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and str(e) in ('Unsupported URL','Non-public address','Response too large') else ''))
           fallback=None
           if search_name=='BUMP OF CHICKEN' and not official_performance:
               votes={}
