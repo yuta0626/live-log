@@ -617,7 +617,7 @@ jobs:
               # Alternate layout: explicit numbered rows, only within the bounded setlist section.
               rows=[]
               for line in section.splitlines():
-                  m=re.fullmatch(r'\s*(\d{1,2})[.、:：]\s*(.{1,150})\s*',line)
+                  m=re.fullmatch(r'\s*(\d{1,2})(?:[.、:：)]\s*|\s+)(.{1,150})\s*',line)
                   if not m: continue
                   if int(m[1])!=len(rows)+1: return []
                   rows.append(m[2].strip())
@@ -856,10 +856,14 @@ jobs:
                               source['parseMethod']='setoli-count-validated'
                               source['orderStatus']='exact date, sequential song links and published count'
                           else:
-                              source['dateScopeUnverified']=source.get('parseMethod')!='site-scoped-list'
+                              source['dateScopeUnverified']=True
                               source['siteParserDiagnostic']='Setoli date, sequence or count not verified'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
+                          if not specialized:
+                              candidates=[]
+                              source['dateScopeUnverified']=True
+                              source['siteParserDiagnostic']='LiveFans event date or scoped song list not verified'
                           if specialized:
                               source['parseMethod']='livefans-detail'
                               if candidates and candidates!=specialized:
