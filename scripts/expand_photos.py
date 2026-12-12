@@ -16,8 +16,10 @@ stats=defaultdict(Counter)
 rejected=[]
 hashes=[]
 blocked=set()
+if Path('photos/feedback.json').exists():
+ blocked.update(json.loads(Path('photos/feedback.json').read_text()).get('urls',[]))
 if Path('photos/excluded.json').exists():
- blocked=set(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
+ blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
 for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
  reason, fingerprint=assess(x,exclude,hashes,blocked)
  if reason: review.append({'src':x['src'],'reason':reason})
