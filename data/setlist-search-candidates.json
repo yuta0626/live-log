@@ -12761,7 +12761,7 @@
     {
       "artist": "BUMP",
       "date": "2026-11-08",
-      "requestId": "239b713e-c7d3-4d25-b9ae-086ac3831525",
+      "requestId": "2202cde3-e64a-4178-88b2-0bc0bd8124a0",
       "sources": [
         {
           "url": "https://motoryokoblog.com/?p=17006",
@@ -12769,7 +12769,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 145445,
+          "receivedCharacters": 145649,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -12968,7 +12968,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501298,
+          "receivedCharacters": 501659,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "single candidate",
           "songs": [
@@ -13150,7 +13150,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126544,
+          "receivedCharacters": 126542,
           "genericCandidates": [
             [
               "I",
@@ -13756,7 +13756,7 @@
           "title": "「BUMP OF CHICKEN セトリ」のYahoo!リアルタイム検索",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 552956,
+          "receivedCharacters": 551628,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -13794,7 +13794,7 @@
           "title": "2026/11/08 (日)",
           "discoveredFrom": "https://www.livefans.jp/groups/264272",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 201346,
+          "receivedCharacters": 201342,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2026.11.08",
@@ -13816,16 +13816,16 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "Stage of the ground",
-            "ray",
-            "カルマ",
+            "天体観測",
             "なないろ",
             "GO",
+            "ray",
+            "カルマ",
             "リボン",
             "イノセント",
             "プラネタリウム",
+            "Stage of the ground",
             "I",
-            "天体観測",
             "友達の唄",
             "Twilight Pulse",
             "SOUVENIR",
@@ -13841,16 +13841,16 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "Stage of the ground",
-            "ray",
-            "カルマ",
+            "天体観測",
             "なないろ",
             "GO",
+            "ray",
+            "カルマ",
             "リボン",
             "イノセント",
             "プラネタリウム",
+            "Stage of the ground",
             "I",
-            "天体観測",
             "友達の唄",
             "Twilight Pulse",
             "SOUVENIR",
@@ -14304,6 +14304,8 @@
         "https://www.bumpofchicken.com/live_information/2799",
         "robots received",
         "page characters: 240097",
+        "target date context: 'ART 18:00\\nグリーンズ:06-6882-1224\\n\\n2026/11/8(日)\\n兵庫公演 GLION ARENA KOBE\\nOPEN 17:00 / START 18:00\\nグリーンズ:06-6882-1224\\n\\n2026/11/21(土)\\n香川公演 あなぶきアリーナ香川\\nOPEN 17:00 / START 18:00\\n夢番地岡山:086-231-3531\\n\\n2026/11/22(日)\\n'",
+        "schedule text preview: 'SCHEDULE\\n\\n2026/10/3(土)\\n宮城公演 ゼビオアリーナ仙台\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー:0570-01-9999\\nhttps://www.gip-web.co.jp/t/info\\n\\n2026/10/4(日)\\n宮城公演 ゼビオアリーナ仙台\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー:0570-01-9999\\nhttps://www.gip-web.co.jp/t/info\\n\\n2026/10/17(土)\\n北海道公演 北海道立総合体育センター 北海きたえーる\\nOPEN 17:00 / START 18:00\\nマウントアライブ:050-3504-8700\\n\\n2026/10/18(日)\\n北海道公演 北海道立総合体育センター'",
         "date rows: 0"
       ],
       "fallbackPerformance": null
