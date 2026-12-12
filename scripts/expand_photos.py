@@ -20,7 +20,27 @@ revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__fil
 progress=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
 if progress.get('revision')!=revision: progress={'revision':revision,'checked':{}}
 checked=progress['checked']
-deadline=time.monotonic()+75*60
+deadline=time.monotonic()+45*60
+import subprocess, signal
+last_publish=time.monotonic()
+def publish(force=False):
+ global last_publish
+ if not force and time.monotonic()-last_publish<180: return
+ subprocess.run(['git','add','--','photos/'],check=True,timeout=30)
+ if subprocess.run(['git','diff','--cached','--quiet'],timeout=30).returncode==1:
+  subprocess.run(['git','commit','-m','Save photo collection checkpoint'],check=True,timeout=60)
+ subprocess.run(['git','pull','--rebase'],check=True,timeout=90)
+ subprocess.run(['git','push'],check=True,timeout=90)
+ last_publish=time.monotonic()
+ print('Checkpoint published',flush=True)
+def alarm_handler(signum,frame):
+ raise TimeoutError('Photo assessment time limit')
+signal.signal(signal.SIGALRM,alarm_handler)
+def bounded_assess(*args):
+ signal.alarm(90)
+ try: return assess(*args)
+ except TimeoutError: return 'image unavailable or analysis failed',None
+ finally: signal.alarm(0)
 def atomic(path,data):
  tmp=path.with_suffix('.tmp')
  tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2))
@@ -35,7 +55,9 @@ if Path('photos/feedback.json').exists():
  blocked.update(json.loads(Path('photos/feedback.json').read_text()).get('urls',[]))
 if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
-for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
+items=out+ [{'src':u,'title':''} for u in sorted(existing)]
+items.sort(key=lambda x: x['src'] in checked and checked[x['src']]['reason'] in retry_reasons)
+for x in items:
  u=x['src']
  if u in checked and checked[u]['reason'] not in retry_reasons:
   reason=checked[u]['reason']
@@ -44,14 +66,16 @@ for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
    hashes.append(imagehash.hex_to_hash(checked[u]['hash']))
  else:
   if time.monotonic()>deadline: break
-  reason,fingerprint=assess(x,exclude,hashes,blocked)
+  reason,fingerprint=bounded_assess(x,exclude,hashes,blocked)
   checked[u]={'reason':reason,'hash':str(fingerprint) if fingerprint is not None else None}
   atomic(checkpoint,progress)
+  publish()
   if len(checked)%25==0: print('Existing reviewed:',len(checked),flush=True)
  if reason in retry_reasons:
   pending.append({'src':u,'reason':reason,'autoExclude':False})
  elif reason: review.append({'src':x['src'],'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}})
 if any(x['src'] not in checked for x in out+ [{'src':u} for u in existing]):
+ publish(True)
  print('Review checkpoint saved; resume next run',flush=True)
  raise SystemExit(0)
 atomic(Path('photos/review.json'),{'candidates':review,'pending':pending})
@@ -75,7 +99,7 @@ for q in queries:
    if not u.startswith('https://') or u in seen or exclude.search(title+' '+u): continue
    seen.add(u)
    entry={'src':u,'title':title,'source':source,'people':'unknown'}
-   reason,fingerprint=assess(entry,exclude,hashes,blocked)
+   reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
    host=urllib.parse.urlsplit(source or u).hostname or 'unknown'
    stats[host]['checked']+=1
    if reason in retry_reasons:
@@ -88,6 +112,8 @@ for q in queries:
     continue
    stats[host]['accepted']+=1
    out.append(entry)
+   atomic(p,{'photos':out,'history':previous.get('history',[])})
+   publish()
   print('Candidates:',len(out),flush=True)
   if time.monotonic()>deadline or len(out)-before>=800: break
   time.sleep(1)
@@ -99,5 +125,6 @@ if len(out)==before:
 p.parent.mkdir(exist_ok=True)
 history=previous.get('history',[{'date':'2026-12-12','added':before}])
 history.append({'date':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'added':len(out)-before})
-p.write_text(json.dumps({'photos':out,'history':history},ensure_ascii=False,indent=2))
+atomic(p,{'photos':out,'history':history})
+publish(True)
 print('Registered candidates:',len(existing)+len(out))
