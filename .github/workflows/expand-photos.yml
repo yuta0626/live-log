@@ -1,9 +1,8 @@
 name: Expand photo index
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/expand-photos.yml'
+  schedule:
+    - cron: '17 0 1 * *'
 permissions:
   contents: write
 jobs:
@@ -18,6 +17,6 @@ jobs:
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add photos/blog-index.json index.html
+          git add photos/blog-index.json
           git diff --cached --quiet || git commit -m "Expand background photo index"
           git push
