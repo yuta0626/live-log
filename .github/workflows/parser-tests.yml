@@ -15,7 +15,7 @@ jobs:
       - name: Compile and test parser fixtures without network or secrets
         run: |
           python - <<'PY'
-          import ast, datetime, re, unicodedata
+          import ast, datetime, re, unicodedata, urllib.parse
           from html.parser import HTMLParser
           from pathlib import Path
           lines=Path('.github/workflows/discover-setlists.yml').read_text().splitlines()
@@ -23,7 +23,7 @@ jobs:
           end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
-          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows'}
+          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence'}
           fixtures={'_yaw_test','_multi','_inline','_double','_dated_test'}
           env=dict(globals())
           count=0
@@ -50,6 +50,14 @@ jobs:
           assert env['official_schedule_rows'](observed,d)==[('兵庫','GLION ARENA KOBE')]
           assert env['official_schedule_rows'](observed,datetime.date(2026,11,21))==[('香川','あなぶきアリーナ香川')]
           assert not env['official_schedule_rows'](observed,datetime.date(2026,11,7))
+          count+=3
+          env['search_name']='BUMP OF CHICKEN'
+          diag=env['diagnostic_sequence']
+          a=diag({'url':'https://yawarakai.com/test','songs':['銀河鉄道 (acoustic version)','ガラスのブルース アンコール','ダイヤモンド']})
+          b=diag({'url':'https://example.com/test','songs':['銀河鉄道（アコースティック）','ガラスのブルース','(EN)ダイヤモンド']})
+          assert [(x['key'],x['encore']) for x in a['rows']]==[(x['key'],x['encore']) for x in b['rows']]
+          assert not a['rows'][1]['encore'] and a['rows'][2]['encore']
+          assert env['normalized_title']('花の名')!=env['normalized_title']('友達の唄')
           count+=3
           print(f'{count} parser regression assertions passed')
           PY
