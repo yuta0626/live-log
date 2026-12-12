@@ -8383,7 +8383,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "f377741b-1f75-47b7-bd13-6d601bfc24f0",
+      "requestId": "a73c7feb-7a3e-4656-a52b-8182527f8e9a",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -8392,7 +8392,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501338,
+          "receivedCharacters": 502888,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8575,7 +8575,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141192,
+          "receivedCharacters": 141519,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8695,189 +8695,6 @@
                 "raw": "星の鳥~メーデー",
                 "title": "星の鳥~メーデー",
                 "key": "星の鳥~メーデー",
-                "encore": false
-              },
-              {
-                "raw": "angel fall",
-                "title": "angel fall",
-                "key": "angelfall",
-                "encore": false
-              },
-              {
-                "raw": "supernova",
-                "title": "supernova",
-                "key": "supernova",
-                "encore": false
-              },
-              {
-                "raw": "beautiful glider",
-                "title": "beautiful glider",
-                "key": "beautifulglider",
-                "encore": false
-              },
-              {
-                "raw": "カルマ",
-                "title": "カルマ",
-                "key": "カルマ",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "(EN)スノースマイル",
-                "title": "スノースマイル",
-                "key": "スノースマイル",
-                "encore": true
-              },
-              {
-                "raw": "(EN)ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": true
-              },
-              {
-                "raw": "(EN)真っ赤な空を見ただろうか",
-                "title": "真っ赤な空を見ただろうか",
-                "key": "真っ赤な空を見ただろうか",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
-          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 210353,
-          "parseStatus": "single candidate",
-          "songs": [
-            "三ツ星カルテット",
-            "宇宙飛行士への手紙",
-            "分別奮闘記",
-            "ゼロ",
-            "ギルド",
-            "66号線",
-            "smile",
-            "グッドラック",
-            "R.I.P.",
-            "ホリデイ",
-            "fire sign",
-            "星の鳥",
-            "メーデー",
-            "angel fall",
-            "supernova",
-            "beautiful glider",
-            "カルマ",
-            "天体観測",
-            "(EN)スノースマイル",
-            "(EN)ダイヤモンド",
-            "(EN)真っ赤な空を見ただろうか"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "三ツ星カルテット",
-            "宇宙飛行士への手紙",
-            "分別奮闘記",
-            "ゼロ",
-            "ギルド",
-            "66号線",
-            "smile",
-            "グッドラック",
-            "R.I.P.",
-            "ホリデイ",
-            "fire sign",
-            "星の鳥",
-            "メーデー",
-            "angel fall",
-            "supernova",
-            "beautiful glider",
-            "カルマ",
-            "天体観測",
-            "(EN)スノースマイル",
-            "(EN)ダイヤモンド",
-            "(EN)真っ赤な空を見ただろうか"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "三ツ星カルテット",
-                "title": "三ツ星カルテット",
-                "key": "三ツ星カルテット",
-                "encore": false
-              },
-              {
-                "raw": "宇宙飛行士への手紙",
-                "title": "宇宙飛行士への手紙",
-                "key": "宇宙飛行士への手紙",
-                "encore": false
-              },
-              {
-                "raw": "分別奮闘記",
-                "title": "分別奮闘記",
-                "key": "分別奮闘記",
-                "encore": false
-              },
-              {
-                "raw": "ゼロ",
-                "title": "ゼロ",
-                "key": "ゼロ",
-                "encore": false
-              },
-              {
-                "raw": "ギルド",
-                "title": "ギルド",
-                "key": "ギルド",
-                "encore": false
-              },
-              {
-                "raw": "66号線",
-                "title": "66号線",
-                "key": "66号線",
-                "encore": false
-              },
-              {
-                "raw": "smile",
-                "title": "smile",
-                "key": "smile",
-                "encore": false
-              },
-              {
-                "raw": "グッドラック",
-                "title": "グッドラック",
-                "key": "グッドラック",
-                "encore": false
-              },
-              {
-                "raw": "R.I.P.",
-                "title": "R.I.P.",
-                "key": "r.i.p",
-                "encore": false
-              },
-              {
-                "raw": "ホリデイ",
-                "title": "ホリデイ",
-                "key": "ホリデイ",
-                "encore": false
-              },
-              {
-                "raw": "fire sign",
-                "title": "fire sign",
-                "key": "firesign",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
                 "encore": false
               },
               {
@@ -9117,6 +8934,189 @@
           }
         },
         {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210274,
+          "parseStatus": "single candidate",
+          "songs": [
+            "三ツ星カルテット",
+            "宇宙飛行士への手紙",
+            "分別奮闘記",
+            "ゼロ",
+            "ギルド",
+            "66号線",
+            "smile",
+            "グッドラック",
+            "R.I.P.",
+            "ホリデイ",
+            "fire sign",
+            "星の鳥",
+            "メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "(EN)スノースマイル",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "三ツ星カルテット",
+            "宇宙飛行士への手紙",
+            "分別奮闘記",
+            "ゼロ",
+            "ギルド",
+            "66号線",
+            "smile",
+            "グッドラック",
+            "R.I.P.",
+            "ホリデイ",
+            "fire sign",
+            "星の鳥",
+            "メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "(EN)スノースマイル",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "三ツ星カルテット",
+                "title": "三ツ星カルテット",
+                "key": "三ツ星カルテット",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "分別奮闘記",
+                "title": "分別奮闘記",
+                "key": "分別奮闘記",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "66号線",
+                "title": "66号線",
+                "key": "66号線",
+                "encore": false
+              },
+              {
+                "raw": "smile",
+                "title": "smile",
+                "key": "smile",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック",
+                "title": "グッドラック",
+                "key": "グッドラック",
+                "encore": false
+              },
+              {
+                "raw": "R.I.P.",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": false
+              },
+              {
+                "raw": "ホリデイ",
+                "title": "ホリデイ",
+                "key": "ホリデイ",
+                "encore": false
+              },
+              {
+                "raw": "fire sign",
+                "title": "fire sign",
+                "key": "firesign",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "angel fall",
+                "title": "angel fall",
+                "key": "angelfall",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "beautiful glider",
+                "title": "beautiful glider",
+                "key": "beautifulglider",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "(EN)スノースマイル",
+                "title": "スノースマイル",
+                "key": "スノースマイル",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
           "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
           "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ",
           "searchRelevance": 18,
@@ -9125,38 +9125,17 @@
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://lsecret-gardenl.com/good-glider-tour/",
-          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
-          "searchRelevance": 7
-        },
-        {
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
           "searchRelevance": 7,
           "fetchStatus": "HTTP 403"
         },
         {
-          "url": "https://www.livefans.jp/events/79363",
-          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "url": "https://lsecret-gardenl.com/good-glider-tour/",
+          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199858,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20221024/",
-          "title": "BUMP OF CHICKEN 2022.10.24 仙台GIGS セトリ",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 143898,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
-          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 62699,
+          "receivedCharacters": 473188,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -9192,6 +9171,22 @@
             "artistPresent": true,
             "dateContexts": []
           },
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/79363",
+          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 199864,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
+          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 62699,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -9294,34 +9289,6 @@
             "smile",
             "グッドラック",
             "r.i.p.",
-            "ホリデイ",
-            "fire sign",
-            "星の鳥",
-            "メーデー",
-            "angel fall",
-            "supernova",
-            "beautiful glider",
-            "カルマ",
-            "天体観測",
-            "(en)スノースマイル",
-            "(en)ダイヤモンド",
-            "(en)真っ赤な空を見ただろうか"
-          ],
-          "domains": [
-            "fuk-iju.com"
-          ]
-        },
-        {
-          "songs": [
-            "三ツ星カルテット",
-            "宇宙飛行士への手紙",
-            "分別奮闘記",
-            "ゼロ",
-            "ギルド",
-            "66号線",
-            "smile",
-            "グッドラック",
-            "r.i.p.",
             "ホリデイ (アコースティック)",
             "fire sign (アコースティック)",
             "星の鳥",
@@ -9337,6 +9304,34 @@
           ],
           "domains": [
             "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "三ツ星カルテット",
+            "宇宙飛行士への手紙",
+            "分別奮闘記",
+            "ゼロ",
+            "ギルド",
+            "66号線",
+            "smile",
+            "グッドラック",
+            "r.i.p.",
+            "ホリデイ",
+            "fire sign",
+            "星の鳥",
+            "メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "(en)スノースマイル",
+            "(en)ダイヤモンド",
+            "(en)真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "fuk-iju.com"
           ]
         }
       ],
@@ -9450,7 +9445,7 @@
         {
           "urls": [
             "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
-            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+            "https://www.yawarakai.com/103324"
           ],
           "status": "aligned",
           "alignment": {
@@ -9489,7 +9484,7 @@
         {
           "urls": [
             "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
-            "https://www.yawarakai.com/103324"
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
           ],
           "status": "aligned",
           "alignment": {
@@ -9518,6 +9513,53 @@
             ],
             "encoreStartIndex": 18,
             "splits": []
+          },
+          "matchMethod": "strict",
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=38410",
+            "https://www.yawarakai.com/103324"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "三ツ星カルテット",
+              "宇宙飛行士への手紙",
+              "分別奮闘記",
+              "ゼロ",
+              "ギルド",
+              "66号線",
+              "smile",
+              "グッドラック",
+              "r.i.p",
+              "ホリデイ",
+              "fire sign",
+              "星の鳥",
+              "メーデー",
+              "angel fall",
+              "supernova",
+              "beautiful glider",
+              "カルマ",
+              "天体観測",
+              "スノースマイル",
+              "ダイヤモンド",
+              "真っ赤な空を見ただろうか"
+            ],
+            "encoreStartIndex": 18,
+            "splits": [
+              {
+                "combined": "星の鳥~メーデー",
+                "parts": [
+                  "星の鳥",
+                  "メーデー"
+                ]
+              }
+            ]
           },
           "matchMethod": "strict",
           "diagnosticAlignment": null,
@@ -9574,55 +9616,8 @@
         },
         {
           "urls": [
-            "https://motoryokoblog.com/?p=38410",
-            "https://www.yawarakai.com/103324"
-          ],
-          "status": "aligned",
-          "alignment": {
-            "songs": [
-              "三ツ星カルテット",
-              "宇宙飛行士への手紙",
-              "分別奮闘記",
-              "ゼロ",
-              "ギルド",
-              "66号線",
-              "smile",
-              "グッドラック",
-              "r.i.p",
-              "ホリデイ",
-              "fire sign",
-              "星の鳥",
-              "メーデー",
-              "angel fall",
-              "supernova",
-              "beautiful glider",
-              "カルマ",
-              "天体観測",
-              "スノースマイル",
-              "ダイヤモンド",
-              "真っ赤な空を見ただろうか"
-            ],
-            "encoreStartIndex": 18,
-            "splits": [
-              {
-                "combined": "星の鳥~メーデー",
-                "parts": [
-                  "星の鳥",
-                  "メーデー"
-                ]
-              }
-            ]
-          },
-          "matchMethod": "strict",
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://fuk-iju.com/music/bumpofchicken-setlist/",
-            "https://www.yawarakai.com/103324"
+            "https://www.yawarakai.com/103324",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
           ],
           "status": "aligned",
           "alignment": {
@@ -9664,8 +9659,8 @@
         "urls": [
           "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
           "https://motoryokoblog.com/?p=38410",
-          "https://fuk-iju.com/music/bumpofchicken-setlist/",
-          "https://www.yawarakai.com/103324"
+          "https://www.yawarakai.com/103324",
+          "https://fuk-iju.com/music/bumpofchicken-setlist/"
         ],
         "selectedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
         "songs": [
@@ -9710,7 +9705,9 @@
         "robots received",
         "page characters: 237004",
         "date rows: 1",
-        "explicit concert image candidates: 0"
+        "explicit concert image candidates: 0",
+        "image tags in raw/decoded HTML: 0/0",
+        "image CDN references: 3"
       ],
       "fallbackPerformance": null
     }
