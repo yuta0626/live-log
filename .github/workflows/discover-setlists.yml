@@ -283,6 +283,49 @@ jobs:
           _yaw_test='<h3>2012/07/03</h3><ol><li>wrong</li></ol><h3>2012/07/04 (水)</h3><ol><li>A</li><li>B</li></ol><p>アンコール</p><ol><li>C</li></ol><h3>2012/07/07</h3><ol><li>wrong</li></ol>'
           assert extract_yawarakai(_yaw_test,datetime.date(2012,7,4))[0]==[['A','B','(EN)C']]
           assert not extract_yawarakai(_yaw_test,datetime.date(2012,7,5))[0]
+          def extract_dated_numbered_site(body,target_date):
+              # Preserve actual heading boundaries, not dates in navigation or prose.
+              class HeadingText(PageText):
+                  def handle_starttag(self,tag,attrs):
+                      super().handle_starttag(tag,attrs)
+                      if re.fullmatch(r'h[1-6]',tag): self.parts.append('\n@@HEADING@@')
+                  def handle_endtag(self,tag):
+                      if re.fullmatch(r'h[1-6]',tag): self.parts.append('\n')
+                      super().handle_endtag(tag)
+              p=HeadingText()
+              p.feed(body)
+              lines=[x.strip() for x in unicodedata.normalize('NFKC',''.join(p.parts)).splitlines() if x.strip()]
+              pattern=re.compile(r'(?<!\d)(\d{4})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})(?:日)?(?!\d)')
+              blocks=[]
+              for i,line in enumerate(lines):
+                  if not line.startswith('@@HEADING@@'): continue
+                  matches=pattern.findall(line)
+                  if len(matches)!=1 or tuple(map(int,matches[0]))!=(target_date.year,target_date.month,target_date.day): continue
+                  songs=[]
+                  encore=False
+                  en_count=0
+                  for row in lines[i+1:i+350]:
+                      if row.startswith('@@HEADING@@'): break
+                      if re.fullmatch(r'[-–—\s]*(?:encore|en|アンコール)[-–—\s:：]*',row,re.I):
+                          if songs: encore=True
+                          continue
+                      m=re.fullmatch(r'(\d{1,3})[.)、:：-]\s*(.{1,200})',row)
+                      if not m:
+                          if songs: break
+                          continue
+                      n=int(m[1])
+                      title=m[2].strip()
+                      explicit=bool(re.match(r'^\(EN\)\s*',title,re.I))
+                      if explicit: encore=True
+                      if n!=len(songs)+1 and not (encore and n==en_count+1): break
+                      if encore:
+                          en_count+=1
+                          title='(EN)'+re.sub(r'^\(EN\)\s*','',title,flags=re.I)
+                      songs.append(title)
+                  if len(songs)>=6 and songs not in blocks: blocks.append(songs)
+              return blocks
+          _dated_test='<h2>2013.09.25</h2><p>1.wrong</p><h2>2013.09.26</h2><p>1.A<br>2.B<br>3.C<br>4.D<br>5.E<br>6.F<br>-Encore-<br>01.G</p><h2>2013.09.27</h2><p>1.wrong</p>'
+          assert extract_dated_numbered_site(_dated_test,datetime.date(2013,9,26))==[['A','B','C','D','E','F','(EN)G']]
           def extract(body):
               parser=PageText()
               parser.feed(body)
@@ -602,6 +645,14 @@ jobs:
                               candidates=specialized
                               source['parseMethod']='site-scoped-list'
                               source['orderStatus']='provisional: scoped list, item text validation pending'
+                      if host.removeprefix('www.') in ('lsecret-gardenl.com','fuk-iju.com','motoryokoblog.com'):
+                          specialized=extract_dated_numbered_site(body,date)
+                          source['siteParserDiagnostic']='unique dated heading block' if len(specialized)==1 else 'dated heading block absent or ambiguous; generic candidate retained for review'
+                          if len(specialized)==1:
+                              source['genericCandidates']=candidates
+                              candidates=specialized
+                              source['parseMethod']='dated-numbered-site'
+                              source['orderStatus']='dated heading and sequential numbering'
                       if host.removeprefix('www.')=='yawarakai.com':
                           specialized,detail=extract_yawarakai(body,date)
                           source['genericCandidates']=candidates
@@ -611,7 +662,7 @@ jobs:
                               source['parseMethod']='yawarakai-dated-list'
                               source['orderStatus']='exact dated heading; ordered lists'
                           else:
-                              candidates=[]
+                              source['yawarakaiDiagnostic']+='; generic candidate retained for review'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
                           if specialized:
