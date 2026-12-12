@@ -238,5 +238,296 @@
       "preferred_score": 0.7428005337715149,
       "excluded_score": 0.7382802565892538
     }
-  ]
+  ],
+  "asymmetricPolicies": {
+    "0.025/0.025": {
+      "preferred": {
+        "adopt": 128,
+        "remove": 2,
+        "hold": 7
+      },
+      "excluded": {
+        "adopt": 9,
+        "remove": 95,
+        "hold": 34
+      }
+    },
+    "0.025/0.04": {
+      "preferred": {
+        "adopt": 128,
+        "remove": 2,
+        "hold": 7
+      },
+      "excluded": {
+        "adopt": 9,
+        "remove": 79,
+        "hold": 50
+      }
+    },
+    "0.025/0.06": {
+      "preferred": {
+        "adopt": 128,
+        "remove": 1,
+        "hold": 8
+      },
+      "excluded": {
+        "adopt": 9,
+        "remove": 56,
+        "hold": 73
+      }
+    },
+    "0.025/0.08": {
+      "preferred": {
+        "adopt": 128,
+        "remove": 0,
+        "hold": 9
+      },
+      "excluded": {
+        "adopt": 9,
+        "remove": 35,
+        "hold": 94
+      }
+    },
+    "0.04/0.025": {
+      "preferred": {
+        "adopt": 116,
+        "remove": 2,
+        "hold": 19
+      },
+      "excluded": {
+        "adopt": 6,
+        "remove": 95,
+        "hold": 37
+      }
+    },
+    "0.04/0.04": {
+      "preferred": {
+        "adopt": 116,
+        "remove": 2,
+        "hold": 19
+      },
+      "excluded": {
+        "adopt": 6,
+        "remove": 79,
+        "hold": 53
+      }
+    },
+    "0.04/0.06": {
+      "preferred": {
+        "adopt": 116,
+        "remove": 1,
+        "hold": 20
+      },
+      "excluded": {
+        "adopt": 6,
+        "remove": 56,
+        "hold": 76
+      }
+    },
+    "0.04/0.08": {
+      "preferred": {
+        "adopt": 116,
+        "remove": 0,
+        "hold": 21
+      },
+      "excluded": {
+        "adopt": 6,
+        "remove": 35,
+        "hold": 97
+      }
+    },
+    "0.06/0.025": {
+      "preferred": {
+        "adopt": 93,
+        "remove": 2,
+        "hold": 42
+      },
+      "excluded": {
+        "adopt": 4,
+        "remove": 95,
+        "hold": 39
+      }
+    },
+    "0.06/0.04": {
+      "preferred": {
+        "adopt": 93,
+        "remove": 2,
+        "hold": 42
+      },
+      "excluded": {
+        "adopt": 4,
+        "remove": 79,
+        "hold": 55
+      }
+    },
+    "0.06/0.06": {
+      "preferred": {
+        "adopt": 93,
+        "remove": 1,
+        "hold": 43
+      },
+      "excluded": {
+        "adopt": 4,
+        "remove": 56,
+        "hold": 78
+      }
+    },
+    "0.06/0.08": {
+      "preferred": {
+        "adopt": 93,
+        "remove": 0,
+        "hold": 44
+      },
+      "excluded": {
+        "adopt": 4,
+        "remove": 35,
+        "hold": 99
+      }
+    },
+    "0.08/0.025": {
+      "preferred": {
+        "adopt": 69,
+        "remove": 2,
+        "hold": 66
+      },
+      "excluded": {
+        "adopt": 2,
+        "remove": 95,
+        "hold": 41
+      }
+    },
+    "0.08/0.04": {
+      "preferred": {
+        "adopt": 69,
+        "remove": 2,
+        "hold": 66
+      },
+      "excluded": {
+        "adopt": 2,
+        "remove": 79,
+        "hold": 57
+      }
+    },
+    "0.08/0.06": {
+      "preferred": {
+        "adopt": 69,
+        "remove": 1,
+        "hold": 67
+      },
+      "excluded": {
+        "adopt": 2,
+        "remove": 56,
+        "hold": 80
+      }
+    },
+    "0.08/0.08": {
+      "preferred": {
+        "adopt": 69,
+        "remove": 0,
+        "hold": 68
+      },
+      "excluded": {
+        "adopt": 2,
+        "remove": 35,
+        "hold": 101
+      }
+    },
+    "0.1/0.025": {
+      "preferred": {
+        "adopt": 28,
+        "remove": 2,
+        "hold": 107
+      },
+      "excluded": {
+        "adopt": 1,
+        "remove": 95,
+        "hold": 42
+      }
+    },
+    "0.1/0.04": {
+      "preferred": {
+        "adopt": 28,
+        "remove": 2,
+        "hold": 107
+      },
+      "excluded": {
+        "adopt": 1,
+        "remove": 79,
+        "hold": 58
+      }
+    },
+    "0.1/0.06": {
+      "preferred": {
+        "adopt": 28,
+        "remove": 1,
+        "hold": 108
+      },
+      "excluded": {
+        "adopt": 1,
+        "remove": 56,
+        "hold": 81
+      }
+    },
+    "0.1/0.08": {
+      "preferred": {
+        "adopt": 28,
+        "remove": 0,
+        "hold": 109
+      },
+      "excluded": {
+        "adopt": 1,
+        "remove": 35,
+        "hold": 102
+      }
+    },
+    "0.12/0.025": {
+      "preferred": {
+        "adopt": 10,
+        "remove": 2,
+        "hold": 125
+      },
+      "excluded": {
+        "adopt": 0,
+        "remove": 95,
+        "hold": 43
+      }
+    },
+    "0.12/0.04": {
+      "preferred": {
+        "adopt": 10,
+        "remove": 2,
+        "hold": 125
+      },
+      "excluded": {
+        "adopt": 0,
+        "remove": 79,
+        "hold": 59
+      }
+    },
+    "0.12/0.06": {
+      "preferred": {
+        "adopt": 10,
+        "remove": 1,
+        "hold": 126
+      },
+      "excluded": {
+        "adopt": 0,
+        "remove": 56,
+        "hold": 82
+      }
+    },
+    "0.12/0.08": {
+      "preferred": {
+        "adopt": 10,
+        "remove": 0,
+        "hold": 127
+      },
+      "excluded": {
+        "adopt": 0,
+        "remove": 35,
+        "hold": 103
+      }
+    }
+  },
+  "scoredExamples": 275
 }
