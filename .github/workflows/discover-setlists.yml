@@ -642,7 +642,17 @@ jobs:
                       elif t.startswith(str(i+1)):
                           t=t[len(str(i+1)):]
                       if host=='idoldays.jp':
-                          t=re.sub(r'YouTube\s*↗\s*\(外部サイト\)          for i,a in enumerate(eligible):
+                          t=re.sub(r'YouTube\s*↗\s*\(外部サイト\)$','',t)
+                  if artist=='乃木坂46':
+                      t=re.sub(r'\s*\((?:センター[:：][^()]+|[一-龯ぁ-んァ-ヶ]{2,12}ソロ|[一-龯ぁ-んァ-ヶ]{2,12}(?:[・、,]\s*[一-龯ぁ-んァ-ヶ]{2,12})+)\)$','',t)
+                  key=re.sub(r'[\s、,]+','',normalized_title(t))
+                  rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
+              opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
+              return dict(rows=rows,openingOverture=opening,encoreKnown=any(x['encore'] for x in rows))
+          for source in eligible:
+              source['diagnosticSequence']=diagnostic_sequence(source)
+          pairwise=[]
+          for i,a in enumerate(eligible):
               for b in eligible[i+1:]:
                   if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
                   match,method=align_with_spelling(a['songs'],b['songs'])
@@ -656,68 +666,6 @@ jobs:
                           diagnostic=dict(status='song-order-aligned',count=len(la),openingOverture=[da['openingOverture'],db['openingOverture']],encoreBoundary=boundary,differences=[dict(index=k,left=x['raw'],right=y['raw']) for k,(x,y) in enumerate(zip(la,lb)) if x['raw']!=y['raw']])
                   provisional=not (a.get('eligibleForOrderComparison') and b.get('eligibleForOrderComparison'))
                   pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match,matchMethod=method,diagnosticAlignment=diagnostic,provisional=provisional,automaticTransferAllowed=False,sourceIndependence='unverified'))
-          assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
-          assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
-          assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
-          path=pathlib.Path('data/setlist-search-candidates.json')
-          path.parent.mkdir(exist_ok=True)
-          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
-          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
-          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-          print('Candidate URLs:',len(sources))
-          PY
-      - name: Publish candidate URLs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/setlist-search-candidates.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update public setlist candidate URLs"
-          git pull --rebase
-          git push
-,'',t)
-                  if artist=='乃木坂46':
-                      t=re.sub(r'\s*\((?:センター[:：][^()]+|[一-龯ぁ-んァ-ヶ]{2,12}ソロ|[一-龯ぁ-んァ-ヶ]{2,12}(?:[・、,]\s*[一-龯ぁ-んァ-ヶ]{2,12})+)\)          for i,a in enumerate(eligible):
-              for b in eligible[i+1:]:
-                  if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
-                  match,method=align_with_spelling(a['songs'],b['songs'])
-                  provisional=not (a.get('eligibleForOrderComparison') and b.get('eligibleForOrderComparison'))
-                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match,matchMethod=method,provisional=provisional,automaticTransferAllowed=False,sourceIndependence='unverified'))
-          assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
-          assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
-          assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
-          path=pathlib.Path('data/setlist-search-candidates.json')
-          path.parent.mkdir(exist_ok=True)
-          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
-          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
-          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-          print('Candidate URLs:',len(sources))
-          PY
-      - name: Publish candidate URLs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/setlist-search-candidates.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update public setlist candidate URLs"
-          git pull --rebase
-          git push
-,'',t)
-                  key=re.sub(r'[\s、,]+','',normalized_title(t))
-                  rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
-              opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
-              return dict(rows=rows,openingOverture=opening,encoreKnown=any(x['encore'] for x in rows))
-          for source in eligible:
-              source['diagnosticSequence']=diagnostic_sequence(source)
-          pairwise=[]
-          for i,a in enumerate(eligible):
-              for b in eligible[i+1:]:
-                  if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
-                  match,method=align_with_spelling(a['songs'],b['songs'])
-                  provisional=not (a.get('eligibleForOrderComparison') and b.get('eligibleForOrderComparison'))
-                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match,matchMethod=method,provisional=provisional,automaticTransferAllowed=False,sourceIndependence='unverified'))
           assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
           assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
           assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
