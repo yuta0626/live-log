@@ -147,12 +147,12 @@ for q in selected_queries:
   if time.monotonic()>deadline or len(out)-before>=800: break
   time.sleep(1)
  if time.monotonic()>deadline or len(out)-before>=800: break
-# Review a small number of existing photos only AFTER searching for new ones.
+# Review up to 200 existing photos within the remaining runtime after searching.
 # Never hold the next photo search behind a full legacy-review sweep.
 prioritized=out+[{'src':u,'title':''} for u in sorted(existing)]
 reviewed_this_run=0
 for entry in prioritized:
- if reviewed_this_run>=8 or time.monotonic()>deadline-120: break
+ if reviewed_this_run>=200 or time.monotonic()>deadline-120: break
  u=entry['src']
  if u in checked: continue
  reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
