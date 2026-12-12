@@ -59,7 +59,7 @@ def embedding(im):
   v=m.get_image_features(**p(images=im,return_tensors='pt'))
  return torch.nn.functional.normalize(v,dim=-1)[0]
 REFERENCE_CACHE=Path('photos/reference-features.json')
-def build_references(limit=24):
+def build_references(limit=24, checkpoint=None):
  path=Path('photos/feedback.json')
  d=json.loads(path.read_text()) if path.exists() else {}
  cache=json.loads(REFERENCE_CACHE.read_text()) if REFERENCE_CACHE.exists() else {}
@@ -84,6 +84,7 @@ def build_references(limit=24):
   tmp=REFERENCE_CACHE.with_suffix('.tmp')
   tmp.write_text(json.dumps(cache,separators=(',',':')))
   tmp.replace(REFERENCE_CACHE)
+  if checkpoint is not None: checkpoint()
  print('Reference features:',sum('vector' in items.get(u,{}) for u in urls),'/',len(urls),flush=True)
 @lru_cache(maxsize=1)
 def references():
