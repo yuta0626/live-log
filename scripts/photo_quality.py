@@ -114,6 +114,7 @@ def feedback_validation():
    if 'vector' in e and 'hash' in e:
     rows.append((label,torch.tensor(e['vector']),imagehash.hex_to_hash(e['hash'])))
  results={}
+ errors=[]
  for margin in (.0,.015,.025,.04,.06):
   counts={label:{'correct':0,'wrong':0,'hold':0} for label in ('preferred','excluded')}
   for label,v,h in rows:
@@ -126,8 +127,9 @@ def feedback_validation():
    else:
     predicted=max(scores,key=scores.get)
     counts[label]['correct' if predicted==label else 'wrong']+=1
+    if predicted!=label and margin==0.0: errors.append({'label':label,'hash':str(h),'preferred_score':scores['preferred'],'excluded_score':scores['excluded']})
   results[str(margin)]=counts
- report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results}
+ report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors}
  path=Path('photos/feedback-validation.json')
  tmp=path.with_suffix('.tmp')
  tmp.write_text(json.dumps(report,indent=2))
