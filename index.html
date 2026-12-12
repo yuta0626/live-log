@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.264</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.265</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1265,7 +1265,7 @@ body.nogizaka-global-photo-bg>header,body.nogizaka-global-photo-bg>main{position
 #setlistModal .setlist-section-heading{margin:16px 0 9px!important;padding:7px 10px!important;background:linear-gradient(90deg,rgba(198,169,107,.28),rgba(198,169,107,.04))!important;border-top:1px solid rgba(198,169,107,.75)!important;border-bottom:1px solid rgba(198,169,107,.75)!important}
 #setlistModal .setlist-section-heading:first-child{margin-top:0!important}
 </style><style>
-/* ver.264：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
+/* ver.265：背景写真をページ全体に敷き、初期読込中の一瞬の拡大表示を防止 */
 #globalPhotoCollage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;isolation:isolate!important;visibility:hidden!important}
 #globalPhotoCollage[data-layout-ready="238"]{visibility:visible!important}
 #globalPhotoCollage img.photo-one-way{position:absolute!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;opacity:.28!important;filter:saturate(1.02) brightness(1.02)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:center center!important;will-change:transform!important;pointer-events:none!important}
@@ -1289,7 +1289,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr.group-
 #liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:1px solid rgba(120,145,175,.35)!important}
 @media(max-width:700px){#globalPhotoCollage img.photo-one-way{filter:saturate(.98) brightness(1.0)!important}}
 
-/* ver.264: photo compositing and live table readability */
+/* ver.265: photo compositing and live table readability */
 #globalPhotoCollage{opacity:.43!important;isolation:isolate!important}
 #globalPhotoCollage img.photo-one-way{opacity:1!important;object-fit:cover!important;background:#101827!important}
 #liveRecordsWrap.live-records-wrap th.live-fixed-col-4,#liveRecordsWrap.live-records-wrap td.live-fixed-col-4{width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
@@ -1301,13 +1301,13 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap table{backgroun
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:not(:first-child):not(:nth-child(2)):not(.live-fixed-col-3):not(.live-fixed-col-4){background:rgba(10,17,29,.12)!important}
 body.nogizaka-global-photo-bg #live.panel{background:rgba(16,24,39,.06)!important}
 
-/* ver.264 */
+/* ver.265 */
 body:has(#live.hidden) #globalPhotoCollage{display:none!important}
 body:has(#live.hidden) #photoCredits{display:none!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(10,17,29,.28)!important;box-shadow:none!important}
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover td:is(:first-child,:nth-child(2),.live-fixed-col-3,.live-fixed-col-4){background:rgba(35,53,77,.45)!important}
 
-/* ver.264 */
+/* ver.265 */
 #globalPhotoCollage{opacity:.32!important}
 .summary-financial-row{column-gap:1px!important;font-variant-numeric:tabular-nums}
 .summary-financial-count{text-align:right!important;white-space:nowrap!important}
@@ -1320,7 +1320,7 @@ body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody tr:hover 
 body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-3,body.nogizaka-global-photo-bg #liveRecordsWrap.live-records-wrap tbody td.live-fixed-col-4{background:rgba(10,17,29,.12)!important}
 }
 
-/* ver.264 */
+/* ver.265 */
 body.photo-disabled #globalPhotoCollage{display:none!important}
 .venue-chart-scroll{padding-top:30px!important}
 .venue-prefecture-dividers{display:none!important}
@@ -1329,7 +1329,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .vchart-col[data-chart-field]{cursor:pointer}
 .vchart-col[data-chart-field]:focus-visible{outline:2px solid #90b4e4}
 
-/* ver.264 */
+/* ver.265 */
 #globalPhotoCollage img.photo-one-way{object-fit:contain!important;background:transparent!important}
 .summary-financial-row{grid-template-columns:minmax(0,1fr) max-content max-content minmax(0,8ch) max-content max-content minmax(0,8ch) max-content!important;column-gap:1px!important;max-width:100%!important;min-width:0!important}
 .summary-financial-row.summary-financial-compact{grid-template-columns:minmax(0,1fr) max-content max-content minmax(0,9ch) max-content!important}
@@ -1345,7 +1345,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .summary-financial-row:not(.summary-financial-compact) .summary-financial-name{grid-row:1 / span 2!important}
 }
 
-/* ver.264 */
+/* ver.265 */
 #globalPhotoCollage{opacity:var(--photo-opacity,.32)!important}
 .venue-prefecture-band{gap:0!important}
 .venue-prefecture-group{border-right:2px solid #91a8c4!important;border-radius:0!important;background:rgba(100,125,160,.24)!important}
@@ -1354,7 +1354,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 #backToTop246[hidden]{display:none!important}
 #photoOpacity246{width:100px;vertical-align:middle}
 
-/* ver.264 */
+/* ver.265 */
 #tabs{display:flex!important;align-items:center;flex-wrap:wrap}
 #tabs .photo-header-controls{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #tabs .photo-header-controls button{flex:none!important;font-size:11px;padding:5px 8px}
@@ -1363,7 +1363,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .vchart{margin-bottom:0!important;padding-bottom:2px!important}
 .venue-chart-scroll{padding-bottom:0!important;margin-bottom:0!important}
 
-/* ver.264: reversible zebra rows and compact statistics */
+/* ver.265: reversible zebra rows and compact statistics */
 .vchart-col.chart-unselected{opacity:.30}
 .vchart-col.chart-selected{outline:1px solid #91a8c4;outline-offset:-1px;border-radius:4px}
 .summary-financial-row{column-gap:0!important}
@@ -1641,7 +1641,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.264</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.265</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4432,8 +4432,8 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   const smHasPlaceholder=smRawSongs.some(isSetlistPlaceholder);
   const suRawSongs=sakamichi.songs.filter(x=>String(x||'').trim());
   const suHasPlaceholder=(sakamichi.placeholderCount||0)>0;
-  const smSongs=registeredComparisonSongs(smRawSongs.filter(x=>!isSetlistPlaceholder(x)));
-  const suSongs=registeredComparisonSongs(suRawSongs.filter(x=>!isSetlistPlaceholder(x)));
+  const smSongs=smRawSongs.filter(x=>!isSetlistPlaceholder(x));
+  const suSongs=suRawSongs.filter(x=>!isSetlistPlaceholder(x));
   setoliResult.data.songs=smSongs;
   let sakadbResult=null,sakadbError='';
   try{
@@ -4454,14 +4454,14 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   }
   const uffRawSongs=uffResult?uffResult.songs:[];
   const uffHasPlaceholder=uffRawSongs.some(isSetlistPlaceholder);
-  const uffSongs=registeredComparisonSongs(uffRawSongs.filter(x=>!isSetlistPlaceholder(x)));
+  const uffSongs=uffRawSongs.filter(x=>!isSetlistPlaceholder(x));
   let dataMatomeResult=null,dataMatomeError='';
   try{setoliStatus.textContent='乃木坂46データまとめの年間記事を検索しています…';dataMatomeResult=await fetchNogizakaDataMatomeSetlist(date,setoliResult.data.liveName||'');}
   catch(error){dataMatomeError=String(error&&error.message||error);setoliDiag('乃木坂46データまとめ比較対象外',dataMatomeError);}
   const dataMatomeRawSongs=dataMatomeResult?dataMatomeResult.songs:[];
-  const dataMatomeSongs=registeredComparisonSongs(dataMatomeRawSongs);
+  const dataMatomeSongs=dataMatomeRawSongs.filter(x=>!isSetlistPlaceholder(x));
   setoliDiag('省略表記の除外','せとりもんすたー '+smRawSongs.filter(isSetlistPlaceholder).length+'件／Sakamichi Universe '+(sakamichi.placeholderCount||0)+'件／乃木坂46まとめ '+uffRawSongs.filter(isSetlistPlaceholder).length+'件を曲数・一致判定から除外しました。');
-  setoliDiag('演奏曲一覧登録曲のみで比較','せとりもんすたー '+smSongs.length+'/'+smRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／Sakamichi Universe '+suSongs.length+'/'+suRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／SAKAMICHI PORTAL '+(sakadbResult?registeredComparisonSongs(sakadbResult.songs).length+'/'+sakadbResult.songs.length:'取得失敗')+'／乃木坂46まとめ '+uffSongs.length+'/'+uffRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／乃木坂46データまとめ '+dataMatomeSongs.length+'/'+dataMatomeRawSongs.length+'曲。未登録曲は一致度・採用判定から除外します。');
+  setoliDiag('全曲候補の取得状況','せとりもんすたー '+smSongs.length+'/'+smRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／Sakamichi Universe '+suSongs.length+'/'+suRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／SAKAMICHI PORTAL '+(sakadbResult?registeredComparisonSongs(sakadbResult.songs).length+'/'+sakadbResult.songs.length:'取得失敗')+'／乃木坂46まとめ '+uffSongs.length+'/'+uffRawSongs.filter(x=>!isSetlistPlaceholder(x)).length+'曲／乃木坂46データまとめ '+dataMatomeSongs.length+'/'+dataMatomeRawSongs.length+'曲。最終採用判定では未登録曲も含めます。');
   if(smHasPlaceholder||suHasPlaceholder||uffHasPlaceholder||(sakadbResult&&sakadbResult.placeholderCount>0)||(dataMatomeResult&&dataMatomeResult.placeholderCount>0)){
    setoliDiag('不完全な候補の扱い','「あと○曲」などの省略表記を含むサイトは、曲名を除外したうえで参考比較に残し、全曲候補・採用投票からは除外します。');
   }
@@ -4476,7 +4476,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    setoliDiag('乃木坂46まとめの扱い',uffResult?'記事候補は見つかりましたが曲順を抽出できなかったため、比較対象外です。':'記事・セットリストの取得に失敗したため、比較対象外です。'+(uffError?' 原因：'+uffError:''));
   }
   const sakadbRawSongs=sakadbResult?sakadbResult.songs:[];
-  const sakadbSongs=registeredComparisonSongs(sakadbRawSongs);
+  const sakadbSongs=sakadbRawSongs.filter(x=>!isSetlistPlaceholder(x));
   // PORTALも曲数の大小や順序列だけで部分掲載とは判定しない。
   if(sakadbResult){
    const smPortal=setlistSearchSimilarity(smSongs,sakadbSongs),suPortal=setlistSearchSimilarity(suSongs,sakadbSongs);
@@ -4561,7 +4561,7 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
   }
   // 最終採用の完全一致判定は、乃木坂46まとめとの照合にも使う setoliNormalize に統一する。
   // 比較表用の類似度・カバー元表記の補正キーとは分離し、採用判定の基準を一貫させる。
-  const exactSetlistKey=songs=>{const keys=registeredComparisonSequence(songs);return keys.length?keys.join('\u001f'):null;};
+  const exactSetlistKey=songs=>songs.length&&!songs.some(isSetlistPlaceholder)?JSON.stringify(songs.map(x=>String(x).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '))):null;
   const clusters=[];
   fullSources.forEach(source=>{
    const key=exactSetlistKey(source.songs);
@@ -4584,23 +4584,10 @@ async function compareNogizakaSourcesAndTransfer(artistInput,date){
    consensusDescription=members.map(x=>x.name).join('・')+'の'+members.length+'サイトが曲数・曲名・曲順まで完全一致';
    setoliDiag('採用判定','複数サイトの完全一致クラスターを採用：'+consensusDescription+'。採用元は'+chosenSourceLabel+'。単独で大きく異なるサイトは外れ値として扱います。');
   }else{
-   setoliDiag('採用判定','2サイト以上で十分な一致を確認できませんでした。自動採用せず、全曲候補を利用者が選択する必要があります。');
-   const options=fullSources.map((x,i)=>(i+1)+'：'+x.name+'（'+x.songs.length+'曲）').join('\n');
-   const answer=window.prompt('複数サイトのセトリが一致せず、確度の高い合意を確認できませんでした。\n曲順を含む一致度を診断ログで確認してください。\n\n'+options+'\nキャンセル：転記しない\n\n番号を入力してください。','');
-   const selected=fullSources[Number(answer)-1];
-   if(selected){
-    chosen={...selected.data};chosenSourceLabel=selected.name;
-    setoliDiagnostic.selectedSource=chosenSourceLabel;
-    consensusDescription='合意クラスターなし。利用者が候補を選択';
-    setoliDiag('採用判定','利用者選択：'+selected.name+'。自動判定の確信度が不足したため手動選択としました。');
-   }else{
-    setoliDiag('転記キャンセル','合意クラスターがなく、候補選択もキャンセルされたため実績データは変更していません。');
-    setoliStatus.textContent='サイト間の一致度が不足していたため転記をキャンセルしました。実績データは変更していません。';
-    showSetoliDiagnostic(null,true,'複数サイト比較・転記キャンセル');return;
-   }
+   throw new Error('全曲順の一致が2サイト以上で確認できないため転記を保留します。既存データは変更しません。');
   }
   // 本編・アンコール境界は曲目一致とは別に、独立した複数サイトの明示情報で照合する。
-  const boundaryVotes=fullSources.map(source=>({name:source.name,index:Number.isInteger(source.data?.encoreStartIndex)?source.data.encoreStartIndex:null})).filter(x=>x.index!==null);
+  const boundaryVotes=clusters[0].members.map(source=>({name:source.name,index:Number.isInteger(source.data?.encoreStartIndex)?source.data.encoreStartIndex:null})).filter(x=>x.index!==null);
   const boundaryCounts=new Map();boundaryVotes.forEach(v=>boundaryCounts.set(v.index,(boundaryCounts.get(v.index)||0)+1));
   const verifiedBoundary=[...boundaryCounts.entries()].filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1])[0];
   if(verifiedBoundary){chosen.encoreStartIndex=verifiedBoundary[0];setoliDiag('本編・アンコール境界の複数サイト照合','独立した'+verifiedBoundary[1]+'サイトが本編'+verifiedBoundary[0]+'曲で一致。照合元：'+boundaryVotes.filter(v=>v.index===verifiedBoundary[0]).map(v=>v.name).join('・')+'。');}
@@ -4731,7 +4718,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
 
 </script>
 <script>
-/* ver.264：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
+/* ver.265：ページ全体に写真を配置。サイズ・縦横比・2次元移動・傾きを個別に変化 */
 (async function(){
  const root=document.getElementById('globalPhotoCollage');if(!root)return;
  root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
