@@ -115,6 +115,7 @@ def feedback_validation():
     rows.append((label,torch.tensor(e['vector']),imagehash.hex_to_hash(e['hash'])))
  results={}
  errors=[]
+ score_rows=[]
  for margin in (.0,.015,.025,.04,.06):
   counts={label:{'correct':0,'wrong':0,'hold':0} for label in ('preferred','excluded')}
   for label,v,h in rows:
@@ -122,6 +123,7 @@ def feedback_validation():
    for target in counts:
     top=sorted((float(v@w) for other,w,ph in rows if other==target and h-ph>5),reverse=True)[:3]
     if len(top)==3:scores[target]=sum(top)/3
+   if margin==0.0 and len(scores)==2: score_rows.append((label,scores['preferred']-scores['excluded']))
    if len(scores)!=2 or abs(scores['preferred']-scores['excluded'])<=margin:
     counts[label]['hold']+=1
    else:
@@ -129,7 +131,16 @@ def feedback_validation():
     counts[label]['correct' if predicted==label else 'wrong']+=1
     if predicted!=label and margin==0.0: errors.append({'label':label,'hash':str(h),'preferred_score':scores['preferred'],'excluded_score':scores['excluded']})
   results[str(margin)]=counts
- report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors}
+ # Evaluate asymmetric decision thresholds without changing production decisions.
+ policies={}
+ for adopt in (.025,.04,.06,.08,.10,.12):
+  for remove in (.025,.04,.06,.08):
+   counts={label:{'adopt':0,'remove':0,'hold':0} for label in ('preferred','excluded')}
+   for label,delta in score_rows:
+    decision='adopt' if delta>adopt else ('remove' if delta< -remove else 'hold')
+    counts[label][decision]+=1
+   policies[f'{adopt}/{remove}']=counts
+ report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors,'asymmetricPolicies':policies,'scoredExamples':len(score_rows)}
  path=Path('photos/feedback-validation.json')
  tmp=path.with_suffix('.tmp')
  tmp.write_text(json.dumps(report,indent=2))
