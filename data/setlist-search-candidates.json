@@ -299,6 +299,18 @@
             ]
           }
         }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38410",
+          "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
+          "successfulUrl": true
+        }
       ]
     },
     {
@@ -3447,6 +3459,11 @@
         {
           "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
           "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-choustatan2024/",
+          "title": "超・乃木坂スター誕生!LIVE(5期生ライブ) (2024年11月2日・11月3日)",
           "successfulUrl": true
         }
       ],
