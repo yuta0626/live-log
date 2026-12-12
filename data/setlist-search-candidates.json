@@ -14323,7 +14323,7 @@
     {
       "artist": "BUMP",
       "date": "2014-06-14",
-      "requestId": "5db91711-b24e-457a-a361-2198acf526ab",
+      "requestId": "64d9cfcd-1291-4561-87b5-674b72660dad",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -14332,7 +14332,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 489473,
+          "receivedCharacters": 490109,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -14552,7 +14552,20 @@
               }
             ],
             "artistPresent": true,
-            "dateContexts": []
+            "dateContexts": [
+              "014」 グランディ・21 セキスイハイムスーパーアリーナ 2014/6/15 セトリ・セットリスト | LiveVault \n \n \n ",
+              "WILLPOLIS 2014」 \n \n \n \n \n \n \n 2014年6月15日日曜日 17:00  開演 \n \n グランディ・21 セキ",
+              " このツアーの他の公演 \n ツアー全公演を見る → \n \n 2014-04-05 幕張メッセ 国際展示場 9~11ホール › 2014-04",
+              "4-04-05 幕張メッセ 国際展示場 9~11ホール › 2014-04-06 幕張メッセ 国際展示場 9~11ホール › 2014-04",
+              "4-04-06 幕張メッセ 国際展示場 9~11ホール › 2014-04-17 日本ガイシホール › 2014-04-18 日本ガイシホー",
+              "11ホール › 2014-04-17 日本ガイシホール › 2014-04-18 日本ガイシホール › 2014-04-26 石川県産業展示",
+              "イシホール › 2014-04-18 日本ガイシホール › 2014-04-26 石川県産業展示館 4号館 › 2014-05-03 朱鷺メ",
+              "ル › 2014-04-26 石川県産業展示館 4号館 › 2014-05-03 朱鷺メッセ › 2014-05-10 マリンメッセ福岡 ›",
+              "業展示館 4号館 › 2014-05-03 朱鷺メッセ › 2014-05-10 マリンメッセ福岡 › 2014-05-11 マリンメッセ福",
+              "朱鷺メッセ › 2014-05-10 マリンメッセ福岡 › 2014-05-11 マリンメッセ福岡 › 2014-05-17 エコパアリーナ",
+              "メッセ福岡 › 2014-05-11 マリンメッセ福岡 › 2014-05-17 エコパアリーナ › 2014-05-24 アスティとくしま",
+              "ンメッセ福岡 › 2014-05-17 エコパアリーナ › 2014-05-24 アスティとくしま › 2014-05-31 北海道立総合体"
+            ]
           },
           "siteParserDiagnostic": "generic candidates: 1",
           "dateEvidence": [
@@ -14635,7 +14648,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 140413,
+          "receivedCharacters": 140466,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -14816,7 +14829,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 210382,
+          "receivedCharacters": 210395,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -15005,7 +15018,7 @@
           "title": "2014年 イベントライブ セトリまとめ | The Chickens",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 466055,
+          "receivedCharacters": 466898,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "no dated numbered block"
         },
@@ -15014,8 +15027,8 @@
           "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 198818,
-          "siteParserDiagnostic": "generic candidates: 0",
+          "receivedCharacters": 198816,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
           "dateEvidence": [
             "2014.06.15",
             "2014/06/15",
@@ -15032,6 +15045,7 @@
             "2026/12/08",
             "2026/12/08"
           ],
+          "dateScopeUnverified": true,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -15039,8 +15053,8 @@
           "title": "RADWIMPS ＠ 和歌山ビッグホエール (和歌山県) (2014.06.14)",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 208575,
-          "siteParserDiagnostic": "generic candidates: 0",
+          "receivedCharacters": 208573,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
           "dateEvidence": [
             "2014.06.14",
             "2014/06/14",
@@ -15057,6 +15071,7 @@
             "2026/12/08",
             "2026/12/08"
           ],
+          "dateScopeUnverified": true,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -15064,7 +15079,7 @@
           "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126528,
+          "receivedCharacters": 126530,
           "genericCandidates": [],
           "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
           "parseStatus": "no dated numbered block"
