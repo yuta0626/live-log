@@ -667,8 +667,9 @@ jobs:
               rows=[]
               for i,raw in enumerate(source['songs']):
                   t=unicodedata.normalize('NFKC',raw).strip()
-                  en=t.startswith('(EN)')
-                  if en: t=t[4:].strip()
+                  en=bool(re.match(r'^\(en\)|\s*\(en\)$',t,re.I)) or bool(re.search(r'\(en\)$',t,re.I))
+                  if en: t=re.sub(r'^\(en\)\s*|\s*\(en\)$','',t,flags=re.I).strip()
+                  if search_name=='BUMP OF CHICKEN' and t=='星の鳥': continue
                   if source.get('parseMethod')=='site-scoped-list' and host in ('idoldays.jp','livevault.jp'):
                       if en and host=='livevault.jp':
                           t=re.sub(r'^E\d+', '',t)
