@@ -597,7 +597,8 @@ jobs:
               if start<0: return []
               header=raw[:start]
               dates=[f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}/{date.month}/{date.day}',str(date),f'{date.year}.{date.month:02}.{date.day:02}']
-              if artist.casefold() not in header.casefold() or not any(d in header for d in dates):
+              event_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[./年-]\s*(\d{1,2})\s*[./月-]\s*(\d{1,2})(?!\d)',header)
+              if artist.casefold() not in header.casefold() or not event_dates or tuple(map(int,event_dates[-1]))!=(date.year,date.month,date.day):
                   return []
               section=raw[start:]
               end=section.find('セットリストの誤りを報告する')
