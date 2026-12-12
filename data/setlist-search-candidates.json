@@ -3381,6 +3381,245 @@
           }
         },
         {
+          "url": "https://nogizaka46.u-ff.com/setlist-choustatan2024/",
+          "title": "超・乃木坂スター誕生!LIVE(5期生ライブ) (2024年11月2日・11月3日)",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 707913,
+          "parseMethod": "explicit-m-blocks",
+          "orderStatus": "provisional: explicit end marker and sequence checked",
+          "parseStatus": "single candidate",
+          "songs": [
+            "できっこないを やらなくちゃ",
+            "女々しくて",
+            "世界は恋に落ちている",
+            "明日も",
+            "Aitai",
+            "Stand by me, Stand by you.",
+            "罪と罰",
+            "アップルティー",
+            "拝啓、少年よ",
+            "家族になろうよ",
+            "おジャ魔女カーニバル!!",
+            "Dreamland",
+            "ハナミズキ",
+            "もらい泣き",
+            "おどるポンポコリン",
+            "絶望の一秒前",
+            "いつの日にか、あの歌を",
+            "バンドエイド剥がすような別れ方",
+            "熱狂の捌け口",
+            "「じゃあね」が切ない",
+            "考えないようにする",
+            "心にもないこと",
+            "17分間",
+            "おひとりさま天国",
+            "(EN)ロマンスのスタート",
+            "(EN)Actually…",
+            "(EN)乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "できっこないを やらなくちゃ",
+            "女々しくて",
+            "世界は恋に落ちている",
+            "明日も",
+            "Aitai",
+            "Stand by me, Stand by you.",
+            "罪と罰",
+            "アップルティー",
+            "拝啓、少年よ",
+            "家族になろうよ",
+            "おジャ魔女カーニバル!!",
+            "Dreamland",
+            "ハナミズキ",
+            "もらい泣き",
+            "おどるポンポコリン",
+            "絶望の一秒前",
+            "いつの日にか、あの歌を",
+            "バンドエイド剥がすような別れ方",
+            "熱狂の捌け口",
+            "「じゃあね」が切ない",
+            "考えないようにする",
+            "心にもないこと",
+            "17分間",
+            "おひとりさま天国",
+            "(EN)ロマンスのスタート",
+            "(EN)Actually…",
+            "(EN)乃木坂の詩"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "できっこないを やらなくちゃ",
+                "title": "できっこないを やらなくちゃ",
+                "key": "できっこないをやらなくちゃ",
+                "encore": false
+              },
+              {
+                "raw": "女々しくて",
+                "title": "女々しくて",
+                "key": "女々しくて",
+                "encore": false
+              },
+              {
+                "raw": "世界は恋に落ちている",
+                "title": "世界は恋に落ちている",
+                "key": "世界は恋に落ちている",
+                "encore": false
+              },
+              {
+                "raw": "明日も",
+                "title": "明日も",
+                "key": "明日も",
+                "encore": false
+              },
+              {
+                "raw": "Aitai",
+                "title": "Aitai",
+                "key": "aitai",
+                "encore": false
+              },
+              {
+                "raw": "Stand by me, Stand by you.",
+                "title": "Stand by me, Stand by you.",
+                "key": "standbymestandbyyou.",
+                "encore": false
+              },
+              {
+                "raw": "罪と罰",
+                "title": "罪と罰",
+                "key": "罪と罰",
+                "encore": false
+              },
+              {
+                "raw": "アップルティー",
+                "title": "アップルティー",
+                "key": "アップルティー",
+                "encore": false
+              },
+              {
+                "raw": "拝啓、少年よ",
+                "title": "拝啓、少年よ",
+                "key": "拝啓少年よ",
+                "encore": false
+              },
+              {
+                "raw": "家族になろうよ",
+                "title": "家族になろうよ",
+                "key": "家族になろうよ",
+                "encore": false
+              },
+              {
+                "raw": "おジャ魔女カーニバル!!",
+                "title": "おジャ魔女カーニバル!!",
+                "key": "おジャ魔女カーニバル!!",
+                "encore": false
+              },
+              {
+                "raw": "Dreamland",
+                "title": "Dreamland",
+                "key": "dreamland",
+                "encore": false
+              },
+              {
+                "raw": "ハナミズキ",
+                "title": "ハナミズキ",
+                "key": "ハナミズキ",
+                "encore": false
+              },
+              {
+                "raw": "もらい泣き",
+                "title": "もらい泣き",
+                "key": "もらい泣き",
+                "encore": false
+              },
+              {
+                "raw": "おどるポンポコリン",
+                "title": "おどるポンポコリン",
+                "key": "おどるポンポコリン",
+                "encore": false
+              },
+              {
+                "raw": "絶望の一秒前",
+                "title": "絶望の一秒前",
+                "key": "絶望の一秒前",
+                "encore": false
+              },
+              {
+                "raw": "いつの日にか、あの歌を",
+                "title": "いつの日にか、あの歌を",
+                "key": "いつの日にかあの歌を",
+                "encore": false
+              },
+              {
+                "raw": "バンドエイド剥がすような別れ方",
+                "title": "バンドエイド剥がすような別れ方",
+                "key": "バンドエイド剥がすような別れ方",
+                "encore": false
+              },
+              {
+                "raw": "熱狂の捌け口",
+                "title": "熱狂の捌け口",
+                "key": "熱狂の捌け口",
+                "encore": false
+              },
+              {
+                "raw": "「じゃあね」が切ない",
+                "title": "「じゃあね」が切ない",
+                "key": "「じゃあね」が切ない",
+                "encore": false
+              },
+              {
+                "raw": "考えないようにする",
+                "title": "考えないようにする",
+                "key": "考えないようにする",
+                "encore": false
+              },
+              {
+                "raw": "心にもないこと",
+                "title": "心にもないこと",
+                "key": "心にもないこと",
+                "encore": false
+              },
+              {
+                "raw": "17分間",
+                "title": "17分間",
+                "key": "17分間",
+                "encore": false
+              },
+              {
+                "raw": "おひとりさま天国",
+                "title": "おひとりさま天国",
+                "key": "おひとりさま天国",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ロマンスのスタート",
+                "title": "ロマンスのスタート",
+                "key": "ロマンスのスタート",
+                "encore": true
+              },
+              {
+                "raw": "(EN)Actually…",
+                "title": "Actually...",
+                "key": "actually...",
+                "encore": true
+              },
+              {
+                "raw": "(EN)乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
           "url": "https://music.line.me/webapp/playlist/upi7nLrdtfvhxjzl8uBLZxbNdVf0-l0PWIkM",
           "title": "乃木坂46 真夏の全国ツアー2024 セットリスト Day2",
           "searchRelevance": 4,
@@ -3391,7 +3630,7 @@
           "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 346428,
+          "receivedCharacters": 346656,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3399,7 +3638,7 @@
           "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106447,
+          "receivedCharacters": 106518,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3407,7 +3646,7 @@
           "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 433168,
+          "receivedCharacters": 432276,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3421,7 +3660,7 @@
           "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 388642,
+          "receivedCharacters": 387702,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3439,10 +3678,7 @@
         {
           "url": "https://note.com/snafkin46/n/n4eec6fdc957c",
           "title": "乃木坂46『真夏の全国ツアー2024』愛知公演（1日目）（ネタバレ ...",
-          "searchRelevance": 4,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 184361,
-          "parseStatus": "no dated numbered block"
+          "searchRelevance": 4
         },
         {
           "url": "https://nogizaka46.u-ff.com/setlist/",
@@ -3469,7 +3705,61 @@
       ],
       "comparison": [],
       "normalizedComparison": [],
-      "pairwiseAlignment": []
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://meaning-of-goodbye.com/super-star-live-2024/",
+            "https://nogizaka46.u-ff.com/setlist-choustatan2024/"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "できっこないを やらなくちゃ",
+              "女々しくて",
+              "世界は恋に落ちている",
+              "明日も",
+              "aitai",
+              "stand by me, stand by you.",
+              "罪と罰",
+              "アップルティー",
+              "拝啓、少年よ",
+              "家族になろうよ",
+              "おジャ魔女カーニバル!!",
+              "dreamland",
+              "ハナミズキ",
+              "もらい泣き",
+              "おどるポンポコリン",
+              "絶望の一秒前",
+              "いつの日にか、あの歌を・・・",
+              "バンドエイド剥がすような別れ方",
+              "熱狂の捌け口",
+              "「じゃあね」が切ない",
+              "考えないようにする",
+              "心にもないこと",
+              "17分間",
+              "おひとりさま天国",
+              "ロマンスのスタート",
+              "actually...",
+              "乃木坂の詩"
+            ],
+            "encoreStartIndex": 24,
+            "splits": [],
+            "spellingDifferences": [
+              {
+                "index": 16,
+                "left": "いつの日にか、あの歌を・・・",
+                "right": "いつの日にか、あの歌を",
+                "reason": "terminal ellipsis"
+              }
+            ]
+          },
+          "matchMethod": "terminal-ellipsis",
+          "diagnosticAlignment": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ]
     }
   ]
 }
