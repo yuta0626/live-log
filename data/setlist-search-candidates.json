@@ -779,7 +779,205 @@
             "(EN)30他人のそら似",
             "(EN)31これから",
             "(EN)32乃木坂の詩"
-          ]
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "1SE・Overture",
+                "title": "SE・Overture",
+                "key": "se・overture",
+                "encore": false
+              },
+              {
+                "raw": "2ここにはないもの",
+                "title": "ここにはないもの",
+                "key": "ここにはないもの",
+                "encore": false
+              },
+              {
+                "raw": "3ありがちな恋愛",
+                "title": "ありがちな恋愛",
+                "key": "ありがちな恋愛",
+                "encore": false
+              },
+              {
+                "raw": "4制服のマネキン",
+                "title": "制服のマネキン",
+                "key": "制服のマネキン",
+                "encore": false
+              },
+              {
+                "raw": "5ハウス!",
+                "title": "ハウス!",
+                "key": "ハウス!",
+                "encore": false
+              },
+              {
+                "raw": "6ダンケシェーン",
+                "title": "ダンケシェーン",
+                "key": "ダンケシェーン",
+                "encore": false
+              },
+              {
+                "raw": "7私、起きる。",
+                "title": "私、起きる。",
+                "key": "私起きる。",
+                "encore": false
+              },
+              {
+                "raw": "8のような存在",
+                "title": "のような存在",
+                "key": "のような存在",
+                "encore": false
+              },
+              {
+                "raw": "9僕のこと、知ってる?",
+                "title": "僕のこと、知ってる?",
+                "key": "僕のこと知ってる?",
+                "encore": false
+              },
+              {
+                "raw": "10扇風機",
+                "title": "扇風機",
+                "key": "扇風機",
+                "encore": false
+              },
+              {
+                "raw": "11あの日、僕は咄嗟に嘘をついた",
+                "title": "あの日、僕は咄嗟に嘘をついた",
+                "key": "あの日僕は咄嗟に嘘をついた",
+                "encore": false
+              },
+              {
+                "raw": "12Hard to say",
+                "title": "Hard to say",
+                "key": "hardtosay",
+                "encore": false
+              },
+              {
+                "raw": "13Another Ghost",
+                "title": "Another Ghost",
+                "key": "anotherghost",
+                "encore": false
+              },
+              {
+                "raw": "14Threefold choice",
+                "title": "Threefold choice",
+                "key": "threefoldchoice",
+                "encore": false
+              },
+              {
+                "raw": "15サヨナラ stay with me",
+                "title": "サヨナラ stay with me",
+                "key": "サヨナラstaywithme",
+                "encore": false
+              },
+              {
+                "raw": "16路面電車の街",
+                "title": "路面電車の街",
+                "key": "路面電車の街",
+                "encore": false
+              },
+              {
+                "raw": "17他の星から",
+                "title": "他の星から",
+                "key": "他の星から",
+                "encore": false
+              },
+              {
+                "raw": "18空扉YouTube ↗(外部サイト)",
+                "title": "空扉",
+                "key": "空扉",
+                "encore": false
+              },
+              {
+                "raw": "19全部 夢のままYouTube ↗(外部サイト)",
+                "title": "全部 夢のまま",
+                "key": "全部夢のまま",
+                "encore": false
+              },
+              {
+                "raw": "20Wilderness worldYouTube ↗(外部サイト)",
+                "title": "Wilderness world",
+                "key": "wildernessworld",
+                "encore": false
+              },
+              {
+                "raw": "21インフルエンサーYouTube ↗(外部サイト)",
+                "title": "インフルエンサー",
+                "key": "インフルエンサー",
+                "encore": false
+              },
+              {
+                "raw": "22深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "23いつかできるから今日できる",
+                "title": "いつかできるから今日できる",
+                "key": "いつかできるから今日できる",
+                "encore": false
+              },
+              {
+                "raw": "24あらかじめ語られるロマンス",
+                "title": "あらかじめ語られるロマンス",
+                "key": "あらかじめ語られるロマンス",
+                "encore": false
+              },
+              {
+                "raw": "25ジコチューで行こう！YouTube ↗(外部サイト)",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "26君に叱られたYouTube ↗(外部サイト)",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "27裸足でSummerYouTube ↗(外部サイト)",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "28Sing Out!YouTube ↗(外部サイト)",
+                "title": "Sing Out!",
+                "key": "singout!",
+                "encore": false
+              },
+              {
+                "raw": "(EN)29キャラバンは眠らない",
+                "title": "キャラバンは眠らない",
+                "key": "キャラバンは眠らない",
+                "encore": true
+              },
+              {
+                "raw": "(EN)30他人のそら似",
+                "title": "他人のそら似",
+                "key": "他人のそら似",
+                "encore": true
+              },
+              {
+                "raw": "(EN)31これから",
+                "title": "これから",
+                "key": "これから",
+                "encore": true
+              },
+              {
+                "raw": "(EN)32乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": true,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://note.com/nogikeyaksh/n/n0fb98460ff32",
@@ -942,14 +1140,212 @@
             "(EN)E2他人のそら似",
             "(EN)E3これから",
             "(EN)E4乃木坂の詩"
-          ]
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "1Overture",
+                "title": "Overture",
+                "key": "overture",
+                "encore": false
+              },
+              {
+                "raw": "2ここにはないもの",
+                "title": "ここにはないもの",
+                "key": "ここにはないもの",
+                "encore": false
+              },
+              {
+                "raw": "3ありがちな恋愛",
+                "title": "ありがちな恋愛",
+                "key": "ありがちな恋愛",
+                "encore": false
+              },
+              {
+                "raw": "4制服のマネキン",
+                "title": "制服のマネキン",
+                "key": "制服のマネキン",
+                "encore": false
+              },
+              {
+                "raw": "5ハウス!",
+                "title": "ハウス!",
+                "key": "ハウス!",
+                "encore": false
+              },
+              {
+                "raw": "6ダンケシェーン",
+                "title": "ダンケシェーン",
+                "key": "ダンケシェーン",
+                "encore": false
+              },
+              {
+                "raw": "7私、起きる。",
+                "title": "私、起きる。",
+                "key": "私起きる。",
+                "encore": false
+              },
+              {
+                "raw": "8のような存在",
+                "title": "のような存在",
+                "key": "のような存在",
+                "encore": false
+              },
+              {
+                "raw": "9僕のこと、知ってる?",
+                "title": "僕のこと、知ってる?",
+                "key": "僕のこと知ってる?",
+                "encore": false
+              },
+              {
+                "raw": "10扇風機",
+                "title": "扇風機",
+                "key": "扇風機",
+                "encore": false
+              },
+              {
+                "raw": "11あの日 僕は咄嗟に嘘をついた",
+                "title": "あの日 僕は咄嗟に嘘をついた",
+                "key": "あの日僕は咄嗟に嘘をついた",
+                "encore": false
+              },
+              {
+                "raw": "12Hard to say",
+                "title": "Hard to say",
+                "key": "hardtosay",
+                "encore": false
+              },
+              {
+                "raw": "13Another Ghost",
+                "title": "Another Ghost",
+                "key": "anotherghost",
+                "encore": false
+              },
+              {
+                "raw": "14Threefold choice",
+                "title": "Threefold choice",
+                "key": "threefoldchoice",
+                "encore": false
+              },
+              {
+                "raw": "15サヨナラ Stay with me",
+                "title": "サヨナラ Stay with me",
+                "key": "サヨナラstaywithme",
+                "encore": false
+              },
+              {
+                "raw": "16路面電車の街",
+                "title": "路面電車の街",
+                "key": "路面電車の街",
+                "encore": false
+              },
+              {
+                "raw": "17他の星から",
+                "title": "他の星から",
+                "key": "他の星から",
+                "encore": false
+              },
+              {
+                "raw": "18空扉",
+                "title": "空扉",
+                "key": "空扉",
+                "encore": false
+              },
+              {
+                "raw": "19全部 夢のまま",
+                "title": "全部 夢のまま",
+                "key": "全部夢のまま",
+                "encore": false
+              },
+              {
+                "raw": "20Wilderness world",
+                "title": "Wilderness world",
+                "key": "wildernessworld",
+                "encore": false
+              },
+              {
+                "raw": "21インフルエンサー",
+                "title": "インフルエンサー",
+                "key": "インフルエンサー",
+                "encore": false
+              },
+              {
+                "raw": "22深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "23いつかできるから今日できる",
+                "title": "いつかできるから今日できる",
+                "key": "いつかできるから今日できる",
+                "encore": false
+              },
+              {
+                "raw": "24あらかじめ語られるロマンス",
+                "title": "あらかじめ語られるロマンス",
+                "key": "あらかじめ語られるロマンス",
+                "encore": false
+              },
+              {
+                "raw": "25ジコチューで行こう!",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "26君に叱られた",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "27裸足でSummer",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "28Sing Out !",
+                "title": "Sing Out !",
+                "key": "singout!",
+                "encore": false
+              },
+              {
+                "raw": "(EN)E1キャラバンは眠らない",
+                "title": "キャラバンは眠らない",
+                "key": "キャラバンは眠らない",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E2他人のそら似",
+                "title": "他人のそら似",
+                "key": "他人のそら似",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E3これから",
+                "title": "これから",
+                "key": "これから",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E4乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": true,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?p=38366",
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京 ...",
           "searchRelevance": 9,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 132867,
+          "receivedCharacters": 132872,
           "parseStatus": "single candidate",
           "songs": [
             "ここにはないもの",
@@ -1018,7 +1414,199 @@
             "(EN)他人のそら似",
             "(EN)これから(齋藤飛鳥ソロ)",
             "(EN)乃木坂の詩"
-          ]
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "ここにはないもの",
+                "title": "ここにはないもの",
+                "key": "ここにはないもの",
+                "encore": false
+              },
+              {
+                "raw": "ありがちな恋愛",
+                "title": "ありがちな恋愛",
+                "key": "ありがちな恋愛",
+                "encore": false
+              },
+              {
+                "raw": "制服のマネキン",
+                "title": "制服のマネキン",
+                "key": "制服のマネキン",
+                "encore": false
+              },
+              {
+                "raw": "ハウス!",
+                "title": "ハウス!",
+                "key": "ハウス!",
+                "encore": false
+              },
+              {
+                "raw": "ダンケシェーン",
+                "title": "ダンケシェーン",
+                "key": "ダンケシェーン",
+                "encore": false
+              },
+              {
+                "raw": "私、起きる。",
+                "title": "私、起きる。",
+                "key": "私起きる。",
+                "encore": false
+              },
+              {
+                "raw": "のような存在",
+                "title": "のような存在",
+                "key": "のような存在",
+                "encore": false
+              },
+              {
+                "raw": "僕のこと、知ってる?",
+                "title": "僕のこと、知ってる?",
+                "key": "僕のこと知ってる?",
+                "encore": false
+              },
+              {
+                "raw": "扇風機",
+                "title": "扇風機",
+                "key": "扇風機",
+                "encore": false
+              },
+              {
+                "raw": "あの日 僕は咄嗟に嘘をついた",
+                "title": "あの日 僕は咄嗟に嘘をついた",
+                "key": "あの日僕は咄嗟に嘘をついた",
+                "encore": false
+              },
+              {
+                "raw": "Hard to say",
+                "title": "Hard to say",
+                "key": "hardtosay",
+                "encore": false
+              },
+              {
+                "raw": "Another Ghost(齋藤飛鳥ソロ)",
+                "title": "Another Ghost",
+                "key": "anotherghost",
+                "encore": false
+              },
+              {
+                "raw": "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+                "title": "Threefold choice",
+                "key": "threefoldchoice",
+                "encore": false
+              },
+              {
+                "raw": "サヨナラ Stay with me",
+                "title": "サヨナラ Stay with me",
+                "key": "サヨナラstaywithme",
+                "encore": false
+              },
+              {
+                "raw": "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+                "title": "路面電車の街",
+                "key": "路面電車の街",
+                "encore": false
+              },
+              {
+                "raw": "他の星から(齋藤飛鳥・遠藤さくら)",
+                "title": "他の星から",
+                "key": "他の星から",
+                "encore": false
+              },
+              {
+                "raw": "空扉",
+                "title": "空扉",
+                "key": "空扉",
+                "encore": false
+              },
+              {
+                "raw": "全部 夢のまま",
+                "title": "全部 夢のまま",
+                "key": "全部夢のまま",
+                "encore": false
+              },
+              {
+                "raw": "Wilderness world",
+                "title": "Wilderness world",
+                "key": "wildernessworld",
+                "encore": false
+              },
+              {
+                "raw": "インフルエンサー",
+                "title": "インフルエンサー",
+                "key": "インフルエンサー",
+                "encore": false
+              },
+              {
+                "raw": "深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "いつかできるから今日できる",
+                "title": "いつかできるから今日できる",
+                "key": "いつかできるから今日できる",
+                "encore": false
+              },
+              {
+                "raw": "あらかじめ語られるロマンス",
+                "title": "あらかじめ語られるロマンス",
+                "key": "あらかじめ語られるロマンス",
+                "encore": false
+              },
+              {
+                "raw": "ジコチューで行こう!",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "君に叱られた",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "裸足でSummer",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "Sing Out!",
+                "title": "Sing Out!",
+                "key": "singout!",
+                "encore": false
+              },
+              {
+                "raw": "(EN)キャラバンは眠らない",
+                "title": "キャラバンは眠らない",
+                "key": "キャラバンは眠らない",
+                "encore": true
+              },
+              {
+                "raw": "(EN)他人のそら似",
+                "title": "他人のそら似",
+                "key": "他人のそら似",
+                "encore": true
+              },
+              {
+                "raw": "(EN)これから(齋藤飛鳥ソロ)",
+                "title": "これから",
+                "key": "これから",
+                "encore": true
+              },
+              {
+                "raw": "(EN)乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://meaning-of-goodbye.com/category/setlist/setlist-nogi/",
@@ -1043,7 +1631,7 @@
           "title": "乃木坂46 齋藤飛鳥 卒業コンサートのセトリや座席表",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 124243,
+          "receivedCharacters": 124277,
           "parseStatus": "single candidate",
           "songs": [
             "【乃木坂46 齋藤飛鳥 卒業コンサート】セットリスト"
@@ -1611,7 +2199,205 @@
             "他人のそら似",
             "これから",
             "乃木坂の詩"
-          ]
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "OVERTURE",
+                "title": "OVERTURE",
+                "key": "overture",
+                "encore": false
+              },
+              {
+                "raw": "ここにはないもの",
+                "title": "ここにはないもの",
+                "key": "ここにはないもの",
+                "encore": false
+              },
+              {
+                "raw": "ありがちな恋愛",
+                "title": "ありがちな恋愛",
+                "key": "ありがちな恋愛",
+                "encore": false
+              },
+              {
+                "raw": "制服のマネキン",
+                "title": "制服のマネキン",
+                "key": "制服のマネキン",
+                "encore": false
+              },
+              {
+                "raw": "ハウス!",
+                "title": "ハウス!",
+                "key": "ハウス!",
+                "encore": false
+              },
+              {
+                "raw": "ダンケシェーン",
+                "title": "ダンケシェーン",
+                "key": "ダンケシェーン",
+                "encore": false
+              },
+              {
+                "raw": "私、起きる。",
+                "title": "私、起きる。",
+                "key": "私起きる。",
+                "encore": false
+              },
+              {
+                "raw": "のような存在",
+                "title": "のような存在",
+                "key": "のような存在",
+                "encore": false
+              },
+              {
+                "raw": "僕のこと、知ってる?",
+                "title": "僕のこと、知ってる?",
+                "key": "僕のこと知ってる?",
+                "encore": false
+              },
+              {
+                "raw": "扇風機",
+                "title": "扇風機",
+                "key": "扇風機",
+                "encore": false
+              },
+              {
+                "raw": "あの日 僕は咄嗟に嘘をついた",
+                "title": "あの日 僕は咄嗟に嘘をついた",
+                "key": "あの日僕は咄嗟に嘘をついた",
+                "encore": false
+              },
+              {
+                "raw": "Hard to say",
+                "title": "Hard to say",
+                "key": "hardtosay",
+                "encore": false
+              },
+              {
+                "raw": "Another Ghost（齋藤飛鳥ソロ）",
+                "title": "Another Ghost",
+                "key": "anotherghost",
+                "encore": false
+              },
+              {
+                "raw": "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）",
+                "title": "Threefold choice",
+                "key": "threefoldchoice",
+                "encore": false
+              },
+              {
+                "raw": "サヨナラ Stay with me",
+                "title": "サヨナラ Stay with me",
+                "key": "サヨナラstaywithme",
+                "encore": false
+              },
+              {
+                "raw": "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）",
+                "title": "路面電車の街",
+                "key": "路面電車の街",
+                "encore": false
+              },
+              {
+                "raw": "他の星から（齋藤飛鳥、遠藤さくら）",
+                "title": "他の星から",
+                "key": "他の星から",
+                "encore": false
+              },
+              {
+                "raw": "空扉（センター：梅澤美波）",
+                "title": "空扉",
+                "key": "空扉",
+                "encore": false
+              },
+              {
+                "raw": "全部 夢のまま（センター：与田祐希）",
+                "title": "全部 夢のまま",
+                "key": "全部夢のまま",
+                "encore": false
+              },
+              {
+                "raw": "Wilderness world",
+                "title": "Wilderness world",
+                "key": "wildernessworld",
+                "encore": false
+              },
+              {
+                "raw": "インフルエンサー（センター：齋藤飛鳥、山下美月）",
+                "title": "インフルエンサー",
+                "key": "インフルエンサー",
+                "encore": false
+              },
+              {
+                "raw": "深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）",
+                "title": "いつかできるから今日できる",
+                "key": "いつかできるから今日できる",
+                "encore": false
+              },
+              {
+                "raw": "あらかじめ語られるロマンス",
+                "title": "あらかじめ語られるロマンス",
+                "key": "あらかじめ語られるロマンス",
+                "encore": false
+              },
+              {
+                "raw": "ジコチューで行こう!",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "裸足でSummer",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "Sing Out!",
+                "title": "Sing Out!",
+                "key": "singout!",
+                "encore": false
+              },
+              {
+                "raw": "キャラバンは眠らない",
+                "title": "キャラバンは眠らない",
+                "key": "キャラバンは眠らない",
+                "encore": false
+              },
+              {
+                "raw": "他人のそら似",
+                "title": "他人のそら似",
+                "key": "他人のそら似",
+                "encore": false
+              },
+              {
+                "raw": "これから",
+                "title": "これから",
+                "key": "これから",
+                "encore": false
+              },
+              {
+                "raw": "乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": false
+              }
+            ],
+            "openingOverture": true,
+            "encoreKnown": false
+          }
         },
         {
           "url": "https://nogizaka46.net/setlist/jingu2023.html",
@@ -1738,6 +2524,87 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              true,
+              true
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 9,
+                "left": "11あの日、僕は咄嗟に嘘をついた",
+                "right": "11あの日 僕は咄嗟に嘘をついた"
+              },
+              {
+                "index": 13,
+                "left": "15サヨナラ stay with me",
+                "right": "15サヨナラ Stay with me"
+              },
+              {
+                "index": 16,
+                "left": "18空扉YouTube ↗(外部サイト)",
+                "right": "18空扉"
+              },
+              {
+                "index": 17,
+                "left": "19全部 夢のままYouTube ↗(外部サイト)",
+                "right": "19全部 夢のまま"
+              },
+              {
+                "index": 18,
+                "left": "20Wilderness worldYouTube ↗(外部サイト)",
+                "right": "20Wilderness world"
+              },
+              {
+                "index": 19,
+                "left": "21インフルエンサーYouTube ↗(外部サイト)",
+                "right": "21インフルエンサー"
+              },
+              {
+                "index": 23,
+                "left": "25ジコチューで行こう！YouTube ↗(外部サイト)",
+                "right": "25ジコチューで行こう!"
+              },
+              {
+                "index": 24,
+                "left": "26君に叱られたYouTube ↗(外部サイト)",
+                "right": "26君に叱られた"
+              },
+              {
+                "index": 25,
+                "left": "27裸足でSummerYouTube ↗(外部サイト)",
+                "right": "27裸足でSummer"
+              },
+              {
+                "index": 26,
+                "left": "28Sing Out!YouTube ↗(外部サイト)",
+                "right": "28Sing Out !"
+              },
+              {
+                "index": 27,
+                "left": "(EN)29キャラバンは眠らない",
+                "right": "(EN)E1キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)30他人のそら似",
+                "right": "(EN)E2他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)31これから",
+                "right": "(EN)E3これから"
+              },
+              {
+                "index": 30,
+                "left": "(EN)32乃木坂の詩",
+                "right": "(EN)E4乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
@@ -1750,6 +2617,172 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              true,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "2ここにはないもの",
+                "right": "ここにはないもの"
+              },
+              {
+                "index": 1,
+                "left": "3ありがちな恋愛",
+                "right": "ありがちな恋愛"
+              },
+              {
+                "index": 2,
+                "left": "4制服のマネキン",
+                "right": "制服のマネキン"
+              },
+              {
+                "index": 3,
+                "left": "5ハウス!",
+                "right": "ハウス!"
+              },
+              {
+                "index": 4,
+                "left": "6ダンケシェーン",
+                "right": "ダンケシェーン"
+              },
+              {
+                "index": 5,
+                "left": "7私、起きる。",
+                "right": "私、起きる。"
+              },
+              {
+                "index": 6,
+                "left": "8のような存在",
+                "right": "のような存在"
+              },
+              {
+                "index": 7,
+                "left": "9僕のこと、知ってる?",
+                "right": "僕のこと、知ってる?"
+              },
+              {
+                "index": 8,
+                "left": "10扇風機",
+                "right": "扇風機"
+              },
+              {
+                "index": 9,
+                "left": "11あの日、僕は咄嗟に嘘をついた",
+                "right": "あの日 僕は咄嗟に嘘をついた"
+              },
+              {
+                "index": 10,
+                "left": "12Hard to say",
+                "right": "Hard to say"
+              },
+              {
+                "index": 11,
+                "left": "13Another Ghost",
+                "right": "Another Ghost(齋藤飛鳥ソロ)"
+              },
+              {
+                "index": 12,
+                "left": "14Threefold choice",
+                "right": "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)"
+              },
+              {
+                "index": 13,
+                "left": "15サヨナラ stay with me",
+                "right": "サヨナラ Stay with me"
+              },
+              {
+                "index": 14,
+                "left": "16路面電車の街",
+                "right": "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)"
+              },
+              {
+                "index": 15,
+                "left": "17他の星から",
+                "right": "他の星から(齋藤飛鳥・遠藤さくら)"
+              },
+              {
+                "index": 16,
+                "left": "18空扉YouTube ↗(外部サイト)",
+                "right": "空扉"
+              },
+              {
+                "index": 17,
+                "left": "19全部 夢のままYouTube ↗(外部サイト)",
+                "right": "全部 夢のまま"
+              },
+              {
+                "index": 18,
+                "left": "20Wilderness worldYouTube ↗(外部サイト)",
+                "right": "Wilderness world"
+              },
+              {
+                "index": 19,
+                "left": "21インフルエンサーYouTube ↗(外部サイト)",
+                "right": "インフルエンサー"
+              },
+              {
+                "index": 20,
+                "left": "22深読み",
+                "right": "深読み"
+              },
+              {
+                "index": 21,
+                "left": "23いつかできるから今日できる",
+                "right": "いつかできるから今日できる"
+              },
+              {
+                "index": 22,
+                "left": "24あらかじめ語られるロマンス",
+                "right": "あらかじめ語られるロマンス"
+              },
+              {
+                "index": 23,
+                "left": "25ジコチューで行こう！YouTube ↗(外部サイト)",
+                "right": "ジコチューで行こう!"
+              },
+              {
+                "index": 24,
+                "left": "26君に叱られたYouTube ↗(外部サイト)",
+                "right": "君に叱られた"
+              },
+              {
+                "index": 25,
+                "left": "27裸足でSummerYouTube ↗(外部サイト)",
+                "right": "裸足でSummer"
+              },
+              {
+                "index": 26,
+                "left": "28Sing Out!YouTube ↗(外部サイト)",
+                "right": "Sing Out!"
+              },
+              {
+                "index": 27,
+                "left": "(EN)29キャラバンは眠らない",
+                "right": "(EN)キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)30他人のそら似",
+                "right": "(EN)他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)31これから",
+                "right": "(EN)これから(齋藤飛鳥ソロ)"
+              },
+              {
+                "index": 30,
+                "left": "(EN)32乃木坂の詩",
+                "right": "(EN)乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
@@ -1762,6 +2795,172 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              true,
+              true
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 0,
+                "left": "2ここにはないもの",
+                "right": "ここにはないもの"
+              },
+              {
+                "index": 1,
+                "left": "3ありがちな恋愛",
+                "right": "ありがちな恋愛"
+              },
+              {
+                "index": 2,
+                "left": "4制服のマネキン",
+                "right": "制服のマネキン"
+              },
+              {
+                "index": 3,
+                "left": "5ハウス!",
+                "right": "ハウス!"
+              },
+              {
+                "index": 4,
+                "left": "6ダンケシェーン",
+                "right": "ダンケシェーン"
+              },
+              {
+                "index": 5,
+                "left": "7私、起きる。",
+                "right": "私、起きる。"
+              },
+              {
+                "index": 6,
+                "left": "8のような存在",
+                "right": "のような存在"
+              },
+              {
+                "index": 7,
+                "left": "9僕のこと、知ってる?",
+                "right": "僕のこと、知ってる?"
+              },
+              {
+                "index": 8,
+                "left": "10扇風機",
+                "right": "扇風機"
+              },
+              {
+                "index": 9,
+                "left": "11あの日、僕は咄嗟に嘘をついた",
+                "right": "あの日 僕は咄嗟に嘘をついた"
+              },
+              {
+                "index": 10,
+                "left": "12Hard to say",
+                "right": "Hard to say"
+              },
+              {
+                "index": 11,
+                "left": "13Another Ghost",
+                "right": "Another Ghost（齋藤飛鳥ソロ）"
+              },
+              {
+                "index": 12,
+                "left": "14Threefold choice",
+                "right": "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）"
+              },
+              {
+                "index": 13,
+                "left": "15サヨナラ stay with me",
+                "right": "サヨナラ Stay with me"
+              },
+              {
+                "index": 14,
+                "left": "16路面電車の街",
+                "right": "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）"
+              },
+              {
+                "index": 15,
+                "left": "17他の星から",
+                "right": "他の星から（齋藤飛鳥、遠藤さくら）"
+              },
+              {
+                "index": 16,
+                "left": "18空扉YouTube ↗(外部サイト)",
+                "right": "空扉（センター：梅澤美波）"
+              },
+              {
+                "index": 17,
+                "left": "19全部 夢のままYouTube ↗(外部サイト)",
+                "right": "全部 夢のまま（センター：与田祐希）"
+              },
+              {
+                "index": 18,
+                "left": "20Wilderness worldYouTube ↗(外部サイト)",
+                "right": "Wilderness world"
+              },
+              {
+                "index": 19,
+                "left": "21インフルエンサーYouTube ↗(外部サイト)",
+                "right": "インフルエンサー（センター：齋藤飛鳥、山下美月）"
+              },
+              {
+                "index": 20,
+                "left": "22深読み",
+                "right": "深読み"
+              },
+              {
+                "index": 21,
+                "left": "23いつかできるから今日できる",
+                "right": "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）"
+              },
+              {
+                "index": 22,
+                "left": "24あらかじめ語られるロマンス",
+                "right": "あらかじめ語られるロマンス"
+              },
+              {
+                "index": 23,
+                "left": "25ジコチューで行こう！YouTube ↗(外部サイト)",
+                "right": "ジコチューで行こう!"
+              },
+              {
+                "index": 24,
+                "left": "26君に叱られたYouTube ↗(外部サイト)",
+                "right": "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）"
+              },
+              {
+                "index": 25,
+                "left": "27裸足でSummerYouTube ↗(外部サイト)",
+                "right": "裸足でSummer"
+              },
+              {
+                "index": 26,
+                "left": "28Sing Out!YouTube ↗(外部サイト)",
+                "right": "Sing Out!"
+              },
+              {
+                "index": 27,
+                "left": "(EN)29キャラバンは眠らない",
+                "right": "キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)30他人のそら似",
+                "right": "他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)31これから",
+                "right": "これから"
+              },
+              {
+                "index": 30,
+                "left": "(EN)32乃木坂の詩",
+                "right": "乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
@@ -1774,6 +2973,172 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              true,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "2ここにはないもの",
+                "right": "ここにはないもの"
+              },
+              {
+                "index": 1,
+                "left": "3ありがちな恋愛",
+                "right": "ありがちな恋愛"
+              },
+              {
+                "index": 2,
+                "left": "4制服のマネキン",
+                "right": "制服のマネキン"
+              },
+              {
+                "index": 3,
+                "left": "5ハウス!",
+                "right": "ハウス!"
+              },
+              {
+                "index": 4,
+                "left": "6ダンケシェーン",
+                "right": "ダンケシェーン"
+              },
+              {
+                "index": 5,
+                "left": "7私、起きる。",
+                "right": "私、起きる。"
+              },
+              {
+                "index": 6,
+                "left": "8のような存在",
+                "right": "のような存在"
+              },
+              {
+                "index": 7,
+                "left": "9僕のこと、知ってる?",
+                "right": "僕のこと、知ってる?"
+              },
+              {
+                "index": 8,
+                "left": "10扇風機",
+                "right": "扇風機"
+              },
+              {
+                "index": 9,
+                "left": "11あの日 僕は咄嗟に嘘をついた",
+                "right": "あの日 僕は咄嗟に嘘をついた"
+              },
+              {
+                "index": 10,
+                "left": "12Hard to say",
+                "right": "Hard to say"
+              },
+              {
+                "index": 11,
+                "left": "13Another Ghost",
+                "right": "Another Ghost(齋藤飛鳥ソロ)"
+              },
+              {
+                "index": 12,
+                "left": "14Threefold choice",
+                "right": "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)"
+              },
+              {
+                "index": 13,
+                "left": "15サヨナラ Stay with me",
+                "right": "サヨナラ Stay with me"
+              },
+              {
+                "index": 14,
+                "left": "16路面電車の街",
+                "right": "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)"
+              },
+              {
+                "index": 15,
+                "left": "17他の星から",
+                "right": "他の星から(齋藤飛鳥・遠藤さくら)"
+              },
+              {
+                "index": 16,
+                "left": "18空扉",
+                "right": "空扉"
+              },
+              {
+                "index": 17,
+                "left": "19全部 夢のまま",
+                "right": "全部 夢のまま"
+              },
+              {
+                "index": 18,
+                "left": "20Wilderness world",
+                "right": "Wilderness world"
+              },
+              {
+                "index": 19,
+                "left": "21インフルエンサー",
+                "right": "インフルエンサー"
+              },
+              {
+                "index": 20,
+                "left": "22深読み",
+                "right": "深読み"
+              },
+              {
+                "index": 21,
+                "left": "23いつかできるから今日できる",
+                "right": "いつかできるから今日できる"
+              },
+              {
+                "index": 22,
+                "left": "24あらかじめ語られるロマンス",
+                "right": "あらかじめ語られるロマンス"
+              },
+              {
+                "index": 23,
+                "left": "25ジコチューで行こう!",
+                "right": "ジコチューで行こう!"
+              },
+              {
+                "index": 24,
+                "left": "26君に叱られた",
+                "right": "君に叱られた"
+              },
+              {
+                "index": 25,
+                "left": "27裸足でSummer",
+                "right": "裸足でSummer"
+              },
+              {
+                "index": 26,
+                "left": "28Sing Out !",
+                "right": "Sing Out!"
+              },
+              {
+                "index": 27,
+                "left": "(EN)E1キャラバンは眠らない",
+                "right": "(EN)キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)E2他人のそら似",
+                "right": "(EN)他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)E3これから",
+                "right": "(EN)これから(齋藤飛鳥ソロ)"
+              },
+              {
+                "index": 30,
+                "left": "(EN)E4乃木坂の詩",
+                "right": "(EN)乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
@@ -1786,6 +3151,172 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              true,
+              true
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 0,
+                "left": "2ここにはないもの",
+                "right": "ここにはないもの"
+              },
+              {
+                "index": 1,
+                "left": "3ありがちな恋愛",
+                "right": "ありがちな恋愛"
+              },
+              {
+                "index": 2,
+                "left": "4制服のマネキン",
+                "right": "制服のマネキン"
+              },
+              {
+                "index": 3,
+                "left": "5ハウス!",
+                "right": "ハウス!"
+              },
+              {
+                "index": 4,
+                "left": "6ダンケシェーン",
+                "right": "ダンケシェーン"
+              },
+              {
+                "index": 5,
+                "left": "7私、起きる。",
+                "right": "私、起きる。"
+              },
+              {
+                "index": 6,
+                "left": "8のような存在",
+                "right": "のような存在"
+              },
+              {
+                "index": 7,
+                "left": "9僕のこと、知ってる?",
+                "right": "僕のこと、知ってる?"
+              },
+              {
+                "index": 8,
+                "left": "10扇風機",
+                "right": "扇風機"
+              },
+              {
+                "index": 9,
+                "left": "11あの日 僕は咄嗟に嘘をついた",
+                "right": "あの日 僕は咄嗟に嘘をついた"
+              },
+              {
+                "index": 10,
+                "left": "12Hard to say",
+                "right": "Hard to say"
+              },
+              {
+                "index": 11,
+                "left": "13Another Ghost",
+                "right": "Another Ghost（齋藤飛鳥ソロ）"
+              },
+              {
+                "index": 12,
+                "left": "14Threefold choice",
+                "right": "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）"
+              },
+              {
+                "index": 13,
+                "left": "15サヨナラ Stay with me",
+                "right": "サヨナラ Stay with me"
+              },
+              {
+                "index": 14,
+                "left": "16路面電車の街",
+                "right": "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）"
+              },
+              {
+                "index": 15,
+                "left": "17他の星から",
+                "right": "他の星から（齋藤飛鳥、遠藤さくら）"
+              },
+              {
+                "index": 16,
+                "left": "18空扉",
+                "right": "空扉（センター：梅澤美波）"
+              },
+              {
+                "index": 17,
+                "left": "19全部 夢のまま",
+                "right": "全部 夢のまま（センター：与田祐希）"
+              },
+              {
+                "index": 18,
+                "left": "20Wilderness world",
+                "right": "Wilderness world"
+              },
+              {
+                "index": 19,
+                "left": "21インフルエンサー",
+                "right": "インフルエンサー（センター：齋藤飛鳥、山下美月）"
+              },
+              {
+                "index": 20,
+                "left": "22深読み",
+                "right": "深読み"
+              },
+              {
+                "index": 21,
+                "left": "23いつかできるから今日できる",
+                "right": "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）"
+              },
+              {
+                "index": 22,
+                "left": "24あらかじめ語られるロマンス",
+                "right": "あらかじめ語られるロマンス"
+              },
+              {
+                "index": 23,
+                "left": "25ジコチューで行こう!",
+                "right": "ジコチューで行こう!"
+              },
+              {
+                "index": 24,
+                "left": "26君に叱られた",
+                "right": "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）"
+              },
+              {
+                "index": 25,
+                "left": "27裸足でSummer",
+                "right": "裸足でSummer"
+              },
+              {
+                "index": 26,
+                "left": "28Sing Out !",
+                "right": "Sing Out!"
+              },
+              {
+                "index": 27,
+                "left": "(EN)E1キャラバンは眠らない",
+                "right": "キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)E2他人のそら似",
+                "right": "他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)E3これから",
+                "right": "これから"
+              },
+              {
+                "index": 30,
+                "left": "(EN)E4乃木坂の詩",
+                "right": "乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
@@ -1798,6 +3329,82 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 31,
+            "openingOverture": [
+              false,
+              true
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 11,
+                "left": "Another Ghost(齋藤飛鳥ソロ)",
+                "right": "Another Ghost（齋藤飛鳥ソロ）"
+              },
+              {
+                "index": 12,
+                "left": "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+                "right": "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）"
+              },
+              {
+                "index": 14,
+                "left": "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+                "right": "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）"
+              },
+              {
+                "index": 15,
+                "left": "他の星から(齋藤飛鳥・遠藤さくら)",
+                "right": "他の星から（齋藤飛鳥、遠藤さくら）"
+              },
+              {
+                "index": 16,
+                "left": "空扉",
+                "right": "空扉（センター：梅澤美波）"
+              },
+              {
+                "index": 17,
+                "left": "全部 夢のまま",
+                "right": "全部 夢のまま（センター：与田祐希）"
+              },
+              {
+                "index": 19,
+                "left": "インフルエンサー",
+                "right": "インフルエンサー（センター：齋藤飛鳥、山下美月）"
+              },
+              {
+                "index": 21,
+                "left": "いつかできるから今日できる",
+                "right": "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）"
+              },
+              {
+                "index": 24,
+                "left": "君に叱られた",
+                "right": "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）"
+              },
+              {
+                "index": 27,
+                "left": "(EN)キャラバンは眠らない",
+                "right": "キャラバンは眠らない"
+              },
+              {
+                "index": 28,
+                "left": "(EN)他人のそら似",
+                "right": "他人のそら似"
+              },
+              {
+                "index": 29,
+                "left": "(EN)これから(齋藤飛鳥ソロ)",
+                "right": "これから"
+              },
+              {
+                "index": 30,
+                "left": "(EN)乃木坂の詩",
+                "right": "乃木坂の詩"
+              }
+            ]
+          },
           "provisional": true,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
