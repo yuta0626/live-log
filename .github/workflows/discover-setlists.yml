@@ -240,6 +240,9 @@ jobs:
               elif host=='livevault.jp':
                   blocks=[x for h,x in probe.lists if h.startswith('セットリスト') and re.search(r'(?<!\d)0?'+str(date.month)+r'[/月]0?'+str(date.day)+r'(?!\d)',unicodedata.normalize('NFKC',h))]
                   if len(blocks)!=2: return []
+                  # A month/day heading alone cannot establish the concert year.
+                  full_dates=set(tuple(map(int,m)) for m in re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[./年-]\s*(\d{1,2})\s*[./月-]\s*(\d{1,2})(?!\d)',page))
+                  if full_dates!={(date.year,date.month,date.day)}: return []
                   songs=blocks[0]+['(EN)'+x for x in blocks[1]]
               elif host=='48pedia.org':
                   blocks=[x for h,x in probe.lists if h==f'{date.month}月{date.day}日']
