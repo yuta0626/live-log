@@ -590,8 +590,15 @@ jobs:
                   title=m[1].strip()
                   if not title or len(title)>100 or title.startswith(('iTunes','レコチョク','HMV','Amazon')): return []
                   songs.append(title)
-              if len(songs)!=section.count('曲の詳細を見る'): return []
-              return [songs] if songs else []
+              if songs and len(songs)==section.count('曲の詳細を見る'): return [songs]
+              # Alternate layout: explicit numbered rows, only within the bounded setlist section.
+              rows=[]
+              for line in section.splitlines():
+                  m=re.fullmatch(r'\s*(\d{1,2})[.、:：]\s*(.{1,150})\s*',line)
+                  if not m: continue
+                  if int(m[1])!=len(rows)+1: return []
+                  rows.append(m[2].strip())
+              return [rows] if len(rows)>=6 else []
           rules={}
           checked=set()
           def dated_links(body,base):
