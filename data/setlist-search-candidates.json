@@ -7718,7 +7718,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "dc278aa0-2793-4019-98a8-9f28cd4e70bb",
+      "requestId": "896432b8-dc3d-4fe9-9d33-4d0ffaa6cbe8",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -7727,7 +7727,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502332,
+          "receivedCharacters": 502539,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -7916,7 +7916,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141502,
+          "receivedCharacters": 141402,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8493,7 +8493,7 @@
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199860,
+          "receivedCharacters": 199862,
           "parseStatus": "no dated numbered block"
         },
         {
