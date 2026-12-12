@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.308</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.309</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1641,7 +1641,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.308</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.309</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4691,9 +4691,10 @@ function catalogueCompare305(result,artist){
   let raw=rawRows(source);
   if(hostKey(source)==='livevault.jp'){
    let main=0,en=0;
-   const numbered=raw.map(x=>{const m=String(x.title).normalize('NFKC').match(/^(E)?(\d{1,2})[.\s、:：-]*(.+)$/i);if(!m)return null;const expected=m[1]?++en:++main;return Number(m[2])===expected?{...x,title:m[3].trim(),encore:!!m[1]||x.encore}:null;});
+   const numbered=raw.map(x=>{const m=String(x.title).normalize('NFKC').replace(/^\(EN\)\s*/i,'').match(/^(E)?(\d{1,2})[.\s、:：-]*(.+)$/i);if(!m)return null;const expected=m[1]?++en:++main;return Number(m[2])===expected?{...x,title:m[3].trim(),encore:!!m[1]||x.encore}:null;});
    if(numbered.length>=6&&numbered.every(Boolean))raw=numbered;
   }
+  if(hostKey(source)==='yawarakai.com')raw=raw.map(x=>({...x,title:String(x.title).replace(/\s+アンコール\s*$/,'').trim()}));
   const songs=[],excluded=[];let encore=false,encoreStartIndex=null;
   for(const x of raw){if(x.encore)encore=true;let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜～]/).map(t=>t.trim()).filter(Boolean);const norm=t=>String(t).normalize('NFKC').replace(/[\s・]/g,'').toLowerCase();if(split.length>=2&&split.length<=5&&(result.sources||[]).some(other=>{if(hostKey(other)===hostKey(source)||other.eligibleForOrderComparison!==true)return false;const seq=rawRows(other).map(r=>norm(r.title));return seq.some((_,i)=>split.every((t,j)=>norm(t)===seq[i+j]));}))parts=split;}for(const part of parts){const t=title(part);if(!t){excluded.push(part);continue;}if(encore&&encoreStartIndex===null)encoreStartIndex=songs.length;songs.push(t);}}
   return {...source,registeredSongs:songs,excludedSongs:excluded,encoreStartIndex};
@@ -4706,7 +4707,7 @@ function catalogueCompare305(result,artist){
  candidates.sort((a,b)=>b.count-a.count||b.x.registeredSongs.length-a.x.registeredSongs.length||Number(b.x.encoreStartIndex!==null)-Number(a.x.encoreStartIndex!==null)||a.x.url.localeCompare(b.x.url));
  const best=candidates[0],tie=best&&candidates.some(c=>c.count===best.count&&c.x.registeredSongs.length===best.x.registeredSongs.length&&JSON.stringify(c.x.registeredSongs)!==JSON.stringify(best.x.registeredSongs));
  const rec=best&&!tie?{songs:best.x.registeredSongs,encoreStartIndex:best.x.encoreStartIndex,supportCount:best.count,urls:best.supporters.map(x=>x.url),status:'recommended-for-review'}:null;
- for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?'曲目抽出できず':(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const missing=b.filter(t=>!a.includes(t)),extra=a.filter(t=>!b.includes(t));const order=sub(a.filter(t=>b.includes(t)),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push('曲順の信頼性未確認');}if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
+ for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(x.dateScopeUnverified){x.comparisonDetail='公演日未確認・比較対象外';continue;}if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?'曲目抽出できず':(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const missing=b.filter(t=>!a.includes(t)),extra=a.filter(t=>!b.includes(t));const order=sub(a.filter(t=>b.includes(t)),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push('曲順の信頼性未確認');}if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
  return {recommendation:rec,sources:rows};
 }
 function showSavedSearchResult(snapshot){
@@ -4719,16 +4720,16 @@ function showSavedSearchResult(snapshot){
   add(dialog,'p',artist+' ／ '+date,'margin:0 0 8px');
   add(dialog,'p',rec?.songs?.length?'推奨 '+rec.songs.length+'曲 ／ 比較支持 '+rec.supportCount+'サイト':'推奨セトリを選定できませんでした。','font-weight:bold;font-size:17px;margin:0 0 16px');
   add(dialog,'h4','調査サイト','margin:12px 0 6px');
-  const table=add(dialog,'table','','width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px');
+  const table=add(dialog,'table','','width:100%;max-width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:12px');
   const tr=add(table,'tr','');
-  for(const [label,width] of [['サイト','46%'],['曲数','15%'],['比較結果','39%']])add(tr,'th',label,'width:'+width+';padding:7px 4px;background:#303640;text-align:left;border-bottom:1px solid #454b55');
+  for(const [label,width] of [['サイト','32%'],['曲数','20%'],['比較結果','48%']])add(tr,'th',label,'width:'+width+';padding:7px 4px;background:#303640;text-align:left;border-bottom:1px solid #454b55');
   const sources=[...(result.sources||[])].sort((a,b)=>Number(!!rec?.urls?.includes(b.url))-Number(!!rec?.urls?.includes(a.url))||(b.songs?.length||0)-(a.songs?.length||0));
   const retainedHosts=new Set(['lsecret-gardenl.com','fuk-iju.com','seesaawiki.jp','yawarakai.com','motoryokoblog.com','livefans.jp','setoli.monster','livevault.jp','dailysetlist.net','48pedia.org','n46hako.com','idoldays.jp','meaning-of-goodbye.com','setlist.fm']);
   const visibleSources=sources.filter(x=>{if(x.songs?.length)return true;try{return retainedHosts.has(new URL(x.url).hostname.replace(/^www\./,''))&&!!x.fetchStatus&&x.fetchStatus!=='未調査';}catch{return false;}});
   for(const source of visibleSources){
    const n=source.songs?.length||0,match=rec?.urls?.includes(source.url);
    const row=add(table,'tr','','background:'+(match?'#253b32':'#20242b'));
-   const cell=()=>add(row,'td','','padding:7px 4px;border-bottom:1px solid #414650;vertical-align:top;overflow-wrap:anywhere');
+   const cell=()=>add(row,'td','','padding:7px 4px;border-bottom:1px solid #414650;vertical-align:top;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;box-sizing:border-box');
    const name=cell();
    try{const u=new URL(source.url);if(u.protocol==='https:'){const link=add(name,'a',u.hostname.replace(/^www\./,''),'color:#a4c8f5;text-decoration:underline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}
    cell().textContent=n?n+'曲'+(Array.isArray(source.registeredSongs)?'（比較 '+source.registeredSongs.length+'曲）':''):'—';
@@ -4812,9 +4813,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.308\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.309\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.308\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.309\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
