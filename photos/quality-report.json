@@ -1,20 +1,764 @@
 {
-  "date": "2026-12-12T15:28:18.569386+00:00",
+  "date": "2026-12-12T15:44:29.574052+00:00",
   "existing_reviewed": 200,
   "existing_flagged": 962,
-  "existing_pending": 1747,
+  "existing_pending": 1837,
   "new_accepted": 0,
-  "new_pending": [],
+  "new_pending": [
+    {
+      "src": "https://image.news.livedoor.com/newsimage/stf/6/a/6ad98_1830_ff65bf49_28a03bd3.jpeg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、グループ14周年を祝うバースデーライブ開催 今年は東京ドームで3デイズ公演に - ライブドアニュース",
+      "source": "https://news.livedoor.com/article/detail/30643248/"
+    },
+    {
+      "src": "https://cdn.entameclip.com/2025/02/pic20250219nogizaka46-1200x675.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 6期生夏組の新たな集合写真が公開！ - 日刊エンタメクリップ",
+      "source": "https://entameclip.com/news/426085/"
+    },
+    {
+      "src": "https://assets.st-note.com/production/uploads/images/344955949/rectangle_large_type_2_c7260c62cc0552552ea6f27e0bd41dd5.jpg",
+      "reason": "unverified source",
+      "title": "個の乃木坂46と、グループの乃木坂46｜るるる編集部",
+      "source": "https://note.com/nogi_thinker/n/nc89edb065c7e"
+    },
+    {
+      "src": "https://realsound.jp/wp-content/uploads/2018/07/20180708-nogi.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46はこれからどこへ向かう？ 6thアニバライブからグループの“存在意義の変化”を紐解く - Real Sound｜リアルサウンド",
+      "source": "https://realsound.jp/2018/07/post-227545.html"
+    },
+    {
+      "src": "https://newscast.jp/attachments/WSx3Qmd7RZdEvLDrfUwy.jpg?w=940&h=940&a=1",
+      "reason": "unverified source",
+      "title": "乃木坂46とJAグループ「国消国産」を新ビジュアルでPR メンバーが国産農畜産物の魅力を伝えるショート動画をTikTokなどで随時公開！ |  NEWSCAST",
+      "source": "https://newscast.jp/smart/news/8223824"
+    },
+    {
+      "src": "https://www.lvtimes.net/wp-content/uploads/2024/09/E4_0611-700x467.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46井上和、2年連続座長を務める！「乃木坂46が大好きです」＜真夏の全国ツアー2024＞ | Liveen Times",
+      "source": "https://www.lvtimes.net/broad/61913/"
+    },
+    {
+      "src": "https://www.atpress.ne.jp/releases/328436/img_328436_2.jpg?format=webp&ts=1735033486",
+      "reason": "unverified source",
+      "title": "乃木坂46が生産現場に思いを込めて！ JAグループが“国消国産(こくしょうこくさん)”を題材にしたテレビCMを初公開！ | 全国農業協同組合中央会",
+      "source": "https://www.atpress.ne.jp/news/328436"
+    },
+    {
+      "src": "https://m.media-amazon.com/images/I/A1k0x29BD5L._AC_UF1000,1000_QL80_.jpg",
+      "reason": "unverified source",
+      "title": "Amazon.co.jp: 乃木坂46 盛り上がれ! NEW STAGE : アイドル研究会: 本",
+      "source": "https://www.amazon.co.jp/%E4%B9%83%E6%9C%A8%E5%9D%8246-%E7%9B%9B%E3%82%8A%E4%B8%8A%E3%81%8C%E3%82%8C-NEW-STAGE-%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E7%A0%94%E7%A9%B6%E4%BC%9A/dp/4846311473"
+    },
+    {
+      "src": "https://bezzy.jp/cms/wp-content/uploads/2025/05/Nogizaka46_13thBDL_35.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46が13周年ライブで示した矜持  グループは新たな“希望”を携えさらに進化する未来へ｜Bezzy［ベジー］｜「人の魅力」にフォーカスしたエンタメメディア",
+      "source": "https://bezzy.jp/2025/05/67210/?gallery=67210&aid=67194&gn=34"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7655670910736813319&location=0&aid=1988",
+      "reason": "unverified source",
+      "title": "アトノマツリ・あと7曲・ってかさ メドレー｜乃木坂46 Coupling Collection Day2 | TikTok",
+      "source": "https://www.tiktok.com/@nogi_ch2/video/7655670910736813319"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HW1x4dYbMAAzs0U?format=jpg&name=large",
+      "reason": "unverified source",
+      "title": "乃木坂46 on X: \"現在放送中の 読売テレビ・日本テレビ系「#ベストヒット歌謡祭 2026」 ベストヒットSPユニットに #小川彩  が出演します✨ 「LOVE涙色」をコラボ歌唱🎤 あーや緊張中、、！ 是非ど緊張あーやを応援してください✨ #ベストヒット歌謡祭 #あーや緊張中\" /  X",
+      "source": "https://x.com/nogizaka46/status/2120471610763395247"
+    },
+    {
+      "src": "https://e.usen.com/image/d2ec650a15fbf78c1308cdfae63f00c187e1a02e.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46・櫻坂46・日向坂46の3グループによる\"新参者 二〇二五\"幕開き！ | USENの音楽情報サイト「encore（アンコール）」",
+      "source": "https://e.usen.com/news/news-event/4646463.html"
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2023/02/A4_0481WEBRS.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 初の5期生単独ライブ！ 1万2000人のオーディエンスを見事に魅了した気合いに満ち溢れる熱いステージ – ニッポン放送 NEWS  ONLINE",
+      "source": "https://news.1242.com/article/420457"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3898779461416274385",
+      "reason": "unverified source",
+      "title": "., 【13thBDL BD&DVD発売|14thBDL直前】, #賀喜遥香 ライブソロカット！, #乃木坂46_13thBDL発売中,  #乃木坂46, #nogigram",
+      "source": "https://www.instagram.com/reel/DYbP0N3TknR/"
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2023/02/A7_1804WEBRS.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 4期生単独ライブ “16人”の思いを込めたパフォーマンスで最高の笑顔を振りまく！ – ニッポン放送 NEWS ONLINE",
+      "source": "https://news.1242.com/article/420767"
+    },
+    {
+      "src": "https://prcdn.freetls.fastly.net/release_image/22425/2959/22425-2959-15aa3124f693306dcb99fd38c32e371d-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+      "reason": "unverified source",
+      "title": "IZ*ONE、乃木坂46、櫻坂46など有名アイドルグループへ多数楽曲提供！『CHOCOLATE MIXの楽曲を歌おう！』エントリー受付開始 |  AWA株式会社のプレスリリース",
+      "source": "https://prtimes.jp/main/html/rd/p/000002959.000022425.html"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3847522368856740573",
+      "reason": "unverified source",
+      "title": "次回の 乃木坂スター誕生 SIXは 今年1月に開催した 乃木坂スター誕生LIVE の裏側に密着🎥⟡⋆* 1万人の前で歌う貴重なソロ歌唱やSPユニットなど数々の名シーン大放出⸝⋆  先輩・小川彩&中西アルノも登場！ゲストMAX&ゴスペラーズとの豪華コラボや秘蔵インタビューも🎞️ˊ˗",
+      "source": "https://www.instagram.com/p/DVlJVdpk0zA/"
+    },
+    {
+      "src": "https://realsound.jp/wp-content/uploads/2026/01/20260118-nogizaka-04.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46、6期生がステージに刻む進化 積み重ねてきた“歌”でも魅了した『乃木坂スター誕生! SIX LIVE』 - Real  Sound｜リアルサウンド",
+      "source": "https://realsound.jp/2026/01/post-2280338.html"
+    },
+    {
+      "src": "https://contents.oricon.co.jp/upimg/news/2439000/2438143/20260223_233952_p_o_73811181.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、有明アリーナ4daysライブ完走 サプライズ発表も続々 遠藤さくら「幸せな涙ってあるんですね」【ライブレポート】 |  オリコンニュース（ORICON NEWS）",
+      "source": "https://www.oricon.co.jp/news/2438143/full/"
+    },
+    {
+      "src": "https://cdn.dentsu-ho-dev.com/ff468c51-568e-486a-a0af-2e685e5128a3/content_46.jpg",
+      "reason": "unverified source",
+      "title": "リクルート「受験サプリ」ライブ 氣志團、乃木坂46と「乃木團」!? で大卒業式",
+      "source": "https://dentsu-ho.com/articles/2353"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7700360004242509077&location=0&aid=1988",
+      "reason": "unverified source",
+      "title": "乃木坂46 冨里奈央 - ひとつ手前のインターチェンジ ミニライブ | TikTok",
+      "source": "https://www.tiktok.com/@user877000386932/video/7700360004242509077"
+    },
+    {
+      "src": "https://news.audee.jp/news/contents/D2CDji2HIJDJ.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46賀喜遥香 北海道のライブ後に行った“焼肉会”を振り返る「五百城茉央ちゃん、冨里奈央ちゃん、川端晃菜ちゃんと同じテーブルで…」 |  無料のアプリでラジオを聴こう！ | radiko news(ラジコニュース)",
+      "source": "https://news.radiko.jp/article/station/FMT/139065/"
+    },
+    {
+      "src": "https://ogre.natalie.mu/media/news/music/2020/1206/nogizaka46_4kisei_live1206_12.jpg?impolicy=m&imwidth=750&imdensity=1",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂4期生が16人で臨んだ配信ライブ、早川聖来の初センター曲お披露目（ライブレポート / 写真22枚） - 音楽ナタリー",
+      "source": "https://natalie.mu/music/news/407686"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/DMwBtLxowOk/maxresdefault.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂スター誕生！SIX #40 ⑥『SPユニット１』【乃木坂46💜6期生】",
+      "source": "https://www.youtube.com/watch?v=DMwBtLxowOk"
+    },
+    {
+      "src": "https://contents.oricon.co.jp/upimg/news/2439000/2438143/20260223_233951_p_o_90883966.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、有明アリーナ4daysライブ完走 サプライズ発表も続々 遠藤さくら「幸せな涙ってあるんですね」【ライブレポート】 |  オリコンニュース（ORICON NEWS）",
+      "source": "https://www.oricon.co.jp/news/2438143/full/"
+    },
+    {
+      "src": "https://www.nikkansports.com/entertainment/news/img/202403100001529-w500_12.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、12周年記念ライブ完走 山下美月「みんなが主役のグループであってほしい」スピーチ全文 - 坂道写真ニュース : 日刊スポーツ",
+      "source": "https://www.nikkansports.com/entertainment/photonews/photonews_nsInc_202403100001529-12.html"
+    },
+    {
+      "src": "https://prcdn.freetls.fastly.net/release_image/64643/4378/64643-4378-6e97cbced5d27496a7976ee37abbd541-1920x1080.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+      "reason": "unverified source",
+      "title": "乃木坂46・6期生11名が挑む初の全国ツアー、集大成の舞台は日本武道館！『乃木坂46 6期生全国ツアー2026  FINAL!』12月16日（水）「ABEMA PPV」にて生放送決定 | 株式会社AbemaTVのプレスリリース",
+      "source": "https://prtimes.jp/main/html/rd/p/000004378.000064643.html"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7640720004274588948&location=0&aid=1988",
+      "reason": "unverified source",
+      "title": "賀喜遥香 ライブソロカット！乃木坂46 13thBDL発売中 | TikTok",
+      "source": "https://www.tiktok.com/@nogizaka46_official/video/7640720004274588948"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3973902590043717226",
+      "reason": "unverified source",
+      "title": "真夏の全国ツアー2026」TOKYO 明治神宮野球場🏝️ 「 やっぱ乃木坂だな 」キャンペーンから 5期生のソロショットをお届け🩷 ⁡  みなさんこのハッシュタグをつけて いっぱい投稿してくださいね！ ⁡ そして本日8月29日（土）20:30〜Day3のリピート配信です！ ぜひご覧 ...",
+      "source": "https://www.instagram.com/p/DcmtPusj0g2/"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=2823637785728605119",
+      "reason": "unverified source",
+      "title": "#なぎのな, ソロ歌唱トップバッターも期待大！, #乃木坂46, #乃木坂5期生, #乃木坂スター誕生, #新乃木坂スター誕生, #乃木坂,  #nogizaka46, #5期生, #井上和, #のぎのなぎ, #一ノ瀬美空, #菅原咲月, #小川彩, #冨里奈央, #奥田いろは,  #中西アルノ, #五百城茉央, #池田瑛紗 , #川崎桜",
+      "source": "https://www.instagram.com/reel/Ccvk5sYuVu_/"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/GijOQgRbEAEailk?format=jpg&name=large",
+      "reason": "unverified source",
+      "title": "オリコンニュース on X: \"🩵乃木坂46『37thSGアンダーライブ』💚 メイン企画はダンスを封印したソロ歌唱🎤  座長・冨里奈央は「今、話したい誰かがいる」 📷ライブ写真11点＆全日程セットリスト https://t.co/5NEVmksW0x… #乃木坂 37thSGアンダーライブ\" / X",
+      "source": "https://x.com/oricon/status/1884983288118616424"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/GzgUyu4asAASUnI?format=webp&name=large",
+      "reason": "unverified source",
+      "title": "オリコンニュース on X: \"📺️『Spicy Sessions』 乃木坂46中西アルノ 「ネーブルオレンジ」ソロ歌唱❗️ 「乃木坂の曲は緊張します。  背負うものが多いので」 セントチヒロ・チッチとBiSHセッションも🎤 https://t.co/JpkFm9Xbh2 #SpicySessions  @SSessions_tbsch\" / X",
+      "source": "https://x.com/oricon/status/1961340586981560519"
+    },
+    {
+      "src": "https://pbs.twimg.com/amplify_video_thumb/2128142908918571008/img/XNgsJW8K9yYn2uUa.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂４６ 今、話したい何かがある on X: \"#spicysessions 初回のソロ歌唱 ではバンドの音に乗り切れず余裕がなかった印象だったのが、その後のライブを含めた経験が積み上がった分だけ余裕を感じる。グループにいるうちにソロ楽曲を出してもおかしくない。\"  / X",
+      "source": "https://x.com/tonytani37/status/2129500581861724570"
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2021/03/A1_1009RS.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 堀未央奈 涙のラストステージ – ニッポン放送 NEWS ONLINE",
+      "source": "https://news.1242.com/article/281317"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/100998_1.JPG",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46 38thSGアンダーライブ」舞台裏密着ドキュメンタリーの放送が決定！",
+      "source": "https://www.nogizaka46.com/s/n46/news/detail/100998"
+    },
+    {
+      "src": "https://hightonelab.jp/wp-content/uploads/2026/05/hightonelab-header-with-logo-large-01-web.jpg",
+      "reason": "unverified source",
+      "title": "井上和の歌声はどう変わった？乃木坂46加入からソロ歌唱までの変遷 | ハイトーンボイス研究所",
+      "source": "https://hightonelab.jp/nagi-inoue-vocal-evolution/"
+    },
+    {
+      "src": "https://www.crank-in.net/img/db/223127079165054_650.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46 5期生の初アリーナ公演「新・乃木坂スター誕生！LIVE」 11人のソロ歌唱＆新曲「17分間」も初披露 - 写真（recommend） -  エンタメ - ニュース ｜クランクイン！",
+      "source": "https://www.crank-in.net/gallery/news/118885/recommend"
+    },
+    {
+      "src": "https://www.billboard-japan.com/scale/news/00000073/73851/800x_sub_image174188.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46衛藤美彩、両国国技館にてソロコンサートを開催 「本気で何度も辞めようと」 | Daily News | Billboard JAPAN",
+      "source": "https://www.billboard-japan.com/d_news/detail/73851/2"
+    },
+    {
+      "src": "https://prtimes.jp/i/58420/12/resize/d58420-12-428265-3.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 9th YEAR BIRTHDAY LIVE”【BARON STREAM】にてライブ配信決定！ |  株式会社アクセルエンターメディアのプレスリリース",
+      "source": "https://prtimes.jp/main/html/rd/p/000000012.000058420.html"
+    },
+    {
+      "src": "https://www.date-navi.com/future/20190311/01_900.jpg",
+      "reason": "unverified source",
+      "title": "ライブレポート]乃木坂46の\"みさ先輩\"卒コンでソロ初披露",
+      "source": "https://www.date-navi.com/future/20190311/index.html"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/c-U85Aa-F_c/maxresdefault.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46、43rdシングル「君ロス」よりアンダーメンバーが歌唱する「編集」先行配信スタート＆MV公開 - CDJournal ニュース",
+      "source": "https://www.cdjournal.com/main/news/nogizaka46/131545"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/V6Xr0u8M_TM/maxresdefault.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂スター誕生！SIX #69 ⑪『乃木スタLIVE紹介１』【乃木坂46💜6期生】",
+      "source": "https://www.youtube.com/watch?v=V6Xr0u8M_TM"
+    },
+    {
+      "src": "https://ogre.natalie.mu/media/news/music/2014/0302/DSC_1402.jpg?impolicy=m&imwidth=750&imdensity=1",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、握手会終了後に西野センター曲サプライズ披露 - 音楽ナタリー",
+      "source": "https://natalie.mu/music/news/111036"
+    },
+    {
+      "src": "https://assets.st-note.com/production/uploads/images/221230185/rectangle_large_type_2_e54cb85c2a64cf36f85bbccf45007934.jpg?width=1200",
+      "reason": "unverified source",
+      "title": "絶望の一秒前を超えて。― 乃木坂46 奥田いろは、静かなる強さの証明 ―｜るるる編集部",
+      "source": "https://note.com/nogi_thinker/n/nbde0209f69c2"
+    },
+    {
+      "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/02/20250224-sai-120907.jpg",
+      "reason": "unverified source",
+      "title": "ライブレポート】与田祐希、故郷・福岡で多くのファンと仲間達に見送られながら感動の乃木坂46卒業 – THE FIRST TIMES",
+      "source": "https://www.thefirsttimes.jp/news/0000573544/"
+    },
+    {
+      "src": "https://motoryokoblog.com/wp-content/uploads/2026/09/nogizaka46_17049_fv.png",
+      "reason": "unverified source",
+      "title": "乃木坂46 12th YEAR BIRTHDAY LIVE セットリストまとめ - もとりょこblog",
+      "source": "https://motoryokoblog.com/?p=17049"
+    },
+    {
+      "src": "https://i0.hdslb.com/bfs/archive/ce67a1799637edbd7cc4d335d1567fc3fbfc74ac.jpg@1280w_720h",
+      "reason": "unverified source",
+      "title": "乃木坂スター誕生！SIX #02 ⑤【鈴木佑捺💜乃木坂46】『歌唱前、後トーク』",
+      "source": "https://www.bilibili.com/video/BV1mVVbzVEvH/"
+    },
+    {
+      "src": "https://images.prod.hjholdings.tv/d3urerHm/uploads/e0205e1d-cfce-4ec1-bfce-e39c0cb0c6ae.png?w=600&h=338",
+      "reason": "unverified source",
+      "title": "乃木坂スター誕生! 乃木坂スター誕生! SIX (#41～) #41 聖飢魔Ⅱデーモン閣下降臨! 川端&長嶋&森平と「HEAVY METAL IS  DEAD」▽海邉「愛にできることはまだあるかい」▽6期生全員で「舞台に立って」 | Hulu(フールー)",
+      "source": "https://www.hulu.jp/watch/100260042"
+    },
+    {
+      "src": "https://new-img.barks.jp/wp-content/uploads/2025/09/08134050/G1_3720-1024x683.jpg",
+      "reason": "unverified source",
+      "title": "ライブレポート】乃木坂46、「すごく楽しくて、幸せで、愛でいっぱいの夏でした！」＜真夏の全国ツアー2025＞完遂 | BARKS",
+      "source": "https://barks.jp/news/1018265"
+    },
+    {
+      "src": "https://japan-newslounge.com/wp-content/uploads/2025/01/20250130tomisato04.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46「37thSGアンダーライブ」座長・冨里奈央と副キャプテン菅原咲月が涙で…！ソロ歌唱の勝負曲は… | News Lounge",
+      "source": "https://japan-newslounge.com/archives/259862"
+    },
+    {
+      "src": "https://www.cdjournal.com/image/jacket/large/Z3/Z347066447.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46、冬のライヴ配信祭り！ 〈6期生全国ツアー2026 FINAL!〉などをLeminoで生配信 - CDJournal ニュース",
+      "source": "https://www.cdjournal.com/main/news/nogizaka46/131747"
+    },
+    {
+      "src": "https://www.lvtimes.net/wp-content/uploads/2025/02/74353ad9883fa2d705516e6293301475.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 与田祐希 卒業コンサートが開催！大園桃子サプライズ登場で「逃げ水」歌唱 | Liveen Times",
+      "source": "https://www.lvtimes.net/broad/66680/"
+    },
+    {
+      "src": "https://tshop.r10s.jp/book/cabinet/1297/2100015151297_1_2.jpg?fitin=208:208",
+      "reason": "unverified source",
+      "title": "楽天市場】その他（お笑い・バラエティー｜Blu-ray）：CD・DVDの通販",
+      "source": "https://www.rakuten.co.jp/category/505039/"
+    },
+    {
+      "src": "https://news.ntv.co.jp/gimage/n24/articles/29b656598a3d4fbba6cff1b0fea071e2/6c877015-6344-4a2a-8696-9a04e2486dac.jpg?w=1200",
+      "reason": "unverified source",
+      "title": "元乃木坂46・生田絵梨花 ソロデビュー きっかけは“新型コロナ” 自粛期間中に音楽制作（2024年1月22日掲載）｜日テレNEWS NNN",
+      "source": "https://news.ntv.co.jp/category/culture/f25b89e0399e4234ad82e821cf59ef14"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-ooD5_rOY98dEPoeCGjMTUWgYefZ9_Ts71B_8UcJaarA4wqjNhz71Wh5yGt2Mc1LBbNfj4cu3sHNECD6SpU8scj8v0GFPui_NUVpF5sTpf-TeSM7z5NytFeg_fMi3XADg9kJeKyCj7ySxkRpeGIQWjg==",
+      "reason": "unverified source",
+      "title": "乃木坂スター誕生!six live」のYahoo!リアルタイム検索 - X（旧Twitter）をリアルタイム検索",
+      "source": "https://search.yahoo.co.jp/realtime/search?ei=UTF-8&p=%E4%B9%83%E6%9C%A8%E5%9D%82%E3%82%B9%E3%82%BF%E3%83%BC%E8%AA%95%E7%94%9F!six%20live&md=h&rkf=1"
+    },
+    {
+      "src": "https://www.crank-in.net/img/db/221126072168049_650.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46 5期生の初アリーナ公演「新・乃木坂スター誕生！LIVE」 11人のソロ歌唱＆新曲「17分間」も初披露 - 写真（recommend） -  エンタメ - ニュース ｜クランクイン！",
+      "source": "https://www.crank-in.net/gallery/news/118885/recommend"
+    },
+    {
+      "src": "https://ogre.natalie.mu/media/news/music/2023/1030/chonogizaka_statan2310.jpg?impolicy=m&imwidth=750&imdensity=1",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46の5期生が歌って踊ってコントする「超・乃木坂スター誕生！LIVE」代々木体育館で開催へ（コメントあり） - 音楽ナタリー",
+      "source": "https://natalie.mu/music/news/547224"
+    },
+    {
+      "src": "https://www.tbs.co.jp/tbs-ch/item/o2921/gallery/image-4.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46アンダードキュメンタリー～37thSGアンダーライブ舞台裏～｜音楽｜TBSチャンネル - TBS",
+      "source": "https://www.tbs.co.jp/tbs-ch/item/o2921/"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202502/mobUXWY39.jpg",
+      "reason": "visual classification uncertain or excluded",
+      "title": "運命的に出逢わなきゃ #さつきぶろぐ",
+      "source": "https://www.nogizaka46.com/s/n46/diary/detail/103178"
+    },
+    {
+      "src": "https://www.nogizaka46.com/images/46/486/db910c0fdbe8f0c7921d1efe42b30.png",
+      "reason": "visual classification uncertain or excluded",
+      "title": "乃木坂46 真夏の全国ツアー2026",
+      "source": "https://www.nogizaka46.com/s/n46/page/summer_tour2026_bf"
+    },
+    {
+      "src": "https://contents.oricon.co.jp/upimg/news/2293000/2292622/20230828_234624_p_o_36472186.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、異例の4日間に驚き「奇跡」 新体制で“雨の神宮”ジンクス破る | オリコンニュース（ORICON NEWS）",
+      "source": "https://www.oricon.co.jp/news/2292622/full/"
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2022/08/A7_3377RS.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46「真夏の全国ツアー2022」無事完走 – ニッポン放送 NEWS ONLINE",
+      "source": "https://news.1242.com/article/383642"
+    },
+    {
+      "src": "https://encount.press/wp-content/uploads/2026/02/23205515/17deb83efcc05052e136bea323a2d50a.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46の\"真夏の全国ツアー2026\"全国8都市で開催決定 井上和「過去最大のツアーとなります！」 | ENCOUNT",
+      "source": "https://encount.press/archives/948649/"
+    },
+    {
+      "src": "https://linkstorage.linkfire.com/medialinks/images/4a3a8f73-77a9-4844-bbed-ee53cb5ec8f7/artwork-600x315.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー2025 セットリスト Day2",
+      "source": "https://nogizaka46.lnk.to/250905"
+    },
+    {
+      "src": "https://urepia.ismcdn.jp/mwimgs/c/a/414m/img_ca8a557e7ea7b313a66e37c0dcad3bba50635.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46、結成10周年！メモリアル公演でファンへのサプライズも【真夏の全国ツアー2021ライブレポ】（1/2） - ぴあWEB",
+      "source": "https://ure.pia.co.jp/articles/-/1148291"
+    },
+    {
+      "src": "https://www.nikkansports.com/entertainment/news/img/202407210000007-w500_1.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46「真夏の全国ツアー」開幕、新曲「チートデイ」初披露 ５年ぶりドーム＆スタジアム巡る - 坂道写真ニュース : 日刊スポーツ",
+      "source": "https://www.nikkansports.com/entertainment/photonews/photonews_nsInc_202407210000007-1.html"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/SgwwoDk4FH4/sddefault.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 『真夏日よ』 コール動画 真夏の全国ツアー2025 明治神宮野球場公演Ver - YouTube",
+      "source": "https://www.youtube.com/watch?v=SgwwoDk4FH4"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i7Arjbp83UXbL2m0nf5umlhIG0sJB53oUJr--HnuTQ3lTFvr5hWPoCHNKWZLBUDv8Dd0oDtDbxHeh5QktJRXM1zzelyaPKDgrNOWYAFPPxeojR_DC-bPEepjMJMSxO31Qx8pSn_FTQ0mpz-RhBkocVxuCIkDuvccdSl338LsSN1dw2F8P5MCxPQYiW1lDAfbilXD45ThWmZJTn1y3aXMRLkfpLqrYFgLI6EwMXgh0E83g==",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー2026東京」のYahoo!リアルタイム検索 - X（旧Twitter）をリアルタイム検索",
+      "source": "https://search.yahoo.co.jp/realtime/search?ei=UTF-8&rkf=1&ifr=tl_unit&p=%E4%B9%83%E6%9C%A8%E5%9D%8246%20%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2026%E6%9D%B1%E4%BA%AC"
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2017_FINAL%21_IN_TOKYO_DOME.jpg?utm_source=ja.wikipedia.org&utm_campaign=index&utm_content=original",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー2017 FINAL! IN TOKYO DOME - Wikipedia",
+      "source": "https://ja.wikipedia.org/wiki/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2017_FINAL!_IN_TOKYO_DOME"
+    },
+    {
+      "src": "https://news.audee.jp/news/contents/RV7SspD1qcRD.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46賀喜遥香「初めてだからびっくりした！」誕生日の8月8日に「真夏の全国ツアー」を開催！ - TOKYO FM+",
+      "source": "https://news.audee.jp/news/JiWvxJKkWB.html"
+    },
+    {
+      "src": "https://www.edgeline-tokyo.com/wp-content/uploads/2022/08/20220831nogizakaofi008.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46「真夏の全国ツアー2022」最終！3日で10万人超",
+      "source": "https://www.edgeline-tokyo.com/entertainment/96655"
+    },
+    {
+      "src": "https://images.keizai.biz/takamatsu_keizai/photonews/1755486550_b.jpg",
+      "reason": "unverified source",
+      "title": "推しのメンバーののぼりと写真を撮るファンの姿も＝あなぶきアリーナ香川で乃木坂46香川公演｜高松経済新聞",
+      "source": "https://takamatsu.keizai.biz/photoflash/4859/"
+    },
+    {
+      "src": "https://contents.oricon.co.jp/upimg/news/2344000/2343420/20240904_234934_p_o_16665274.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、聖地・神宮でまさかの“統コール” バナナマン設楽統照れ笑い→井上和「ドン！乃木坂ちゃんです！」で登場 | オリコンニュース（ORICON  NEWS）",
+      "source": "https://www.oricon.co.jp/news/2343420/full/"
+    },
+    {
+      "src": "https://yawaraginoyu.co.jp/wp-content/uploads/2025/07/8-800x800.png",
+      "reason": "unverified source",
+      "title": "7/12(土)・7/13(日)】エコパにて『乃木坂46 真夏の全国ツアー2025』のコンサートが開催されます！ – 静岡県袋井市の日帰り天然温泉  袋井温泉和の湯",
+      "source": "https://yawaraginoyu.co.jp/news/7114/"
+    },
+    {
+      "src": "https://d1rypb7ac4155m.cloudfront.net/res/nogizaka46/0P3A-8-2026-06-19-03-46-21/6a34bb8d8aee2",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー 2026 Tシャツ 東京会場限定 (L) 乃木坂46 OFFICIAL WEB SHOP | 乃木坂46 グッズ通販サイト",
+      "source": "https://chicliving.com.mt/?shopdetail/L25517285035/"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m30391283389_1.jpg?1790776102",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー2021 FINAL! DVD 完全生産限定豪華盤 - メルカリ",
+      "source": "https://jp.mercari.com/item/m30391283389?srsltid=AY6E963LHHxoFRXxsWHnWfWkLG5nbgVxhHtUXZ2GKYLxTaQF1ifTTtd4"
+    },
+    {
+      "src": "https://images.keizai.biz/takamatsu_keizai/photonews/1755486602_b.jpg",
+      "reason": "unverified source",
+      "title": "初日の開演前の様子 真夏の空の下、多くのファンが集まった＝あなぶきアリーナ香川で乃木坂46香川公演｜高松経済新聞",
+      "source": "https://takamatsu.keizai.biz/photoflash/4863/"
+    },
+    {
+      "src": "https://www.billboard-japan.com/scale/news/00000067/67277/800x_sub_image158440.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46【真夏の全国ツアー2018】閉幕、最終公演ではサプライズも | Daily News | Billboard JAPAN",
+      "source": "https://www.billboard-japan.com/d_news/detail/67277/2"
+    },
+    {
+      "src": "https://assets.st-note.com/img/1787134549-9CAWNZbn2lrVaGRUE5wuxQzK.jpg?width=1200",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー2026（広島・大阪公演Day2）｜じぇいご",
+      "source": "https://note.com/novel_snail2939/n/n995e497a06dc"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m10035054626_1.jpg?1787499416",
+      "reason": "unverified source",
+      "title": "H*o様 乃木坂46 真夏の全国ツアー神宮公演 配布ポストカード全33枚 | frau-kunni.de",
+      "source": "http://www.frau-kunni.de/item/5014719259"
+    },
+    {
+      "src": "https://d1rypb7ac4155m.cloudfront.net/res/nogizaka46/oBBV-8-2026-08-14-03-27-06/6a7e8b0a45a6f",
+      "reason": "unverified source",
+      "title": "乃木坂46 真夏の全国ツアー 2026 ライブT Mサイズ 15周年 6a2a2e7b5c8b1 H37236238291",
+      "source": "https://gulfracefuels.com/?outlet/detail/E37236236542"
+    },
+    {
+      "src": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84266aa644f509f251a26ea0a8",
+      "reason": "unverified source",
+      "title": "乃木坂46真夏の全国ツアー2026 予習 - playlist by 4ncx | Spotify",
+      "source": "https://open.spotify.com/playlist/2PKaIvHRKubYFaFbI4R8yb"
+    },
+    {
+      "src": "https://www.yamamurakokusai.ed.jp/wp-content/uploads/2017/11/DSC01056.jpg",
+      "reason": "unverified source",
+      "title": "ダンス部 乃木坂46 「真夏の全国ツアー2017 FINAL！」 | 山村国際高等学校｜学校法人山村学園 公式ホームページ",
+      "source": "https://www.yamamurakokusai.ed.jp/2017/11/25/%E3%83%80%E3%83%B3%E3%82%B9%E9%83%A8%E4%B9%83%E6%9C%A8%E5%9D%8246%E3%80%8C%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2017-final%EF%BC%81%E3%80%8D/"
+    },
+    {
+      "src": "https://ogre.natalie.mu/media/news/music/2013/0830/nogizaka46_tokyo08.jpg?impolicy=m&imwidth=750&imdensity=1",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、ツアー追加公演で初の代々木体育館ワンマン実現 - 音楽ナタリー",
+      "source": "https://natalie.mu/music/news/98427"
+    },
+    {
+      "src": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0109/user/f331219297638265a6f5d57aa5d5ef2df9bedc7be2397abd474ee42689833d6f/i-img900x1200-17575054089485alyonb643.jpg",
+      "reason": "unverified source",
+      "title": "人、グループ別 乃木坂46 真夏の全国ツアー2025 明治神宮球場公演10回記念 ショルダータオル 未開封",
+      "source": "https://eigit.com/?products/details/L1659452280337/"
+    },
+    {
+      "src": "https://www.edgeline-tokyo.com/wp-content/uploads/2025/09/20250904nogi005.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46『真夏の全国ツアー2025』完走！総動員数は26万人で最終公演はWアンコールも",
+      "source": "https://www.edgeline-tokyo.com/entertainment/181991"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m68110675391_1.jpg?1784358061",
+      "reason": "unverified source",
+      "title": "乃木坂46/真夏の全国ツアー2017 FINAL!IN TOKYO DOME〈… - メルカリ",
+      "source": "https://jp.mercari.com/item/m68110675391?srsltid=AY6E9620lps02yJRAgVu5g9GSwnidnF6yLulVEyBgGy5z-UM7zgeLNZf"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3713311347523448755",
+      "reason": "unverified source",
+      "title": "乃木坂46 明治神宮野球場公演10回記念　ショルダータオル 乃木坂46 真夏の全国ツアー2025 ショルダータオル 神宮公演10回",
+      "source": "https://www.basectx.com/?goods/detail/G15250053"
+    },
+    {
+      "src": "https://image.news.livedoor.com/newsimage/stf/b/6/b6749_1770_2607ebf9_21a4abd8.jpg",
+      "reason": "image unavailable or analysis failed",
+      "title": "乃木坂46、新曲の先行リリース決定！グループ史上過去最大規模の『真夏の全国ツアー2026』開幕「乃木坂46と過ごす夏を選んでくれて、ありがとう！」 -  ライブドアニュース",
+      "source": "https://news.livedoor.com/article/detail/31546203/"
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2021/08/E2_1276RS.jpg",
+      "reason": "unverified source",
+      "title": "乃木坂46 大園桃子「この5年間は本当に宝物です」 “ラストライブ”を完走 – ニッポン放送 NEWS ONLINE",
+      "source": "https://news.1242.com/article/309920"
+    }
+  ],
   "sources": {
-    "www.crank-in.net": {
+    "news.livedoor.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "entameclip.com": {
       "checked": 1,
-      "rejected": 1
+      "pending": 1
+    },
+    "note.com": {
+      "checked": 3,
+      "pending": 3
+    },
+    "realsound.jp": {
+      "checked": 2,
+      "pending": 2
+    },
+    "newscast.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.lvtimes.net": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.atpress.ne.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.amazon.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "bezzy.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.tiktok.com": {
+      "checked": 3,
+      "pending": 3
+    },
+    "x.com": {
+      "checked": 4,
+      "pending": 4
+    },
+    "e.usen.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "news.1242.com": {
+      "checked": 5,
+      "pending": 5
+    },
+    "www.instagram.com": {
+      "checked": 4,
+      "pending": 4
+    },
+    "prtimes.jp": {
+      "checked": 3,
+      "pending": 3
+    },
+    "www.oricon.co.jp": {
+      "checked": 4,
+      "pending": 4
+    },
+    "dentsu-ho.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "news.radiko.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "natalie.mu": {
+      "checked": 4,
+      "pending": 4
+    },
+    "www.youtube.com": {
+      "checked": 3,
+      "pending": 3
+    },
+    "www.nikkansports.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.nogizaka46.com": {
+      "checked": 3,
+      "pending": 3
+    },
+    "hightonelab.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.crank-in.net": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.billboard-japan.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.date-navi.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.cdjournal.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.thefirsttimes.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "motoryokoblog.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.bilibili.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.hulu.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "barks.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "japan-newslounge.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.rakuten.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "news.ntv.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "search.yahoo.co.jp": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.tbs.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "encount.press": {
+      "checked": 1,
+      "pending": 1
+    },
+    "nogizaka46.lnk.to": {
+      "checked": 1,
+      "pending": 1
+    },
+    "ure.pia.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "ja.wikipedia.org": {
+      "checked": 1,
+      "pending": 1
+    },
+    "news.audee.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.edgeline-tokyo.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "takamatsu.keizai.biz": {
+      "checked": 2,
+      "pending": 2
+    },
+    "yawaraginoyu.co.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "chicliving.com.mt": {
+      "checked": 1,
+      "pending": 1
+    },
+    "jp.mercari.com": {
+      "checked": 2,
+      "pending": 2
+    },
+    "www.frau-kunni.de": {
+      "checked": 1,
+      "pending": 1
+    },
+    "gulfracefuels.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "open.spotify.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.yamamurakokusai.ed.jp": {
+      "checked": 1,
+      "pending": 1
+    },
+    "eigit.com": {
+      "checked": 1,
+      "pending": 1
+    },
+    "www.basectx.com": {
+      "checked": 1,
+      "pending": 1
     }
   },
-  "rejected": [
-    {
-      "src": "https://www.crank-in.net/img/db/248062287206111_650.jpg",
-      "reason": "editorial article"
-    }
-  ]
+  "rejected": []
 }
