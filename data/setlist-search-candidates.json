@@ -604,7 +604,8 @@
             "/公演情報",
             "/SETL!ST"
           ],
-          "eligibleForOrderComparison": true,
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "navigation detected",
           "cleanedSongs": [
             "ホーム",
             "/乃木坂46",
@@ -617,7 +618,7 @@
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京 ...",
           "searchRelevance": 6,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 132712,
+          "receivedCharacters": 132853,
           "parseStatus": "single candidate",
           "songs": [
             "ここにはないもの",
@@ -653,6 +654,7 @@
             "(EN)乃木坂の詩"
           ],
           "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
             "ここにはないもの",
             "ありがちな恋愛",
@@ -699,7 +701,8 @@
             "エンタメ",
             "アイドル"
           ],
-          "eligibleForOrderComparison": true,
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "navigation detected",
           "cleanedSongs": [
             "トップ",
             "エンタメ",
@@ -720,7 +723,8 @@
             "ハウス!",
             "ダンケシェーン"
           ],
-          "eligibleForOrderComparison": true,
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "short fragment: completeness unverified",
           "cleanedSongs": [
             "ここにはないもの",
             "ありがちな恋愛",
@@ -742,7 +746,7 @@
           "title": "【乃木坂 セトリ】乃木坂46 真夏の全国ツアー2026 セットリスト ...",
           "searchRelevance": 6,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 177396,
+          "receivedCharacters": 177419,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -824,17 +828,6 @@
       "comparison": [
         {
           "songs": [
-            "ホーム",
-            "/乃木坂46",
-            "/公演情報",
-            "/setl!st"
-          ],
-          "domains": [
-            "idoldays.jp"
-          ]
-        },
-        {
-          "songs": [
             "ここにはないもの",
             "ありがちな恋愛",
             "制服のマネキン",
@@ -870,42 +863,9 @@
           "domains": [
             "motoryokoblog.com"
           ]
-        },
-        {
-          "songs": [
-            "トップ",
-            "エンタメ",
-            "アイドル"
-          ],
-          "domains": [
-            "note.com"
-          ]
-        },
-        {
-          "songs": [
-            "ここにはないもの",
-            "ありがちな恋愛",
-            "制服のマネキン",
-            "ハウス!",
-            "ダンケシェーン"
-          ],
-          "domains": [
-            "ameblo.jp"
-          ]
         }
       ],
       "normalizedComparison": [
-        {
-          "songs": [
-            "ホーム",
-            "/乃木坂46",
-            "/公演情報",
-            "/setl!st"
-          ],
-          "domains": [
-            "idoldays.jp"
-          ]
-        },
         {
           "songs": [
             "ここにはないもの",
@@ -943,104 +903,9 @@
           "domains": [
             "motoryokoblog.com"
           ]
-        },
-        {
-          "songs": [
-            "トップ",
-            "エンタメ",
-            "アイドル"
-          ],
-          "domains": [
-            "note.com"
-          ]
-        },
-        {
-          "songs": [
-            "ここにはないもの",
-            "ありがちな恋愛",
-            "制服のマネキン",
-            "ハウス!",
-            "ダンケシェーン"
-          ],
-          "domains": [
-            "ameblo.jp"
-          ]
         }
       ],
-      "pairwiseAlignment": [
-        {
-          "urls": [
-            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
-            "https://motoryokoblog.com/?p=38366"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
-            "https://note.com/nogikeyaksh/n/n0fb98460ff32"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
-            "https://ameblo.jp/jeyayu/entry-12803529805.html"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://motoryokoblog.com/?p=38366",
-            "https://note.com/nogikeyaksh/n/n0fb98460ff32"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://motoryokoblog.com/?p=38366",
-            "https://ameblo.jp/jeyayu/entry-12803529805.html"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://note.com/nogikeyaksh/n/n0fb98460ff32",
-            "https://ameblo.jp/jeyayu/entry-12803529805.html"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        }
-      ]
+      "pairwiseAlignment": []
     }
   ]
 }
