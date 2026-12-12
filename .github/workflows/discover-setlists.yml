@@ -173,6 +173,16 @@ jobs:
                   if not self.skip:
                       self.parts.append(data)
                       if self.link: self.link[1].append(data)
+          def official_schedule_rows(body,target_date):
+              lines=[' '.join(x.split()) for x in unicodedata.normalize('NFKC',body).splitlines() if x.strip()]
+              rows=[]
+              for i,line in enumerate(lines[:-2]):
+                  m=re.fullmatch(r'(\d{4})/(\d{1,2})/(\d{1,2})\s*\([^)]*\)',line)
+                  if not m or tuple(map(int,m.groups()))!=(target_date.year,target_date.month,target_date.day): continue
+                  pref,sep,venue=lines[i+1].partition('公演 ')
+                  if sep and pref in '北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split() and venue and lines[i+2].startswith('OPEN '):
+                      rows.append((pref,venue))
+              return rows
           def extract_site_list(body,host):
               p=PageText()
               p.feed(body)
@@ -1127,6 +1137,9 @@ jobs:
                           if not rows:
                               line_pattern=rf'(?m)^[ \t]*{date.year}/0?{date.month}/0?{date.day}\([月火水木金土日祝]+\)[ \t]*\n+[ \t]*(?P<pref>[^\s\n]{2,4})公演[ \t]+(?P<venue>[^\n]+)\n+[ \t]*OPEN[ \t]'
                               rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(line_pattern,body)]
+                          if not rows:
+                              rows=official_schedule_rows(body,date)
+                          official_trace.append('schedule parser revision: 311')
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
