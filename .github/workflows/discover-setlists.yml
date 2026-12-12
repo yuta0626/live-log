@@ -461,13 +461,33 @@ jobs:
                   if not matched: return None
               if i!=len(a) or j!=len(b): return None
               return dict(songs=[title for _,title in merged],encoreStartIndex=next((k for k,(en,_) in enumerate(merged) if en),None),splits=splits)
-          eligible=[x for x in sources if x.get('songs') and x.get('eligibleForOrderComparison')]
+          # Provisional parsers may participate in diagnostic comparison, not automatic transfer.
+          eligible=[x for x in sources if len(x.get('songs',[]))>1 and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks'))]
+          def ellipsis_key(title):
+              return re.sub(r'(?:\.{3,}|…+|・{3,})$', '',title).rstrip() or title
+          def align_with_spelling(a,b):
+              left=tagged_sequence(a)
+              right=tagged_sequence(b)
+              exact=align_sequences(left,right)
+              if exact: return exact,'strict'
+              # Only permit terminal ellipsis differences at corresponding positions.
+              if len(left)!=len(right): return None,None
+              differences=[]
+              for i,((ea,ta),(eb,tb)) in enumerate(zip(left,right)):
+                  if ea!=eb or ellipsis_key(ta)!=ellipsis_key(tb): return None,None
+                  if ta!=tb: differences.append(dict(index=i,left=a[i],right=b[i],reason='terminal ellipsis'))
+              if not differences: return None,None
+              return dict(songs=[t for _,t in left],encoreStartIndex=next((i for i,(en,_) in enumerate(left) if en),None),splits=[],spellingDifferences=differences),'terminal-ellipsis'
+          assert align_with_spelling(['曲・・・','(EN)次'],['曲','(EN)次'])[1]=='terminal-ellipsis'
+          assert align_with_spelling(['曲・・・','(EN)次'],['曲','次'])[0] is None
+          assert align_with_spelling(['曲A'],['曲B'])[0] is None
           pairwise=[]
           for i,a in enumerate(eligible):
               for b in eligible[i+1:]:
                   if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
-                  match=align_sequences(tagged_sequence(a['songs']),tagged_sequence(b['songs']))
-                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match))
+                  match,method=align_with_spelling(a['songs'],b['songs'])
+                  provisional=not (a.get('eligibleForOrderComparison') and b.get('eligibleForOrderComparison'))
+                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match,matchMethod=method,provisional=provisional,automaticTransferAllowed=False,sourceIndependence='unverified'))
           assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
           assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
           assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
