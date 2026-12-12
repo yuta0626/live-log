@@ -1,6 +1,11 @@
 name: Expand photo index
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/expand_photos.py'
+      - 'scripts/photo_quality.py'
+      - '.github/workflows/expand-photos.yml'
   schedule:
     - cron: '17 0 1 * *'
 concurrency:
@@ -17,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m py_compile scripts/expand_photos.py scripts/photo_quality.py
       - run: |
           sudo apt-get update -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
           sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn
