@@ -1070,6 +1070,11 @@ jobs:
                   key=re.sub(r'[\s、,]+','',normalized_title(comparison_title))
                   rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
               opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
+              # WILLPOLIS 2014 opening film: yawarakai.com/103318 and
+              # motoryokoblog.com/?p=38404 explicitly distinguish WILL from live songs.
+              if search_name=='BUMP OF CHICKEN' and rows and rows[0]['key']=='will' and len(rows)>1 and rows[1]['key']=='stageoftheground':
+                  if host in ('lsecret-gardenl.com','fuk-iju.com') and ('willpolis-2014' in source['url'] or host=='fuk-iju.com'):
+                      opening=True
               return dict(rows=rows,openingOverture=opening,encoreKnown=any(x['encore'] for x in rows))
           for source in eligible:
               source['diagnosticSequence']=diagnostic_sequence(source)
