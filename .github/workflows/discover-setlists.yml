@@ -768,10 +768,17 @@ jobs:
                               child=dict(url=child_url,title=label,discoveredFrom=source['url'],discoveryMethod='dated-list-row')
                               queue.append(child)
                               sources.append(child)
+                      if host.removeprefix('www.')=='livevault.jp':
+                          # A date anywhere in a page can refer to another concert or recommendation.
+                          # Until a concert-specific date and list association is established, keep for diagnosis only.
+                          source['dateScopeUnverified']=True
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
                           source['songs']=candidates[0]
-                          if host in ('www.livefans.jp','livefans.jp'):
+                          if source.get('dateScopeUnverified'):
+                              source['orderStatus']='unverified concert date scope; diagnostic only'
+                              source['eligibleForOrderComparison']=False
+                          elif host in ('www.livefans.jp','livefans.jp'):
                               source['orderStatus']='unreliable: observed varying order'
                               source['eligibleForOrderComparison']=False
                           else:
