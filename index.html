@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.311</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.312</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -995,6 +995,8 @@ body.nogizaka-global-photo-bg .panel,body.nogizaka-global-photo-bg .stat{backgro
 }
 /* 修正ver.214：各写真の移動ベクトルを固定。スクロール起因の再配置を防止 */
 #globalPhotoCollage img{animation-direction:alternate!important;animation-timing-function: ease-in-out!important}
+
+#setlistModal .setlist-content.bump-logo-watermark::before{mix-blend-mode:screen!important;filter:grayscale(1) invert(1);opacity:.23!important}
 </style>
 <style>
 /* ver.219：背景写真を少しだけ抑え、文字の視認性を優先 */
@@ -1641,7 +1643,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.311</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.312</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2107,6 +2109,7 @@ const renderSetlistModal=(value,item)=>{
  const officialLogo=String(item?.officialLogoUrl||'').trim()||(logoRule?.url||(isNogizaka?String(setlistLogoAssets[liveDate]||''):''));
  setlistModalContent.style.setProperty('--setlist-watermark',officialLogo?'url("'+officialLogo.replace(/"/g,'%22')+'")':'none');
  setlistModalContent.classList.toggle('has-official-logo',!!officialLogo);
+ setlistModalContent.classList.toggle('bump-logo-watermark',String(item?.artist||'').includes('BUMP'));
  setlistModalContent.dataset.logoSource=logoRule?.source||'';
  document.getElementById('setlistModalTitle').textContent=(liveName?liveName+' — ':'')+'セットリスト';
  const lines=displaySetlist294(value,item?.artist).trim().split(/\r?\n/);
@@ -4819,9 +4822,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.311\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.312\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.311\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.312\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
@@ -4850,7 +4853,7 @@ function showSavedSearchResult(snapshot){
    }catch(e){saveFeedback('公式情報更新エラー：'+String(e.message||e));}
   };
   const apply=add(footer,'button','転記する','padding:8px 12px;margin-right:8px;cursor:pointer');
-  apply.onclick=()=>{if(!rec?.songs?.length||rec.supportCount<2){metadataOnly();return;}if(!confirm('対象公演にセットリストを転記します。既存費用と楽曲マークは削除しません。実行しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;saveFeedback('転記結果：'+message);alert(message);}catch(e){saveFeedback('転記処理エラー：'+String(e.message||e));alert(String(e.message||e));}};
+  apply.onclick=()=>{if(!rec?.songs?.length||rec.supportCount<2){metadataOnly();return;}if(!confirm('対象公演にセットリストを転記します。既存費用と楽曲マークは削除しません。実行しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('転記処理エラー：'+String(e.message||e));apply.disabled=false;}};
   const close=add(footer,'button','閉じる','padding:8px 24px;border:1px solid #515966;border-radius:6px;background:#303640;color:#e2e5e9;cursor:pointer');close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});document.body.append(dialog);dialog.showModal();
 
 }
