@@ -687,11 +687,41 @@ jobs:
           assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
           assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
           assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
+          # Select a reviewable recommendation only from mutually agreeing distinct hosts.
+          def select_recommendation(eligible,pairs):
+              import itertools
+              by_url={x['url']:x for x in eligible}
+              edges={}
+              for p in pairs:
+                  a,b=p['urls']
+                  diag=p.get('diagnosticAlignment') or {}
+                  if p.get('alignment') or (diag.get('status')=='song-order-aligned' and diag.get('encoreBoundary')!='different'):
+                      edges[frozenset((a,b))]=p
+              groups=[]
+              for size in range(len(by_url),1,-1):
+                  for urls in itertools.combinations(by_url,size):
+                      if all(frozenset(e) in edges for e in itertools.combinations(urls,2)):
+                          groups.append(urls)
+                  if groups: break
+              if len(groups)!=1:
+                  return dict(status='review-required',reason='no unique agreeing group',automaticTransferAllowed=False)
+              urls=groups[0]
+              # Prefer a source with explicit encore and separate song rows; retain display spelling.
+              candidates=[]
+              for url in urls:
+                  source=by_url[url]
+                  d=source['diagnosticSequence']
+                  rows=d['rows'][int(d['openingOverture']):]
+                  candidates.append((len(rows),d['encoreKnown'],source,rows))
+              count,known,source,rows=max(candidates,key=lambda x:(x[0],x[1]))
+              # Never use a merged or diagnostic-only title as the display value without review.
+              return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),automaticTransferAllowed=False,sourceIndependence='unverified')
+          recommendation=select_recommendation(eligible,pairwise)
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
