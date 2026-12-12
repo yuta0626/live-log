@@ -9,7 +9,7 @@
           "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502238,
+          "receivedCharacters": 502210,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -29,7 +29,10 @@
             "supernova",
             "beautiful glider",
             "カルマ",
-            "天体観測"
+            "天体観測",
+            "(EN)スノースマイル",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
           ],
           "eligibleForOrderComparison": true
         },
@@ -44,7 +47,7 @@
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 140677,
+          "receivedCharacters": 140763,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -80,13 +83,15 @@
         {
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
-          "fetchStatus": "HTTP 403"
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28774,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 473409,
+          "receivedCharacters": 474383,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -100,7 +105,7 @@
           "url": "https://www.livefans.jp/events/79363",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199860,
+          "receivedCharacters": 199856,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -108,7 +113,7 @@
           "title": "2012/07/04 (水)",
           "discoveredFrom": "https://www.livefans.jp/groups/10767",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199991,
+          "receivedCharacters": 199987,
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
@@ -157,7 +162,10 @@
             "supernova",
             "beautiful glider",
             "カルマ",
-            "天体観測"
+            "天体観測",
+            "(en)スノースマイル",
+            "(en)ダイヤモンド",
+            "(en)真っ赤な空を見ただろうか"
           ],
           "domains": [
             "lsecret-gardenl.com"
@@ -211,7 +219,10 @@
             "supernova",
             "beautiful glider",
             "カルマ",
-            "天体観測"
+            "天体観測",
+            "スノースマイル",
+            "ダイヤモンド",
+            "真っ赤な空を見ただろうか"
           ],
           "domains": [
             "lsecret-gardenl.com"
@@ -227,7 +238,7 @@
             "66号線",
             "smile",
             "グッドラック",
-            "r.i.p.",
+            "r.i.p",
             "ホリデイ",
             "fire sign",
             "星の鳥~メーデー",
