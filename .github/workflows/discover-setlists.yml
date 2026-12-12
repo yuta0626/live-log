@@ -770,7 +770,7 @@ jobs:
                           body=unicodedata.normalize('NFKC',''.join(parser.parts))
                           pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\s*(.+?)(?=\s*(?:OPEN|START|20\d{2}年|$))'
                           stage='date extraction'
-                          rows=re.findall(pattern,body,re.I)
+                          rows=[(m.group(1),m.group(2)) for m in re.finditer(pattern,body,re.I)]
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
@@ -781,6 +781,7 @@ jobs:
                           if not artist_evidence(title):
                               official_status='official heading artist mismatch'; continue
                           if not rows: official_status='official date or venue not found'
+                          stage='venue extraction'
                           for pref,venue in rows:
                               venue=' '.join(venue.split())
                               if 0<len(venue)<100:
