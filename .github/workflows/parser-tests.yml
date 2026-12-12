@@ -62,7 +62,10 @@ jobs:
           split=diag({'url':'https://example.org/test','songs':['星の鳥','メーデー','(EN)次']})
           seq=lambda d:[(x['encore'],x['key']) for x in d['rows']]
           assert env['align_sequences'](seq(medley),seq(split))['songs']==['星の鳥','メーデー','次']
-          count+=4
+          assert diag({'url':'https://lsecret-gardenl.com/willpolis-2014-test','songs':['WILL','Stage of the ground']})['openingOverture']
+          assert not diag({'url':'https://example.com/test','songs':['WILL','Stage of the ground']})['openingOverture']
+          assert not diag({'url':'https://fuk-iju.com/test','songs':['WILL','ray']})['openingOverture']
+          count+=7
           data=json.loads(Path('data/setlist-search-candidates.json').read_text())
           for record in data['searches']:
               if record['artist'] not in ('BUMP','乃木坂','乃木坂46','BUMP OF CHICKEN'): continue
