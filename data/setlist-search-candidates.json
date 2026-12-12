@@ -12761,7 +12761,7 @@
     {
       "artist": "BUMP",
       "date": "2026-11-08",
-      "requestId": "d7fec157-c65d-4809-866c-97b21936bf6d",
+      "requestId": "805c330e-9b50-495b-a496-436d1d7f995f",
       "sources": [
         {
           "url": "https://motoryokoblog.com/?p=17006",
@@ -12769,7 +12769,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 145372,
+          "receivedCharacters": 145620,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -12968,7 +12968,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 500920,
+          "receivedCharacters": 501628,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "single candidate",
           "songs": [
@@ -13150,7 +13150,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126544,
+          "receivedCharacters": 126530,
           "genericCandidates": [
             [
               "I",
@@ -13743,7 +13743,7 @@
           "title": "【2026】BUMP OF CHICKENセトリ一覧！ ...",
           "searchRelevance": 18,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 66349,
+          "receivedCharacters": 66350,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -13756,7 +13756,7 @@
           "title": "「BUMP OF CHICKEN セトリ」のYahoo!リアルタイム検索",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 551534,
+          "receivedCharacters": 552402,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -13794,7 +13794,7 @@
           "title": "2026/11/08 (日)",
           "discoveredFrom": "https://www.livefans.jp/groups/264272",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 201346,
+          "receivedCharacters": 201356,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2026.11.08",
@@ -13816,15 +13816,15 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "プラネタリウム",
             "Stage of the ground",
+            "ray",
+            "カルマ",
             "なないろ",
             "GO",
-            "カルマ",
-            "I",
-            "イノセント",
             "リボン",
-            "ray",
+            "イノセント",
+            "プラネタリウム",
+            "I",
             "天体観測",
             "友達の唄",
             "Twilight Pulse",
@@ -13841,15 +13841,15 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "プラネタリウム",
             "Stage of the ground",
+            "ray",
+            "カルマ",
             "なないろ",
             "GO",
-            "カルマ",
-            "I",
-            "イノセント",
             "リボン",
-            "ray",
+            "イノセント",
+            "プラネタリウム",
+            "I",
             "天体観測",
             "友達の唄",
             "Twilight Pulse",
@@ -14302,7 +14302,7 @@
         "venue": "GLION ARENA KOBE",
         "prefecture": "兵庫",
         "url": "https://www.bumpofchicken.com/live_information/2799",
-        "officialLogoUrl": ""
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/public"
       },
       "officialStatus": "verified date",
       "officialTrace": [
@@ -14314,15 +14314,9 @@
         "schedule text preview: 'SCHEDULE\\n\\n2026/10/3(土)\\n宮城公演 ゼビオアリーナ仙台\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー:0570-01-9999\\nhttps://www.gip-web.co.jp/t/info\\n\\n2026/10/4(日)\\n宮城公演 ゼビオアリーナ仙台\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー:0570-01-9999\\nhttps://www.gip-web.co.jp/t/info\\n\\n2026/10/17(土)\\n北海道公演 北海道立総合体育センター 北海きたえーる\\nOPEN 17:00 / START 18:00\\nマウントアライブ:050-3504-8700\\n\\n2026/10/18(日)\\n北海道公演 北海道立総合体育センター'",
         "schedule parser revision: 311",
         "date rows: 1",
-        "explicit concert image candidates: 0",
-        "image tags in raw/decoded HTML: 0/0",
-        "image CDN references: 4",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/w=600,h=315,fit=cover",
-        "CDN context: description\" content=\"BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis 2026\"/><meta content=\"BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis 2026\" property=\"og:description\"/><meta content=\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/w=600,h=315,fit=cover\" property=\"og:image\"/><meta content=\"https://www.bumpofchicken.com\" property=\"og:url\"/><meta content=\"summary_large_image\" name=\"twitter:card\"/><meta name=\"next-head-count\" conten",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/w=1200,h=750,fit=cover",
-        "CDN context: -6 pb-60px tb:pb-20 tb:mt-24 tb:px-16\" style=\"opacity:0\"><div class=\"mx-auto max-w-1052px\"><div class=\"-mx-6 h-375px w-screen tb:mx-0 tb:h-auto tb:w-full\"><picture><source srcSet=\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/w=1200,h=750,fit=cover\" media=\"(max-width: 767px)\"/></picture></div><div class=\"mx-auto max-w-default-layout-content-pc\"><h1 class=\"text-title-small-line160 tb:text-title-medium-line140 mt-8 tb:mt-12\">B",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/public",
-        "CDN context: rights Reserved.</small></footer></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\":{\"pageProps\":{\"title\":\"BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis\",\"thumbnail\":\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/public\",\"thumbnailAlt\":null,\"liveYear\":\"2026\",\"description\":null,\"ticketInfo\":\"アリーナS指定：16,500円（税込）\\nスタンドA指定：13,200円（税込）\\nスタンドA着席指定：13,200円（税込）\\nスタンドA車椅子指定：13,200円（税込）\\nスタンドBステージサイド指定：8,8"
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0"
       ],
       "fallbackPerformance": null
     }
