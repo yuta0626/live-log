@@ -7718,7 +7718,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "896432b8-dc3d-4fe9-9d33-4d0ffaa6cbe8",
+      "requestId": "50fb140e-667f-402e-9519-cf154e2a5948",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -7727,7 +7727,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502539,
+          "receivedCharacters": 502409,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -7916,7 +7916,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141402,
+          "receivedCharacters": 141139,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8097,7 +8097,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 210330,
+          "receivedCharacters": 210370,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8486,7 +8486,9 @@
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
           "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28774,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://www.livefans.jp/events/79363",
@@ -9051,7 +9053,14 @@
         "sourceIndependence": "unverified"
       },
       "officialPerformance": null,
-      "officialStatus": "ValueError",
+      "officialStatus": "title extraction: ValueError: too many values to unpack (expected 2)",
+      "officialTrace": [
+        "search results: 1",
+        "https://www.bumpofchicken.com/live_information/215",
+        "robots received",
+        "page characters: 237004",
+        "date rows: 1"
+      ],
       "fallbackPerformance": {
         "liveName": "BUMP OF CHICKEN GOLD GLIDER TOUR",
         "venue": "国立代々木競技場第一体育館",
