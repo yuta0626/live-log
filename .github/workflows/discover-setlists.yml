@@ -60,13 +60,15 @@ jobs:
           if search_name=='BUMP OF CHICKEN':
               for site in ('livefans.jp/events/','yawarakai.com','seesaawiki.jp','livevault.jp'):
                   queries.append((f'"{search_name}" "{date.year}" {date.month}月{date.day}日 セトリ site:{site}','ja','jp'))
+          if search_name=='BUMP OF CHICKEN':
+              queries.append((f'site:livefans.jp/events/ "{search_name}" "{date.year}.{date.month:02}.{date.day:02}"','ja','jp'))
           sources=[]
           seen=set()
           domains=set()
           attempts=0
           for q,hl,gl in queries:
               # Avoid redundant domain searches when a date-matched result is already available.
-              if attempts>=5 and search_name=='BUMP OF CHICKEN':
+              if attempts>=5 and search_name=='BUMP OF CHICKEN' and 'site:livefans.jp' not in q:
                   site=q.rsplit('site:',1)[-1].split('/')[0]
                   if any(urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.')==site and x.get('searchRelevance',0)>=18 for x in sources):
                       continue
