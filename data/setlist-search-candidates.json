@@ -3132,7 +3132,8 @@
         {
           "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
           "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
-          "searchRelevance": 15,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
           "receivedCharacters": 44422,
           "parseMethod": "dated-circled-blocks",
@@ -3378,7 +3379,7 @@
           "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 346944,
+          "receivedCharacters": 346428,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3386,7 +3387,7 @@
           "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106536,
+          "receivedCharacters": 106447,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3394,7 +3395,7 @@
           "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 432783,
+          "receivedCharacters": 433168,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3408,7 +3409,7 @@
           "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 387526,
+          "receivedCharacters": 388642,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -3440,6 +3441,13 @@
           "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "title": "セットリスト カテゴリーの記事一覧",
           "searchRelevance": -2
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
+          "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
+          "successfulUrl": true
         }
       ],
       "comparison": [],
