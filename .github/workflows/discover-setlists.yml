@@ -918,6 +918,17 @@ jobs:
                               queue.append(child)
                               sources.append(child)
                       if host.removeprefix('www.')=='livevault.jp':
+                          probe=PageText()
+                          probe.feed(body)
+                          for href,label in probe.links:
+                              dest=urllib.parse.urlsplit(urllib.parse.urljoin(target,href))
+                              if dest.scheme!='https' or dest.hostname!=host or not re.fullmatch(r'/concerts/[a-zA-Z0-9]+/?',dest.path): continue
+                              if not re.search(r'(?<!\d)'+re.escape(str(date))+r'(?!\d)',unicodedata.normalize('NFKC',label)): continue
+                              child_url=dest.geturl()
+                              if len(queue)>=20 or any(x['url']==child_url for x in queue): continue
+                              child=dict(url=child_url,title=label[:150],discoveredFrom=source['url'],discoveryMethod='livevault-tour-date')
+                              queue.append(child)
+                              sources.append(child)
                           # A date anywhere in a page can refer to another concert or recommendation.
                           # Until a concert-specific date and list association is established, keep for diagnosis only.
                           source['dateScopeUnverified']=True
