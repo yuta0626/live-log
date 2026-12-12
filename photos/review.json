@@ -1,31 +1,6 @@
 {
   "candidates": [
     {
-      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mobWDNWVF.jpg",
-      "reason": "image unavailable or analysis failed",
-      "autoExclude": false
-    },
-    {
-      "src": "https://news.1242.com/wp-content/uploads/2021/08/F2_1415RS.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://imgs.ototoy.jp/news/image.php/123786/0",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://www.billboard-japan.com/scale/news/00000099/99731/800x_image.jpg",
-      "reason": "image unavailable or analysis failed",
-      "autoExclude": false
-    },
-    {
       "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9Q9WM4dIF1sOJyJ3dNWmbXgdECPVFVeoa2RBQnshWUYb5To3sMDUdqJYEKWG7LyVNwDWZ1PPsqWujVky6HY83tnweTjJTTFy96Bme1vwETF0_zNMCl56h9Jnd_OfnBcx0K0Hr4TF-iA8/s1600/190101_DvwM_X-WsAUL74G.jpg",
       "reason": "unverified source",
       "autoExclude": false
@@ -5441,11 +5416,6 @@
       "autoExclude": false
     },
     {
-      "src": "https://www.nogizaka46.com/files/46/news/101802_100.jpg",
-      "reason": "excluded keyword",
-      "autoExclude": true
-    },
-    {
       "src": "https://static.chunichi.co.jp/image/article/size1/c/1/b/6/c1b698933adc082d33865d307b727b4f_1.jpg",
       "reason": "manual exclusion",
       "autoExclude": true
@@ -5459,19 +5429,14 @@
       "src": "https://fanplus.co.jp/static2//prod/public/fanplus/contents/information/02b05cf4fd566173a91f3b24b861ba6e.jpeg",
       "reason": "manual exclusion",
       "autoExclude": true
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/101802_100.jpg",
+      "reason": "excluded keyword",
+      "autoExclude": true
     }
   ],
   "pending": [
-    {
-      "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5026/02/20260222-suna-120001.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/05/20250519-tr-000062.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
     {
       "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5000/12/20231204-tr-091000022.jpg",
       "reason": "unverified source",
@@ -15133,6 +15098,41 @@
     },
     {
       "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmVomjzPtH8kIHvnt3to5swIX2iP8kgQmjfNcxk1hPjB89Mo9UCg-WiQ11Zw2OPWF5zfL8KFjopd7K4wYdmjjIW-o53p5j5vGOhtrqCy_pkmrjqNm_nHgCtwi6tpSBjelFvDCIGIR6uM0/s1600/E___NH3dxRVAAA4Okn.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202205/mobWDNWVF.jpg",
+      "reason": "image unavailable or analysis failed",
+      "autoExclude": false
+    },
+    {
+      "src": "https://news.1242.com/wp-content/uploads/2021/08/F2_1415RS.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://imgs.ototoy.jp/news/image.php/123786/0",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://www.billboard-japan.com/scale/news/00000099/99731/800x_image.jpg",
+      "reason": "image unavailable or analysis failed",
+      "autoExclude": false
+    },
+    {
+      "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5026/02/20260222-suna-120001.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/05/20250519-tr-000062.jpg",
       "reason": "unverified source",
       "autoExclude": false
     }
