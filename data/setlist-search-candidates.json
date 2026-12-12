@@ -4465,22 +4465,16 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
+      "requestId": "629070b4-31cb-419e-8d5f-66c7be385434",
       "sources": [
-        {
-          "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
-          "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ",
-          "searchRelevance": 15,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 106991,
-          "parseStatus": "no dated numbered block"
-        },
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
           "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
-          "searchRelevance": 4,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501415,
+          "receivedCharacters": 502273,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -4664,65 +4658,10 @@
           }
         },
         {
-          "url": "https://lsecret-gardenl.com/good-glider-tour/",
-          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
-          "searchRelevance": 4
-        },
-        {
-          "url": "https://livevault.jp/concerts/621e8c97",
-          "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」",
-          "searchRelevance": 4,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 77922,
-          "structureDiagnostics": {
-            "tags": {
-              "script": 36,
-              "main": 1,
-              "h2": 3,
-              "ol": 2,
-              "li": 17
-            },
-            "markers": {
-              "span:class:tracking-tight": 1,
-              "svg:class:lucide-music2": 1,
-              "svg:class:lucide-music-2": 1,
-              "p:class:tracking-widest": 1
-            }
-          },
-          "listDiagnostics": {
-            "blocks": [
-              {
-                "tag": "ol",
-                "heading": "セットリスト（BUMP OF CHICKEN BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」 1/25 Zepp Osaka）",
-                "items": 15,
-                "depth": 0
-              }
-            ],
-            "artistPresent": true,
-            "dateContexts": []
-          },
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.livefans.jp/events/79363",
-          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
-          "searchRelevance": 4,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 199856,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://livelog41.seesaa.net/article/263259212.html",
-          "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
-          "searchRelevance": 4,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 28774,
-          "parseStatus": "no dated numbered block"
-        },
-        {
           "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
           "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
-          "searchRelevance": 4,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
           "receivedCharacters": 210311,
           "parseStatus": "single candidate",
@@ -4908,17 +4847,10 @@
           }
         },
         {
-          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
-          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
-          "searchRelevance": 4,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 62699,
-          "parseStatus": "no dated numbered block"
-        },
-        {
           "url": "https://www.yawarakai.com/103324",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 全公演・日替わり曲",
-          "searchRelevance": 4,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
           "receivedCharacters": 103678,
           "parseStatus": "single candidate",
@@ -5102,6 +5034,76 @@
             "openingOverture": false,
             "encoreKnown": true
           }
+        },
+        {
+          "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
+          "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ",
+          "searchRelevance": 15,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 106991,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/good-glider-tour/",
+          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
+          "searchRelevance": 4
+        },
+        {
+          "url": "https://livevault.jp/concerts/621e8c97",
+          "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 77922,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 36,
+              "main": 1,
+              "h2": 3,
+              "ol": 2,
+              "li": 17
+            },
+            "markers": {
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1,
+              "p:class:tracking-widest": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ol",
+                "heading": "セットリスト（BUMP OF CHICKEN BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」 1/25 Zepp Osaka）",
+                "items": 15,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": []
+          },
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/79363",
+          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 199856,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://livelog41.seesaa.net/article/263259212.html",
+          "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
+          "searchRelevance": 4,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
+          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 62699,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://www.setlist.fm/setlist/bump-of-chicken/2012/blue-live-hiroshima-hiroshima-japan-38f4907.html",
