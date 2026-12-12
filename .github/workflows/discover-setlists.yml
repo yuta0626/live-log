@@ -825,6 +825,20 @@ jobs:
                                           src=urllib.parse.urljoin(url,attrs.get('src') or attrs.get('data-src') or '')
                                           if alt and (image_key(title)==image_key(alt) or '公演ロゴ' in alt) and src.startswith('https://') and src!=url:
                                               logos.append(src)
+                                  hydration=re.search(r'<script\b[^>]*\bid=["\x27]__NEXT_DATA__["\x27][^>]*>(.*?)</script>',html,re.I|re.S)
+                                  if hydration:
+                                      try:
+                                          props=json.loads(hydration[1]).get('props',{}).get('pageProps',{})
+                                          thumbnail=props.get('thumbnail')
+                                          alt=props.get('thumbnailAlt')
+                                          page_title=props.get('title')
+                                          if all(isinstance(v,str) for v in (thumbnail,alt,page_title)) and image_key(title)==image_key(page_title)==image_key(alt):
+                                              parsed=urllib.parse.urlsplit(thumbnail)
+                                              if parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password:
+                                                  logos=[thumbnail]
+                                                  official_trace.append('logo verified by pageProps title and thumbnailAlt')
+                                      except (ValueError,TypeError,AttributeError) as e:
+                                          official_trace.append('logo hydration parse: '+type(e).__name__)
                                   logos=list(dict.fromkeys(logos))
                                   official_trace.append('explicit concert image candidates: '+str(len(logos)))
                                   official_trace.append('image tags in raw/decoded HTML: '+str(len(re.findall(r'<img\b',html,re.I)))+'/'+str(len(re.findall(r'<img\b',decoded,re.I))))
