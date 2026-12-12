@@ -12761,14 +12761,214 @@
     {
       "artist": "BUMP",
       "date": "2026-11-08",
-      "requestId": "45e91917-ada0-4d2d-b167-6dbde25819e5",
+      "requestId": "239b713e-c7d3-4d25-b9ae-086ac3831525",
       "sources": [
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 145445,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "I",
+              "ray",
+              "Go",
+              "なないろ",
+              "カルマ",
+              "プラネタリウム",
+              "イノセント",
+              "リボン",
+              "Stage of the ground",
+              "天体観測",
+              "友達の唄",
+              "Twilight Pulse",
+              "Souvenir",
+              "グングニル",
+              "ディアマン",
+              "ダイヤモンド",
+              "アカシア",
+              "(EN)ナイフ",
+              "(EN)ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "I",
+            "ray",
+            "Go",
+            "なないろ",
+            "カルマ",
+            "プラネタリウム",
+            "イノセント",
+            "リボン",
+            "Stage of the ground",
+            "天体観測",
+            "友達の唄",
+            "Twilight Pulse",
+            "Souvenir",
+            "グングニル",
+            "ディアマン",
+            "ダイヤモンド",
+            "アカシア",
+            "(EN)ナイフ",
+            "(EN)ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "I",
+            "ray",
+            "Go",
+            "なないろ",
+            "カルマ",
+            "プラネタリウム",
+            "イノセント",
+            "リボン",
+            "Stage of the ground",
+            "天体観測",
+            "友達の唄",
+            "Twilight Pulse",
+            "Souvenir",
+            "グングニル",
+            "ディアマン",
+            "ダイヤモンド",
+            "アカシア",
+            "(EN)ナイフ",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "I",
+                "title": "I",
+                "key": "i",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "Go",
+                "title": "Go",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "イノセント",
+                "title": "イノセント",
+                "key": "イノセント",
+                "encore": false
+              },
+              {
+                "raw": "リボン",
+                "title": "リボン",
+                "key": "リボン",
+                "encore": false
+              },
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "友達の唄",
+                "title": "友達の唄",
+                "key": "友達の唄",
+                "encore": false
+              },
+              {
+                "raw": "Twilight Pulse",
+                "title": "Twilight Pulse",
+                "key": "twilightpulse",
+                "encore": false
+              },
+              {
+                "raw": "Souvenir",
+                "title": "Souvenir",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "グングニル",
+                "title": "グングニル",
+                "key": "グングニル",
+                "encore": false
+              },
+              {
+                "raw": "ディアマン",
+                "title": "ディアマン",
+                "key": "ディアマン",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ナイフ",
+                "title": "ナイフ",
+                "key": "ナイフ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
         {
           "url": "https://lsecret-gardenl.com/ratioclavis/",
           "title": "BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis 全公演 ...",
-          "searchRelevance": 7,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501594,
+          "receivedCharacters": 501298,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "single candidate",
           "songs": [
@@ -12947,9 +13147,10 @@
         {
           "url": "https://www.yawarakai.com/14050",
           "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 7,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126540,
+          "receivedCharacters": 126544,
           "genericCandidates": [
             [
               "I",
@@ -13152,42 +13353,16 @@
           }
         },
         {
-          "url": "https://motoryokoblog.com/?p=17006",
-          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
-          "searchRelevance": 1,
+          "url": "https://lignea.co.jp/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN セトリ2026-2027｜「Ratio Clavis」広島 ...",
+          "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 145379,
-          "siteParserDiagnostic": "unique dated heading block",
-          "genericCandidates": [
-            [
-              "I",
-              "ray",
-              "Go",
-              "なないろ",
-              "カルマ",
-              "プラネタリウム",
-              "イノセント",
-              "リボン",
-              "Stage of the ground",
-              "天体観測",
-              "友達の唄",
-              "Twilight Pulse",
-              "Souvenir",
-              "グングニル",
-              "ディアマン",
-              "ダイヤモンド",
-              "アカシア",
-              "(EN)ナイフ",
-              "(EN)ガラスのブルース"
-            ]
-          ],
-          "parseMethod": "dated-numbered-site",
-          "orderStatus": "dated heading and sequential numbering",
+          "receivedCharacters": 79950,
           "parseStatus": "single candidate",
           "songs": [
             "I",
             "ray",
-            "Go",
+            "GO",
             "なないろ",
             "カルマ",
             "プラネタリウム",
@@ -13196,10 +13371,10 @@
             "Stage of the ground",
             "天体観測",
             "友達の唄",
-            "Twilight Pulse",
-            "Souvenir",
+            "Twilight Pulse(新曲)",
+            "SOUVENIR",
             "グングニル",
-            "ディアマン",
+            "ディアマン(バンドアレンジ)",
             "ダイヤモンド",
             "アカシア",
             "(EN)ナイフ",
@@ -13210,7 +13385,7 @@
           "cleanedSongs": [
             "I",
             "ray",
-            "Go",
+            "GO",
             "なないろ",
             "カルマ",
             "プラネタリウム",
@@ -13219,10 +13394,10 @@
             "Stage of the ground",
             "天体観測",
             "友達の唄",
-            "Twilight Pulse",
-            "Souvenir",
+            "Twilight Pulse(新曲)",
+            "SOUVENIR",
             "グングニル",
-            "ディアマン",
+            "ディアマン(バンドアレンジ)",
             "ダイヤモンド",
             "アカシア",
             "(EN)ナイフ",
@@ -13243,8 +13418,8 @@
                 "encore": false
               },
               {
-                "raw": "Go",
-                "title": "Go",
+                "raw": "GO",
+                "title": "GO",
                 "key": "go",
                 "encore": false
               },
@@ -13297,14 +13472,14 @@
                 "encore": false
               },
               {
-                "raw": "Twilight Pulse",
-                "title": "Twilight Pulse",
-                "key": "twilightpulse",
+                "raw": "Twilight Pulse(新曲)",
+                "title": "Twilight Pulse(新曲)",
+                "key": "twilightpulse(新曲)",
                 "encore": false
               },
               {
-                "raw": "Souvenir",
-                "title": "Souvenir",
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
                 "key": "souvenir",
                 "encore": false
               },
@@ -13315,9 +13490,9 @@
                 "encore": false
               },
               {
-                "raw": "ディアマン",
-                "title": "ディアマン",
-                "key": "ディアマン",
+                "raw": "ディアマン(バンドアレンジ)",
+                "title": "ディアマン(バンドアレンジ)",
+                "key": "ディアマン(バンドアレンジ)",
                 "encore": false
               },
               {
@@ -13393,7 +13568,8 @@
         {
           "url": "https://music-setlist.hatenablog.jp/entry/2026/11/07/180000",
           "title": "【セトリ】BUMP OF CHICKEN ライブ2026 兵庫 神戸＜11/7～ ...",
-          "searchRelevance": 18,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
           "receivedCharacters": 35225,
           "parseStatus": "single candidate",
@@ -13571,178 +13747,6 @@
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://lignea.co.jp/bumpofchicken-setlist/",
-          "title": "BUMP OF CHICKEN セトリ2026-2027｜「Ratio Clavis」広島 ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 79950,
-          "parseStatus": "single candidate",
-          "songs": [
-            "I",
-            "ray",
-            "GO",
-            "なないろ",
-            "カルマ",
-            "プラネタリウム",
-            "イノセント",
-            "リボン",
-            "Stage of the ground",
-            "天体観測",
-            "友達の唄",
-            "Twilight Pulse(新曲)",
-            "SOUVENIR",
-            "グングニル",
-            "ディアマン(バンドアレンジ)",
-            "ダイヤモンド",
-            "アカシア",
-            "(EN)ナイフ",
-            "(EN)ガラスのブルース"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "I",
-            "ray",
-            "GO",
-            "なないろ",
-            "カルマ",
-            "プラネタリウム",
-            "イノセント",
-            "リボン",
-            "Stage of the ground",
-            "天体観測",
-            "友達の唄",
-            "Twilight Pulse(新曲)",
-            "SOUVENIR",
-            "グングニル",
-            "ディアマン(バンドアレンジ)",
-            "ダイヤモンド",
-            "アカシア",
-            "(EN)ナイフ",
-            "(EN)ガラスのブルース"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "I",
-                "title": "I",
-                "key": "i",
-                "encore": false
-              },
-              {
-                "raw": "ray",
-                "title": "ray",
-                "key": "ray",
-                "encore": false
-              },
-              {
-                "raw": "GO",
-                "title": "GO",
-                "key": "go",
-                "encore": false
-              },
-              {
-                "raw": "なないろ",
-                "title": "なないろ",
-                "key": "なないろ",
-                "encore": false
-              },
-              {
-                "raw": "カルマ",
-                "title": "カルマ",
-                "key": "カルマ",
-                "encore": false
-              },
-              {
-                "raw": "プラネタリウム",
-                "title": "プラネタリウム",
-                "key": "プラネタリウム",
-                "encore": false
-              },
-              {
-                "raw": "イノセント",
-                "title": "イノセント",
-                "key": "イノセント",
-                "encore": false
-              },
-              {
-                "raw": "リボン",
-                "title": "リボン",
-                "key": "リボン",
-                "encore": false
-              },
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "友達の唄",
-                "title": "友達の唄",
-                "key": "友達の唄",
-                "encore": false
-              },
-              {
-                "raw": "Twilight Pulse(新曲)",
-                "title": "Twilight Pulse(新曲)",
-                "key": "twilightpulse(新曲)",
-                "encore": false
-              },
-              {
-                "raw": "SOUVENIR",
-                "title": "SOUVENIR",
-                "key": "souvenir",
-                "encore": false
-              },
-              {
-                "raw": "グングニル",
-                "title": "グングニル",
-                "key": "グングニル",
-                "encore": false
-              },
-              {
-                "raw": "ディアマン(バンドアレンジ)",
-                "title": "ディアマン(バンドアレンジ)",
-                "key": "ディアマン(バンドアレンジ)",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "アカシア",
-                "title": "アカシア",
-                "key": "アカシア",
-                "encore": false
-              },
-              {
-                "raw": "(EN)ナイフ",
-                "title": "ナイフ",
-                "key": "ナイフ",
-                "encore": true
-              },
-              {
-                "raw": "(EN)ガラスのブルース",
-                "title": "ガラスのブルース",
-                "key": "ガラスのブルース",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
           "url": "https://note.com/sho_msc/n/na87f133c8ac0",
           "title": "【RUSH BALL 2026】BUMP OF CHICKEN セットリスト (8/29)",
           "searchRelevance": 7
@@ -13752,7 +13756,7 @@
           "title": "「BUMP OF CHICKEN セトリ」のYahoo!リアルタイム検索",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 554567,
+          "receivedCharacters": 552956,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -13812,16 +13816,16 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "天体観測",
-            "なないろ",
-            "GO",
+            "Stage of the ground",
             "ray",
             "カルマ",
+            "なないろ",
+            "GO",
             "リボン",
             "イノセント",
             "プラネタリウム",
-            "Stage of the ground",
             "I",
+            "天体観測",
             "友達の唄",
             "Twilight Pulse",
             "SOUVENIR",
@@ -13837,16 +13841,16 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "天体観測",
-            "なないろ",
-            "GO",
+            "Stage of the ground",
             "ray",
             "カルマ",
+            "なないろ",
+            "GO",
             "リボン",
             "イノセント",
             "プラネタリウム",
-            "Stage of the ground",
             "I",
+            "天体観測",
             "友達の唄",
             "Twilight Pulse",
             "SOUVENIR",
@@ -13895,6 +13899,32 @@
       "comparison": [
         {
           "songs": [
+            "i",
+            "ray",
+            "go",
+            "なないろ",
+            "カルマ",
+            "プラネタリウム",
+            "イノセント",
+            "リボン",
+            "stage of the ground",
+            "天体観測",
+            "友達の唄",
+            "twilight pulse",
+            "souvenir",
+            "グングニル",
+            "ディアマン",
+            "ダイヤモンド",
+            "アカシア",
+            "(en)ナイフ",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
             "theme of ratio clavis",
             "i",
             "ray",
@@ -13960,17 +13990,17 @@
             "stage of the ground",
             "天体観測",
             "友達の唄",
-            "twilight pulse",
+            "twilight pulse(新曲)",
             "souvenir",
             "グングニル",
-            "ディアマン",
+            "ディアマン(バンドアレンジ)",
             "ダイヤモンド",
             "アカシア",
             "(en)ナイフ",
             "(en)ガラスのブルース"
           ],
           "domains": [
-            "motoryokoblog.com"
+            "lignea.co.jp"
           ]
         },
         {
@@ -13995,38 +14025,38 @@
           ],
           "domains": [
             "music-setlist.hatenablog.jp"
-          ]
-        },
-        {
-          "songs": [
-            "i",
-            "ray",
-            "go",
-            "なないろ",
-            "カルマ",
-            "プラネタリウム",
-            "イノセント",
-            "リボン",
-            "stage of the ground",
-            "天体観測",
-            "友達の唄",
-            "twilight pulse(新曲)",
-            "souvenir",
-            "グングニル",
-            "ディアマン(バンドアレンジ)",
-            "ダイヤモンド",
-            "アカシア",
-            "(en)ナイフ",
-            "(en)ガラスのブルース"
-          ],
-          "domains": [
-            "lignea.co.jp"
           ]
         }
       ],
       "normalizedComparison": [
         {
           "songs": [
+            "i",
+            "ray",
+            "go",
+            "なないろ",
+            "カルマ",
+            "プラネタリウム",
+            "イノセント",
+            "リボン",
+            "stage of the ground",
+            "天体観測",
+            "友達の唄",
+            "twilight pulse",
+            "souvenir",
+            "グングニル",
+            "ディアマン",
+            "ダイヤモンド",
+            "アカシア",
+            "ナイフ",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
             "theme of ratio clavis",
             "i",
             "ray",
@@ -14092,17 +14122,17 @@
             "stage of the ground",
             "天体観測",
             "友達の唄",
-            "twilight pulse",
+            "twilight pulse(新曲)",
             "souvenir",
             "グングニル",
-            "ディアマン",
+            "ディアマン(バンドアレンジ)",
             "ダイヤモンド",
             "アカシア",
             "ナイフ",
             "ガラスのブルース"
           ],
           "domains": [
-            "motoryokoblog.com"
+            "lignea.co.jp"
           ]
         },
         {
@@ -14128,35 +14158,61 @@
           "domains": [
             "music-setlist.hatenablog.jp"
           ]
-        },
-        {
-          "songs": [
-            "i",
-            "ray",
-            "go",
-            "なないろ",
-            "カルマ",
-            "プラネタリウム",
-            "イノセント",
-            "リボン",
-            "stage of the ground",
-            "天体観測",
-            "友達の唄",
-            "twilight pulse(新曲)",
-            "souvenir",
-            "グングニル",
-            "ディアマン(バンドアレンジ)",
-            "ダイヤモンド",
-            "アカシア",
-            "ナイフ",
-            "ガラスのブルース"
-          ],
-          "domains": [
-            "lignea.co.jp"
-          ]
         }
       ],
       "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=17006",
+            "https://lsecret-gardenl.com/ratioclavis/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=17006",
+            "https://www.yawarakai.com/14050"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=17006",
+            "https://lignea.co.jp/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=17006",
+            "https://music-setlist.hatenablog.jp/entry/2026/11/07/180000"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
         {
           "urls": [
             "https://lsecret-gardenl.com/ratioclavis/",
@@ -14173,7 +14229,7 @@
         {
           "urls": [
             "https://lsecret-gardenl.com/ratioclavis/",
-            "https://motoryokoblog.com/?p=17006"
+            "https://lignea.co.jp/bumpofchicken-setlist/"
           ],
           "status": "different",
           "alignment": null,
@@ -14198,21 +14254,8 @@
         },
         {
           "urls": [
-            "https://lsecret-gardenl.com/ratioclavis/",
-            "https://lignea.co.jp/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
             "https://www.yawarakai.com/14050",
-            "https://motoryokoblog.com/?p=17006"
+            "https://lignea.co.jp/bumpofchicken-setlist/"
           ],
           "status": "different",
           "alignment": null,
@@ -14237,47 +14280,8 @@
         },
         {
           "urls": [
-            "https://www.yawarakai.com/14050",
-            "https://lignea.co.jp/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://motoryokoblog.com/?p=17006",
+            "https://lignea.co.jp/bumpofchicken-setlist/",
             "https://music-setlist.hatenablog.jp/entry/2026/11/07/180000"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://motoryokoblog.com/?p=17006",
-            "https://lignea.co.jp/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://music-setlist.hatenablog.jp/entry/2026/11/07/180000",
-            "https://lignea.co.jp/bumpofchicken-setlist/"
           ],
           "status": "different",
           "alignment": null,
