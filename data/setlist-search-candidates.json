@@ -4465,7 +4465,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "629070b4-31cb-419e-8d5f-66c7be385434",
+      "requestId": "908de8e7-59d7-41f5-bce2-7a10a0b06bae",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -4474,7 +4474,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502273,
+          "receivedCharacters": 502203,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -5095,7 +5095,9 @@
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
           "searchRelevance": 4,
-          "fetchStatus": "HTTP 403"
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28774,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
