@@ -1058,14 +1058,304 @@ jobs:
                           t=re.sub(r'YouTube\s*↗\s*\(外部サイト\)$','',t)
                   if search_name=='乃木坂46':
                       t=re.sub(r'\s*\((?:センター[:：][^()]+|[一-龯ぁ-んァ-ヶ]{2,12}ソロ|[一-龯ぁ-んァ-ヶ]{2,12}(?:[・、,]\s*[一-龯ぁ-んァ-ヶ]{2,12})+)\)$','',t)
-                  if host=='yawarakai.com' and t.endswith(' アンコール'):
-                      t=t.removesuffix(' アンコール').strip()
+                  if host=='yawarakai.com' and t.endswith((' アンコール',' ダブルアンコール')):
+                      t=re.sub(r' (?:ダブル)?アンコール
                       next_encore=True
                   else:
                       next_encore=False
                   en=en or encore_started
                   encore_started=encore_started or en or next_encore
                   comparison_title=re.sub(r'\s*(?:\((?:acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic)\s*$','',t,flags=re.I)
+                  comparison_title=re.sub(r'\s*\((?:※?新曲|band\.?\s*ver\.?|バンドアレンジ)\)\s*$','',comparison_title,flags=re.I)
+                  key=re.sub(r'[\s、,]+','',normalized_title(comparison_title))
+                  rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
+              opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
+              return dict(rows=rows,openingOverture=opening,encoreKnown=any(x['encore'] for x in rows))
+          for source in eligible:
+              source['diagnosticSequence']=diagnostic_sequence(source)
+          pairwise=[]
+          for i,a in enumerate(eligible):
+              for b in eligible[i+1:]:
+                  if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
+                  match,method=align_with_spelling(a['songs'],b['songs'])
+                  diagnostic=None
+                  if not match:
+                      da,db=a['diagnosticSequence'],b['diagnosticSequence']
+                      la=da['rows'][int(da['openingOverture']):]
+                      lb=db['rows'][int(db['openingOverture']):]
+                      if len(la)==len(lb) and all(x['key']==y['key'] for x,y in zip(la,lb)):
+                          boundary='unknown' if not (da['encoreKnown'] and db['encoreKnown']) else ('same' if all(x['encore']==y['encore'] for x,y in zip(la,lb)) else 'different')
+                          diagnostic=dict(status='song-order-aligned',count=len(la),openingOverture=[da['openingOverture'],db['openingOverture']],encoreBoundary=boundary,differences=[dict(index=k,left=x['raw'],right=y['raw']) for k,(x,y) in enumerate(zip(la,lb)) if x['raw']!=y['raw']])
+                  provisional=not (a.get('eligibleForOrderComparison') and b.get('eligibleForOrderComparison'))
+                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match,matchMethod=method,diagnosticAlignment=diagnostic,provisional=provisional,automaticTransferAllowed=False,sourceIndependence='unverified'))
+          assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
+          assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
+          assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
+          # Select a reviewable recommendation only from mutually agreeing distinct hosts.
+          def select_recommendation(eligible,pairs):
+              import itertools
+              by_url={x['url']:x for x in eligible}
+              edges={}
+              for p in pairs:
+                  a,b=p['urls']
+                  diag=p.get('diagnosticAlignment') or {}
+                  if p.get('alignment') or (diag.get('status')=='song-order-aligned' and diag.get('encoreBoundary')!='different'):
+                      edges[frozenset((a,b))]=p
+              groups=[]
+              for size in range(len(by_url),1,-1):
+                  for urls in itertools.combinations(by_url,size):
+                      if all(frozenset(e) in edges for e in itertools.combinations(urls,2)):
+                          groups.append(urls)
+                  if groups: break
+              if len(groups)!=1:
+                  return dict(status='review-required',reason='no unique agreeing group',automaticTransferAllowed=False)
+              urls=groups[0]
+              # Prefer a source with explicit encore and separate song rows; retain display spelling.
+              candidates=[]
+              for url in urls:
+                  source=by_url[url]
+                  d=source['diagnosticSequence']
+                  rows=d['rows'][int(d['openingOverture']):]
+                  candidates.append((len(rows),d['encoreKnown'],source,rows))
+              count,known,source,rows=max(candidates,key=lambda x:(x[0],x[1],x[2]['url']))
+              # Never use a merged or diagnostic-only title as the display value without review.
+              return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),automaticTransferAllowed=False,sourceIndependence='unverified')
+          recommendation=select_recommendation(eligible,pairwise)
+          official_performance=None
+          official_status='not attempted'
+          official_trace=[]
+          stage='search'
+          if search_name=='BUMP OF CHICKEN':
+              official_status='not found'
+              try:
+                  index_url='https://www.bumpofchicken.com/live_information'
+                  candidates=[]
+                  try:
+                      try: robots,_=read_public(index_url.rsplit('/',1)[0]+'/robots.txt',200000)
+                      except urllib.error.HTTPError as e:
+                          if e.code!=404: raise
+                          robots='User-agent: *\nDisallow:'
+                      rp=urllib.robotparser.RobotFileParser()
+                      rp.parse(robots.splitlines())
+                      if rp.can_fetch(agent,index_url):
+                          listing,_=read_public(index_url,8000000)
+                          for href,label in re.findall(r'<a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',listing,re.I|re.S):
+                              url=urllib.parse.urljoin(index_url,href)
+                              if re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url) and str(date.year) in re.sub(r'<[^>]+>',' ',label):
+                                  if url not in candidates: candidates.append(url)
+                          official_trace.append('official index year candidates: '+str(len(candidates)))
+                  except Exception as e:
+                      official_trace.append('official index: '+type(e).__name__)
+                  if not candidates:
+                      q=f'site:bumpofchicken.com/live_information "{date.year}" "{date.month}月{date.day}日"'
+                      params=dict(engine='google',q=q,hl='ja',gl='jp',api_key=os.environ['SERPAPI_KEY'])
+                      with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=15) as response:
+                          found=json.load(response)
+                      candidates=[row.get('link','') for row in found.get('organic_results',[])[:5]]
+                      official_trace.append('search results: '+str(len(candidates)))
+                  matches=[]
+                  for row in [dict(link=u) for u in candidates[:30]]:
+                      url=row.get('link','')
+                      if not re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url): continue
+                      try:
+                          official_trace.append(url)
+                          stage='robots'
+                          try:
+                              robots,_=read_public('https://www.bumpofchicken.com/robots.txt',200000)
+                          except urllib.error.HTTPError as e:
+                              if e.code!=404: raise
+                              robots='User-agent: *\nDisallow:'
+                          official_trace.append('robots received')
+                          stage='robots parse'
+                          rp=urllib.robotparser.RobotFileParser()
+                          rp.parse(robots.splitlines())
+                          if not rp.can_fetch(agent,url): continue
+                          stage='page fetch'
+                          html,_=read_public(url,8000000)
+                          official_trace.append('page characters: '+str(len(html)))
+                          stage='HTML parse'
+                          parser=PageText()
+                          parser.feed(html)
+                          body=unicodedata.normalize('NFKC',''.join(parser.parts))
+                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
+                          # Exercise the same pattern with synthetic metadata before parsing the page.
+                          sample=f'{date.year}年{date.month}月{date.day}日 東京都 テスト会場 OPEN'
+                          probe=re.search(pattern,sample,re.I)
+                          assert probe and probe.group('pref')=='東京都' and probe.group('venue').strip()=='テスト会場'
+                          stage='date extraction'
+                          rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(pattern,body,re.I)]
+                          if not rows:
+                              short_pattern=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*[・:：]\s*(?P<venue>[^\n「]+?)(?=\s*(?:「|OPEN|START|\n|$))'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(short_pattern,body,re.I)]
+                          if not rows:
+                              # Current tour schedule uses YYYY/M/D(weekday) prefecture公演 venue OPEN.
+                              tour_pattern=rf'(?<!\d){date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*公演\s*(?P<venue>[^<>]{1,100}?)(?=\s*OPEN\b)'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,body,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                          if not rows:
+                              spaced=unicodedata.normalize('NFKC',' '.join(parser.parts))
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,spaced,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                          if not rows:
+                              date_probe=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)'
+                              for m in list(re.finditer(date_probe,body))[:3]:
+                                  official_trace.append('target date context: '+repr(body[max(0,m.start()-30):m.end()+160]))
+                              official_trace.append('schedule text preview: '+repr(body[body.find('SCHEDULE'):body.find('SCHEDULE')+350]) if 'SCHEDULE' in body else 'schedule heading absent')
+                          if not rows:
+                              line_pattern=rf'(?m)^[ \t]*{date.year}/0?{date.month}/0?{date.day}\([月火水木金土日祝]+\)[ \t]*\n+[ \t]*(?P<pref>[^\s\n]{2,4})公演[ \t]+(?P<venue>[^\n]+)\n+[ \t]*OPEN[ \t]'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(line_pattern,body)]
+                          if not rows:
+                              rows=official_schedule_rows(body,date)
+                          official_trace.append('schedule parser revision: 311')
+                          official_trace.append('date rows: '+str(len(rows)))
+                          stage='title extraction'
+                          title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
+                          if not title_match:
+                              official_status='official heading not found'; continue
+                          from html import unescape
+                          title=unescape(re.sub(r'<[^>]+>','',title_match[1])).strip()
+                          if not title or title.upper()=='LIVE':
+                              official_status='official heading artist mismatch'; continue
+                          if not rows: official_status='official date or venue not found'
+                          stage='venue extraction'
+                          for pref,venue in rows:
+                              if not pref or not venue: continue
+                              venue=' '.join(venue.split())
+                              if 0<len(venue)<100:
+                                  logos=[]
+                                  # Inspect both ordinary HTML and escaped HTML embedded in page hydration.
+                                  variants=[html,unescape(html)]
+                                  decoded=unescape(html).replace(r'\"','"').replace(r'\/','/').replace(r'\u0026','&').replace(r'\u003c','<').replace(r'\u003e','>')
+                                  variants.append(decoded)
+                                  def image_key(s):
+                                      return re.sub(r'\s+','',unicodedata.normalize('NFKC',s).casefold())
+                                  for variant in variants:
+                                      for tag in re.findall(r'<img\b[^>]*>',variant,re.I):
+                                          attrs=dict((k.lower(),unescape(v)) for k,_,v in re.findall(r'([\w-]+)\s*=\s*(["\x27])(.*?)\2',tag,re.S))
+                                          alt=attrs.get('alt','').strip()
+                                          src=urllib.parse.urljoin(url,attrs.get('src') or attrs.get('data-src') or '')
+                                          if alt and (image_key(title)==image_key(alt) or '公演ロゴ' in alt) and src.startswith('https://') and src!=url:
+                                              logos.append(src)
+                                  hydration=re.search(r'<script\b[^>]*\bid=["\x27]__NEXT_DATA__["\x27][^>]*>(.*?)</script>',html,re.I|re.S)
+                                  if hydration:
+                                      try:
+                                          props=json.loads(hydration[1]).get('props',{}).get('pageProps',{})
+                                          thumbnail=props.get('thumbnail')
+                                          alt=props.get('thumbnailAlt')
+                                          page_title=props.get('title')
+                                          if all(isinstance(v,str) for v in (thumbnail,page_title)) and image_key(title)==image_key(page_title):
+                                              parsed=urllib.parse.urlsplit(thumbnail)
+                                              if parsed.scheme=='https' and parsed.hostname=='bump.imagewave.pictures' and not parsed.username and not parsed.password:
+                                                  logos=[thumbnail]
+                                                  official_trace.append('logo verified by exact pageProps title and associated thumbnail')
+                                      except (ValueError,TypeError,AttributeError) as e:
+                                          official_trace.append('logo hydration parse: '+type(e).__name__)
+                                  logos=list(dict.fromkeys(logos))
+                                  official_trace.append('explicit concert image candidates: '+str(len(logos)))
+                                  official_trace.append('image tags in raw/decoded HTML: '+str(len(re.findall(r'<img\b',html,re.I)))+'/'+str(len(re.findall(r'<img\b',decoded,re.I))))
+                                  if not logos:
+                                      official_trace.append('image CDN references: '+str(len(re.findall(r'https://[^"\s<>\\]+imagewave\.pictures/[^"\s<>\\]+',decoded))))
+                                  if not logos:
+                                      # Hydration data may contain URLs without rendered image elements.
+                                      refs=list(dict.fromkeys(re.findall(r'https://bump\.imagewave\.pictures/[^"\s<>\\]+',decoded)))
+                                      for ref in refs[:12]:
+                                          pos=decoded.find(ref)
+                                          context=decoded[max(0,pos-180):pos+len(ref)+180]
+                                          official_trace.append('CDN candidate: '+ref[:500])
+                                          official_trace.append('CDN context: '+context[:850])
+                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref[:-1] if pref.endswith(('都','府','県')) else pref,url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
+                      except Exception as e:
+                          official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
+                  if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
+                      official_performance=matches[0]
+                      official_status='verified date'
+              except Exception as e:
+                  official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
+          fallback=None
+          if search_name=='BUMP OF CHICKEN' and not official_performance:
+              votes={}
+              title_votes={}
+              title_spellings={}
+              for source in eligible:
+                  if source['url'] not in recommendation.get('urls',[]): continue
+                  url=source['url']
+                  try:
+                      host=urllib.parse.urlsplit(url).hostname.removeprefix('www.')
+                      robots,_=read_public('https://'+urllib.parse.urlsplit(url).hostname+'/robots.txt',200000)
+                      rp=urllib.robotparser.RobotFileParser()
+                      rp.parse(robots.splitlines())
+                      if not rp.can_fetch(agent,url): continue
+                      html,_=read_public(url,2000000)
+                      p=PageText()
+                      p.feed(html)
+                      lines=unicodedata.normalize('NFKC',''.join(p.parts)).splitlines()
+                      date_pattern=rf'{date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?:日|\b)'
+                      for line in lines:
+                          m=re.search(date_pattern,line)
+                          if not m: continue
+                          tail=re.sub(r'^\s*(?:\([月火水木金土日]\))?\s*(?:\d{1,2}:\d{2})?\s*','',line[m.end():])
+                          v=re.match(r'(.{2,100}?)\s*\((北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\)',tail)
+                          if not v: continue
+                          venue,pref=v.groups()
+                          key=(re.sub(r'\s+','',venue),pref if pref=='北海道' else pref[:-1])
+                          votes.setdefault(key,{})[host]=url
+                          # Compare title evidence only on pages containing the matching dated venue.
+                          headings=re.findall(r'<h[1-4]\b[^>]*>(.*?)</h[1-4]>',html,re.I|re.S)
+                          from html import unescape
+                          candidates=set()
+                          for h in headings:
+                              h=unicodedata.normalize('NFKC',unescape(re.sub(r'<[^>]+>','',h))).strip()
+                              if re.search(date_pattern,h):
+                                  h=re.split(date_pattern,h,maxsplit=1)[0].strip()
+                              else:
+                                  h=re.sub(r'\s*(?:全公演)?(?:セットリスト|セトリ)(?:まとめ)?\s*$','',h).strip()
+                              h=re.sub(r'^BUMP OF CHICKEN\s*','',h,flags=re.I).strip()
+                              original=h
+                              h=re.sub(rf'\s+{date.year}$','',h).strip()
+                              if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',h,re.I):
+                                  candidates.add(h.upper())
+                          # Ambiguous archive headings are not votes unless the dated heading identifies the tour.
+                          dated_prefix=line[:m.start()].strip()
+                          dated_prefix=re.sub(r'^BUMP OF CHICKEN\s*','',dated_prefix,flags=re.I)
+                          if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',dated_prefix,re.I):
+                              candidates={dated_prefix.upper()}
+                          if len(candidates)==1:
+                              title_votes.setdefault(next(iter(candidates)),{})[host]=url
+
+                  except Exception: continue
+              winners=[(k,v) for k,v in votes.items() if len(v)>=2]
+              if len(winners)==1:
+                  (venue,pref),refs=winners[0]
+                  fallback=dict(liveName='',venue=venue,prefecture=pref,urls=list(refs.values()),supportCount=len(refs))
+                  titles=[(t,v) for t,v in title_votes.items() if len(v)>=2]
+                  if len(titles)==1:
+                      t,v=titles[0]
+                      fallback.update(liveName=search_name+' '+t,titleUrls=list(v.values()),titleSupportCount=len(v))
+          print('Official performance:',official_status)
+
+          path=pathlib.Path('data/setlist-search-candidates.json')
+          path.parent.mkdir(exist_ok=True)
+          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
+          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
+          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print('Candidate URLs:',len(sources))
+          PY
+      - name: Publish candidate URLs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/setlist-search-candidates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public setlist candidate URLs"
+          git pull --rebase
+          git push
+, '',t).strip()
+                      next_encore=True
+                  else:
+                      next_encore=False
+                  en=en or encore_started
+                  encore_started=encore_started or en or next_encore
+                  comparison_title=re.sub(r'\s*(?:\((?:acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic)\s*$','',t,flags=re.I)
+                  comparison_title=re.sub(r'\s*\((?:※?新曲|band\.?\s*ver\.?|バンドアレンジ)\)\s*$','',comparison_title,flags=re.I)
                   key=re.sub(r'[\s、,]+','',normalized_title(comparison_title))
                   rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
               opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
