@@ -10,6 +10,10 @@ on:
         description: Concert date YYYY-MM-DD
         required: true
         type: string
+      request_id:
+        description: Optional LIVE LOG request identifier
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -26,6 +30,7 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           ARTIST: ${{ inputs.artist }}
           CONCERT_DATE: ${{ inputs.date }}
+          REQUEST_ID: ${{ inputs.request_id }}
         run: |
           python - <<'PY'
           import os, json, datetime, urllib.parse, urllib.request, pathlib
@@ -721,7 +726,7 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation))
+          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
