@@ -9,7 +9,7 @@
           "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502210,
+          "receivedCharacters": 502348,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -47,7 +47,7 @@
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 140763,
+          "receivedCharacters": 140750,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -91,7 +91,7 @@
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 474383,
+          "receivedCharacters": 473904,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -105,7 +105,7 @@
           "url": "https://www.livefans.jp/events/79363",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199856,
+          "receivedCharacters": 199860,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -113,20 +113,20 @@
           "title": "2012/07/04 (水)",
           "discoveredFrom": "https://www.livefans.jp/groups/10767",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199987,
+          "receivedCharacters": 199993,
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "R.I.P.",
-            "宇宙飛行士への手紙",
-            "ギルド",
+            "ホリデイ",
             "ゼロ",
             "分別奮闘記",
+            "宇宙飛行士への手紙",
+            "ギルド",
             "グッドラック",
             "Smile",
             "66号線",
+            "R.I.P.",
             "三ツ星カルテット",
-            "ホリデイ",
             "fire sign",
             "メーデー",
             "angel fall",
@@ -254,6 +254,50 @@
           "domains": [
             "motoryokoblog.com"
           ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+            "https://motoryokoblog.com/?p=38410"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "三ツ星カルテット",
+              "宇宙飛行士への手紙",
+              "分別奮闘記",
+              "ゼロ",
+              "ギルド",
+              "66号線",
+              "smile",
+              "グッドラック",
+              "r.i.p",
+              "ホリデイ",
+              "fire sign",
+              "星の鳥",
+              "メーデー",
+              "angel fall",
+              "supernova",
+              "beautiful glider",
+              "カルマ",
+              "天体観測",
+              "スノースマイル",
+              "ダイヤモンド",
+              "真っ赤な空を見ただろうか"
+            ],
+            "encoreStartIndex": 18,
+            "splits": [
+              {
+                "combined": "星の鳥~メーデー",
+                "parts": [
+                  "星の鳥",
+                  "メーデー"
+                ]
+              }
+            ]
+          }
         }
       ]
     }
