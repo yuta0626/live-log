@@ -67,158 +67,158 @@
     {
       "label": "preferred",
       "hash": "aeb5d80bb27c0969",
-      "preferred_score": 0.8172698616981506,
-      "excluded_score": 0.8854407469431559
+      "preferred_score": 0.8172698815663656,
+      "excluded_score": 0.8854406873385111
     },
     {
       "label": "preferred",
       "hash": "9c3533cfca256cc2",
-      "preferred_score": 0.7605388164520264,
-      "excluded_score": 0.7669580578804016
+      "preferred_score": 0.7605387965838114,
+      "excluded_score": 0.7669580380121866
     },
     {
       "label": "preferred",
       "hash": "eb4abd601d631c27",
-      "preferred_score": 0.7057746251424154,
-      "excluded_score": 0.7226932247479757
+      "preferred_score": 0.7057746052742004,
+      "excluded_score": 0.7226932048797607
     },
     {
       "label": "preferred",
       "hash": "bef0039dc18cacc7",
-      "preferred_score": 0.7659053405125936,
-      "excluded_score": 0.8128567536671957
+      "preferred_score": 0.7659053802490234,
+      "excluded_score": 0.8128567337989807
     },
     {
       "label": "excluded",
       "hash": "fe94c1139ac6c734",
       "preferred_score": 0.7719403505325317,
-      "excluded_score": 0.7661838928858439
+      "excluded_score": 0.7661839127540588
     },
     {
       "label": "excluded",
       "hash": "996a256bcd1964dc",
-      "preferred_score": 0.8000697294871012,
-      "excluded_score": 0.7540115316708883
+      "preferred_score": 0.8000697692235311,
+      "excluded_score": 0.7540114720662435
     },
     {
       "label": "excluded",
       "hash": "fe27929dc6b149c0",
-      "preferred_score": 0.7508387962977091,
-      "excluded_score": 0.7306609749794006
+      "preferred_score": 0.7508387168248495,
+      "excluded_score": 0.7306609352429708
     },
     {
       "label": "excluded",
       "hash": "bd12e27ac38b48e3",
-      "preferred_score": 0.7692837119102478,
-      "excluded_score": 0.7555614908536276
+      "preferred_score": 0.7692836920420328,
+      "excluded_score": 0.7555614709854126
     },
     {
       "label": "excluded",
       "hash": "c990128f1d35c77e",
-      "preferred_score": 0.6376905838648478,
+      "preferred_score": 0.6376905639966329,
       "excluded_score": 0.6371780037879944
     },
     {
       "label": "excluded",
       "hash": "c5e0efe25891329d",
-      "preferred_score": 0.7037563920021057,
-      "excluded_score": 0.6599481105804443
+      "preferred_score": 0.7037564317385355,
+      "excluded_score": 0.6599481304486593
     },
     {
       "label": "excluded",
       "hash": "95e28c7bc435cd19",
-      "preferred_score": 0.7906248370806376,
+      "preferred_score": 0.7906247774759928,
       "excluded_score": 0.7182038029034933
     },
     {
       "label": "excluded",
       "hash": "bc63a17a4f5142d6",
-      "preferred_score": 0.765890916188558,
-      "excluded_score": 0.6968656778335571
+      "preferred_score": 0.765890876452128,
+      "excluded_score": 0.6968656977017721
     },
     {
       "label": "excluded",
       "hash": "b9bb32c01e233d6c",
       "preferred_score": 0.8159066637357076,
-      "excluded_score": 0.7971676786740621
+      "excluded_score": 0.7971676389376322
     },
     {
       "label": "excluded",
       "hash": "ca9f31cb5f3814e0",
-      "preferred_score": 0.722687820593516,
-      "excluded_score": 0.6326168179512024
+      "preferred_score": 0.7226878007253011,
+      "excluded_score": 0.6326168378194174
     },
     {
       "label": "excluded",
       "hash": "c1619f3c259e619e",
       "preferred_score": 0.7713544368743896,
-      "excluded_score": 0.6691449085871378
+      "excluded_score": 0.6691449681917826
     },
     {
       "label": "excluded",
       "hash": "9978668a9939e696",
-      "preferred_score": 0.6949483950932821,
-      "excluded_score": 0.6591889262199402
+      "preferred_score": 0.694948414961497,
+      "excluded_score": 0.6591889063517252
     },
     {
       "label": "excluded",
       "hash": "955a68e5257a9497",
-      "preferred_score": 0.6857304771741232,
-      "excluded_score": 0.6569331089655558
+      "preferred_score": 0.6857304573059082,
+      "excluded_score": 0.6569331288337708
     },
     {
       "label": "excluded",
       "hash": "de26915d1ea64b51",
-      "preferred_score": 0.8547789255777994,
+      "preferred_score": 0.854779044787089,
       "excluded_score": 0.839644988377889
     },
     {
       "label": "excluded",
       "hash": "85583ef0692f50ed",
-      "preferred_score": 0.8287622332572937,
+      "preferred_score": 0.8287622133890787,
       "excluded_score": 0.8174101710319519
     },
     {
       "label": "excluded",
       "hash": "80803faf123d3fab",
-      "preferred_score": 0.8524554173151652,
+      "preferred_score": 0.8524554371833801,
       "excluded_score": 0.832755426565806
     },
     {
       "label": "excluded",
       "hash": "ed75832b3c12da13",
-      "preferred_score": 0.8594178954760233,
-      "excluded_score": 0.8394815723101298
+      "preferred_score": 0.8594178557395935,
+      "excluded_score": 0.8394816120465597
     },
     {
       "label": "excluded",
       "hash": "bf00abea5215f2aa",
       "preferred_score": 0.7897567351659139,
-      "excluded_score": 0.756600558757782
+      "excluded_score": 0.756600538889567
     },
     {
       "label": "excluded",
       "hash": "bfc1901fc0a50d77",
       "preferred_score": 0.8105703194936117,
-      "excluded_score": 0.7888083060582479
+      "excluded_score": 0.7888083259264628
     },
     {
       "label": "excluded",
       "hash": "9471ea94f46c956c",
-      "preferred_score": 0.8465458949406942,
-      "excluded_score": 0.8276142875353495
+      "preferred_score": 0.8465459148089091,
+      "excluded_score": 0.8276142676671346
     },
     {
       "label": "excluded",
       "hash": "fc14830bfbd042ee",
-      "preferred_score": 0.8642657597859701,
-      "excluded_score": 0.86011936267217
+      "preferred_score": 0.8642657796541849,
+      "excluded_score": 0.8601194421450297
     },
     {
       "label": "excluded",
       "hash": "801113cf3bd66ece",
-      "preferred_score": 0.8627869685490926,
-      "excluded_score": 0.8417396942774454
+      "preferred_score": 0.8627869884173075,
+      "excluded_score": 0.8417397340138754
     },
     {
       "label": "excluded",
@@ -229,14 +229,14 @@
     {
       "label": "excluded",
       "hash": "93642db4c92db6ca",
-      "preferred_score": 0.7578742901484171,
-      "excluded_score": 0.7374230027198792
+      "preferred_score": 0.7578743497530619,
+      "excluded_score": 0.7374229629834493
     },
     {
       "label": "excluded",
       "hash": "ec64d392247df603",
       "preferred_score": 0.7428005337715149,
-      "excluded_score": 0.7382802565892538
+      "excluded_score": 0.7382802764574686
     }
   ],
   "asymmetricPolicies": {
@@ -529,5 +529,10 @@
       }
     }
   },
-  "scoredExamples": 275
+  "scoredExamples": 275,
+  "candidatePolicy": {
+    "adoptMargin": 0.08,
+    "removeMargin": 0.08,
+    "mode": "validation-only"
+  }
 }
