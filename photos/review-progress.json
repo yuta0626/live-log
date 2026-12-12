@@ -1,5 +1,5 @@
 {
-  "revision": "f1bcf09fedfc6c12d45299912f27f67556808bb009199a7f78f45e56b120bb39",
+  "revision": "f71b0c7723f6b4b6441e4626f434cbf8611dbc2a6851fd3f7872c5c418a091b2",
   "checked": {
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg": {
       "reason": "unverified source",
@@ -82,6 +82,38 @@
       "hash": null
     },
     "https://realsound.jp/wp-content/uploads/2026/02/20260224-nogizaka-99.jpeg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.sponichi.co.jp/entertainment/news/2026/05/22/jpeg/20260522s10041000060000p_view.webp": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.chunichi.co.jp/image/article/size1/b/e/e/a/beeaace54c6562559c08ad50bbd5b693_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/4/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DWCivoTk4mx/1/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/card_img/2125107255288717314/5GVizUld?format=jpg&name=medium": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://i.pinimg.com/736x/49/91/67/4991677948361cfe5a74fc3a7d43dc40.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://mezamashi.ismcdn.jp/mwimgs/5/c/382/img_5c941392372d9d5cf75353d0268843ff945440.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DQw5JJWEhqe/0/image.jpg": {
       "reason": "unverified source",
       "hash": null
     }

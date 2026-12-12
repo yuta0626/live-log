@@ -26,46 +26,6 @@
       "autoExclude": false
     },
     {
-      "src": "https://www.sponichi.co.jp/entertainment/news/2026/05/22/jpeg/20260522s10041000060000p_view.webp",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://static.chunichi.co.jp/image/article/size1/b/e/e/a/beeaace54c6562559c08ad50bbd5b693_1.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/4/image.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DWCivoTk4mx/1/image.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://pbs.twimg.com/card_img/2125107255288717314/5GVizUld?format=jpg&name=medium",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://i.pinimg.com/736x/49/91/67/4991677948361cfe5a74fc3a7d43dc40.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://mezamashi.ismcdn.jp/mwimgs/5/c/382/img_5c941392372d9d5cf75353d0268843ff945440.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
-      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DQw5JJWEhqe/0/image.jpg",
-      "reason": "unverified source",
-      "autoExclude": false
-    },
-    {
       "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3904110031208797373",
       "reason": "unverified source",
       "autoExclude": false
@@ -15135,6 +15095,46 @@
       "reason": "unverified source",
       "title": "写真部活動報告！友梨奈'sフィルムを現像!! | SCHOOL OF LOCK! |",
       "source": "https://www.tfm.co.jp/lock/girls/index.php@itemid=10430&catid=117.html"
+    },
+    {
+      "src": "https://www.sponichi.co.jp/entertainment/news/2026/05/22/jpeg/20260522s10041000060000p_view.webp",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://static.chunichi.co.jp/image/article/size1/b/e/e/a/beeaace54c6562559c08ad50bbd5b693_1.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/4/image.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DWCivoTk4mx/1/image.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://pbs.twimg.com/card_img/2125107255288717314/5GVizUld?format=jpg&name=medium",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://i.pinimg.com/736x/49/91/67/4991677948361cfe5a74fc3a7d43dc40.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://mezamashi.ismcdn.jp/mwimgs/5/c/382/img_5c941392372d9d5cf75353d0268843ff945440.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/DQw5JJWEhqe/0/image.jpg",
+      "reason": "unverified source",
+      "autoExclude": false
     }
   ]
 }
