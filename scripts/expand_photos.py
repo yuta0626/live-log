@@ -11,6 +11,9 @@ exclude=re.compile(r'表紙|宣材|プロフィール|アーティスト写真|c
 previous=json.loads(p.read_text()) if p.exists() else {}
 out=list(previous.get('photos',[]))
 review=[]
+pending=[]
+pending_new=[]
+retry_reasons={'unverified source','image unavailable or analysis failed','visual classification uncertain or excluded','second model disagrees; hold'}
 checkpoint=Path('photos/review-progress.json')
 import hashlib
 revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__file__).read_bytes()+ (Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
@@ -34,7 +37,7 @@ if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
 for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
  u=x['src']
- if u in checked:
+ if u in checked and checked[u]['reason'] not in retry_reasons:
   reason=checked[u]['reason']
   if checked[u].get('hash') and not reason:
    import imagehash
@@ -45,11 +48,13 @@ for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
   checked[u]={'reason':reason,'hash':str(fingerprint) if fingerprint is not None else None}
   atomic(checkpoint,progress)
   if len(checked)%25==0: print('Existing reviewed:',len(checked),flush=True)
- if reason: review.append({'src':x['src'],'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}})
+ if reason in retry_reasons:
+  pending.append({'src':u,'reason':reason,'autoExclude':False})
+ elif reason: review.append({'src':x['src'],'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}})
 if any(x['src'] not in checked for x in out+ [{'src':u} for u in existing]):
  print('Review checkpoint saved; resume next run',flush=True)
  raise SystemExit(0)
-atomic(Path('photos/review.json'),{'candidates':review})
+atomic(Path('photos/review.json'),{'candidates':review,'pending':pending})
 before=len(out)
 seen=existing|{x['src'] for x in out}|blocked
 queries=['乃木坂46 ライブ 集合写真','乃木坂46 ライブ ユニット 歌唱','乃木坂46 ライブ ソロ 歌唱','乃木坂46 真夏の全国ツアー ライブ写真','乃木坂46 バースデーライブ 写真','乃木坂46 卒業コンサート ライブ写真','乃木坂46 5期生 6期生 ライブ写真','乃木坂46 メンバー オフショット','乃木坂46 メンバー 2ショット','乃木坂46 ブログ オフショット','乃木坂46 卒業メンバー ライブ 舞台裏','乃木坂46 ライブ 舞台裏']
@@ -73,6 +78,10 @@ for q in queries:
    reason,fingerprint=assess(entry,exclude,hashes,blocked)
    host=urllib.parse.urlsplit(source or u).hostname or 'unknown'
    stats[host]['checked']+=1
+   if reason in retry_reasons:
+    stats[host]['pending']+=1
+    pending_new.append({'src':u,'reason':reason,'title':title,'source':source})
+    continue
    if reason:
     stats[host]['rejected']+=1
     rejected.append({'src':u,'reason':reason})
@@ -83,7 +92,7 @@ for q in queries:
   if time.monotonic()>deadline or len(out)-before>=800: break
   time.sleep(1)
  if time.monotonic()>deadline or len(out)-before>=800: break
-Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(existing)+before,'existing_flagged':len(review),'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
+Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(existing)+before,'existing_flagged':len(review),'existing_pending':len(pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
 if len(out)==before:
  print('No new candidates')
  raise SystemExit(0)
