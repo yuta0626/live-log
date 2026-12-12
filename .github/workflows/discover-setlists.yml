@@ -61,14 +61,16 @@ jobs:
                       continue
                   if not any(k in desc for k in ('セトリ','セットリスト','setlist','set list','曲目','演奏曲')):
                       continue
-                  key=(u.hostname,u.path.rstrip('/'))
+                  key=(u.hostname,u.path.rstrip('/'),u.query)
                   if key in seen:
                       continue
                   seen.add(key)
                   domains.add(u.hostname.removeprefix('www.'))
-                  sources.append(dict(url=url,title=title))
-              if len(domains)>=4:
-                  break
+                  dates=(f'{date.year}/{date.month}/{date.day}',f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}年{date.month}月{date.day}日',str(date))
+                  relevance=4*any(d in desc for d in dates)+2*(artist.casefold() in desc)
+                  sources.append(dict(url=url,title=title,searchRelevance=relevance))
+              # Search all three query variants within the existing per-run limit.
+          sources.sort(key=lambda x:x['searchRelevance'],reverse=True)
           print('Search requests:',attempts,'Candidate domains:',len(domains))
           import urllib.robotparser, urllib.error, socket, ipaddress, time
           class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -323,8 +325,15 @@ jobs:
               key=tuple(unicodedata.normalize('NFKC',x).casefold().strip() for x in source['songs'])
               groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
           comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in groups.items()]
+          def remove_known_annotation(title):
+              return re.sub(r'\s*[（(](?:間奏のばし|この日がライブ初披露|英語パート[一-龯ぁ-んァ-ヶ]{1,12}|C[一-龯ぁ-んァ-ヶ]{1,12})[）)]$', '',title)
+          for source in sources:
+              if source.get('songs'):
+                  source['cleanedSongs']=[remove_known_annotation(x) for x in source['songs']]
+          assert remove_known_annotation('曲名（間奏のばし）')=='曲名'
+          assert remove_known_annotation('曲名（正式副題）')=='曲名（正式副題）'
           def normalized_title(title):
-              title=unicodedata.normalize('NFKC',title).casefold().strip()
+              title=unicodedata.normalize('NFKC',remove_known_annotation(title)).casefold().strip()
               title=re.sub(r'^\(en\)\s*','',title)
               title=re.sub(r'\s*\(アコースティック\)$','',title)
               title=re.sub(r'\s*\*acoustic$', '',title)
