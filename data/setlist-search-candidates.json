@@ -7717,1128 +7717,6 @@
     },
     {
       "artist": "BUMP",
-      "date": "2013-09-26",
-      "requestId": "aa6cf8a3-953f-4b1f-9ef7-58b63ff324f0",
-      "sources": [
-        {
-          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
-          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 475418,
-          "siteParserDiagnostic": "unique dated heading block",
-          "genericCandidates": [
-            [
-              "Stage of the ground",
-              "firefly",
-              "虹を待つ人",
-              "オンリーロンリーグローリー",
-              "ゼロ",
-              "ギルド",
-              "花の名",
-              "ダイヤモンド",
-              "グッドラック (Acoustic)",
-              "スノースマイル (Acoustic)",
-              "星の鳥",
-              "メーデー",
-              "K",
-              "車輪の唄",
-              "天体観測",
-              "supernova",
-              "(EN)ラフメイカー",
-              "(EN)R.I.P."
-            ]
-          ],
-          "parseMethod": "dated-numbered-site",
-          "orderStatus": "dated heading and sequential numbering",
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック (Acoustic)",
-            "スノースマイル (Acoustic)",
-            "星の鳥",
-            "メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P."
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック (Acoustic)",
-            "スノースマイル (Acoustic)",
-            "星の鳥",
-            "メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P."
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリーロンリーグローリー",
-                "title": "オンリーロンリーグローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "ゼロ",
-                "title": "ゼロ",
-                "key": "ゼロ",
-                "encore": false
-              },
-              {
-                "raw": "ギルド",
-                "title": "ギルド",
-                "key": "ギルド",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "グッドラック (Acoustic)",
-                "title": "グッドラック (Acoustic)",
-                "key": "グッドラック(acoustic)",
-                "encore": false
-              },
-              {
-                "raw": "スノースマイル (Acoustic)",
-                "title": "スノースマイル (Acoustic)",
-                "key": "スノースマイル(acoustic)",
-                "encore": false
-              },
-              {
-                "raw": "星の鳥",
-                "title": "星の鳥",
-                "key": "星の鳥",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "車輪の唄",
-                "title": "車輪の唄",
-                "key": "車輪の唄",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "supernova",
-                "title": "supernova",
-                "key": "supernova",
-                "encore": false
-              },
-              {
-                "raw": "(EN)ラフメイカー",
-                "title": "ラフメイカー",
-                "key": "ラフメイカー",
-                "encore": true
-              },
-              {
-                "raw": "(EN)R.I.P.",
-                "title": "R.I.P.",
-                "key": "r.i.p",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://wisteriany.exblog.jp/21120487/",
-          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 92911,
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "~星の鳥~メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "Supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "~星の鳥~メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "Supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリーロンリーグローリー",
-                "title": "オンリーロンリーグローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "ゼロ",
-                "title": "ゼロ",
-                "key": "ゼロ",
-                "encore": false
-              },
-              {
-                "raw": "ギルド",
-                "title": "ギルド",
-                "key": "ギルド",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "グッドラック",
-                "title": "グッドラック",
-                "key": "グッドラック",
-                "encore": false
-              },
-              {
-                "raw": "スノースマイル",
-                "title": "スノースマイル",
-                "key": "スノースマイル",
-                "encore": false
-              },
-              {
-                "raw": "~星の鳥~メーデー",
-                "title": "~星の鳥~メーデー",
-                "key": "~星の鳥~メーデー",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "車輪の唄",
-                "title": "車輪の唄",
-                "key": "車輪の唄",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "Supernova",
-                "title": "Supernova",
-                "key": "supernova",
-                "encore": false
-              },
-              {
-                "raw": "(EN)ラフメイカー",
-                "title": "ラフメイカー",
-                "key": "ラフメイカー",
-                "encore": true
-              },
-              {
-                "raw": "(EN)R.I.P",
-                "title": "R.I.P",
-                "key": "r.i.p",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 39710,
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥〜メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフ・メイカー (EN.1)",
-            "R.I.P. (EN.2)"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥〜メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフ・メイカー (EN.1)",
-            "R.I.P. (EN.2)"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリー ロンリー グローリー",
-                "title": "オンリー ロンリー グローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "ゼロ",
-                "title": "ゼロ",
-                "key": "ゼロ",
-                "encore": false
-              },
-              {
-                "raw": "ギルド",
-                "title": "ギルド",
-                "key": "ギルド",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "グッドラック",
-                "title": "グッドラック",
-                "key": "グッドラック",
-                "encore": false
-              },
-              {
-                "raw": "スノースマイル",
-                "title": "スノースマイル",
-                "key": "スノースマイル",
-                "encore": false
-              },
-              {
-                "raw": "星の鳥〜メーデー",
-                "title": "星の鳥〜メーデー",
-                "key": "星の鳥〜メーデー",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "車輪の唄",
-                "title": "車輪の唄",
-                "key": "車輪の唄",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "supernova",
-                "title": "supernova",
-                "key": "supernova",
-                "encore": false
-              },
-              {
-                "raw": "ラフ・メイカー (EN.1)",
-                "title": "ラフ・メイカー",
-                "key": "ラフ・メイカー",
-                "encore": true
-              },
-              {
-                "raw": "R.I.P. (EN.2)",
-                "title": "R.I.P.",
-                "key": "r.i.p",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
-          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 210267,
-          "siteParserDiagnostic": "unique dated heading block",
-          "genericCandidates": [
-            [
-              "stage of the ground",
-              "firefly",
-              "虹を待つ人",
-              "オンリーロンリーグローリー",
-              "ゼロ",
-              "ギルド",
-              "花の名",
-              "ダイヤモンド",
-              "グッドラック",
-              "スノースマイル",
-              "星の鳥",
-              "メーデー",
-              "K",
-              "車輪の唄",
-              "天体観測",
-              "supernova",
-              "(EN)ラフメイカー",
-              "(EN)R.I.P."
-            ]
-          ],
-          "parseMethod": "dated-numbered-site",
-          "orderStatus": "dated heading and sequential numbering",
-          "parseStatus": "single candidate",
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥",
-            "メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P."
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥",
-            "メーデー",
-            "K",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(EN)ラフメイカー",
-            "(EN)R.I.P."
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "stage of the ground",
-                "title": "stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリーロンリーグローリー",
-                "title": "オンリーロンリーグローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "ゼロ",
-                "title": "ゼロ",
-                "key": "ゼロ",
-                "encore": false
-              },
-              {
-                "raw": "ギルド",
-                "title": "ギルド",
-                "key": "ギルド",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "グッドラック",
-                "title": "グッドラック",
-                "key": "グッドラック",
-                "encore": false
-              },
-              {
-                "raw": "スノースマイル",
-                "title": "スノースマイル",
-                "key": "スノースマイル",
-                "encore": false
-              },
-              {
-                "raw": "星の鳥",
-                "title": "星の鳥",
-                "key": "星の鳥",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "車輪の唄",
-                "title": "車輪の唄",
-                "key": "車輪の唄",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "supernova",
-                "title": "supernova",
-                "key": "supernova",
-                "encore": false
-              },
-              {
-                "raw": "(EN)ラフメイカー",
-                "title": "ラフメイカー",
-                "key": "ラフメイカー",
-                "encore": true
-              },
-              {
-                "raw": "(EN)R.I.P.",
-                "title": "R.I.P.",
-                "key": "r.i.p",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://www.livefans.jp/events/165480",
-          "title": "BUMP OF CHICKEN ＠ 横浜アリーナ (神奈川県) (2013.09.25)",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 182366,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.instagram.com/p/DdOzdkHEv-U/",
-          "title": "ROCK IN JAPAN FESTIVAL 2026 BUMP OF CHICKEN ...",
-          "searchRelevance": 7,
-          "fetchStatus": "robots denied"
-        },
-        {
-          "url": "https://note.com/kentaro55/n/n55aa825e3952",
-          "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 281025,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://lignea.co.jp/bumpofchicken-setlist/",
-          "title": "BUMP OF CHICKEN セトリ2026-2027｜「Ratio Clavis」広島 ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 79950,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://natalie.mu/music/news/99153",
-          "title": "BUMP OF CHICKEN全国ツアー開幕「行ってまいります！」",
-          "searchRelevance": 7,
-          "fetchStatus": "HTTP 405"
-        },
-        {
-          "url": "https://www.livefans.jp/events/166059",
-          "title": "BUMP OF CHICKEN 2013 TOUR 「WILLPOLIS」",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 126544,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://rockinon.com/quick/japanjam2026/detail/214995",
-          "title": "SPYAIR - JAPAN JAM 2026 ライブ写真＆セットリスト",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://lsecret-gardenl.com/2013-setlist/",
-          "title": "2013年イベントライブ | The Chickens",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=38414",
-          "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=65759",
-          "title": "ハナレグミツアー だれそかれそ セットリストまとめ",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://www.livefans.jp/",
-          "title": "LiveFans | ライブ・セットリスト情報サービス【LiveFans ...",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://lsecret-gardenl.com/category/bump-of-chicken%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E6%B4%BB%E5%8B%95/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
-          "title": "セットリスト - The Chickens - BUMP OF CHICKEN研究サイト",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=17006",
-          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://www.livefans.jp/groups/26503",
-          "title": "BUMP OF CHICKEN 2013 TOUR 「WILLPOLIS」",
-          "searchRelevance": 1
-        }
-      ],
-      "successfulUrls": [
-        {
-          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
-          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
-          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://wisteriany.exblog.jp/21120487/",
-          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
-          "successfulUrl": true
-        }
-      ],
-      "comparison": [
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック (acoustic)",
-            "スノースマイル (acoustic)",
-            "星の鳥",
-            "メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(en)ラフメイカー",
-            "(en)r.i.p."
-          ],
-          "domains": [
-            "lsecret-gardenl.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "~星の鳥~メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(en)ラフメイカー",
-            "(en)r.i.p"
-          ],
-          "domains": [
-            "wisteriany.exblog.jp"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥〜メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフ・メイカー (en.1)",
-            "r.i.p. (en.2)"
-          ],
-          "domains": [
-            "seesaawiki.jp"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥",
-            "メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "(en)ラフメイカー",
-            "(en)r.i.p."
-          ],
-          "domains": [
-            "fuk-iju.com"
-          ]
-        }
-      ],
-      "normalizedComparison": [
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック (acoustic)",
-            "スノースマイル (acoustic)",
-            "星の鳥",
-            "メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフメイカー",
-            "r.i.p"
-          ],
-          "domains": [
-            "lsecret-gardenl.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "~星の鳥~メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフメイカー",
-            "r.i.p"
-          ],
-          "domains": [
-            "wisteriany.exblog.jp"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥〜メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフ・メイカー (en.1)",
-            "r.i.p. (en.2)"
-          ],
-          "domains": [
-            "seesaawiki.jp"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "ゼロ",
-            "ギルド",
-            "花の名",
-            "ダイヤモンド",
-            "グッドラック",
-            "スノースマイル",
-            "星の鳥",
-            "メーデー",
-            "k",
-            "車輪の唄",
-            "天体観測",
-            "supernova",
-            "ラフメイカー",
-            "r.i.p"
-          ],
-          "domains": [
-            "fuk-iju.com"
-          ]
-        }
-      ],
-      "pairwiseAlignment": [
-        {
-          "urls": [
-            "https://lsecret-gardenl.com/willpolis-setlist/",
-            "https://wisteriany.exblog.jp/21120487/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://lsecret-gardenl.com/willpolis-setlist/",
-            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://lsecret-gardenl.com/willpolis-setlist/",
-            "https://fuk-iju.com/music/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://wisteriany.exblog.jp/21120487/",
-            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://wisteriany.exblog.jp/21120487/",
-            "https://fuk-iju.com/music/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-            "https://fuk-iju.com/music/bumpofchicken-setlist/"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        }
-      ],
-      "recommendation": {
-        "status": "review-required",
-        "reason": "no unique agreeing group",
-        "automaticTransferAllowed": false
-      },
-      "officialPerformance": {
-        "liveName": "BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」",
-        "venue": "横浜アリーナ",
-        "prefecture": "神奈川",
-        "url": "https://www.bumpofchicken.com/live_information/216",
-        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public"
-      },
-      "officialStatus": "verified date",
-      "officialTrace": [
-        "official index year candidates: 2",
-        "https://www.bumpofchicken.com/live_information/216",
-        "robots received",
-        "page characters: 236456",
-        "date rows: 1",
-        "logo verified by exact pageProps title and associated thumbnail",
-        "explicit concert image candidates: 1",
-        "image tags in raw/decoded HTML: 0/0",
-        "https://www.bumpofchicken.com/live_information/3976",
-        "robots received",
-        "page characters: 234542",
-        "date rows: 0"
-      ],
-      "fallbackPerformance": null
-    },
-    {
-      "artist": "BUMP",
       "date": "2014-04-06",
       "requestId": "123ba7e6-35aa-47ce-acea-a85072d2f173",
       "sources": [
@@ -12358,6 +11236,1464 @@
         "explicit concert image candidates: 0",
         "image tags in raw/decoded HTML: 0/0",
         "image CDN references: 0"
+      ],
+      "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2013-09-26",
+      "requestId": "bf5145e8-c3fe-4e87-ade2-abc2de28fb57",
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
+          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 474916,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "オンリーロンリーグローリー",
+              "ゼロ",
+              "ギルド",
+              "花の名",
+              "ダイヤモンド",
+              "グッドラック (Acoustic)",
+              "スノースマイル (Acoustic)",
+              "星の鳥",
+              "メーデー",
+              "K",
+              "車輪の唄",
+              "天体観測",
+              "supernova",
+              "(EN)ラフメイカー",
+              "(EN)R.I.P."
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック (Acoustic)",
+            "スノースマイル (Acoustic)",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P."
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック (Acoustic)",
+            "スノースマイル (Acoustic)",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P."
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリーロンリーグローリー",
+                "title": "オンリーロンリーグローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック (Acoustic)",
+                "title": "グッドラック (Acoustic)",
+                "key": "グッドラック(acoustic)",
+                "encore": false
+              },
+              {
+                "raw": "スノースマイル (Acoustic)",
+                "title": "スノースマイル (Acoustic)",
+                "key": "スノースマイル(acoustic)",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ラフメイカー",
+                "title": "ラフメイカー",
+                "key": "ラフメイカー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)R.I.P.",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 39710,
+          "siteParserDiagnostic": "generic candidates: 1",
+          "dateEvidence": [
+            "2014年05月17日",
+            "2013年8月3日",
+            "2013年8月9日",
+            "2013年9月9日",
+            "2013年9月10日",
+            "2013年9月16日",
+            "2013年9月25日",
+            "2013年9月26日",
+            "2013年10月12日",
+            "2013年10月16日",
+            "2013年10月17日",
+            "2013年10月24日",
+            "2013年10月28日",
+            "2014-06-18",
+            "2014-06-02",
+            "2014-05-17",
+            "2014-03-29",
+            "2014-03-13",
+            "2014-03-07",
+            "2014-02-19",
+            "2014-02-15",
+            "2014-02-11",
+            "2014-02-01",
+            "2014-01-31",
+            "2014-01-28",
+            "2013-11-24"
+          ],
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥〜メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフ・メイカー (EN.1)",
+            "R.I.P. (EN.2)"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥〜メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフ・メイカー (EN.1)",
+            "R.I.P. (EN.2)"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリー ロンリー グローリー",
+                "title": "オンリー ロンリー グローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック",
+                "title": "グッドラック",
+                "key": "グッドラック",
+                "encore": false
+              },
+              {
+                "raw": "スノースマイル",
+                "title": "スノースマイル",
+                "key": "スノースマイル",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥〜メーデー",
+                "title": "星の鳥〜メーデー",
+                "key": "星の鳥〜メーデー",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ラフ・メイカー (EN.1)",
+                "title": "ラフ・メイカー",
+                "key": "ラフ・メイカー",
+                "encore": true
+              },
+              {
+                "raw": "R.I.P. (EN.2)",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210380,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "オンリーロンリーグローリー",
+              "ゼロ",
+              "ギルド",
+              "花の名",
+              "ダイヤモンド",
+              "グッドラック",
+              "スノースマイル",
+              "星の鳥",
+              "メーデー",
+              "K",
+              "車輪の唄",
+              "天体観測",
+              "supernova",
+              "(EN)ラフメイカー",
+              "(EN)R.I.P."
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P."
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P."
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "stage of the ground",
+                "title": "stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリーロンリーグローリー",
+                "title": "オンリーロンリーグローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック",
+                "title": "グッドラック",
+                "key": "グッドラック",
+                "encore": false
+              },
+              {
+                "raw": "スノースマイル",
+                "title": "スノースマイル",
+                "key": "スノースマイル",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ラフメイカー",
+                "title": "ラフメイカー",
+                "key": "ラフメイカー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)R.I.P.",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://www.livefans.jp/events/165480",
+          "title": "BUMP OF CHICKEN ＠ 横浜アリーナ (神奈川県) (2013.09.25)",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 182358,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2013.09.25",
+            "2013/09/25",
+            "2026/10/10",
+            "2026/01/21",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/166059",
+          "title": "BUMP OF CHICKEN 2013 TOUR 「WILLPOLIS」",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 126544,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2013-setlist/",
+          "title": "2013年イベントライブ | The Chickens",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38414",
+          "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
+          "searchRelevance": 1,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 134799,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "オンリー ロンリー グローリー",
+              "ゼロ",
+              "ギルド",
+              "花の名",
+              "ダイヤモンド",
+              "グッドラック(Acoustic)",
+              "スノースマイル(Acoustic)",
+              "星の鳥",
+              "メーデー",
+              "K",
+              "車輪の唄",
+              "天体観測",
+              "supernova",
+              "(EN)ラフ・メイカー",
+              "(EN)R.I.P."
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック(Acoustic)",
+            "スノースマイル(Acoustic)",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフ・メイカー",
+            "(EN)R.I.P."
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック(Acoustic)",
+            "スノースマイル(Acoustic)",
+            "星の鳥",
+            "メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(EN)ラフ・メイカー",
+            "(EN)R.I.P."
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリー ロンリー グローリー",
+                "title": "オンリー ロンリー グローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック(Acoustic)",
+                "title": "グッドラック(Acoustic)",
+                "key": "グッドラック(acoustic)",
+                "encore": false
+              },
+              {
+                "raw": "スノースマイル(Acoustic)",
+                "title": "スノースマイル(Acoustic)",
+                "key": "スノースマイル(acoustic)",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ラフ・メイカー",
+                "title": "ラフ・メイカー",
+                "key": "ラフ・メイカー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)R.I.P.",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=65759",
+          "title": "ハナレグミツアー だれそかれそ セットリストまとめ",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://lsecret-gardenl.com/category/bump-of-chicken%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E6%B4%BB%E5%8B%95/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "セットリスト - The Chickens - BUMP OF CHICKEN研究サイト",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://www.livefans.jp/groups/26503",
+          "title": "BUMP OF CHICKEN 2013 TOUR 「WILLPOLIS」",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://wisteriany.exblog.jp/21120487/",
+          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 92889,
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "~星の鳥~メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "Supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "~星の鳥~メーデー",
+            "K",
+            "車輪の唄",
+            "天体観測",
+            "Supernova",
+            "(EN)ラフメイカー",
+            "(EN)R.I.P"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリーロンリーグローリー",
+                "title": "オンリーロンリーグローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "ゼロ",
+                "title": "ゼロ",
+                "key": "ゼロ",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "グッドラック",
+                "title": "グッドラック",
+                "key": "グッドラック",
+                "encore": false
+              },
+              {
+                "raw": "スノースマイル",
+                "title": "スノースマイル",
+                "key": "スノースマイル",
+                "encore": false
+              },
+              {
+                "raw": "~星の鳥~メーデー",
+                "title": "~星の鳥~メーデー",
+                "key": "~星の鳥~メーデー",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "Supernova",
+                "title": "Supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ラフメイカー",
+                "title": "ラフメイカー",
+                "key": "ラフメイカー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)R.I.P",
+                "title": "R.I.P",
+                "key": "r.i.p",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://note.com/kentaro55/n/n55aa825e3952",
+          "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 281021,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lignea.co.jp/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN セトリ2026-2027｜「Ratio Clavis」広島 ...",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 79950,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://natalie.mu/music/news/99153",
+          "title": "BUMP OF CHICKEN全国ツアー開幕「行ってまいります！」",
+          "searchRelevance": 7,
+          "fetchStatus": "HTTP 405"
+        },
+        {
+          "url": "https://rockinon.com/quick/japanjam2026/detail/214995",
+          "title": "SPYAIR - JAPAN JAM 2026 ライブ写真＆セットリスト",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/",
+          "title": "LiveFans | ライブ・セットリスト情報サービス【LiveFans ...",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://www.instagram.com/p/DdOzdkHEv-U/",
+          "title": "ROCK IN JAPAN FESTIVAL 2026 BUMP OF CHICKEN ...",
+          "searchRelevance": 7
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
+          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://wisteriany.exblog.jp/21120487/",
+          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38414",
+          "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック (acoustic)",
+            "スノースマイル (acoustic)",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(en)ラフメイカー",
+            "(en)r.i.p."
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥〜メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフ・メイカー (en.1)",
+            "r.i.p. (en.2)"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(en)ラフメイカー",
+            "(en)r.i.p."
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック(acoustic)",
+            "スノースマイル(acoustic)",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(en)ラフ・メイカー",
+            "(en)r.i.p."
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "~星の鳥~メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "(en)ラフメイカー",
+            "(en)r.i.p"
+          ],
+          "domains": [
+            "wisteriany.exblog.jp"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック (acoustic)",
+            "スノースマイル (acoustic)",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフメイカー",
+            "r.i.p"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥〜メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフ・メイカー (en.1)",
+            "r.i.p. (en.2)"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフメイカー",
+            "r.i.p"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック(acoustic)",
+            "スノースマイル(acoustic)",
+            "星の鳥",
+            "メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフ・メイカー",
+            "r.i.p"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "ゼロ",
+            "ギルド",
+            "花の名",
+            "ダイヤモンド",
+            "グッドラック",
+            "スノースマイル",
+            "~星の鳥~メーデー",
+            "k",
+            "車輪の唄",
+            "天体観測",
+            "supernova",
+            "ラフメイカー",
+            "r.i.p"
+          ],
+          "domains": [
+            "wisteriany.exblog.jp"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/willpolis-setlist/",
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/willpolis-setlist/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/willpolis-setlist/",
+            "https://motoryokoblog.com/?p=38414"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/willpolis-setlist/",
+            "https://wisteriany.exblog.jp/21120487/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+            "https://motoryokoblog.com/?p=38414"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+            "https://wisteriany.exblog.jp/21120487/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://motoryokoblog.com/?p=38414"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://wisteriany.exblog.jp/21120487/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=38414",
+            "https://wisteriany.exblog.jp/21120487/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false
+      },
+      "officialPerformance": {
+        "liveName": "BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "url": "https://www.bumpofchicken.com/live_information/216",
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public"
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 2",
+        "https://www.bumpofchicken.com/live_information/216",
+        "robots received",
+        "page characters: 236456",
+        "date rows: 1",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0",
+        "https://www.bumpofchicken.com/live_information/3976",
+        "robots received",
+        "page characters: 234542",
+        "date rows: 0"
       ],
       "fallbackPerformance": null
     }
