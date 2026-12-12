@@ -126,6 +126,42 @@ jobs:
                   if not self.skip:
                       self.parts.append(data)
                       if self.link: self.link[1].append(data)
+          def extract_site_list(body,host):
+              # Only accept a single clearly scoped ordered list on a page with the requested date.
+              p=PageText()
+              p.feed(body)
+              page=unicodedata.normalize('NFKC',' '.join(p.parts)).casefold()
+              dates=(str(date),f'{date.year}/{date.month}/{date.day}',f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}年{date.month}月{date.day}日')
+              if artist.casefold() not in page or not any(d in page for d in dates): return []
+              class ScopedLists(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.active=False
+                      self.depth=0
+                      self.current=None
+                      self.items=[]
+                      self.lists=[]
+                  def handle_starttag(self,tag,attrs):
+                      a=dict(attrs)
+                      if tag in ('h2','h3'):
+                          self.active=a.get('id')=='setlist-items-heading'
+                      if tag=='ol' and self.active:
+                          self.depth+=1
+                          if self.depth==1: self.items=[]
+                      if tag=='li' and self.depth==1: self.current=[]
+                  def handle_data(self,data):
+                      if self.current is not None: self.current.append(data)
+                  def handle_endtag(self,tag):
+                      if tag=='li' and self.depth==1 and self.current is not None:
+                          self.items.append(' '.join(''.join(self.current).split()))
+                          self.current=None
+                      if tag=='ol' and self.depth:
+                          self.depth-=1
+                          if self.depth==0: self.lists.append(self.items)
+              if host.removeprefix('www.')!='idoldays.jp': return []
+              probe=ScopedLists()
+              probe.feed(body)
+              return [x for x in probe.lists if len(x)>=6 and all(0<len(t)<=150 for t in x)]
           def extract(body):
               parser=PageText()
               parser.feed(body)
@@ -401,6 +437,13 @@ jobs:
                           if candidates:
                               source['parseMethod']='dated-circled-blocks'
                               source['orderStatus']='provisional: table cell and annotation validation pending'
+                      if host.removeprefix('www.')=='idoldays.jp':
+                          specialized=extract_site_list(body,host)
+                          if len(specialized)==1:
+                              source['genericCandidates']=candidates
+                              candidates=specialized
+                              source['parseMethod']='idoldays-scoped-list'
+                              source['orderStatus']='provisional: scoped list, item text validation pending'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
                           if specialized:
@@ -436,7 +479,7 @@ jobs:
                               source['orderStatus']='unreliable: observed varying order'
                               source['eligibleForOrderComparison']=False
                           else:
-                              source['eligibleForOrderComparison']=source.get('parseMethod') not in ('dated-circled-blocks','explicit-m-blocks') and len(source['songs'])>1
+                              source['eligibleForOrderComparison']=source.get('parseMethod') not in ('dated-circled-blocks','explicit-m-blocks','idoldays-scoped-list') and len(source['songs'])>1
               except urllib.error.HTTPError as e:
                   source['fetchStatus']='HTTP '+str(e.code)
               except Exception as e:
@@ -514,7 +557,7 @@ jobs:
               if i!=len(a) or j!=len(b): return None
               return dict(songs=[title for _,title in merged],encoreStartIndex=next((k for k,(en,_) in enumerate(merged) if en),None),splits=splits)
           # Provisional parsers may participate in diagnostic comparison, not automatic transfer.
-          eligible=[x for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks'))]
+          eligible=[x for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks','idoldays-scoped-list'))]
           def ellipsis_key(title):
               return re.sub(r'(?:\.{3,}|…+|・{3,})$', '',title).rstrip() or title
           def align_with_spelling(a,b):
