@@ -103,6 +103,36 @@ def references():
    if label=='urls':bad_hash.append(imagehash.hex_to_hash(entry['hash']))
  print('Usable feedback examples:',len(good),len(bad),flush=True)
  return good,bad,bad_hash
+def feedback_validation():
+ # Hold out each example and its near-duplicates to avoid inflated accuracy.
+ d=json.loads(Path('photos/feedback.json').read_text())
+ items=json.loads(REFERENCE_CACHE.read_text())['items']
+ rows=[]
+ for label,urls in [('preferred',d.get('preferred',[])),('excluded',d.get('urls',[]))]:
+  for u in dict.fromkeys(urls):
+   e=items.get(u,{})
+   if 'vector' in e and 'hash' in e:
+    rows.append((label,torch.tensor(e['vector']),imagehash.hex_to_hash(e['hash'])))
+ results={}
+ for margin in (.0,.015,.025,.04,.06):
+  counts={label:{'correct':0,'wrong':0,'hold':0} for label in ('preferred','excluded')}
+  for label,v,h in rows:
+   scores={}
+   for target in counts:
+    top=sorted((float(v@w) for other,w,ph in rows if other==target and h-ph>5),reverse=True)[:3]
+    if len(top)==3:scores[target]=sum(top)/3
+   if len(scores)!=2 or abs(scores['preferred']-scores['excluded'])<=margin:
+    counts[label]['hold']+=1
+   else:
+    predicted=max(scores,key=scores.get)
+    counts[label]['correct' if predicted==label else 'wrong']+=1
+  results[str(margin)]=counts
+ report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results}
+ path=Path('photos/feedback-validation.json')
+ tmp=path.with_suffix('.tmp')
+ tmp.write_text(json.dumps(report,indent=2))
+ tmp.replace(path)
+ print('Feedback validation:',json.dumps(report),flush=True)
 def assess(x,exclude,hashes,blocked):
  u=x.get('src','')
  if u in blocked:return 'manual exclusion',None
