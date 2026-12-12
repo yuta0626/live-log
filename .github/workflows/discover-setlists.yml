@@ -1065,7 +1065,8 @@ jobs:
                       next_encore=False
                   en=en or encore_started
                   encore_started=encore_started or en or next_encore
-                  comparison_title=re.sub(r'\s*(?:\((?:acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic)\s*
+                  comparison_title=re.sub(r'\s*(?:\((?:acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic)\s*$','',t,flags=re.I)
+                  key=re.sub(r'[\s、,]+','',normalized_title(comparison_title))
                   rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
               opening=bool(rows and rows[0]['key'] in ('overture','se・overture'))
               return dict(rows=rows,openingOverture=opening,encoreKnown=any(x['encore'] for x in rows))
