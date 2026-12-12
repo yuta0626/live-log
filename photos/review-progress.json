@@ -1,5 +1,5 @@
 {
-  "revision": "f71b0c7723f6b4b6441e4626f434cbf8611dbc2a6851fd3f7872c5c418a091b2",
+  "revision": "c52c1837110720ec12a5225474b0d187ab194f749ca52fc18278c128396fe758",
   "checked": {
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg": {
       "reason": "unverified source",
@@ -114,6 +114,38 @@
       "hash": null
     },
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DQw5JJWEhqe/0/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3904110031208797373": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/GeXRMUWbwAAleoq?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://preresearch.image.itmedia.co.jp/nl/articles/1612/10/kotanaka_20161210_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/123786/36": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.nogizaka46.com/files/46/news/102386_1.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7677072946544020757&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://fanplus.co.jp/static2//prod/public/fanplus/contents/information/02b05cf4fd566173a91f3b24b861ba6e.jpeg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmVomjzPtH8kIHvnt3to5swIX2iP8kgQmjfNcxk1hPjB89Mo9UCg-WiQ11Zw2OPWF5zfL8KFjopd7K4wYdmjjIW-o53p5j5vGOhtrqCy_pkmrjqNm_nHgCtwi6tpSBjelFvDCIGIR6uM0/s1600/E___NH3dxRVAAA4Okn.jpg": {
       "reason": "unverified source",
       "hash": null
     }
