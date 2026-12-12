@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.274</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.275</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1641,7 +1641,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.274</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.275</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4671,6 +4671,20 @@ async function fetchSetoliAndTransfer(){
    cell().textContent=n?n+'曲':'—';
    const state=cell();state.textContent=match?'一致':n?'要比較':source.fetchStatus==='received HTML'?'曲目抽出できず':'取得できず';state.style.color=match?'#9bd6ae':'#b4bbc5';
   }
+  const prepared=(rec?.songs||[]).map(raw=>{
+   const clean=String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
+   const alias=/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
+   return {raw,clean,registered:registeredComparisonSongTitle(alias,artist)};
+  });
+  const matched=prepared.filter(x=>x.registered).length;
+  add(dialog,'h4','転記前の楽曲照合','margin:20px 0 6px');
+  add(dialog,'p','楽曲一覧と一致 '+matched+'曲 ／ 未照合 '+(prepared.length-matched)+'曲','margin:4px 0;color:#b4bbc5');
+  const existing=allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date);
+  add(dialog,'p',existing.length>1?'同日複数実績：転記保留':existing.length===1?'既存実績あり：上書き前の確認が必要':'新規実績候補','margin:4px 0;color:#b4bbc5');
+  for(const x of prepared.filter(x=>!x.registered||x.registered!==x.raw)){
+   add(dialog,'div',x.raw+' → '+(x.registered||'未照合（転記保留）'),'padding:4px;border-bottom:1px solid #414650;overflow-wrap:anywhere');
+  }
+  add(dialog,'p','確認のみ。公演情報・実績・楽曲マークは変更していません。','font-size:12px;color:#b4bbc5');
   add(dialog,'h4','推奨セットリスト','margin:20px 0 6px');
   (rec?.songs||[]).forEach((song,i)=>{
    if(i===rec.encoreStartIndex)add(dialog,'div','アンコール','font-weight:bold;background:#303640;padding:6px;margin-top:8px');
