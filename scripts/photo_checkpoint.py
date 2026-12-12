@@ -41,6 +41,60 @@ def _test_merge():
         pass
 
 
+def _test_rebase_roundtrip():
+    """Exercise Git's real rebase conflict stages and resolution procedure."""
+    import json
+    import os
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    def git(cwd, *args, check=True):
+        return subprocess.run(['git', *args], cwd=cwd, check=check,
+                              capture_output=True, text=True)
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        remote = root / 'origin.git'
+        original = root / 'original'
+        worker = root / 'worker'
+        git(root, '-c', 'init.defaultBranch=main', 'init', '--bare', str(remote))
+        git(root, 'clone', str(remote), str(original))
+        git(original, 'config', 'user.name', 'Test')
+        git(original, 'config', 'user.email', 'test@example.invalid')
+        cachepath = original / 'photos' / 'reference-features.json'
+        cachepath.parent.mkdir()
+        cachepath.write_text(json.dumps({'model': 'm', 'items': {}}))
+        git(original, 'add', '.')
+        git(original, 'commit', '-m', 'Initial reference cache')
+        git(original, 'push', '-u', 'origin', 'HEAD:main')
+        git(root, '--git-dir', str(remote), 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        git(root, 'clone', str(remote), str(worker))
+        git(worker, 'config', 'user.name', 'Test')
+        git(worker, 'config', 'user.email', 'test@example.invalid')
+        wc = worker / 'photos' / 'reference-features.json'
+        wc.write_text(json.dumps({'model': 'm', 'items': {'worker': {'vector': [1]}}}))
+        git(worker, 'add', '.')
+        git(worker, 'commit', '-m', 'Worker features')
+        cachepath.write_text(json.dumps({'model': 'm', 'items': {'other': {'vector': [2]}}}))
+        git(original, 'add', '.')
+        git(original, 'commit', '-m', 'Concurrent features')
+        git(original, 'push')
+        assert git(worker, 'pull', '--rebase', check=False).returncode != 0
+        assert git(worker, 'diff', '--name-only', '--diff-filter=U').stdout.splitlines() == ['photos/reference-features.json']
+        upstream = json.loads(git(worker, 'show', ':2:photos/reference-features.json').stdout)
+        local = json.loads(git(worker, 'show', ':3:photos/reference-features.json').stdout)
+        wc.write_text(json.dumps(merge_reference_caches(upstream, local)))
+        git(worker, 'add', 'photos/reference-features.json')
+        git(worker, '-c', 'core.editor=true', 'rebase', '--continue')
+        git(worker, 'push')
+        final = json.loads(cachepath.read_text())
+        git(original, 'pull', '--ff-only')
+        final = json.loads(cachepath.read_text())
+        assert set(final['items']) == {'worker', 'other'}
+
+
 if __name__ == '__main__':
     _test_merge()
-    print('Photo checkpoint cache merge tests passed')
+    _test_rebase_roundtrip()
+    print('Photo checkpoint cache merge and Git rebase tests passed')
