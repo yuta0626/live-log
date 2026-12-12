@@ -132,6 +132,9 @@ def feedback_validation():
     if predicted!=label and margin==0.0: errors.append({'label':label,'hash':str(h),'preferred_score':scores['preferred'],'excluded_score':scores['excluded']})
   results[str(margin)]=counts
  # Evaluate asymmetric decision thresholds without changing production decisions.
+ # Record a conservative candidate policy for shadow evaluation only.
+ # Adoption requires positive evidence; removal requires stronger negative evidence.
+ candidate_policy={'adoptMargin':.08,'removeMargin':.08,'mode':'validation-only'}
  policies={}
  for adopt in (.025,.04,.06,.08,.10,.12):
   for remove in (.025,.04,.06,.08):
@@ -140,7 +143,7 @@ def feedback_validation():
     decision='adopt' if delta>adopt else ('remove' if delta< -remove else 'hold')
     counts[label][decision]+=1
    policies[f'{adopt}/{remove}']=counts
- report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors,'asymmetricPolicies':policies,'scoredExamples':len(score_rows)}
+ report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors,'asymmetricPolicies':policies,'scoredExamples':len(score_rows),'candidatePolicy':candidate_policy}
  path=Path('photos/feedback-validation.json')
  tmp=path.with_suffix('.tmp')
  tmp.write_text(json.dumps(report,indent=2))
