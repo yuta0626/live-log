@@ -211,6 +211,78 @@ jobs:
                   songs=[t for x in blocks for t in x]
               else: return []
               return [songs] if len(songs)>=6 and all(0<len(t)<=300 for t in songs) else []
+          def extract_yawarakai(body, target_date):
+              # Only use ordered song lists under an exact full-date heading.
+              class ConcertLists(HTMLParser):
+                  def __init__(self):
+                      super().__init__(convert_charrefs=True)
+                      self.heading=None
+                      self.level=0
+                      self.active=False
+                      self.blocks=[]
+                      self.matches=0
+                      self.depth=0
+                      self.item=None
+                      self.items=[]
+                      self.paragraph=None
+                      self.encore=False
+                      self.skip=0
+                  def handle_starttag(self,tag,attrs):
+                      if tag in ('script','style','noscript'): self.skip+=1
+                      if self.skip: return
+                      if tag in ('h1','h2','h3','h4','h5','h6'):
+                          self.heading=[]
+                          self.new_level=int(tag[1])
+                      if self.active and tag=='p': self.paragraph=[]
+                      if self.active and tag=='ol':
+                          self.depth+=1
+                          if self.depth==1: self.items=[]
+                      if self.active and tag=='li' and self.depth==1: self.item=[]
+                  def handle_data(self,data):
+                      if self.skip: return
+                      for buf in (self.heading,self.item,self.paragraph):
+                          if buf is not None: buf.append(data)
+                  def handle_endtag(self,tag):
+                      if tag in ('script','style','noscript'):
+                          self.skip=max(0,self.skip-1)
+                          return
+                      if self.skip: return
+                      if tag in ('h1','h2','h3','h4','h5','h6') and self.heading is not None:
+                          h=unicodedata.normalize('NFKC',''.join(self.heading)).strip()
+                          self.heading=None
+                          m=re.match(r'^(\d{4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})(?:日)?(?!\d)',h)
+                          if m:
+                              self.active=tuple(map(int,m.groups()))==(target_date.year,target_date.month,target_date.day)
+                              if self.active:
+                                  self.matches+=1
+                                  self.level=self.new_level
+                                  self.encore=False
+                          elif self.active:
+                              if re.fullmatch(r'(?:アンコール|ENCORE|EN)(?:\s*\d+)?',h,re.I): self.encore=True
+                              else: self.active=False
+                      if tag=='p' and self.paragraph is not None:
+                          p=unicodedata.normalize('NFKC',''.join(self.paragraph)).strip()
+                          self.paragraph=None
+                          if re.fullmatch(r'(?:アンコール|ENCORE|EN)(?:\s*\d+)?',p,re.I): self.encore=True
+                      if tag=='li' and self.item is not None:
+                          t=' '.join(''.join(self.item).split())
+                          self.item=None
+                          if t: self.items.append(t)
+                      if tag=='ol' and self.depth:
+                          self.depth-=1
+                          if self.depth==0 and self.active: self.blocks.append((self.encore,self.items))
+              parser=ConcertLists()
+              parser.feed(body)
+              if parser.matches!=1: return [], 'target date heading absent or ambiguous'
+              main=[x for en,x in parser.blocks if not en]
+              encore=[x for en,x in parser.blocks if en]
+              if len(main)!=1 or not main[0] or len(encore)>2: return [], 'dated list structure ambiguous'
+              songs=main[0]+['(EN)'+t for block in encore for t in block]
+              if not all(0<len(t)<=300 for t in songs): return [], 'invalid song row'
+              return [songs], 'exact dated heading and ordered lists'
+          _yaw_test='<h3>2012/07/03</h3><ol><li>wrong</li></ol><h3>2012/07/04 (水)</h3><ol><li>A</li><li>B</li></ol><p>アンコール</p><ol><li>C</li></ol><h3>2012/07/07</h3><ol><li>wrong</li></ol>'
+          assert extract_yawarakai(_yaw_test,datetime.date(2012,7,4))[0]==[['A','B','(EN)C']]
+          assert not extract_yawarakai(_yaw_test,datetime.date(2012,7,5))[0]
           def extract(body):
               parser=PageText()
               parser.feed(body)
@@ -530,6 +602,16 @@ jobs:
                               candidates=specialized
                               source['parseMethod']='site-scoped-list'
                               source['orderStatus']='provisional: scoped list, item text validation pending'
+                      if host.removeprefix('www.')=='yawarakai.com':
+                          specialized,detail=extract_yawarakai(body,date)
+                          source['genericCandidates']=candidates
+                          source['yawarakaiDiagnostic']=detail
+                          if specialized:
+                              candidates=specialized
+                              source['parseMethod']='yawarakai-dated-list'
+                              source['orderStatus']='exact dated heading; ordered lists'
+                          else:
+                              candidates=[]
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
                           if specialized:
