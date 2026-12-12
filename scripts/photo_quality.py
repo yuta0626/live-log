@@ -69,6 +69,12 @@ def build_references(limit=24):
  import time
  now=time.time()
  todo=[u for u in urls if u not in items or ('vector' not in items[u] and now-items[u].get('attempt',0)>86400)]
+ # Interleave preferred and excluded examples so both classes are available early.
+ preferred=set(d.get('preferred',[]))
+ good=[u for u in todo if u in preferred]
+ bad=[u for u in todo if u not in preferred]
+ from itertools import zip_longest
+ todo=[u for pair in zip_longest(good,bad) for u in pair if u is not None]
  for u in todo[:limit]:
   try:
    im=load_image(u)
