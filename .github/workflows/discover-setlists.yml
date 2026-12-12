@@ -142,6 +142,27 @@ jobs:
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
+          def extract_livefans(body):
+              parser=PageText()
+              parser.feed(body)
+              raw=unicodedata.normalize('NFKC',''.join(parser.parts))
+              start=raw.find('セットリストを編集する')
+              if start<0: return []
+              header=raw[:start]
+              dates=[f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}/{date.month}/{date.day}',str(date),f'{date.year}.{date.month:02}.{date.day:02}']
+              if artist.casefold() not in header.casefold() or not any(d in header for d in dates):
+                  return []
+              section=raw[start:]
+              end=section.find('セットリストの誤りを報告する')
+              if end<0: return []
+              section=section[:end]
+              songs=[]
+              for m in re.finditer(r'曲の詳細を見る[\s\S]{0,200}?曲の紐付けについて指摘/訂正する\s*([^\n]+)',section):
+                  title=m[1].strip()
+                  if not title or len(title)>100 or title.startswith(('iTunes','レコチョク','HMV','Amazon')): return []
+                  songs.append(title)
+              if len(songs)!=section.count('曲の詳細を見る'): return []
+              return [songs] if songs else []
           rules={}
           checked=set()
           queue=sources[:10]
@@ -179,6 +200,14 @@ jobs:
                   source['receivedCharacters']=len(body)
                   if kind=='text/html':
                       candidates=extract(body)
+                      if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
+                          specialized=extract_livefans(body)
+                          if specialized:
+                              source['parseMethod']='livefans-detail'
+                              if candidates and candidates!=specialized:
+                                  candidates=candidates+specialized
+                              else:
+                                  candidates=specialized
                       if not candidates and host in ('www.livefans.jp','livefans.jp'):
                           page=PageText()
                           page.feed(body)
