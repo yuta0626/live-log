@@ -67,7 +67,15 @@ jobs:
                   seen.add(key)
                   domains.add(u.hostname.removeprefix('www.'))
                   dates=(f'{date.year}/{date.month}/{date.day}',f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}年{date.month}月{date.day}日',str(date))
-                  relevance=4*any(d in desc for d in dates)+2*(artist.casefold() in desc)
+                  # Rank concert-specific pages ahead of generic archives, without excluding archives.
+                  from unicodedata import normalize
+                  normalized=normalize('NFKC',urllib.parse.unquote(desc)).casefold()
+                  date_variants=set(dates)
+                  date_variants.update((f'{date.year}年{date.month:02}月{date.day:02}日',f'{date.month}月{date.day}日',f'{date.month}/{date.day}',date.strftime('%B %d %Y').casefold(),date.strftime('%B %d, %Y').casefold()))
+                  exact_date=any(d in normalized for d in dates)
+                  short_date=any(d in normalized for d in date_variants)
+                  generic=u.path.rstrip('/').casefold() in ('','/setlist','/setlists','/concerts') or '/category/' in u.path.casefold() or '/groups/' in u.path.casefold()
+                  relevance=8*exact_date+3*short_date+2*(artist.casefold() in normalized)+2*(not generic)-4*generic
                   sources.append(dict(url=url,title=title,searchRelevance=relevance))
               # Search all three query variants within the existing per-run limit.
           sources.sort(key=lambda x:x['searchRelevance'],reverse=True)
@@ -301,7 +309,18 @@ jobs:
                           out.append((target,label[:150]))
               return out
           assert dated_links('<li><a href="/show">Concert</a> (2024年11月2日・11月3日)</li>','https://example.org/list')==[('https://example.org/show','Concert (2024年11月2日・11月3日)')] if date in (datetime.date(2024,11,2),datetime.date(2024,11,3)) else True
-          queue=sources[:10]
+          # Preserve four slots for dated child links; favor diverse domains in the initial ten.
+          queue=[]
+          initial_hosts=set()
+          for source in sources:
+              host=urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.')
+              if host in initial_hosts: continue
+              queue.append(source)
+              initial_hosts.add(host)
+              if len(queue)>=10: break
+          for source in sources:
+              if len(queue)>=10: break
+              if source not in queue: queue.append(source)
           for source in queue:
               if len(queue)>14: raise RuntimeError('Queue limit exceeded')
               u=urllib.parse.urlsplit(source['url'])
