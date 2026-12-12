@@ -734,6 +734,8 @@ jobs:
           recommendation=select_recommendation(eligible,pairwise)
           official_performance=None
           official_status='not attempted'
+          official_trace=[]
+          stage='search'
           if search_name=='BUMP OF CHICKEN':
               official_status='not found'
               try:
@@ -741,25 +743,36 @@ jobs:
                   params=dict(engine='google',q=q,hl='ja',gl='jp',api_key=os.environ['SERPAPI_KEY'])
                   with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=15) as response:
                       found=json.load(response)
+                  official_trace.append('search results: '+str(len(found.get('organic_results',[]))))
                   matches=[]
                   for row in found.get('organic_results',[])[:5]:
                       url=row.get('link','')
                       if not re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url): continue
                       try:
+                          official_trace.append(url)
+                          stage='robots'
                           try:
                               robots,_=read_public('https://www.bumpofchicken.com/robots.txt',200000)
                           except urllib.error.HTTPError as e:
                               if e.code!=404: raise
                               robots='User-agent: *\nDisallow:'
+                          official_trace.append('robots received')
+                          stage='robots parse'
                           rp=urllib.robotparser.RobotFileParser()
                           rp.parse(robots.splitlines())
                           if not rp.can_fetch(agent,url): continue
+                          stage='page fetch'
                           html,_=read_public(url,8000000)
+                          official_trace.append('page characters: '+str(len(html)))
+                          stage='HTML parse'
                           parser=PageText()
                           parser.feed(html)
                           body=unicodedata.normalize('NFKC',''.join(parser.parts))
                           pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\s*(.+?)(?=\s*(?:OPEN|START|20\d{2}年|$))'
+                          stage='date extraction'
                           rows=re.findall(pattern,body,re.I)
+                          official_trace.append('date rows: '+str(len(rows)))
+                          stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
                           if not title_match:
                               official_status='official heading not found'; continue
@@ -773,12 +786,12 @@ jobs:
                               if 0<len(venue)<100:
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
                       except Exception as e:
-                          official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and str(e) in ('Unsupported URL','Non-public address','Response too large') else ''))
+                          official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
                       official_performance=matches[0]
                       official_status='verified date'
               except Exception as e:
-                  official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and str(e) in ('Unsupported URL','Non-public address','Response too large') else ''))
+                  official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
           fallback=None
           if search_name=='BUMP OF CHICKEN' and not official_performance:
               votes={}
@@ -845,7 +858,7 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,fallbackPerformance=fallback))
+          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
