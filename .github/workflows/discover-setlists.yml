@@ -1,0 +1,66 @@
+name: Discover setlist sources
+on:
+  workflow_dispatch:
+    inputs:
+      artist:
+        description: Artist name (public search)
+        required: true
+        type: string
+      date:
+        description: Concert date YYYY-MM-DD
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: setlist-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover public candidate URLs
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          ARTIST: ${{ inputs.artist }}
+          CONCERT_DATE: ${{ inputs.date }}
+        run: |
+          python - <<'PY'
+          import os, json, datetime, urllib.parse, urllib.request, pathlib
+          artist = os.environ['ARTIST'].strip()
+          date = datetime.date.fromisoformat(os.environ['CONCERT_DATE'])
+          if not artist or len(artist)>150 or not os.environ.get('SERPAPI_KEY'):
+              raise SystemExit('Invalid input or missing secret')
+          q = f'"{artist}" "{date.year}/{date.month}/{date.day}" (セトリ OR セットリスト OR setlist)'
+          params = dict(engine='google', q=q, hl='ja', gl='jp', api_key=os.environ['SERPAPI_KEY'])
+          try:
+              with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params), timeout=40) as response:
+                  result=json.load(response)
+          except Exception:
+              raise SystemExit('Search API request failed')
+          if result.get('error'):
+              raise SystemExit('Search API returned an error')
+          sources=[]
+          for row in result.get('organic_results',[])[:10]:
+              url=row.get('link','')
+              if urllib.parse.urlsplit(url).scheme=='https':
+                  sources.append(dict(url=url,title=row.get('title','')))
+          path=pathlib.Path('data/setlist-search-candidates.json')
+          path.parent.mkdir(exist_ok=True)
+          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
+          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources))
+          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print('Candidate URLs:',len(sources))
+          PY
+      - name: Publish candidate URLs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/setlist-search-candidates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public setlist candidate URLs"
+          git pull --rebase
+          git push
