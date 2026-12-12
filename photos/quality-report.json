@@ -1,20 +1,10 @@
 {
-  "date": "2026-12-12T15:03:42.605438+00:00",
+  "date": "2026-12-12T15:06:05.229730+00:00",
   "existing_reviewed": 8,
   "existing_flagged": 1087,
   "existing_pending": 1622,
   "new_accepted": 0,
   "new_pending": [],
-  "sources": {
-    "www.crank-in.net": {
-      "checked": 1,
-      "rejected": 1
-    }
-  },
-  "rejected": [
-    {
-      "src": "https://www.crank-in.net/img/db/248062287206111_650.jpg",
-      "reason": "editorial article"
-    }
-  ]
+  "sources": {},
+  "rejected": []
 }
