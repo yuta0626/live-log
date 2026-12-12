@@ -12761,7 +12761,7 @@
     {
       "artist": "BUMP",
       "date": "2026-11-08",
-      "requestId": "805c330e-9b50-495b-a496-436d1d7f995f",
+      "requestId": "43c28751-558e-4ae2-8045-9612fbf23535",
       "sources": [
         {
           "url": "https://motoryokoblog.com/?p=17006",
@@ -12769,7 +12769,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 145620,
+          "receivedCharacters": 145681,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -12968,7 +12968,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501628,
+          "receivedCharacters": 501165,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "single candidate",
           "songs": [
@@ -13150,7 +13150,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126530,
+          "receivedCharacters": 126526,
           "genericCandidates": [
             [
               "I",
@@ -13756,7 +13756,7 @@
           "title": "「BUMP OF CHICKEN セトリ」のYahoo!リアルタイム検索",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 552402,
+          "receivedCharacters": 552138,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -13794,7 +13794,7 @@
           "title": "2026/11/08 (日)",
           "discoveredFrom": "https://www.livefans.jp/groups/264272",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 201356,
+          "receivedCharacters": 201344,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2026.11.08",
@@ -13816,15 +13816,15 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "Stage of the ground",
+            "プラネタリウム",
             "ray",
+            "イノセント",
             "カルマ",
             "なないろ",
+            "I",
             "GO",
             "リボン",
-            "イノセント",
-            "プラネタリウム",
-            "I",
+            "Stage of the ground",
             "天体観測",
             "友達の唄",
             "Twilight Pulse",
@@ -13841,15 +13841,15 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "Stage of the ground",
+            "プラネタリウム",
             "ray",
+            "イノセント",
             "カルマ",
             "なないろ",
+            "I",
             "GO",
             "リボン",
-            "イノセント",
-            "プラネタリウム",
-            "I",
+            "Stage of the ground",
             "天体観測",
             "友達の唄",
             "Twilight Pulse",
