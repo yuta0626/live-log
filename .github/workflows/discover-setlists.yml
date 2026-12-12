@@ -404,6 +404,20 @@ jobs:
               except Exception as e:
                   source['fetchStatus']=type(e).__name__
               print(host,source.get('fetchStatus'))
+          # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
+          def candidate_quality(songs):
+              nav={'ホーム','トップ','公演情報','setl!st','セットリスト','エンタメ','アイドル','カテゴリ','カテゴリー','目次','メニュー'}
+              titles=[unicodedata.normalize('NFKC',s).casefold().strip().lstrip('/').strip() for s in songs]
+              if any(t in nav for t in titles): return 'navigation detected'
+              if len(songs)<6: return 'short fragment: completeness unverified'
+              return 'candidate: completeness unverified'
+          assert candidate_quality(['ホーム','/公演情報'])=='navigation detected'
+          assert candidate_quality(['曲A','曲B'])=='short fragment: completeness unverified'
+          for source in sources:
+              if not source.get('songs'): continue
+              source['qualityStatus']=candidate_quality(source['songs'])
+              if source['qualityStatus']!='candidate: completeness unverified':
+                  source['eligibleForOrderComparison']=False
           groups={}
           for source in sources:
               if not source.get('songs') or not source.get('eligibleForOrderComparison'): continue
@@ -462,7 +476,7 @@ jobs:
               if i!=len(a) or j!=len(b): return None
               return dict(songs=[title for _,title in merged],encoreStartIndex=next((k for k,(en,_) in enumerate(merged) if en),None),splits=splits)
           # Provisional parsers may participate in diagnostic comparison, not automatic transfer.
-          eligible=[x for x in sources if len(x.get('songs',[]))>1 and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks'))]
+          eligible=[x for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks'))]
           def ellipsis_key(title):
               return re.sub(r'(?:\.{3,}|…+|・{3,})$', '',title).rstrip() or title
           def align_with_spelling(a,b):
