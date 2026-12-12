@@ -586,6 +586,461 @@
           "sourceIndependence": "unverified"
         }
       ]
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-05-17",
+      "sources": [
+        {
+          "url": "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+          "title": "乃木坂46 セトリ｜2023-05-17｜齋藤飛鳥 卒業コンサート DAY1",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 110609,
+          "parseStatus": "single candidate",
+          "songs": [
+            "ホーム",
+            "/乃木坂46",
+            "/公演情報",
+            "/SETL!ST"
+          ],
+          "eligibleForOrderComparison": true,
+          "cleanedSongs": [
+            "ホーム",
+            "/乃木坂46",
+            "/公演情報",
+            "/SETL!ST"
+          ]
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38366",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京 ...",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 132712,
+          "parseStatus": "single candidate",
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "Hard to say",
+            "Another Ghost(齋藤飛鳥ソロ)",
+            "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+            "サヨナラ Stay with me",
+            "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+            "他の星から(齋藤飛鳥・遠藤さくら)",
+            "空扉",
+            "全部 夢のまま",
+            "Wilderness world",
+            "インフルエンサー",
+            "深読み",
+            "いつかできるから今日できる",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "裸足でSummer",
+            "Sing Out!",
+            "(EN)キャラバンは眠らない",
+            "(EN)他人のそら似",
+            "(EN)これから(齋藤飛鳥ソロ)",
+            "(EN)乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": true,
+          "cleanedSongs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "Hard to say",
+            "Another Ghost(齋藤飛鳥ソロ)",
+            "Threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+            "サヨナラ Stay with me",
+            "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+            "他の星から(齋藤飛鳥・遠藤さくら)",
+            "空扉",
+            "全部 夢のまま",
+            "Wilderness world",
+            "インフルエンサー",
+            "深読み",
+            "いつかできるから今日できる",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "裸足でSummer",
+            "Sing Out!",
+            "(EN)キャラバンは眠らない",
+            "(EN)他人のそら似",
+            "(EN)これから(齋藤飛鳥ソロ)",
+            "(EN)乃木坂の詩"
+          ]
+        },
+        {
+          "url": "https://note.com/nogikeyaksh/n/n0fb98460ff32",
+          "title": "乃木坂46 齋藤飛鳥卒業コンサート DAY1（2023/5/17）セット ...",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 186098,
+          "parseStatus": "single candidate",
+          "songs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ],
+          "eligibleForOrderComparison": true,
+          "cleanedSongs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ]
+        },
+        {
+          "url": "https://ameblo.jp/jeyayu/entry-12803529805.html",
+          "title": "乃木坂46 齋藤飛鳥卒業コンサートDay1（セトリ付）＠東京 ...",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 168241,
+          "parseStatus": "single candidate",
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ],
+          "eligibleForOrderComparison": true,
+          "cleanedSongs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ]
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/category/setlist/setlist-nogi/",
+          "title": "セットリスト（1_乃木坂46）",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 22396,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17010",
+          "title": "【乃木坂 セトリ】乃木坂46 真夏の全国ツアー2026 セットリスト ...",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 177396,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://livevault.jp/concerts/afeb8705",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサート 東京ドーム 2023/5/17 ...",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 69066,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://idoldays.jp/groups/nogizaka46",
+          "title": "乃木坂46｜ライブ予定・メンバープロフィール ... - IDOL DAYS",
+          "searchRelevance": 6,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 573554,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://leanwisdom.com/music/toukyoudoomunogizaka-84499/",
+          "title": "【DAY1〜DAY3完全網羅】乃木坂46 14th YEAR BIRTHDAY ...",
+          "searchRelevance": 2,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 90986,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lignea.co.jp/nogizaka46-live-history/",
+          "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
+          "searchRelevance": 2,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist/",
+          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://idennet.jp/nogizaka-saitou-asuka/",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサートのセトリや座席表",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E9%BD%8B%E8%97%A4%E9%A3%9B%E9%B3%A5_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサート",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://nogizaka46.net/setlist/jingu2023.html",
+          "title": "乃木坂46・真夏の全国ツアー2023・東京（明治神宮野球場 ...",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://nogizaka46.pw/setlist/14th-bl/",
+          "title": "乃木坂46 14th Year Birthday Live（14thバスラ）セットリスト",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://akb48.fandom.com/wiki/Nogizaka46_Saito_Asuka_Graduation_Concert",
+          "title": "Nogizaka46 Saito Asuka Graduation Concert - AKB48 Wiki",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://open.spotify.com/playlist/2nKduzxu8L90LvTORFvqJw",
+          "title": "乃木坂46 真夏の全国ツアー2023 SETLIST Day4",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://nogizaka46.net/setlist/mrs.html",
+          "title": "乃木坂46 Mrs. TAIBAN LIVE 2024 セットリスト",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "セットリスト カテゴリーの記事一覧",
+          "searchRelevance": 2
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "ホーム",
+            "/乃木坂46",
+            "/公演情報",
+            "/setl!st"
+          ],
+          "domains": [
+            "idoldays.jp"
+          ]
+        },
+        {
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "hard to say",
+            "another ghost(齋藤飛鳥ソロ)",
+            "threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+            "サヨナラ stay with me",
+            "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+            "他の星から(齋藤飛鳥・遠藤さくら)",
+            "空扉",
+            "全部 夢のまま",
+            "wilderness world",
+            "インフルエンサー",
+            "深読み",
+            "いつかできるから今日できる",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "裸足でsummer",
+            "sing out!",
+            "(en)キャラバンは眠らない",
+            "(en)他人のそら似",
+            "(en)これから(齋藤飛鳥ソロ)",
+            "(en)乃木坂の詩"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ],
+          "domains": [
+            "note.com"
+          ]
+        },
+        {
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ],
+          "domains": [
+            "ameblo.jp"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "ホーム",
+            "/乃木坂46",
+            "/公演情報",
+            "/setl!st"
+          ],
+          "domains": [
+            "idoldays.jp"
+          ]
+        },
+        {
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "hard to say",
+            "another ghost(齋藤飛鳥ソロ)",
+            "threefold choice(齋藤飛鳥・岩本蓮加・小川彩)",
+            "サヨナラ stay with me",
+            "路面電車の街(齋藤飛鳥・賀喜遥香・山下美月)",
+            "他の星から(齋藤飛鳥・遠藤さくら)",
+            "空扉",
+            "全部 夢のまま",
+            "wilderness world",
+            "インフルエンサー",
+            "深読み",
+            "いつかできるから今日できる",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "裸足でsummer",
+            "sing out!",
+            "キャラバンは眠らない",
+            "他人のそら似",
+            "これから(齋藤飛鳥ソロ)",
+            "乃木坂の詩"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ],
+          "domains": [
+            "note.com"
+          ]
+        },
+        {
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ],
+          "domains": [
+            "ameblo.jp"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://motoryokoblog.com/?p=38366"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://note.com/nogikeyaksh/n/n0fb98460ff32"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://ameblo.jp/jeyayu/entry-12803529805.html"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=38366",
+            "https://note.com/nogikeyaksh/n/n0fb98460ff32"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=38366",
+            "https://ameblo.jp/jeyayu/entry-12803529805.html"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://note.com/nogikeyaksh/n/n0fb98460ff32",
+            "https://ameblo.jp/jeyayu/entry-12803529805.html"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ]
     }
   ]
 }
