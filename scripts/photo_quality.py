@@ -149,6 +149,34 @@ def feedback_validation():
  tmp.write_text(json.dumps(report,indent=2))
  tmp.replace(path)
  print('Feedback validation:',json.dumps(report),flush=True)
+ # Bounded diagnostic batch: evaluate previously misclassified examples first.
+ # Keep the results separate from production acceptance and removal.
+ diagnostic_path=Path('photos/visual-validation.json')
+ diagnostic=json.loads(diagnostic_path.read_text()) if diagnostic_path.exists() else {}
+ error_hashes={e['hash'] for e in errors}
+ candidates=[(label,u,e) for label,urls in [('preferred',d.get('preferred',[])),('excluded',d.get('urls',[]))] for u in dict.fromkeys(urls) if (e:=items.get(u,{})).get('hash') in error_hashes]
+ import time
+ start=time.monotonic()
+ for label,u,e in candidates:
+  if u in diagnostic or time.monotonic()-start>120:continue
+  try:
+   im=load_image(u)
+   if str(imagehash.phash(im))!=e['hash']:continue
+   diagnostic[u]={'label':label,**visual_evidence(im)}
+  except Exception:continue
+  tmp=diagnostic_path.with_suffix('.tmp')
+  tmp.write_text(json.dumps(diagnostic,indent=2))
+  tmp.replace(diagnostic_path)
+ print('Visual error diagnostics:',len(diagnostic),'/',len(candidates),flush=True)
+
+def visual_evidence(im):
+ # Shared visual signals for future calibration; no decision changes.
+ labels=['a candid photograph of Japanese female idols backstage or performing a live concert','a casual personal blog snapshot of Japanese female idols','a magazine editorial fashion portrait or studio photoshoot','a promotional poster advertisement announcement or album cover with text','an official artist profile headshot or merchandise product','an unrelated image or screenshot']
+ m,p=model()
+ with torch.no_grad(): scores=m(**p(text=labels,images=im,return_tensors='pt',padding=True)).logits_per_image.softmax(dim=1)[0]
+ sm,sp=second_model()
+ with torch.no_grad(): other=sm(**sp(text=labels,images=im,return_tensors='pt',padding='max_length')).logits_per_image[0]
+ return {'clipPreferred':float(scores[:2].sum()),'clipClass':int(scores.argmax()),'siglipClass':int(other.argmax())}
 def assess(x,exclude,hashes,blocked):
  u=x.get('src','')
  if u in blocked:return 'manual exclusion',None
