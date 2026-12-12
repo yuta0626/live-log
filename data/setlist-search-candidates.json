@@ -303,292 +303,6 @@
     },
     {
       "artist": "乃木坂46",
-      "date": "2024-11-02",
-      "sources": [
-        {
-          "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
-          "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
-          "searchRelevance": 6,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 44422,
-          "parseMethod": "dated-circled-blocks",
-          "orderStatus": "provisional: table cell and annotation validation pending",
-          "parseStatus": "single candidate",
-          "songs": [
-            "できっこないを やらなくちゃ",
-            "女々しくて",
-            "世界は恋に落ちている",
-            "明日も",
-            "Aitai",
-            "Stand by me, Stand by you.",
-            "罪と罰",
-            "アップルティー",
-            "拝啓、少年よ",
-            "家族になろうよ",
-            "おジャ魔女カーニバル!!",
-            "Dreamland",
-            "ハナミズキ",
-            "もらい泣き",
-            "おどるポンポコリン",
-            "絶望の一秒前",
-            "いつの日にか、あの歌を・・・",
-            "バンドエイド剥がすような別れ方（間奏のばし）",
-            "熱狂の捌け口",
-            "「じゃあね」が切ない（この日がライブ初披露）",
-            "考えないようにする",
-            "心にもないこと",
-            "17分間",
-            "おひとりさま天国",
-            "(EN)ロマンスのスタート",
-            "(EN)Actually…（英語パート池田）",
-            "(EN)乃木坂の詩（C井上）"
-          ],
-          "eligibleForOrderComparison": false,
-          "cleanedSongs": [
-            "できっこないを やらなくちゃ",
-            "女々しくて",
-            "世界は恋に落ちている",
-            "明日も",
-            "Aitai",
-            "Stand by me, Stand by you.",
-            "罪と罰",
-            "アップルティー",
-            "拝啓、少年よ",
-            "家族になろうよ",
-            "おジャ魔女カーニバル!!",
-            "Dreamland",
-            "ハナミズキ",
-            "もらい泣き",
-            "おどるポンポコリン",
-            "絶望の一秒前",
-            "いつの日にか、あの歌を・・・",
-            "バンドエイド剥がすような別れ方",
-            "熱狂の捌け口",
-            "「じゃあね」が切ない",
-            "考えないようにする",
-            "心にもないこと",
-            "17分間",
-            "おひとりさま天国",
-            "(EN)ロマンスのスタート",
-            "(EN)Actually…",
-            "(EN)乃木坂の詩"
-          ]
-        },
-        {
-          "url": "https://nogizaka46.u-ff.com/setlist/",
-          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 676953,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://music.line.me/webapp/playlist/upi7nLrdtfvhxjzl8uBLZxbNdVf0-l0PWIkM",
-          "title": "乃木坂46 真夏の全国ツアー2024 セットリスト Day2",
-          "searchRelevance": 2,
-          "fetchStatus": "HTTP 302"
-        },
-        {
-          "url": "https://xn--46-l02c876ao4t.net/setlist/myrespect.html",
-          "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 346670,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://lyfe8.com/nogi32under/",
-          "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 106603,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://nogizaka46.net/setlist/40th-underlive.html",
-          "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 432873,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://lignea.co.jp/nogizaka46-live-history/",
-          "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
-          "searchRelevance": 2,
-          "fetchStatus": "HTTP 403"
-        },
-        {
-          "url": "https://akataku.com/nogizaka46-10th-ceremony/",
-          "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 387682,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
-          "title": "セットリスト カテゴリーの記事一覧",
-          "searchRelevance": 2,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 98149,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://x.com/46FansINA/status/2105270664781566038",
-          "title": "46 Fans INA",
-          "searchRelevance": 2,
-          "fetchStatus": "robots denied"
-        },
-        {
-          "url": "https://www.instagram.com/p/C4VY6GuhosZ/",
-          "title": "Recap Setlist yang dibawakan Nogizaka46 pada 12TH ...",
-          "searchRelevance": 2
-        },
-        {
-          "url": "https://note.com/snafkin46/n/n4eec6fdc957c",
-          "title": "乃木坂46『真夏の全国ツアー2024』愛知公演（1日目）（ネタバレ ...",
-          "searchRelevance": 2
-        },
-        {
-          "url": "https://nogizaka46.u-ff.com/setlist-choustatan2024/",
-          "title": "超・乃木坂スター誕生!LIVE(5期生ライブ) (2024年11月2日・11月3日)",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
-          "discoveryMethod": "dated-list-row",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 707913,
-          "parseMethod": "explicit-m-blocks",
-          "orderStatus": "provisional: explicit end marker and sequence checked",
-          "parseStatus": "single candidate",
-          "songs": [
-            "できっこないを やらなくちゃ",
-            "女々しくて",
-            "世界は恋に落ちている",
-            "明日も",
-            "Aitai",
-            "Stand by me, Stand by you.",
-            "罪と罰",
-            "アップルティー",
-            "拝啓、少年よ",
-            "家族になろうよ",
-            "おジャ魔女カーニバル!!",
-            "Dreamland",
-            "ハナミズキ",
-            "もらい泣き",
-            "おどるポンポコリン",
-            "絶望の一秒前",
-            "いつの日にか、あの歌を",
-            "バンドエイド剥がすような別れ方",
-            "熱狂の捌け口",
-            "「じゃあね」が切ない",
-            "考えないようにする",
-            "心にもないこと",
-            "17分間",
-            "おひとりさま天国",
-            "(EN)ロマンスのスタート",
-            "(EN)Actually…",
-            "(EN)乃木坂の詩"
-          ],
-          "eligibleForOrderComparison": false,
-          "cleanedSongs": [
-            "できっこないを やらなくちゃ",
-            "女々しくて",
-            "世界は恋に落ちている",
-            "明日も",
-            "Aitai",
-            "Stand by me, Stand by you.",
-            "罪と罰",
-            "アップルティー",
-            "拝啓、少年よ",
-            "家族になろうよ",
-            "おジャ魔女カーニバル!!",
-            "Dreamland",
-            "ハナミズキ",
-            "もらい泣き",
-            "おどるポンポコリン",
-            "絶望の一秒前",
-            "いつの日にか、あの歌を",
-            "バンドエイド剥がすような別れ方",
-            "熱狂の捌け口",
-            "「じゃあね」が切ない",
-            "考えないようにする",
-            "心にもないこと",
-            "17分間",
-            "おひとりさま天国",
-            "(EN)ロマンスのスタート",
-            "(EN)Actually…",
-            "(EN)乃木坂の詩"
-          ]
-        },
-        {
-          "url": "https://nogizaka46.u-ff.com/setlist-36th-underlive/",
-          "title": "36thSG アンダーライブ (2024年10月7日~11月20日)",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
-          "discoveryMethod": "dated-list-row",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 717403,
-          "parseStatus": "no dated numbered block"
-        }
-      ],
-      "comparison": [],
-      "normalizedComparison": [],
-      "pairwiseAlignment": [
-        {
-          "urls": [
-            "https://meaning-of-goodbye.com/super-star-live-2024/",
-            "https://nogizaka46.u-ff.com/setlist-choustatan2024/"
-          ],
-          "status": "aligned",
-          "alignment": {
-            "songs": [
-              "できっこないを やらなくちゃ",
-              "女々しくて",
-              "世界は恋に落ちている",
-              "明日も",
-              "aitai",
-              "stand by me, stand by you.",
-              "罪と罰",
-              "アップルティー",
-              "拝啓、少年よ",
-              "家族になろうよ",
-              "おジャ魔女カーニバル!!",
-              "dreamland",
-              "ハナミズキ",
-              "もらい泣き",
-              "おどるポンポコリン",
-              "絶望の一秒前",
-              "いつの日にか、あの歌を・・・",
-              "バンドエイド剥がすような別れ方",
-              "熱狂の捌け口",
-              "「じゃあね」が切ない",
-              "考えないようにする",
-              "心にもないこと",
-              "17分間",
-              "おひとりさま天国",
-              "ロマンスのスタート",
-              "actually...",
-              "乃木坂の詩"
-            ],
-            "encoreStartIndex": 24,
-            "splits": [],
-            "spellingDifferences": [
-              {
-                "index": 16,
-                "left": "いつの日にか、あの歌を・・・",
-                "right": "いつの日にか、あの歌を",
-                "reason": "terminal ellipsis"
-              }
-            ]
-          },
-          "matchMethod": "terminal-ellipsis",
-          "provisional": true,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        }
-      ]
-    },
-    {
-      "artist": "乃木坂46",
       "date": "2023-05-17",
       "sources": [
         {
@@ -3410,6 +3124,327 @@
           "sourceIndependence": "unverified"
         }
       ]
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-11-02",
+      "sources": [
+        {
+          "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
+          "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
+          "searchRelevance": 15,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 44422,
+          "parseMethod": "dated-circled-blocks",
+          "orderStatus": "provisional: table cell and annotation validation pending",
+          "parseStatus": "single candidate",
+          "songs": [
+            "できっこないを やらなくちゃ",
+            "女々しくて",
+            "世界は恋に落ちている",
+            "明日も",
+            "Aitai",
+            "Stand by me, Stand by you.",
+            "罪と罰",
+            "アップルティー",
+            "拝啓、少年よ",
+            "家族になろうよ",
+            "おジャ魔女カーニバル!!",
+            "Dreamland",
+            "ハナミズキ",
+            "もらい泣き",
+            "おどるポンポコリン",
+            "絶望の一秒前",
+            "いつの日にか、あの歌を・・・",
+            "バンドエイド剥がすような別れ方（間奏のばし）",
+            "熱狂の捌け口",
+            "「じゃあね」が切ない（この日がライブ初披露）",
+            "考えないようにする",
+            "心にもないこと",
+            "17分間",
+            "おひとりさま天国",
+            "(EN)ロマンスのスタート",
+            "(EN)Actually…（英語パート池田）",
+            "(EN)乃木坂の詩（C井上）"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "できっこないを やらなくちゃ",
+            "女々しくて",
+            "世界は恋に落ちている",
+            "明日も",
+            "Aitai",
+            "Stand by me, Stand by you.",
+            "罪と罰",
+            "アップルティー",
+            "拝啓、少年よ",
+            "家族になろうよ",
+            "おジャ魔女カーニバル!!",
+            "Dreamland",
+            "ハナミズキ",
+            "もらい泣き",
+            "おどるポンポコリン",
+            "絶望の一秒前",
+            "いつの日にか、あの歌を・・・",
+            "バンドエイド剥がすような別れ方",
+            "熱狂の捌け口",
+            "「じゃあね」が切ない",
+            "考えないようにする",
+            "心にもないこと",
+            "17分間",
+            "おひとりさま天国",
+            "(EN)ロマンスのスタート",
+            "(EN)Actually…",
+            "(EN)乃木坂の詩"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "できっこないを やらなくちゃ",
+                "title": "できっこないを やらなくちゃ",
+                "key": "できっこないをやらなくちゃ",
+                "encore": false
+              },
+              {
+                "raw": "女々しくて",
+                "title": "女々しくて",
+                "key": "女々しくて",
+                "encore": false
+              },
+              {
+                "raw": "世界は恋に落ちている",
+                "title": "世界は恋に落ちている",
+                "key": "世界は恋に落ちている",
+                "encore": false
+              },
+              {
+                "raw": "明日も",
+                "title": "明日も",
+                "key": "明日も",
+                "encore": false
+              },
+              {
+                "raw": "Aitai",
+                "title": "Aitai",
+                "key": "aitai",
+                "encore": false
+              },
+              {
+                "raw": "Stand by me, Stand by you.",
+                "title": "Stand by me, Stand by you.",
+                "key": "standbymestandbyyou.",
+                "encore": false
+              },
+              {
+                "raw": "罪と罰",
+                "title": "罪と罰",
+                "key": "罪と罰",
+                "encore": false
+              },
+              {
+                "raw": "アップルティー",
+                "title": "アップルティー",
+                "key": "アップルティー",
+                "encore": false
+              },
+              {
+                "raw": "拝啓、少年よ",
+                "title": "拝啓、少年よ",
+                "key": "拝啓少年よ",
+                "encore": false
+              },
+              {
+                "raw": "家族になろうよ",
+                "title": "家族になろうよ",
+                "key": "家族になろうよ",
+                "encore": false
+              },
+              {
+                "raw": "おジャ魔女カーニバル!!",
+                "title": "おジャ魔女カーニバル!!",
+                "key": "おジャ魔女カーニバル!!",
+                "encore": false
+              },
+              {
+                "raw": "Dreamland",
+                "title": "Dreamland",
+                "key": "dreamland",
+                "encore": false
+              },
+              {
+                "raw": "ハナミズキ",
+                "title": "ハナミズキ",
+                "key": "ハナミズキ",
+                "encore": false
+              },
+              {
+                "raw": "もらい泣き",
+                "title": "もらい泣き",
+                "key": "もらい泣き",
+                "encore": false
+              },
+              {
+                "raw": "おどるポンポコリン",
+                "title": "おどるポンポコリン",
+                "key": "おどるポンポコリン",
+                "encore": false
+              },
+              {
+                "raw": "絶望の一秒前",
+                "title": "絶望の一秒前",
+                "key": "絶望の一秒前",
+                "encore": false
+              },
+              {
+                "raw": "いつの日にか、あの歌を・・・",
+                "title": "いつの日にか、あの歌を・・・",
+                "key": "いつの日にかあの歌を・・・",
+                "encore": false
+              },
+              {
+                "raw": "バンドエイド剥がすような別れ方（間奏のばし）",
+                "title": "バンドエイド剥がすような別れ方(間奏のばし)",
+                "key": "バンドエイド剥がすような別れ方",
+                "encore": false
+              },
+              {
+                "raw": "熱狂の捌け口",
+                "title": "熱狂の捌け口",
+                "key": "熱狂の捌け口",
+                "encore": false
+              },
+              {
+                "raw": "「じゃあね」が切ない（この日がライブ初披露）",
+                "title": "「じゃあね」が切ない(この日がライブ初披露)",
+                "key": "「じゃあね」が切ない",
+                "encore": false
+              },
+              {
+                "raw": "考えないようにする",
+                "title": "考えないようにする",
+                "key": "考えないようにする",
+                "encore": false
+              },
+              {
+                "raw": "心にもないこと",
+                "title": "心にもないこと",
+                "key": "心にもないこと",
+                "encore": false
+              },
+              {
+                "raw": "17分間",
+                "title": "17分間",
+                "key": "17分間",
+                "encore": false
+              },
+              {
+                "raw": "おひとりさま天国",
+                "title": "おひとりさま天国",
+                "key": "おひとりさま天国",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ロマンスのスタート",
+                "title": "ロマンスのスタート",
+                "key": "ロマンスのスタート",
+                "encore": true
+              },
+              {
+                "raw": "(EN)Actually…（英語パート池田）",
+                "title": "Actually...(英語パート池田)",
+                "key": "actually...",
+                "encore": true
+              },
+              {
+                "raw": "(EN)乃木坂の詩（C井上）",
+                "title": "乃木坂の詩(C井上)",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://music.line.me/webapp/playlist/upi7nLrdtfvhxjzl8uBLZxbNdVf0-l0PWIkM",
+          "title": "乃木坂46 真夏の全国ツアー2024 セットリスト Day2",
+          "searchRelevance": 4,
+          "fetchStatus": "HTTP 302"
+        },
+        {
+          "url": "https://xn--46-l02c876ao4t.net/setlist/myrespect.html",
+          "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 346944,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lyfe8.com/nogi32under/",
+          "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 106536,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://nogizaka46.net/setlist/40th-underlive.html",
+          "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 432783,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lignea.co.jp/nogizaka46-live-history/",
+          "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
+          "searchRelevance": 4,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://akataku.com/nogizaka46-10th-ceremony/",
+          "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 387526,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://x.com/46FansINA/status/2105270664781566038",
+          "title": "46 Fans INA",
+          "searchRelevance": 4,
+          "fetchStatus": "robots denied"
+        },
+        {
+          "url": "https://www.instagram.com/p/C4VY6GuhosZ/",
+          "title": "Recap Setlist yang dibawakan Nogizaka46 pada 12TH ...",
+          "searchRelevance": 4,
+          "fetchStatus": "robots denied"
+        },
+        {
+          "url": "https://note.com/snafkin46/n/n4eec6fdc957c",
+          "title": "乃木坂46『真夏の全国ツアー2024』愛知公演（1日目）（ネタバレ ...",
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 184361,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist/",
+          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
+          "searchRelevance": -2
+        },
+        {
+          "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "セットリスト カテゴリーの記事一覧",
+          "searchRelevance": -2
+        }
+      ],
+      "comparison": [],
+      "normalizedComparison": [],
+      "pairwiseAlignment": []
     }
   ]
 }
