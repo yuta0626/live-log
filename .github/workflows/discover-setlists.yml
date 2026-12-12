@@ -426,6 +426,43 @@ jobs:
                           probe=StructureProbe()
                           probe.feed(body)
                           source['structureDiagnostics']=dict(tags=probe.tags,markers=dict(sorted(probe.markers.items(),key=lambda x:-x[1])[:60]))
+                      if host.removeprefix('www.') in ('idoldays.jp','48pedia.org','livevault.jp'):
+                          class ListProbe(HTMLParser):
+                              def __init__(self):
+                                  super().__init__()
+                                  self.heading=''
+                                  self.h=None
+                                  self.stack=[]
+                                  self.blocks=[]
+                              def handle_starttag(self,tag,attrs):
+                                  a=dict(attrs)
+                                  if tag in ('h1','h2','h3','h4'): self.h=[]
+                                  if tag in ('ol','ul') or (tag=='div' and 'setlist' in (a.get('class') or '').split()):
+                                      self.stack.append(dict(tag=tag,heading=self.heading[:120],items=0,depth=0))
+                                  elif tag=='div':
+                                      for b in self.stack:
+                                          if b['tag']=='div': b['depth']+=1
+                                  if tag=='li':
+                                      for b in self.stack: b['items']+=1
+                              def handle_data(self,data):
+                                  if self.h is not None: self.h.append(data)
+                              def handle_endtag(self,tag):
+                                  if tag in ('h1','h2','h3','h4') and self.h is not None:
+                                      self.heading=' '.join(''.join(self.h).split())
+                                      self.h=None
+                                  if tag=='div':
+                                      for b in self.stack:
+                                          if b['tag']=='div' and b['depth']>0: b['depth']-=1
+                                      return
+                                  if self.stack and self.stack[-1]['tag']==tag:
+                                      b=self.stack.pop()
+                                      if b['items']>=3 and len(self.blocks)<80: self.blocks.append(b)
+                          lp=ListProbe()
+                          lp.feed(body)
+                          pp=PageText()
+                          pp.feed(body)
+                          normalized=unicodedata.normalize('NFKC',' '.join(pp.parts))
+                          source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'202[0-9]\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
                       candidates=extract(body)
                       detailed=extract_explicit_m_blocks(body)
                       if detailed:
