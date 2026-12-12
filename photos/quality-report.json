@@ -1,10 +1,48 @@
 {
-  "date": "2026-12-12T15:19:13.787859+00:00",
+  "date": "2026-12-12T15:24:00.110005+00:00",
   "existing_reviewed": 8,
   "existing_flagged": 1087,
   "existing_pending": 1622,
   "new_accepted": 0,
   "new_pending": [],
-  "sources": {},
-  "rejected": []
+  "sources": {
+    "natalie.mu": {
+      "checked": 2,
+      "rejected": 2
+    },
+    "www.nogizaka46.com": {
+      "checked": 1,
+      "rejected": 1
+    },
+    "www.nikkansports.com": {
+      "checked": 1,
+      "rejected": 1
+    },
+    "news.livedoor.com": {
+      "checked": 1,
+      "rejected": 1
+    }
+  },
+  "rejected": [
+    {
+      "src": "https://ogre.natalie.mu/media/news/music/2026/0507/nogizaka_lemino.jpg?impolicy=m&imwidth=750&imdensity=1",
+      "reason": "similar to manually excluded image"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/101947_1.jpg",
+      "reason": "text-heavy image"
+    },
+    {
+      "src": "https://ogre.natalie.mu/media/pp/super-nogistar/super-nogistar_sp_header.jpg?impolicy=pp_image",
+      "reason": "text-heavy image"
+    },
+    {
+      "src": "https://www.nikkansports.com/entertainment/news/img/202401050000410-w500_0.jpg",
+      "reason": "editorial article"
+    },
+    {
+      "src": "https://image.news.livedoor.com/newsimage/stf/e/3/e396b_1830_cdab1de7_c2879a93.jpeg",
+      "reason": "editorial article"
+    }
+  ]
 }
