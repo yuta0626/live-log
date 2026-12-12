@@ -1124,6 +1124,9 @@ jobs:
                               for m in list(re.finditer(date_probe,body))[:3]:
                                   official_trace.append('target date context: '+repr(body[max(0,m.start()-30):m.end()+160]))
                               official_trace.append('schedule text preview: '+repr(body[body.find('SCHEDULE'):body.find('SCHEDULE')+350]) if 'SCHEDULE' in body else 'schedule heading absent')
+                          if not rows:
+                              line_pattern=rf'(?m)^[ \t]*{date.year}/0?{date.month}/0?{date.day}\([月火水木金土日祝]+\)[ \t]*\n+[ \t]*(?P<pref>[^\s\n]{2,4})公演[ \t]+(?P<venue>[^\n]+)\n+[ \t]*OPEN[ \t]'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(line_pattern,body)]
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
