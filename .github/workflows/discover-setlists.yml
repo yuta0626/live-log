@@ -120,8 +120,7 @@ jobs:
                   end=next((j for j,other in anchors if j>i and other!=date),len(lines))
                   songs=[]
                   for line in lines[i+1:min(end,i+250)]:
-                      m=re.match(r'^(?:M\s*)?(\d{1,3})[.)、:：-]\s*(.{1,100})$
-,line,re.I)
+                      m=re.match(r'^(?:M\s*)?(\d{1,3})[.)、:：-]\s*(.{1,100})$',line,re.I)
                       if m and int(m[1])==len(songs)+1:
                           songs.append(m[2].strip())
                       elif songs:
