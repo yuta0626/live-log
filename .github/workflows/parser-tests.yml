@@ -1,0 +1,39 @@
+name: Setlist parser regression tests
+on:
+  push:
+    paths:
+      - '.github/workflows/discover-setlists.yml'
+      - '.github/workflows/parser-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test parser fixtures without network or secrets
+        run: |
+          python - <<'PY'
+          import ast, datetime, re, unicodedata
+          from html.parser import HTMLParser
+          from pathlib import Path
+          lines=Path('.github/workflows/discover-setlists.yml').read_text().splitlines()
+          start=next(i for i,x in enumerate(lines) if x.strip()=="python - <<'PY'")
+          end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
+          tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
+          compile(tree,'discover-setlists','exec')
+          names={'PageText','extract_yawarakai','extract_dated_numbered_site'}
+          fixtures={'_yaw_test','_multi','_inline','_double','_dated_test'}
+          env=dict(globals())
+          count=0
+          for node in tree.body:
+              selected=isinstance(node,(ast.FunctionDef,ast.ClassDef)) and node.name in names
+              selected=selected or isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in fixtures for t in node.targets)
+              selected=selected or isinstance(node,ast.Assert) and any(isinstance(n,ast.Name) and n.id in fixtures for n in ast.walk(node))
+              if selected:
+                  exec(compile(ast.Module(body=[node],type_ignores=[]),'fixture','exec'),env)
+                  if isinstance(node,ast.Assert): count+=1
+          assert count>=8, count
+          print(f'{count} parser regression assertions passed')
+          PY
