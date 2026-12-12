@@ -22,6 +22,7 @@ if progress.get('revision')!=revision: progress={'revision':revision,'checked':p
 checked=progress['checked']
 deadline=time.monotonic()+45*60
 import subprocess, signal
+from photo_checkpoint import merge_reference_caches
 last_publish=time.monotonic()
 def publish(force=False):
  global last_publish
@@ -29,10 +30,30 @@ def publish(force=False):
  subprocess.run(['git','add','--','photos/'],check=True,timeout=30)
  if subprocess.run(['git','diff','--cached','--quiet'],timeout=30).returncode==1:
   subprocess.run(['git','commit','-m','Save photo collection checkpoint'],check=True,timeout=60)
- subprocess.run(['git','pull','--rebase'],check=True,timeout=90)
- subprocess.run(['git','push'],check=True,timeout=90)
- last_publish=time.monotonic()
- print('Checkpoint published',flush=True)
+ for attempt in range(5):
+  pulled=subprocess.run(['git','pull','--rebase'],capture_output=True,text=True,timeout=90)
+  if pulled.returncode:
+   conflicted=subprocess.run(['git','diff','--name-only','--diff-filter=U'],capture_output=True,text=True,check=True,timeout=30).stdout.splitlines()
+   if conflicted!=['photos/reference-features.json']:
+    raise RuntimeError('Photo checkpoint rebase conflict (no files overwritten): '+repr(conflicted)+' '+pulled.stderr[-800:])
+   path=Path('photos/reference-features.json')
+   upstream=json.loads(subprocess.check_output(['git','show',':2:photos/reference-features.json'],timeout=30))
+   local=json.loads(subprocess.check_output(['git','show',':3:photos/reference-features.json'],timeout=30))
+   combined=merge_reference_caches(upstream,local)
+   tmp=path.with_suffix('.tmp')
+   tmp.write_text(json.dumps(combined,separators=(',',':')))
+   tmp.replace(path)
+   subprocess.run(['git','add','--',str(path)],check=True,timeout=30)
+   subprocess.run(['git','-c','core.editor=true','rebase','--continue'],check=True,timeout=90)
+   print('Merged concurrent reference-cache updates without discarding either side',flush=True)
+  pushed=subprocess.run(['git','push'],capture_output=True,text=True,timeout=90)
+  if pushed.returncode==0:
+   last_publish=time.monotonic()
+   print('Checkpoint published',flush=True)
+   return
+  if not any(x in pushed.stderr for x in ('non-fast-forward','fetch first','rejected')):
+   raise RuntimeError('Photo checkpoint push failed: '+pushed.stderr[-800:])
+ raise RuntimeError('Photo checkpoint could not publish after five concurrent updates')
 def alarm_handler(signum,frame):
  raise TimeoutError('Photo assessment time limit')
 signal.signal(signal.SIGALRM,alarm_handler)
@@ -135,6 +156,7 @@ atomic(review_path,{'candidates':list(known_review.values()),'pending':list(know
 print('Existing review: '+str(reviewed_this_run)+' checked this run; total cached '+str(len(checked)),flush=True)
 Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
 if len(out)==before:
+ publish(True)
  print('No new candidates')
  raise SystemExit(0)
 p.parent.mkdir(exist_ok=True)
