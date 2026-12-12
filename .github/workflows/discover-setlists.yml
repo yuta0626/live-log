@@ -327,11 +327,23 @@ jobs:
               encore=[x for en,x in parser.blocks if en]
               if len(main)!=1 or not main[0] or len(encore)>2: return [], 'dated list structure ambiguous'
               songs=main[0]+['(EN)'+t for block in encore for t in block]
+              # Older articles mark encore per song rather than with a separate list.
+              songs=[('(EN)'+re.sub(r'\s*[（(](?:アンコール|ENCORE)\s*(?:#?\s*\d+)?[）)]\s*$','',t,flags=re.I).strip()) if re.search(r'[（(](?:アンコール|ENCORE)\s*(?:#?\s*\d+)?[）)]\s*$',t,re.I) and not t.startswith('(EN)') else t for t in songs]
               if not all(0<len(t)<=300 for t in songs): return [], 'invalid song row'
               return [songs], 'exact dated heading and ordered lists'
           _yaw_test='<h3>2012/07/03</h3><ol><li>wrong</li></ol><h3>2012/07/04 (水)</h3><ol><li>A</li><li>B</li></ol><p>アンコール</p><ol><li>C</li></ol><h3>2012/07/07</h3><ol><li>wrong</li></ol>'
           assert extract_yawarakai(_yaw_test,datetime.date(2012,7,4))[0]==[['A','B','(EN)C']]
           assert not extract_yawarakai(_yaw_test,datetime.date(2012,7,5))[0]
+          # Regression fixtures: same venue on adjacent dates, old inline encore notation,
+          # and a later tour with two encore lists. No live date is hardcoded in extraction.
+          _multi='<h3>2014/04/05 (土) Hall</h3><ol><li>A</li></ol><h3>2014/04/06 (日) Hall</h3><p>SE: intro</p><ol><li>B</li><li>C</li></ol><p>アンコール</p><ol start="3"><li>D</li></ol>'
+          assert extract_yawarakai(_multi,datetime.date(2014,4,5))[0]==[['A']]
+          assert extract_yawarakai(_multi,datetime.date(2014,4,6))[0]==[['B','C','(EN)D']]
+          assert not extract_yawarakai(_multi,datetime.date(2014,4,7))[0]
+          _inline='<h2>2016/02/11(木)</h2><ol><li>A</li><li>B(アンコール #1)</li><li>C(アンコール #2)</li></ol>'
+          assert extract_yawarakai(_inline,datetime.date(2016,2,11))[0]==[['A','(EN)B','(EN)C']]
+          _double='<h3>2019/09/22</h3><ol><li>A</li></ol><p>アンコール1</p><ol><li>B</li></ol><p>アンコール2</p><ol><li>C</li></ol>'
+          assert extract_yawarakai(_double,datetime.date(2019,9,22))[0]==[['A','(EN)B','(EN)C']]
           def extract_dated_numbered_site(body,target_date):
               # Preserve actual heading boundaries, not dates in navigation or prose.
               class HeadingText(PageText):
