@@ -58,7 +58,11 @@ jobs:
           assert [(x['key'],x['encore']) for x in a['rows']]==[(x['key'],x['encore']) for x in b['rows']]
           assert not a['rows'][1]['encore'] and a['rows'][2]['encore']
           assert env['normalized_title']('花の名')!=env['normalized_title']('友達の唄')
-          count+=3
+          medley=diag({'url':'https://example.com/test','songs':['星の鳥 ～ メーデー','(EN)次']})
+          split=diag({'url':'https://example.org/test','songs':['星の鳥','メーデー','(EN)次']})
+          seq=lambda d:[(x['encore'],x['key']) for x in d['rows']]
+          assert env['align_sequences'](seq(medley),seq(split))['songs']==['星の鳥','メーデー','次']
+          count+=4
           data=json.loads(Path('data/setlist-search-candidates.json').read_text())
           for record in data['searches']:
               if record['artist'] not in ('BUMP','乃木坂','乃木坂46','BUMP OF CHICKEN'): continue
