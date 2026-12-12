@@ -9735,7 +9735,7 @@
     {
       "artist": "BUMP",
       "date": "2013-09-26",
-      "requestId": "5c25031a-3695-47f0-b327-19724e63ef06",
+      "requestId": "aa6cf8a3-953f-4b1f-9ef7-58b63ff324f0",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/willpolis-setlist/",
@@ -9743,7 +9743,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 476770,
+          "receivedCharacters": 475418,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -10436,7 +10436,7 @@
           "title": "BUMP OF CHICKEN ＠ 横浜アリーナ (神奈川県) (2013.09.25)",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 182360,
+          "receivedCharacters": 182366,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -10450,7 +10450,7 @@
           "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 281007,
+          "receivedCharacters": 281025,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -10835,7 +10835,7 @@
         "venue": "横浜アリーナ",
         "prefecture": "神奈川",
         "url": "https://www.bumpofchicken.com/live_information/216",
-        "officialLogoUrl": ""
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public"
       },
       "officialStatus": "verified date",
       "officialTrace": [
@@ -10844,15 +10844,9 @@
         "robots received",
         "page characters: 236456",
         "date rows: 1",
-        "explicit concert image candidates: 0",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
         "image tags in raw/decoded HTML: 0/0",
-        "image CDN references: 3",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/w=600,h=315,fit=cover",
-        "CDN context: /><meta name=\"description\" content=\"BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」 2013\"/><meta content=\"BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」 2013\" property=\"og:description\"/><meta content=\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/w=600,h=315,fit=cover\" property=\"og:image\"/><meta content=\"https://www.bumpofchicken.com\" property=\"og:url\"/><meta content=\"summary_large_image\" name=\"twitter:card\"/><meta name=\"next-head-count\" conten",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/w=1200,h=750,fit=cover",
-        "CDN context: -6 pb-60px tb:pb-20 tb:mt-24 tb:px-16\" style=\"opacity:0\"><div class=\"mx-auto max-w-1052px\"><div class=\"-mx-6 h-375px w-screen tb:mx-0 tb:h-auto tb:w-full\"><picture><source srcSet=\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/w=1200,h=750,fit=cover\" media=\"(max-width: 767px)\"/></picture></div><div class=\"mx-auto max-w-default-layout-content-pc\"><h1 class=\"text-title-small-line160 tb:text-title-medium-line140 mt-8 tb:mt-12\">B",
-        "CDN candidate: https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public",
-        "CDN context: n. All rights Reserved.</small></footer></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\":{\"pageProps\":{\"title\":\"BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」\",\"thumbnail\":\"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public\",\"thumbnailAlt\":\"BUMP OF CHICKEN WILLPOLIS\",\"liveYear\":\"2013\",\"description\":null,\"ticketInfo\":null,\"transitionSites\":[],\"schedules\":[{\"schedule\":\"2013年9月9日（月）\\n愛知県 日本ガイシホール\\nOPEN/",
         "https://www.bumpofchicken.com/live_information/3976",
         "robots received",
         "page characters: 234542",
