@@ -766,15 +766,16 @@ jobs:
                               if 0<len(venue)<100:
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
                       except Exception as e:
-                          official_status=('HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
+                          official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
                       official_performance=matches[0]
                       official_status='verified date'
               except Exception as e:
-                  official_status=('HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
+                  official_status=('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
           fallback=None
           if search_name=='BUMP OF CHICKEN' and not official_performance:
               votes={}
+              title_votes={}
               for source in eligible:
                   if source['url'] not in recommendation.get('urls',[]): continue
                   url=source['url']
@@ -798,11 +799,37 @@ jobs:
                           venue,pref=v.groups()
                           key=(re.sub(r'\s+','',venue),pref if pref=='北海道' else pref[:-1])
                           votes.setdefault(key,{})[host]=url
+                          # Compare title evidence only on pages containing the matching dated venue.
+                          headings=re.findall(r'<h[1-4]\b[^>]*>(.*?)</h[1-4]>',html,re.I|re.S)
+                          from html import unescape
+                          candidates=set()
+                          for h in headings:
+                              h=unicodedata.normalize('NFKC',unescape(re.sub(r'<[^>]+>','',h))).strip()
+                              if re.search(date_pattern,h):
+                                  h=re.split(date_pattern,h,maxsplit=1)[0].strip()
+                              else:
+                                  h=re.sub(r'\s*(?:全公演)?(?:セットリスト|セトリ)(?:まとめ)?\s*$','',h).strip()
+                              h=re.sub(r'^BUMP OF CHICKEN\s*','',h,flags=re.I).strip()
+                              h=re.sub(rf'\s+{date.year}$','',h).strip()
+                              if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',h,re.I):
+                                  candidates.add(h.upper())
+                          # Ambiguous archive headings are not votes unless the dated heading identifies the tour.
+                          dated_prefix=line[:m.start()].strip()
+                          dated_prefix=re.sub(r'^BUMP OF CHICKEN\s*','',dated_prefix,flags=re.I)
+                          if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',dated_prefix,re.I):
+                              candidates={dated_prefix.upper()}
+                          if len(candidates)==1:
+                              title_votes.setdefault(next(iter(candidates)),{})[host]=url
+
                   except Exception: continue
               winners=[(k,v) for k,v in votes.items() if len(v)>=2]
               if len(winners)==1:
                   (venue,pref),refs=winners[0]
                   fallback=dict(liveName='',venue=venue,prefecture=pref,urls=list(refs.values()),supportCount=len(refs))
+                  titles=[(t,v) for t,v in title_votes.items() if len(v)>=2]
+                  if len(titles)==1:
+                      t,v=titles[0]
+                      fallback.update(liveName=search_name+' '+t,titleUrls=list(v.values()),titleSupportCount=len(v))
           print('Official performance:',official_status)
 
           path=pathlib.Path('data/setlist-search-candidates.json')
