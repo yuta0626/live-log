@@ -393,7 +393,7 @@
           "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 347007,
+          "receivedCharacters": 346727,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -401,7 +401,7 @@
           "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106496,
+          "receivedCharacters": 106569,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -409,7 +409,7 @@
           "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 433083,
+          "receivedCharacters": 432972,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -423,7 +423,7 @@
           "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 388101,
+          "receivedCharacters": 387447,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -449,10 +449,53 @@
           "url": "https://note.com/snafkin46/n/n4eec6fdc957c",
           "title": "乃木坂46『真夏の全国ツアー2024』愛知公演（1日目）（ネタバレ ...",
           "searchRelevance": 2
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-choustatan2024/",
+          "title": "超・乃木坂スター誕生!LIVE(5期生ライブ) (2024年11月2日・11月3日)",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "discoveryMethod": "dated-list-row",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 707913,
+          "parseStatus": "single candidate",
+          "songs": [
+            "『できっこないを やらなくちゃ』 / サンボマスター"
+          ],
+          "eligibleForOrderComparison": true,
+          "cleanedSongs": [
+            "『できっこないを やらなくちゃ』 / サンボマスター"
+          ]
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-36th-underlive/",
+          "title": "36thSG アンダーライブ (2024年10月7日~11月20日)",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "discoveryMethod": "dated-list-row",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 717262,
+          "parseStatus": "no dated numbered block"
         }
       ],
-      "comparison": [],
-      "normalizedComparison": [],
+      "comparison": [
+        {
+          "songs": [
+            "『できっこないを やらなくちゃ』 / サンボマスター"
+          ],
+          "domains": [
+            "nogizaka46.u-ff.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "『できっこないを やらなくちゃ』 / サンボマスター"
+          ],
+          "domains": [
+            "nogizaka46.u-ff.com"
+          ]
+        }
+      ],
       "pairwiseAlignment": []
     }
   ]
