@@ -308,6 +308,7 @@
         {
           "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
           "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
+          "searchRelevance": 6,
           "fetchStatus": "received HTML",
           "receivedCharacters": 44422,
           "parseMethod": "dated-circled-blocks",
@@ -342,11 +343,41 @@
             "(EN)Actually…（英語パート池田）",
             "(EN)乃木坂の詩（C井上）"
           ],
-          "eligibleForOrderComparison": false
+          "eligibleForOrderComparison": false,
+          "cleanedSongs": [
+            "できっこないを やらなくちゃ",
+            "女々しくて",
+            "世界は恋に落ちている",
+            "明日も",
+            "Aitai",
+            "Stand by me, Stand by you.",
+            "罪と罰",
+            "アップルティー",
+            "拝啓、少年よ",
+            "家族になろうよ",
+            "おジャ魔女カーニバル!!",
+            "Dreamland",
+            "ハナミズキ",
+            "もらい泣き",
+            "おどるポンポコリン",
+            "絶望の一秒前",
+            "いつの日にか、あの歌を・・・",
+            "バンドエイド剥がすような別れ方",
+            "熱狂の捌け口",
+            "「じゃあね」が切ない",
+            "考えないようにする",
+            "心にもないこと",
+            "17分間",
+            "おひとりさま天国",
+            "(EN)ロマンスのスタート",
+            "(EN)Actually…",
+            "(EN)乃木坂の詩"
+          ]
         },
         {
           "url": "https://nogizaka46.u-ff.com/setlist/",
           "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
+          "searchRelevance": 2,
           "fetchStatus": "received HTML",
           "receivedCharacters": 676953,
           "parseStatus": "no dated numbered block"
@@ -354,40 +385,70 @@
         {
           "url": "https://music.line.me/webapp/playlist/upi7nLrdtfvhxjzl8uBLZxbNdVf0-l0PWIkM",
           "title": "乃木坂46 真夏の全国ツアー2024 セットリスト Day2",
+          "searchRelevance": 2,
           "fetchStatus": "HTTP 302"
         },
         {
           "url": "https://xn--46-l02c876ao4t.net/setlist/myrespect.html",
           "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
+          "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 347296,
+          "receivedCharacters": 347007,
           "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://lyfe8.com/nogi32under/",
           "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
+          "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106444,
+          "receivedCharacters": 106496,
           "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.net/setlist/40th-underlive.html",
           "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
+          "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 433546,
+          "receivedCharacters": 433083,
           "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://lignea.co.jp/nogizaka46-live-history/",
           "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
+          "searchRelevance": 2,
           "fetchStatus": "HTTP 403"
         },
         {
           "url": "https://akataku.com/nogizaka46-10th-ceremony/",
           "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
+          "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 387191,
+          "receivedCharacters": 388101,
           "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "セットリスト カテゴリーの記事一覧",
+          "searchRelevance": 2,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 98149,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://x.com/46FansINA/status/2105270664781566038",
+          "title": "46 Fans INA",
+          "searchRelevance": 2,
+          "fetchStatus": "robots denied"
+        },
+        {
+          "url": "https://www.instagram.com/p/C4VY6GuhosZ/",
+          "title": "Recap Setlist yang dibawakan Nogizaka46 pada 12TH ...",
+          "searchRelevance": 2
+        },
+        {
+          "url": "https://note.com/snafkin46/n/n4eec6fdc957c",
+          "title": "乃木坂46『真夏の全国ツアー2024』愛知公演（1日目）（ネタバレ ...",
+          "searchRelevance": 2
         }
       ],
       "comparison": [],
