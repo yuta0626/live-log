@@ -300,6 +300,67 @@
           }
         }
       ]
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-11-02",
+      "sources": [
+        {
+          "url": "https://meaning-of-goodbye.com/super-star-live-2024/",
+          "title": "超・乃木坂スター誕生！LIVE（2024/11/2-3）セトリ",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 44422,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist/",
+          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 676953,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://music.line.me/webapp/playlist/upi7nLrdtfvhxjzl8uBLZxbNdVf0-l0PWIkM",
+          "title": "乃木坂46 真夏の全国ツアー2024 セットリスト Day2",
+          "fetchStatus": "HTTP 302"
+        },
+        {
+          "url": "https://xn--46-l02c876ao4t.net/setlist/myrespect.html",
+          "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 346761,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lyfe8.com/nogi32under/",
+          "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 106630,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://nogizaka46.net/setlist/40th-underlive.html",
+          "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 432933,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lignea.co.jp/nogizaka46-live-history/",
+          "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://akataku.com/nogizaka46-10th-ceremony/",
+          "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 388214,
+          "parseStatus": "no dated numbered block"
+        }
+      ],
+      "comparison": [],
+      "normalizedComparison": [],
+      "pairwiseAlignment": []
     }
   ]
 }
