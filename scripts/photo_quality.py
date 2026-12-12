@@ -34,6 +34,38 @@ def second_model():
  from transformers import SiglipModel,SiglipProcessor
  n='google/siglip-base-patch16-224'
  return SiglipModel.from_pretrained(n).eval(),SiglipProcessor.from_pretrained(n)
+def load_image(u):
+ parts=urllib.parse.urlsplit(u)
+ if parts.scheme!='https':raise ValueError('invalid URL')
+ r=robots(parts.scheme+'://'+parts.netloc)
+ if r is None or not r.can_fetch('LiveLogPhotoIndex',u):raise ValueError('robots')
+ req=urllib.request.Request(u,headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
+ with urllib.request.urlopen(req,timeout=8) as f: raw=f.read(8_000_001)
+ if len(raw)>8_000_000:raise ValueError('oversize')
+ im=Image.open(io.BytesIO(raw)).convert('RGB')
+ if min(im.size)<200:raise ValueError('low resolution')
+ im.thumbnail((768,768))
+ return im
+def embedding(im):
+ m,p=model()
+ with torch.no_grad():
+  v=m.get_image_features(**p(images=im,return_tensors='pt'))
+ return torch.nn.functional.normalize(v,dim=-1)[0]
+@lru_cache(maxsize=1)
+def references():
+ path=Path('photos/feedback.json')
+ if not path.exists():return [],[],[]
+ d=json.loads(path.read_text())
+ good=[];bad=[];bad_hash=[]
+ for label,group in [('preferred',good),('urls',bad)]:
+  for u in dict.fromkeys(d.get(label,[])):
+   try:
+    im=load_image(u)
+    group.append(embedding(im))
+    if label=='urls':bad_hash.append(imagehash.phash(im))
+   except Exception:continue
+ print('Usable feedback examples:',len(good),len(bad),flush=True)
+ return good,bad,bad_hash
 def assess(x,exclude,hashes,blocked):
  u=x.get('src','')
  if u in blocked:return 'manual exclusion',None
@@ -41,17 +73,10 @@ def assess(x,exclude,hashes,blocked):
  host=urllib.parse.urlsplit(x.get('source') or u).hostname or ''
  if not any(host==d or host.endswith('.'+d) for d in ('nogizaka46.com','natalie.mu','oricon.co.jp','mantan-web.jp','nikkansports.com','billboard-japan.com','spice.eplus.jp','crank-in.net','ameblo.jp','wikimedia.org','popnroll.tv','livedoor.com','livedoor.jp')):return 'unverified source',None
  try:
-  parts=urllib.parse.urlsplit(u)
-  if parts.scheme!='https':return 'invalid URL',None
-  r=robots(parts.scheme+'://'+parts.netloc)
-  if r is None or not r.can_fetch('LiveLogPhotoIndex',u):return 'automated access not permitted',None
-  req=urllib.request.Request(u,headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
-  with urllib.request.urlopen(req,timeout=8) as f: raw=f.read(8_000_001)
-  if len(raw)>8_000_000:return 'oversize',None
-  im=Image.open(io.BytesIO(raw)).convert('RGB')
-  if min(im.size)<200:return 'low resolution',None
-  im.thumbnail((768,768))
+  im=load_image(u)
   ph=imagehash.phash(im)
+  good,bad,bad_hash=references()
+  if any(ph-h<=5 for h in bad_hash):return 'similar to manually excluded image',ph
   if any(ph-h<=5 for h in hashes):return 'similar image',ph
   words=pytesseract.image_to_data(im,lang='jpn+eng',output_type=pytesseract.Output.DICT)
   area=sum(w*h for w,h,t,c in zip(words['width'],words['height'],words['text'],words['conf']) if t.strip() and float(c)>50)
@@ -66,6 +91,11 @@ def assess(x,exclude,hashes,blocked):
   sm,sp=second_model()
   with torch.no_grad(): other=sm(**sp(text=labels,images=im,return_tensors='pt',padding='max_length')).logits_per_image[0]
   if int(other.argmax())>1:return 'second model disagrees; hold',ph
+  if good and bad:
+   v=embedding(im)
+   g=sorted((float(v@a) for a in good),reverse=True)[:3]
+   b=sorted((float(v@a) for a in bad),reverse=True)[:3]
+   if sum(b)/len(b)>=sum(g)/len(g)+.025:return 'feedback similarity favors exclusion',ph
   hashes.append(ph)
   return None,ph
  except Exception:return 'image unavailable or analysis failed',None
