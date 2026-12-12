@@ -161,6 +161,46 @@ jobs:
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
+          def extract_explicit_m_blocks(body):
+              p=PageText()
+              p.feed(body)
+              lines=[x.strip() for x in ''.join(p.parts).splitlines() if x.strip()]
+              if artist.casefold() not in unicodedata.normalize('NFKC',' '.join(lines)).casefold(): return []
+              anchors=[]
+              for i,line in enumerate(lines):
+                  m=re.match(r'^日程\s*[:：]\s*(\d{4})年(\d{1,2})月(\d{1,2})日',line)
+                  if m:
+                      try: anchors.append((i,datetime.date(*map(int,m.groups()))))
+                      except ValueError: pass
+              result=[]
+              for k,(start,d) in enumerate(anchors):
+                  if d!=date: continue
+                  end=anchors[k+1][0] if k+1<len(anchors) else min(len(lines),start+600)
+                  songs=[]
+                  n=en=0
+                  complete=False
+                  valid=True
+                  for line in lines[start+1:end]:
+                      if re.match(r'^アンコール終了',line):
+                          complete=True
+                          break
+                      m=re.match(r'^(M|EN)(\d{1,3})[.．]\s*(.+)$',line,re.I)
+                      if not m: continue
+                      phase,num,title=m[1].upper(),int(m[2]),m[3]
+                      if phase=='M' and num==0 and title.strip().upper()=='OVERTURE' and not en:
+                          n=0
+                          continue
+                      if phase=='M':
+                          if en or num!=n+1: valid=False; break
+                          n=num
+                      else:
+                          if num!=en+1: valid=False; break
+                          en=num
+                      quoted=re.fullmatch(r'『(.+?)』(?:\s*/\s*.+|\s*[（(]C[:：].+[）)])?',title)
+                      if quoted: title=quoted[1]
+                      songs.append(('(EN)' if phase=='EN' else '')+title)
+                  if valid and complete and songs and en: result.append(songs)
+              return result
           def extract_circled_blocks(body):
               parser=PageText()
               parser.feed(body)
@@ -313,6 +353,11 @@ jobs:
                   source['receivedCharacters']=len(body)
                   if kind=='text/html':
                       candidates=extract(body)
+                      detailed=extract_explicit_m_blocks(body)
+                      if detailed:
+                          candidates=detailed
+                          source['parseMethod']='explicit-m-blocks'
+                          source['orderStatus']='provisional: explicit end marker and sequence checked'
                       if not candidates:
                           candidates=extract_circled_blocks(body)
                           if candidates:
@@ -353,7 +398,7 @@ jobs:
                               source['orderStatus']='unreliable: observed varying order'
                               source['eligibleForOrderComparison']=False
                           else:
-                              source['eligibleForOrderComparison']=source.get('parseMethod')!='dated-circled-blocks'
+                              source['eligibleForOrderComparison']=source.get('parseMethod') not in ('dated-circled-blocks','explicit-m-blocks') and len(source['songs'])>1
               except urllib.error.HTTPError as e:
                   source['fetchStatus']='HTTP '+str(e.code)
               except Exception as e:
