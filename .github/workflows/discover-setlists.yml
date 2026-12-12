@@ -38,10 +38,18 @@ jobs:
           date = datetime.date.fromisoformat(os.environ['CONCERT_DATE'])
           if not artist or len(artist)>150 or not os.environ.get('SERPAPI_KEY'):
               raise SystemExit('Invalid input or missing secret')
+          import re, unicodedata
+          aliases={'bump':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'bump of chicken':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'乃木坂':('乃木坂46','乃木坂'),'乃木坂46':('乃木坂46','乃木坂')}
+          names=aliases.get(artist.casefold(),(artist,))
+          search_name=names[0]
+          def compact(s):
+              return re.sub(r'[^\w]','',unicodedata.normalize('NFKC',s).casefold())
+          def artist_evidence(s):
+              return any(compact(n) in compact(s) for n in names)
           queries=[
-              (f'"{artist}" {date.year}年{date.month}月{date.day}日 セトリ','ja','jp'),
-              (f'"{artist}" {date.year}/{date.month}/{date.day} セットリスト','ja','jp'),
-              (f'"{artist}" {date.strftime("%B")} {date.day} {date.year} setlist','en','us'),
+              (f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ','ja','jp'),
+              (f'"{search_name}" {date.year}/{date.month}/{date.day} セットリスト','ja','jp'),
+              (f'"{search_name}" {date.year} {date.month}月{date.day}日 ライブ 曲目 セトリ','ja','jp'),
           ]
           sources=[]
           seen=set()
@@ -66,6 +74,8 @@ jobs:
                       continue
                   if not any(k in desc for k in ('セトリ','セットリスト','setlist','set list','曲目','演奏曲')):
                       continue
+                  if not artist_evidence(urllib.parse.unquote(desc)):
+                      continue
                   key=(u.hostname,u.path.rstrip('/'),u.query)
                   if key in seen:
                       continue
@@ -80,7 +90,7 @@ jobs:
                   exact_date=any(d in normalized for d in dates)
                   short_date=any(d in normalized for d in date_variants)
                   generic=u.path.rstrip('/').casefold() in ('','/setlist','/setlists','/concerts') or '/category/' in u.path.casefold() or '/groups/' in u.path.casefold()
-                  relevance=8*exact_date+3*short_date+2*(artist.casefold() in normalized)+2*(not generic)-4*generic
+                  relevance=8*exact_date+3*short_date+5*artist_evidence(normalized)+2*(not generic)-4*generic
                   sources.append(dict(url=url,title=title,searchRelevance=relevance))
               # Search all three query variants within the existing per-run limit.
           history_path=pathlib.Path('data/setlist-search-candidates.json')
