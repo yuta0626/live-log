@@ -20,7 +20,7 @@
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 140879,
+          "receivedCharacters": 141160,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -61,7 +61,7 @@
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 473899,
+          "receivedCharacters": 473675,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -75,7 +75,7 @@
           "url": "https://www.livefans.jp/events/79363",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199858,
+          "receivedCharacters": 199860,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -83,8 +83,31 @@
           "title": "2012/07/04 (水)",
           "discoveredFrom": "https://www.livefans.jp/groups/10767",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199989,
-          "parseStatus": "no dated numbered block"
+          "receivedCharacters": 199991,
+          "parseMethod": "livefans-detail",
+          "parseStatus": "single candidate",
+          "songs": [
+            "R.I.P.",
+            "宇宙飛行士への手紙",
+            "ギルド",
+            "ゼロ",
+            "分別奮闘記",
+            "グッドラック",
+            "Smile",
+            "66号線",
+            "三ツ星カルテット",
+            "ホリデイ",
+            "fire sign",
+            "メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "スノースマイル",
+            "ダイヤモンド",
+            "真っ赤な空を見ただろうか"
+          ]
         }
       ],
       "comparison": [
@@ -113,6 +136,33 @@
           ],
           "domains": [
             "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "r.i.p.",
+            "宇宙飛行士への手紙",
+            "ギルド",
+            "ゼロ",
+            "分別奮闘記",
+            "グッドラック",
+            "smile",
+            "66号線",
+            "三ツ星カルテット",
+            "ホリデイ",
+            "fire sign",
+            "メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "スノースマイル",
+            "ダイヤモンド",
+            "真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "livefans.jp"
           ]
         }
       ]
