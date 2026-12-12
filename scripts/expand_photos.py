@@ -18,7 +18,7 @@ checkpoint=Path('photos/review-progress.json')
 import hashlib
 revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__file__).read_bytes()+ (Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
 progress=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
-if progress.get('revision')!=revision: progress={'revision':revision,'checked':{}}
+if progress.get('revision')!=revision: progress={'revision':revision,'checked':progress.get('checked',{})}
 checked=progress['checked']
 deadline=time.monotonic()+45*60
 import subprocess, signal
@@ -55,37 +55,24 @@ if Path('photos/feedback.json').exists():
  blocked.update(json.loads(Path('photos/feedback.json').read_text()).get('urls',[]))
 if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
-items=out+ [{'src':u,'title':''} for u in sorted(existing)]
-items.sort(key=lambda x: x['src'] in checked and checked[x['src']]['reason'] in retry_reasons)
-for x in items:
- u=x['src']
- if u in checked and checked[u]['reason'] not in retry_reasons:
-  reason=checked[u]['reason']
-  if checked[u].get('hash') and not reason:
-   import imagehash
-   hashes.append(imagehash.hex_to_hash(checked[u]['hash']))
- else:
-  if time.monotonic()>deadline: break
-  reason,fingerprint=bounded_assess(x,exclude,hashes,blocked)
-  checked[u]={'reason':reason,'hash':str(fingerprint) if fingerprint is not None else None}
-  atomic(checkpoint,progress)
-  publish()
-  if len(checked)%25==0: print('Existing reviewed:',len(checked),flush=True)
- if reason in retry_reasons:
-  pending.append({'src':u,'reason':reason,'autoExclude':False})
- elif reason: review.append({'src':x['src'],'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}})
-if any(x['src'] not in checked for x in out+ [{'src':u} for u in existing]):
- publish(True)
- print('Review checkpoint saved; resume next run',flush=True)
- raise SystemExit(0)
-atomic(Path('photos/review.json'),{'candidates':review,'pending':pending})
 before=len(out)
-seen=existing|{x['src'] for x in out}|blocked
+# Avoid rechecking previously rejected or pending URLs on every search.
+review_path=Path('photos/review.json')
+previous_review=json.loads(review_path.read_text()) if review_path.exists() else {}
+known_review={x['src']:x for x in previous_review.get('candidates',[]) if isinstance(x,dict) and x.get('src')}
+known_pending={x['src']:x for x in previous_review.get('pending',[]) if isinstance(x,dict) and x.get('src')}
+seen=existing|{x['src'] for x in out}|blocked|set(known_review)|set(known_pending)
 queries=['乃木坂46 ライブ 集合写真','乃木坂46 ライブ ユニット 歌唱','乃木坂46 ライブ ソロ 歌唱','乃木坂46 真夏の全国ツアー ライブ写真','乃木坂46 バースデーライブ 写真','乃木坂46 卒業コンサート ライブ写真','乃木坂46 5期生 6期生 ライブ写真','乃木坂46 メンバー オフショット','乃木坂46 メンバー 2ショット','乃木坂46 ブログ オフショット','乃木坂46 卒業メンバー ライブ 舞台裏','乃木坂46 ライブ 舞台裏']
 month=datetime.datetime.now(datetime.timezone.utc).month
 names=['遠藤さくら','賀喜遥香','井上和','池田瑛紗','川﨑桜','梅澤美波','久保史緒里','齋藤飛鳥','山下美月','西野七瀬','白石麻衣','生田絵梨花']
 queries[-3:]=[f'乃木坂46 {names[(month+i)%len(names)]} ライブ ブログ オフショット' for i in range(3)]
-for q in queries:
+# Rotate subjects so each run spends at most eight SerpAPI searches.
+search_state_path=Path('photos/search-progress.json')
+search_state=json.loads(search_state_path.read_text()) if search_state_path.exists() else {}
+search_start=int(search_state.get('nextQuery',0))%len(queries)
+selected_queries=[queries[(search_start+i)%len(queries)] for i in range(min(4,len(queries)))]
+atomic(search_state_path,{'nextQuery':(search_start+len(selected_queries))%len(queries),'lastRun':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+for q in selected_queries:
  for page in range(1,3):
   params={'engine':'google_images','q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
   try:
@@ -100,6 +87,9 @@ for q in queries:
    seen.add(u)
    entry={'src':u,'title':title,'source':source,'people':'unknown'}
    reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
+   if not reason:
+    checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
+    atomic(checkpoint,progress)
    host=urllib.parse.urlsplit(source or u).hostname or 'unknown'
    stats[host]['checked']+=1
    if reason in retry_reasons:
@@ -118,7 +108,30 @@ for q in queries:
   if time.monotonic()>deadline or len(out)-before>=800: break
   time.sleep(1)
  if time.monotonic()>deadline or len(out)-before>=800: break
-Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(existing)+before,'existing_flagged':len(review),'existing_pending':len(pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
+# Review a small number of existing photos only AFTER searching for new ones.
+# Never hold the next photo search behind a full legacy-review sweep.
+prioritized=out+[{'src':u,'title':''} for u in sorted(existing)]
+reviewed_this_run=0
+for entry in prioritized:
+ if reviewed_this_run>=8 or time.monotonic()>deadline-120: break
+ u=entry['src']
+ if u in checked: continue
+ reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
+ checked[u]={'reason':reason,'hash':str(fingerprint) if fingerprint is not None else None}
+ atomic(checkpoint,progress)
+ reviewed_this_run+=1
+ known_review.pop(u,None)
+ known_pending.pop(u,None)
+ if reason in retry_reasons:
+  known_pending[u]={'src':u,'reason':reason,'autoExclude':False}
+ elif reason:
+  known_review[u]={'src':u,'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}}
+ publish()
+for entry in pending_new:
+ known_pending[entry['src']]=entry
+atomic(review_path,{'candidates':list(known_review.values()),'pending':list(known_pending.values())[-2000:]})
+print('Existing review: '+str(reviewed_this_run)+' checked this run; total cached '+str(len(checked)),flush=True)
+Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
 if len(out)==before:
  print('No new candidates')
  raise SystemExit(0)
