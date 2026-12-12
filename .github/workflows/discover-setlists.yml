@@ -234,7 +234,7 @@ jobs:
                   if len(main)!=1 or len(en)!=1: return []
                   songs=main[0]+['(EN)'+x for x in en[0]]
               elif host=='livevault.jp':
-                  blocks=[x for h,x in probe.lists if h.startswith('セットリスト') and f'{date.month}/{date.day}' in h]
+                  blocks=[x for h,x in probe.lists if h.startswith('セットリスト') and re.search(r'(?<!\d)0?'+str(date.month)+r'[/月]0?'+str(date.day)+r'(?!\d)',unicodedata.normalize('NFKC',h))]
                   if len(blocks)!=2: return []
                   songs=blocks[0]+['(EN)'+x for x in blocks[1]]
               elif host=='48pedia.org':
@@ -781,7 +781,7 @@ jobs:
                           pp=PageText()
                           pp.feed(body)
                           normalized=unicodedata.normalize('NFKC',' '.join(pp.parts))
-                          source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'202[0-9]\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
+                          source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'(?:19|20)\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
                       candidates=extract(body)
                       # Preserve diagnostic evidence for all major sources, including older concerts.
                       if host.removeprefix('www.') in ('seesaawiki.jp','livevault.jp','livefans.jp','dailysetlist.net','setoli.monster'):
@@ -854,7 +854,7 @@ jobs:
                               source['parseMethod']='setoli-count-validated'
                               source['orderStatus']='exact date, sequential song links and published count'
                           else:
-                              source['dateScopeUnverified']=True
+                              source['dateScopeUnverified']=source.get('parseMethod')!='site-scoped-list'
                               source['siteParserDiagnostic']='Setoli date, sequence or count not verified'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
