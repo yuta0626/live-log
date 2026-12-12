@@ -669,7 +669,6 @@ jobs:
                   t=unicodedata.normalize('NFKC',raw).strip()
                   en=bool(re.match(r'^\(en\)|\s*\(en\)$',t,re.I)) or bool(re.search(r'\(en\)$',t,re.I))
                   if en: t=re.sub(r'^\(en\)\s*|\s*\(en\)$','',t,flags=re.I).strip()
-                  if search_name=='BUMP OF CHICKEN' and t=='星の鳥': continue
                   if source.get('parseMethod')=='site-scoped-list' and host in ('idoldays.jp','livevault.jp'):
                       if en and host=='livevault.jp':
                           t=re.sub(r'^E\d+', '',t)
@@ -729,7 +728,7 @@ jobs:
                   d=source['diagnosticSequence']
                   rows=d['rows'][int(d['openingOverture']):]
                   candidates.append((len(rows),d['encoreKnown'],source,rows))
-              count,known,source,rows=max(candidates,key=lambda x:(x[0],x[1]))
+              count,known,source,rows=max(candidates,key=lambda x:(x[0],x[1],x[2]['url']))
               # Never use a merged or diagnostic-only title as the display value without review.
               return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),automaticTransferAllowed=False,sourceIndependence='unverified')
           recommendation=select_recommendation(eligible,pairwise)
@@ -789,13 +788,16 @@ jobs:
                           parser=PageText()
                           parser.feed(html)
                           body=unicodedata.normalize('NFKC',''.join(parser.parts))
-                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
+                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
                           # Exercise the same pattern with synthetic metadata before parsing the page.
                           sample=f'{date.year}年{date.month}月{date.day}日 東京都 テスト会場 OPEN'
                           probe=re.search(pattern,sample,re.I)
                           assert probe and probe.group('pref')=='東京都' and probe.group('venue').strip()=='テスト会場'
                           stage='date extraction'
                           rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(pattern,body,re.I)]
+                          if not rows:
+                              short_pattern=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*[・:：]\s*(?P<venue>[^\n「]+?)(?=\s*(?:「|OPEN|START|\n|$))'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(short_pattern,body,re.I)]
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
@@ -852,7 +854,7 @@ jobs:
                                           context=decoded[max(0,pos-180):pos+len(ref)+180]
                                           official_trace.append('CDN candidate: '+ref[:500])
                                           official_trace.append('CDN context: '+context[:850])
-                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
+                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref[:-1] if pref.endswith(('都','府','県')) else pref,url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
                       except Exception as e:
                           official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
