@@ -1,46 +1,44 @@
 import re,json,time,urllib.request,urllib.parse,urllib.robotparser
 from html.parser import HTMLParser
 from pathlib import Path
-base='https://donadona.jp/nogizaka/images'
+base='https://www.nogizaka46.com'
+api=base+'/s/n46/api/list/blog'
+ua='LiveLogPhotoIndex/1.0'
+robots=urllib.robotparser.RobotFileParser(base+'/robots.txt')
+robots.read()
+if not robots.can_fetch(ua,api): raise SystemExit('Official API disallows automated access')
 class Parser(HTMLParser):
- def __init__(self): super().__init__(); self.links=[]; self.images=[]
+ def __init__(self): super().__init__(); self.images=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag=='a' and a.get('href'): self.links.append(a['href'])
-  if tag=='img':
-   for k in ('data-original','data-src','src'):
-    if a.get(k): self.images.append(a[k])
-def fetch(url):
- req=urllib.request.Request(url,headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
- with urllib.request.urlopen(req,timeout=20) as f: return f.read().decode('utf-8','replace')
-robots=urllib.robotparser.RobotFileParser('https://donadona.jp/robots.txt')
-robots.read()
-def page(url):
- if not robots.can_fetch('LiveLogPhotoIndex',url): return None
- time.sleep(1.5)
- p=Parser();p.feed(fetch(url));return p
-root=page(base)
-if root is None: raise SystemExit('Source disallows crawling')
-existing=set(re.findall(r'<img[^>]+src="([^"]+)"',Path('index.html').read_text()))
-out=[];seen=set(existing)
-def collect(p,url):
- for raw in p.images:
-  u=urllib.parse.urljoin(url,raw);v=urllib.parse.urlparse(u)
-  if v.scheme!='https' or not re.search(r'\.(jpe?g|webp|png)$',v.path,re.I): continue
-  if not ('/diary/' in v.path or '/blog/' in v.path or '/moblog/' in v.path): continue
-  if u in seen: continue
-  seen.add(u);out.append({'src':u,'title':'乃木坂46 ブログ写真','source':url,'people':'unknown'})
-collect(root,base)
-links=list(dict.fromkeys(urllib.parse.urljoin(base,x) for x in root.links))
-for u in links:
- if len(out)>=max(0,1000-len(existing)): break
- if urllib.parse.urlparse(u).netloc!='donadona.jp' or '/nogizaka/' not in u or u==base: continue
- try:
-  p=page(u)
-  if p: collect(p,u)
- except Exception as e: print(u,str(e))
-out=out[:max(0,1000-len(existing))]
-if not out: raise SystemExit('No qualifying images; existing manifest preserved')
+  if tag=='img' and a.get('src'): self.images.append(a['src'])
+html=Path('index.html').read_text()
+pool=re.search(r'<div id="globalPhotoCollage"[\s\S]*?</div>',html).group()
+existing=set(re.findall(r'<img[^>]+src="([^"]+)"',pool))
+seen=set(existing);out=[]
+exclude=re.compile(r'表紙|宣材|プロフィール|アーティスト写真|cover|profile|_AP_|_art20',re.I)
+target=1000-len(existing)
+for offset in range(0,1600,32):
+ url=api+'?'+urllib.parse.urlencode({'ima':'1116','rw':32,'st':offset,'callback':'res'})
+ req=urllib.request.Request(url,headers={'User-Agent':ua})
+ with urllib.request.urlopen(req,timeout=30) as f: raw=f.read().decode('utf-8')
+ data=json.loads(raw[raw.index('{'):raw.rindex('}')+1]).get('data',[])
+ if not data: break
+ for item in data:
+  title=str(item.get('title',''))
+  if exclude.search(title): continue
+  p=Parser();p.feed(str(item.get('text','')))
+  for src in p.images:
+   u=urllib.parse.urljoin(base,src);v=urllib.parse.urlparse(u)
+   if v.netloc!='www.nogizaka46.com' or '/diary/' not in v.path or not re.search(r'\.(jpg|jpeg|png|webp)$',v.path,re.I) or exclude.search(u) or u in seen: continue
+   seen.add(u);out.append({'src':u,'title':str(item.get('name',''))+' ブログ '+title,'source':url,'people':'unknown'})
+   if len(out)>=target: break
+  if len(out)>=target: break
+ print(offset,len(out),flush=True)
+ if len(out)>=target: break
+ time.sleep(2)
+if len(out)<target-50: raise SystemExit('Insufficient photos: '+str(len(out)))
 Path('photos').mkdir(exist_ok=True)
 Path('photos/blog-index.json').write_text(json.dumps({'photos':out},ensure_ascii=False,indent=2))
+Path('index.html').write_text(html.replace('ver.253','ver.254'))
 print('Collected',len(out))
