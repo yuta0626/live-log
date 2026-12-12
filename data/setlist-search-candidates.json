@@ -7718,7 +7718,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "d6f609c4-b1a6-4002-97eb-a838c3d0c2ff",
+      "requestId": "69c31dfa-d315-4192-a532-16f93db34de4",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -7727,7 +7727,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 501522,
+          "receivedCharacters": 502389,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -7916,7 +7916,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141387,
+          "receivedCharacters": 141460,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8480,16 +8480,44 @@
         {
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 473919,
-          "parseStatus": "no dated numbered block"
+          "searchRelevance": 7
         },
         {
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
           "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28774,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/79363",
+          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 199862,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20221024/",
+          "title": "BUMP OF CHICKEN 2022.10.24 仙台GIGS セトリ",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 143898,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
+          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 62699,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://ameblo.jp/u-ta-chan/entry-11297089440.html",
+          "title": "「代々木 セトリ」他 ★ 7/7 2012 BUMP OF CHICKEN",
+          "searchRelevance": 7
         },
         {
           "url": "https://livevault.jp/concerts/621e8c97",
@@ -8525,32 +8553,6 @@
             "dateContexts": []
           },
           "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.livefans.jp/events/79363",
-          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 199864,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://yaginorecords.hatenadiary.org/entry/20120704/p1",
-          "title": "BUMP OF CHICKEN 2012「GOLD GLIDER TOUR」7/3 ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 62699,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://ameblo.jp/u-ta-chan/entry-11297089440.html",
-          "title": "「代々木 セトリ」他 ★ 7/7 2012 BUMP OF CHICKEN",
-          "searchRelevance": 7
         },
         {
           "url": "https://www.livefans.jp/groups/10767",
@@ -9051,7 +9053,18 @@
         "sourceIndependence": "unverified"
       },
       "officialPerformance": null,
-      "officialStatus": "HTTPError"
+      "officialStatus": "HTTP 404",
+      "fallbackPerformance": {
+        "liveName": "",
+        "venue": "国立代々木競技場第一体育館",
+        "prefecture": "東京",
+        "urls": [
+          "https://motoryokoblog.com/?p=38410",
+          "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "https://www.yawarakai.com/103324"
+        ],
+        "supportCount": 3
+      }
     }
   ]
 }
