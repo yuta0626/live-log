@@ -55,6 +55,8 @@ jobs:
               queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ (site:yawarakai.com OR site:setoli.monster OR site:livefans.jp OR site:motoryokoblog.com)','ja','jp'))
           if search_name=='乃木坂46':
               queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ (site:n46hako.com OR site:meaning-of-goodbye.com OR site:48pedia.org OR site:nogizaka46.u-ff.com)','ja','jp'))
+          if search_name=='BUMP OF CHICKEN':
+              queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ site:setoli.monster/live/','ja','jp'))
           sources=[]
           seen=set()
           domains=set()
@@ -746,7 +748,7 @@ jobs:
                           specialized,detail=extract_yawarakai(body,date)
                           source['genericCandidates']=candidates
                           source['yawarakaiDiagnostic']=detail
-                          if specialized:
+                          if specialized and len(specialized)==1 and len(specialized[0])>=6 and (not candidates or len(specialized[0])>=max(map(len,candidates))):
                               candidates=specialized
                               source['parseMethod']='yawarakai-dated-list'
                               source['orderStatus']='exact dated heading; ordered lists'
