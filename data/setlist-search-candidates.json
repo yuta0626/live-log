@@ -594,7 +594,7 @@
         {
           "url": "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
           "title": "乃木坂46 セトリ｜2023-05-17｜齋藤飛鳥 卒業コンサート DAY1",
-          "searchRelevance": 6,
+          "searchRelevance": 15,
           "fetchStatus": "received HTML",
           "receivedCharacters": 110609,
           "parseStatus": "single candidate",
@@ -614,11 +614,63 @@
           ]
         },
         {
+          "url": "https://note.com/nogikeyaksh/n/n0fb98460ff32",
+          "title": "乃木坂46 齋藤飛鳥卒業コンサート DAY1（2023/5/17）セット ...",
+          "searchRelevance": 15,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 186098,
+          "parseStatus": "single candidate",
+          "songs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "navigation detected",
+          "cleanedSongs": [
+            "トップ",
+            "エンタメ",
+            "アイドル"
+          ]
+        },
+        {
+          "url": "https://ameblo.jp/jeyayu/entry-12803529805.html",
+          "title": "乃木坂46 齋藤飛鳥卒業コンサートDay1（セトリ付）＠東京 ...",
+          "searchRelevance": 15,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 168241,
+          "parseStatus": "single candidate",
+          "songs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "short fragment: completeness unverified",
+          "cleanedSongs": [
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン"
+          ]
+        },
+        {
+          "url": "https://livevault.jp/concerts/afeb8705",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサート 東京ドーム 2023/5/17 ...",
+          "searchRelevance": 15,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 69066,
+          "parseStatus": "no dated numbered block"
+        },
+        {
           "url": "https://motoryokoblog.com/?p=38366",
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京 ...",
-          "searchRelevance": 6,
+          "searchRelevance": 9,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 132853,
+          "receivedCharacters": 132854,
           "parseStatus": "single candidate",
           "songs": [
             "ここにはないもの",
@@ -690,53 +742,9 @@
           ]
         },
         {
-          "url": "https://note.com/nogikeyaksh/n/n0fb98460ff32",
-          "title": "乃木坂46 齋藤飛鳥卒業コンサート DAY1（2023/5/17）セット ...",
-          "searchRelevance": 6,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 186098,
-          "parseStatus": "single candidate",
-          "songs": [
-            "トップ",
-            "エンタメ",
-            "アイドル"
-          ],
-          "eligibleForOrderComparison": false,
-          "qualityStatus": "navigation detected",
-          "cleanedSongs": [
-            "トップ",
-            "エンタメ",
-            "アイドル"
-          ]
-        },
-        {
-          "url": "https://ameblo.jp/jeyayu/entry-12803529805.html",
-          "title": "乃木坂46 齋藤飛鳥卒業コンサートDay1（セトリ付）＠東京 ...",
-          "searchRelevance": 6,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 168241,
-          "parseStatus": "single candidate",
-          "songs": [
-            "ここにはないもの",
-            "ありがちな恋愛",
-            "制服のマネキン",
-            "ハウス!",
-            "ダンケシェーン"
-          ],
-          "eligibleForOrderComparison": false,
-          "qualityStatus": "short fragment: completeness unverified",
-          "cleanedSongs": [
-            "ここにはないもの",
-            "ありがちな恋愛",
-            "制服のマネキン",
-            "ハウス!",
-            "ダンケシェーン"
-          ]
-        },
-        {
           "url": "https://meaning-of-goodbye.com/category/setlist/setlist-nogi/",
           "title": "セットリスト（1_乃木坂46）",
-          "searchRelevance": 6,
+          "searchRelevance": 9,
           "fetchStatus": "received HTML",
           "receivedCharacters": 22396,
           "parseStatus": "no dated numbered block"
@@ -744,31 +752,33 @@
         {
           "url": "https://motoryokoblog.com/?p=17010",
           "title": "【乃木坂 セトリ】乃木坂46 真夏の全国ツアー2026 セットリスト ...",
-          "searchRelevance": 6,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 177419,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://livevault.jp/concerts/afeb8705",
-          "title": "乃木坂46 齋藤飛鳥 卒業コンサート 東京ドーム 2023/5/17 ...",
-          "searchRelevance": 6,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 69066,
-          "parseStatus": "no dated numbered block"
+          "searchRelevance": 9
         },
         {
           "url": "https://idoldays.jp/groups/nogizaka46",
           "title": "乃木坂46｜ライブ予定・メンバープロフィール ... - IDOL DAYS",
-          "searchRelevance": 6,
+          "searchRelevance": 9
+        },
+        {
+          "url": "https://idennet.jp/nogizaka-saitou-asuka/",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサートのセトリや座席表",
+          "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 573554,
-          "parseStatus": "no dated numbered block"
+          "receivedCharacters": 124281,
+          "parseStatus": "single candidate",
+          "songs": [
+            "【乃木坂46 齋藤飛鳥 卒業コンサート】セットリスト"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "short fragment: completeness unverified",
+          "cleanedSongs": [
+            "【乃木坂46 齋藤飛鳥 卒業コンサート】セットリスト"
+          ]
         },
         {
           "url": "https://leanwisdom.com/music/toukyoudoomunogizaka-84499/",
           "title": "【DAY1〜DAY3完全網羅】乃木坂46 14th YEAR BIRTHDAY ...",
-          "searchRelevance": 2,
+          "searchRelevance": 4,
           "fetchStatus": "received HTML",
           "receivedCharacters": 90986,
           "parseStatus": "no dated numbered block"
@@ -776,53 +786,51 @@
         {
           "url": "https://lignea.co.jp/nogizaka46-live-history/",
           "title": "歴代ツアー・セトリまとめ【2023〜2025年】 - 過去ライブ一覧",
-          "searchRelevance": 2,
+          "searchRelevance": 4,
           "fetchStatus": "HTTP 403"
-        },
-        {
-          "url": "https://nogizaka46.u-ff.com/setlist/",
-          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
-          "searchRelevance": 2
-        },
-        {
-          "url": "https://idennet.jp/nogizaka-saitou-asuka/",
-          "title": "乃木坂46 齋藤飛鳥 卒業コンサートのセトリや座席表",
-          "searchRelevance": 2
         },
         {
           "url": "https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E9%BD%8B%E8%97%A4%E9%A3%9B%E9%B3%A5_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88",
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート",
-          "searchRelevance": 2
+          "searchRelevance": 4,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 118921,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.net/setlist/jingu2023.html",
           "title": "乃木坂46・真夏の全国ツアー2023・東京（明治神宮野球場 ...",
-          "searchRelevance": 2
+          "searchRelevance": 4
         },
         {
           "url": "https://nogizaka46.pw/setlist/14th-bl/",
           "title": "乃木坂46 14th Year Birthday Live（14thバスラ）セットリスト",
-          "searchRelevance": 2
+          "searchRelevance": 4
         },
         {
           "url": "https://akb48.fandom.com/wiki/Nogizaka46_Saito_Asuka_Graduation_Concert",
           "title": "Nogizaka46 Saito Asuka Graduation Concert - AKB48 Wiki",
-          "searchRelevance": 2
+          "searchRelevance": 4
         },
         {
           "url": "https://open.spotify.com/playlist/2nKduzxu8L90LvTORFvqJw",
           "title": "乃木坂46 真夏の全国ツアー2023 SETLIST Day4",
-          "searchRelevance": 2
+          "searchRelevance": 4
         },
         {
           "url": "https://nogizaka46.net/setlist/mrs.html",
           "title": "乃木坂46 Mrs. TAIBAN LIVE 2024 セットリスト",
-          "searchRelevance": 2
+          "searchRelevance": 4
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist/",
+          "title": "【ポータル】乃木坂46のライブ一覧(2021-2026) セットリスト",
+          "searchRelevance": -2
         },
         {
           "url": "https://n46hako.com/archive/category/%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "title": "セットリスト カテゴリーの記事一覧",
-          "searchRelevance": 2
+          "searchRelevance": -2
         }
       ],
       "comparison": [
