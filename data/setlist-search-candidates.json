@@ -7717,692 +7717,6 @@
     },
     {
       "artist": "BUMP",
-      "date": "2013-08-09",
-      "requestId": "17b7d445-ba09-4d5c-bb19-5563b6da0e3c",
-      "sources": [
-        {
-          "url": "https://www.livefans.jp/events/165476",
-          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド (千葉県) ...",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 154445,
-          "parseMethod": "livefans-detail",
-          "parseStatus": "single candidate",
-          "songs": [
-            "K",
-            "オンリー ロンリー グローリー",
-            "虹を待つ人",
-            "firefly",
-            "プラネタリウム",
-            "メーデー",
-            "ダイヤモンド",
-            "花の名",
-            "カルマ",
-            "Stage of the ground",
-            "天体観測",
-            "ガラスのブルース"
-          ],
-          "orderStatus": "unreliable: observed varying order",
-          "eligibleForOrderComparison": false,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "K",
-            "オンリー ロンリー グローリー",
-            "虹を待つ人",
-            "firefly",
-            "プラネタリウム",
-            "メーデー",
-            "ダイヤモンド",
-            "花の名",
-            "カルマ",
-            "Stage of the ground",
-            "天体観測",
-            "ガラスのブルース"
-          ]
-        },
-        {
-          "url": "https://lsecret-gardenl.com/2013-setlist/",
-          "title": "2013年イベントライブ | The Chickens",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "resolvedUrl": "https://lsecret-gardenl.com/2013-setlist",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 468745,
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリーロンリーグローリー",
-                "title": "オンリーロンリーグローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "プラネタリウム",
-                "title": "プラネタリウム",
-                "key": "プラネタリウム",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "星の鳥",
-                "title": "星の鳥",
-                "key": "星の鳥",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
-                "encore": false
-              },
-              {
-                "raw": "カルマ",
-                "title": "カルマ",
-                "key": "カルマ",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": false
-          }
-        },
-        {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 126544,
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測",
-            "(EN)ガラスのブルース"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測",
-            "(EN)ガラスのブルース"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリー ロンリー グローリー",
-                "title": "オンリー ロンリー グローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "プラネタリウム",
-                "title": "プラネタリウム",
-                "key": "プラネタリウム",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "星の鳥",
-                "title": "星の鳥",
-                "key": "星の鳥",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
-                "encore": false
-              },
-              {
-                "raw": "カルマ",
-                "title": "カルマ",
-                "key": "カルマ",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "(EN)ガラスのブルース",
-                "title": "ガラスのブルース",
-                "key": "ガラスのブルース",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
-          "searchRelevance": 100,
-          "previousCandidate": true,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 39710,
-          "parseStatus": "single candidate",
-          "songs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測",
-            "ガラスのブルース (EN)"
-          ],
-          "eligibleForOrderComparison": true,
-          "qualityStatus": "candidate: completeness unverified",
-          "cleanedSongs": [
-            "Stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "メーデー",
-            "カルマ",
-            "K",
-            "天体観測",
-            "ガラスのブルース (EN)"
-          ],
-          "diagnosticSequence": {
-            "rows": [
-              {
-                "raw": "Stage of the ground",
-                "title": "Stage of the ground",
-                "key": "stageoftheground",
-                "encore": false
-              },
-              {
-                "raw": "firefly",
-                "title": "firefly",
-                "key": "firefly",
-                "encore": false
-              },
-              {
-                "raw": "虹を待つ人",
-                "title": "虹を待つ人",
-                "key": "虹を待つ人",
-                "encore": false
-              },
-              {
-                "raw": "オンリー ロンリー グローリー",
-                "title": "オンリー ロンリー グローリー",
-                "key": "オンリーロンリーグローリー",
-                "encore": false
-              },
-              {
-                "raw": "プラネタリウム",
-                "title": "プラネタリウム",
-                "key": "プラネタリウム",
-                "encore": false
-              },
-              {
-                "raw": "花の名",
-                "title": "花の名",
-                "key": "花の名",
-                "encore": false
-              },
-              {
-                "raw": "ダイヤモンド",
-                "title": "ダイヤモンド",
-                "key": "ダイヤモンド",
-                "encore": false
-              },
-              {
-                "raw": "メーデー",
-                "title": "メーデー",
-                "key": "メーデー",
-                "encore": false
-              },
-              {
-                "raw": "カルマ",
-                "title": "カルマ",
-                "key": "カルマ",
-                "encore": false
-              },
-              {
-                "raw": "K",
-                "title": "K",
-                "key": "k",
-                "encore": false
-              },
-              {
-                "raw": "天体観測",
-                "title": "天体観測",
-                "key": "天体観測",
-                "encore": false
-              },
-              {
-                "raw": "ガラスのブルース (EN)",
-                "title": "ガラスのブルース",
-                "key": "ガラスのブルース",
-                "encore": true
-              }
-            ],
-            "openingOverture": false,
-            "encoreKnown": true
-          }
-        },
-        {
-          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
-          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 475546,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://wisteriany.exblog.jp/21120487/",
-          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
-          "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
-        },
-        {
-          "url": "https://rockinon.com/live/detail/86893",
-          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド",
-          "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
-        },
-        {
-          "url": "https://natalie.mu/music/news/96932",
-          "title": "BUMP初スタジアムライブ「幸せな時間をありがとう」",
-          "searchRelevance": 7,
-          "fetchStatus": "HTTP 405"
-        },
-        {
-          "url": "https://lsecret-gardenl.com/2016-setlist/",
-          "title": "ROCK IN JAPAN FESTIVAL 2016 セットリスト",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://note.com/kentaro55/n/n55aa825e3952",
-          "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
-          "searchRelevance": 7,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 281009,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=38414",
-          "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
-          "searchRelevance": 1,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 134843,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=38418",
-          "title": "BUMP OF CHICKEN ベストアルバム発売記念ライブは",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=17006",
-          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://www.livefans.jp/groups/26502",
-          "title": "BUMP OF CHICKEN ベストアルバム発売記念ライブ",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://www.livefans.jp/",
-          "title": "LiveFans | ライブ・セットリスト情報サービス【LiveFans ...",
-          "searchRelevance": 1
-        }
-      ],
-      "successfulUrls": [
-        {
-          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://www.livefans.jp/events/165476",
-          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド (千葉県) ...",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://lsecret-gardenl.com/2013-setlist/",
-          "title": "2013年イベントライブ | The Chickens",
-          "successfulUrl": true
-        },
-        {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "successfulUrl": true
-        }
-      ],
-      "comparison": [
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測"
-          ],
-          "domains": [
-            "lsecret-gardenl.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測",
-            "(en)ガラスのブルース"
-          ],
-          "domains": [
-            "yawarakai.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測",
-            "ガラスのブルース (en)"
-          ],
-          "domains": [
-            "seesaawiki.jp"
-          ]
-        }
-      ],
-      "normalizedComparison": [
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリーロンリーグローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測"
-          ],
-          "domains": [
-            "lsecret-gardenl.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "星の鳥",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測",
-            "ガラスのブルース"
-          ],
-          "domains": [
-            "yawarakai.com"
-          ]
-        },
-        {
-          "songs": [
-            "stage of the ground",
-            "firefly",
-            "虹を待つ人",
-            "オンリー ロンリー グローリー",
-            "プラネタリウム",
-            "花の名",
-            "ダイヤモンド",
-            "メーデー",
-            "カルマ",
-            "k",
-            "天体観測",
-            "ガラスのブルース (en)"
-          ],
-          "domains": [
-            "seesaawiki.jp"
-          ]
-        }
-      ],
-      "pairwiseAlignment": [
-        {
-          "urls": [
-            "https://lsecret-gardenl.com/2013-setlist/",
-            "https://www.yawarakai.com/14050"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://lsecret-gardenl.com/2013-setlist/",
-            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        },
-        {
-          "urls": [
-            "https://www.yawarakai.com/14050",
-            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
-          ],
-          "status": "different",
-          "alignment": null,
-          "matchMethod": null,
-          "diagnosticAlignment": null,
-          "provisional": false,
-          "automaticTransferAllowed": false,
-          "sourceIndependence": "unverified"
-        }
-      ],
-      "recommendation": {
-        "status": "review-required",
-        "reason": "no unique agreeing group",
-        "automaticTransferAllowed": false
-      },
-      "officialPerformance": {
-        "liveName": "Live at QVC Marine Field",
-        "venue": "QVCマリンフィールド",
-        "prefecture": "千葉",
-        "url": "https://www.bumpofchicken.com/live_information/3976",
-        "officialLogoUrl": ""
-      },
-      "officialStatus": "verified date",
-      "officialTrace": [
-        "official index year candidates: 2",
-        "https://www.bumpofchicken.com/live_information/216",
-        "robots received",
-        "page characters: 236456",
-        "date rows: 0",
-        "https://www.bumpofchicken.com/live_information/3976",
-        "robots received",
-        "page characters: 234542",
-        "date rows: 1",
-        "explicit concert image candidates: 0",
-        "image tags in raw/decoded HTML: 0/0",
-        "image CDN references: 0"
-      ],
-      "fallbackPerformance": null
-    },
-    {
-      "artist": "BUMP",
       "date": "2013-09-26",
       "requestId": "aa6cf8a3-953f-4b1f-9ef7-58b63ff324f0",
       "sources": [
@@ -12264,6 +11578,786 @@
         "logo verified by exact pageProps title and associated thumbnail",
         "explicit concert image candidates: 1",
         "image tags in raw/decoded HTML: 0/0"
+      ],
+      "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2013-08-09",
+      "requestId": "4a6127b8-d7d0-4a60-997f-0dd0415d02bb",
+      "sources": [
+        {
+          "url": "https://www.livefans.jp/events/165476",
+          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド (千葉県) ...",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154441,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2013.08.09",
+            "2013/08/09",
+            "2026/10/10",
+            "2026/01/21",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "parseMethod": "livefans-detail",
+          "parseStatus": "single candidate",
+          "songs": [
+            "花の名",
+            "カルマ",
+            "オンリー ロンリー グローリー",
+            "虹を待つ人",
+            "プラネタリウム",
+            "Stage of the ground",
+            "ダイヤモンド",
+            "メーデー",
+            "firefly",
+            "K",
+            "天体観測",
+            "ガラスのブルース"
+          ],
+          "orderStatus": "unreliable: observed varying order",
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "花の名",
+            "カルマ",
+            "オンリー ロンリー グローリー",
+            "虹を待つ人",
+            "プラネタリウム",
+            "Stage of the ground",
+            "ダイヤモンド",
+            "メーデー",
+            "firefly",
+            "K",
+            "天体観測",
+            "ガラスのブルース"
+          ]
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2013-setlist/",
+          "title": "2013年イベントライブ | The Chickens",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "resolvedUrl": "https://lsecret-gardenl.com/2013-setlist",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 468088,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "オンリーロンリーグローリー",
+              "プラネタリウム",
+              "花の名",
+              "ダイヤモンド",
+              "星の鳥",
+              "メーデー",
+              "カルマ",
+              "K",
+              "天体観測"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリーロンリーグローリー",
+                "title": "オンリーロンリーグローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": false
+          }
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 126542,
+          "genericCandidates": [
+            [
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "オンリー ロンリー グローリー",
+              "プラネタリウム",
+              "花の名",
+              "ダイヤモンド",
+              "星の鳥",
+              "メーデー",
+              "カルマ",
+              "K",
+              "天体観測",
+              "(EN)ガラスのブルース"
+            ]
+          ],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測",
+            "(EN)ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリー ロンリー グローリー",
+                "title": "オンリー ロンリー グローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
+          "searchRelevance": 100,
+          "previousCandidate": true,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 39710,
+          "siteParserDiagnostic": "generic candidates: 1",
+          "dateEvidence": [
+            "2014年05月17日",
+            "2013年8月3日",
+            "2013年8月9日",
+            "2013年9月9日",
+            "2013年9月10日",
+            "2013年9月16日",
+            "2013年9月25日",
+            "2013年9月26日",
+            "2013年10月12日",
+            "2013年10月16日",
+            "2013年10月17日",
+            "2013年10月24日",
+            "2013年10月28日",
+            "2014-06-18",
+            "2014-06-02",
+            "2014-05-17",
+            "2014-03-29",
+            "2014-03-13",
+            "2014-03-07",
+            "2014-02-19",
+            "2014-02-15",
+            "2014-02-11",
+            "2014-02-01",
+            "2014-01-31",
+            "2014-01-28",
+            "2013-11-24"
+          ],
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測",
+            "ガラスのブルース (EN)"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "メーデー",
+            "カルマ",
+            "K",
+            "天体観測",
+            "ガラスのブルース (EN)"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "オンリー ロンリー グローリー",
+                "title": "オンリー ロンリー グローリー",
+                "key": "オンリーロンリーグローリー",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース (EN)",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
+          "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2016-setlist/",
+          "title": "ROCK IN JAPAN FESTIVAL 2016 セットリスト",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38414",
+          "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
+          "searchRelevance": 1,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 134799,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38418",
+          "title": "BUMP OF CHICKEN ベストアルバム発売記念ライブは",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://www.livefans.jp/groups/26502",
+          "title": "BUMP OF CHICKEN ベストアルバム発売記念ライブ",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://favo-music.com/bumpofchicken/setlist/176",
+          "title": "BUMP OF CHICKEN 2013年8月9日 QVC Marine Field セトリ",
+          "searchRelevance": 18,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 17412,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://live-setlist.seesaa.net/article/371498611.html",
+          "title": "Bump Of Chicken＠QVCマリンフィールド 2013年8月9日（金 ...",
+          "searchRelevance": 18,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://wisteriany.exblog.jp/21120487/",
+          "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 92889,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://rockinon.com/live/detail/86893",
+          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド",
+          "searchRelevance": 7,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://natalie.mu/music/news/96932",
+          "title": "BUMP初スタジアムライブ「幸せな時間をありがとう」",
+          "searchRelevance": 7,
+          "fetchStatus": "HTTP 405"
+        },
+        {
+          "url": "https://note.com/kentaro55/n/n55aa825e3952",
+          "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/",
+          "title": "LiveFans | ライブ・セットリスト情報サービス【LiveFans ...",
+          "searchRelevance": 1
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.livefans.jp/events/165476",
+          "title": "BUMP OF CHICKEN ＠ QVCマリンフィールド (千葉県) ...",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2013-setlist/",
+          "title": "2013年イベントライブ | The Chickens",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測",
+            "ガラスのブルース (en)"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリーロンリーグローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "星の鳥",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "オンリー ロンリー グローリー",
+            "プラネタリウム",
+            "花の名",
+            "ダイヤモンド",
+            "メーデー",
+            "カルマ",
+            "k",
+            "天体観測",
+            "ガラスのブルース (en)"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2013-setlist/",
+            "https://www.yawarakai.com/14050"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2013-setlist/",
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://www.yawarakai.com/14050",
+            "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false
+      },
+      "officialPerformance": {
+        "liveName": "Live at QVC Marine Field",
+        "venue": "QVCマリンフィールド",
+        "prefecture": "千葉",
+        "url": "https://www.bumpofchicken.com/live_information/3976",
+        "officialLogoUrl": ""
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 2",
+        "https://www.bumpofchicken.com/live_information/216",
+        "robots received",
+        "page characters: 236456",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/3976",
+        "robots received",
+        "page characters: 234542",
+        "date rows: 1",
+        "explicit concert image candidates: 0",
+        "image tags in raw/decoded HTML: 0/0",
+        "image CDN references: 0"
       ],
       "fallbackPerformance": null
     }
