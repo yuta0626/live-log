@@ -766,19 +766,50 @@ jobs:
                               if 0<len(venue)<100:
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
                       except Exception as e:
-                          official_status=type(e).__name__
+                          official_status=('HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
                   if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
                       official_performance=matches[0]
                       official_status='verified date'
               except Exception as e:
-                  official_status=type(e).__name__
+                  official_status=('HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__)
+          fallback=None
+          if search_name=='BUMP OF CHICKEN' and not official_performance:
+              votes={}
+              for source in eligible:
+                  if source['url'] not in recommendation.get('urls',[]): continue
+                  url=source['url']
+                  try:
+                      host=urllib.parse.urlsplit(url).hostname.removeprefix('www.')
+                      robots,_=read_public('https://'+urllib.parse.urlsplit(url).hostname+'/robots.txt',200000)
+                      rp=urllib.robotparser.RobotFileParser()
+                      rp.parse(robots.splitlines())
+                      if not rp.can_fetch(agent,url): continue
+                      html,_=read_public(url,2000000)
+                      p=PageText()
+                      p.feed(html)
+                      lines=unicodedata.normalize('NFKC',''.join(p.parts)).splitlines()
+                      date_pattern=rf'{date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?:日|\b)'
+                      for line in lines:
+                          m=re.search(date_pattern,line)
+                          if not m: continue
+                          tail=re.sub(r'^\s*(?:\([月火水木金土日]\))?\s*(?:\d{1,2}:\d{2})?\s*','',line[m.end():])
+                          v=re.match(r'(.{2,100}?)\s*\((北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\)',tail)
+                          if not v: continue
+                          venue,pref=v.groups()
+                          key=(re.sub(r'\s+','',venue),pref if pref=='北海道' else pref[:-1])
+                          votes.setdefault(key,{})[host]=url
+                  except Exception: continue
+              winners=[(k,v) for k,v in votes.items() if len(v)>=2]
+              if len(winners)==1:
+                  (venue,pref),refs=winners[0]
+                  fallback=dict(liveName='',venue=venue,prefecture=pref,urls=list(refs.values()),supportCount=len(refs))
           print('Official performance:',official_status)
 
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status))
+          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
