@@ -13,43 +13,70 @@
           "url": "https://www.livefans.jp/groups/10767",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 67228
+          "receivedCharacters": 67228,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141210
+          "receivedCharacters": 141111,
+          "parseStatus": "single candidate",
+          "songs": [
+            "三ツ星カルテット",
+            "宇宙飛行士への手紙",
+            "分別奮闘記",
+            "ゼロ",
+            "ギルド",
+            "66号線",
+            "Smile",
+            "グッドラック",
+            "R.I.P.",
+            "ホリデイ(アコースティック)",
+            "fire sign(アコースティック)",
+            "星の鳥~メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "(EN)スノースマイル",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ]
         },
         {
           "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
           "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106991
+          "receivedCharacters": 106991,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://livelog41.seesaa.net/article/263259212.html",
           "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 28774
+          "fetchStatus": "HTTP 403"
         },
         {
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 473393
+          "receivedCharacters": 473577,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://livevault.jp/concerts/621e8c97",
           "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 77922
+          "receivedCharacters": 77922,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://www.livefans.jp/events/79363",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199864
+          "receivedCharacters": 199858,
+          "parseStatus": "no dated numbered block"
         }
       ]
     }
