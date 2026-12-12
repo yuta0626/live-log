@@ -1116,6 +1116,14 @@ jobs:
                               # Current tour schedule uses YYYY/M/D(weekday) prefecture公演 venue OPEN.
                               tour_pattern=rf'(?<!\d){date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*公演\s*(?P<venue>[^<>]{1,100}?)(?=\s*OPEN\b)'
                               rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,body,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                          if not rows:
+                              spaced=unicodedata.normalize('NFKC',' '.join(parser.parts))
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,spaced,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                          if not rows:
+                              date_probe=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)'
+                              for m in list(re.finditer(date_probe,body))[:3]:
+                                  official_trace.append('target date context: '+repr(body[max(0,m.start()-30):m.end()+160]))
+                              official_trace.append('schedule text preview: '+repr(body[body.find('SCHEDULE'):body.find('SCHEDULE')+350]) if 'SCHEDULE' in body else 'schedule heading absent')
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
