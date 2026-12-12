@@ -20,7 +20,7 @@
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141111,
+          "receivedCharacters": 140879,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -61,7 +61,7 @@
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 473577,
+          "receivedCharacters": 473899,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -77,6 +77,43 @@
           "fetchStatus": "received HTML",
           "receivedCharacters": 199858,
           "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/79362",
+          "title": "2012/07/04 (水)",
+          "discoveredFrom": "https://www.livefans.jp/groups/10767",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 199989,
+          "parseStatus": "no dated numbered block"
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "三ツ星カルテット",
+            "宇宙飛行士への手紙",
+            "分別奮闘記",
+            "ゼロ",
+            "ギルド",
+            "66号線",
+            "smile",
+            "グッドラック",
+            "r.i.p.",
+            "ホリデイ(アコースティック)",
+            "fire sign(アコースティック)",
+            "星の鳥~メーデー",
+            "angel fall",
+            "supernova",
+            "beautiful glider",
+            "カルマ",
+            "天体観測",
+            "(en)スノースマイル",
+            "(en)ダイヤモンド",
+            "(en)真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
         }
       ]
     }
