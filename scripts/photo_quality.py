@@ -58,22 +58,42 @@ def embedding(im):
  with torch.no_grad():
   v=m.get_image_features(**p(images=im,return_tensors='pt'))
  return torch.nn.functional.normalize(v,dim=-1)[0]
+REFERENCE_CACHE=Path('photos/reference-features.json')
+def build_references(limit=24):
+ path=Path('photos/feedback.json')
+ d=json.loads(path.read_text()) if path.exists() else {}
+ cache=json.loads(REFERENCE_CACHE.read_text()) if REFERENCE_CACHE.exists() else {}
+ if cache.get('model')!='openai/clip-vit-base-patch32':cache={'model':'openai/clip-vit-base-patch32','items':{}}
+ items=cache['items']
+ urls=list(dict.fromkeys(d.get('preferred',[])+d.get('urls',[])))
+ import time
+ now=time.time()
+ todo=[u for u in urls if u not in items or ('vector' not in items[u] and now-items[u].get('attempt',0)>86400)]
+ for u in todo[:limit]:
+  try:
+   im=load_image(u)
+   items[u]={'vector':embedding(im).tolist(),'hash':str(imagehash.phash(im))}
+  except Exception:
+   items[u]={'attempt':time.time()}
+  tmp=REFERENCE_CACHE.with_suffix('.tmp')
+  tmp.write_text(json.dumps(cache,separators=(',',':')))
+  tmp.replace(REFERENCE_CACHE)
+ print('Reference features:',sum('vector' in items.get(u,{}) for u in urls),'/',len(urls),flush=True)
 @lru_cache(maxsize=1)
 def references():
  path=Path('photos/feedback.json')
- if not path.exists():return [],[],[]
+ if not path.exists() or not REFERENCE_CACHE.exists():return [],[],[]
  d=json.loads(path.read_text())
+ cache=json.loads(REFERENCE_CACHE.read_text())
+ if cache.get('model')!='openai/clip-vit-base-patch32':return [],[],[]
+ items=cache['items']
  good=[];bad=[];bad_hash=[]
  for label,group in [('preferred',good),('urls',bad)]:
-  # Cap reference downloads: fetching hundreds of examples blocked previous runs for hours.
-  urls=list(dict.fromkeys(d.get(label,[])))
-  step=max(1,len(urls)//8)
-  for u in urls[::step][:8]:
-   try:
-    im=load_image(u)
-    group.append(embedding(im))
-    if label=='urls':bad_hash.append(imagehash.phash(im))
-   except Exception:continue
+  for u in dict.fromkeys(d.get(label,[])):
+   entry=items.get(u,{})
+   if 'vector' not in entry:continue
+   group.append(torch.tensor(entry['vector'],dtype=torch.float32))
+   if label=='urls':bad_hash.append(imagehash.hex_to_hash(entry['hash']))
  print('Usable feedback examples:',len(good),len(bad),flush=True)
  return good,bad,bad_hash
 def assess(x,exclude,hashes,blocked):
