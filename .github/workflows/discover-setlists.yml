@@ -53,6 +53,8 @@ jobs:
           ]
           if search_name=='BUMP OF CHICKEN':
               queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ (site:yawarakai.com OR site:setoli.monster OR site:livefans.jp OR site:motoryokoblog.com)','ja','jp'))
+          if search_name=='乃木坂46':
+              queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ (site:n46hako.com OR site:meaning-of-goodbye.com OR site:48pedia.org OR site:nogizaka46.u-ff.com)','ja','jp'))
           sources=[]
           seen=set()
           domains=set()
@@ -215,6 +217,49 @@ jobs:
                   songs=[t for x in blocks for t in x]
               else: return []
               return [songs] if len(songs)>=6 and all(0<len(t)<=300 for t in songs) else []
+          def extract_nogi_wiki(body):
+              # Scope ordered lists to a single day heading; stop at the next peer heading.
+              class DayLists(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.heading=None
+                      self.level=0
+                      self.active=False
+                      self.matches=0
+                      self.depth=0
+                      self.item=None
+                      self.songs=[]
+                      self.encore=False
+                      self.skip=0
+                  def handle_starttag(self,tag,attrs):
+                      if tag in ('script','style','noscript'): self.skip+=1
+                      if self.skip: return
+                      if re.fullmatch(r'h[1-6]',tag): self.heading=[]; self.newlevel=int(tag[1])
+                      if self.active and tag=='ol': self.depth+=1
+                      if self.active and tag=='li' and self.depth==1: self.item=[]
+                  def handle_data(self,data):
+                      if self.skip: return
+                      if self.heading is not None: self.heading.append(data)
+                      if self.item is not None: self.item.append(data)
+                      if self.active and self.item is None and re.fullmatch(r'\s*(?:アンコール|ENCORE)\s*',data,re.I): self.encore=True
+                  def handle_endtag(self,tag):
+                      if tag in ('script','style','noscript') and self.skip: self.skip-=1; return
+                      if self.skip: return
+                      if re.fullmatch(r'h[1-6]',tag) and self.heading is not None:
+                          h=unicodedata.normalize('NFKC',''.join(self.heading)).strip()
+                          self.heading=None
+                          if self.active and self.newlevel<=self.level: self.active=False
+                          if re.fullmatch(rf'(?:{date.year}年)?0?{date.month}月0?{date.day}日(?:\s*\([^)]*\))?',h):
+                              self.active=True; self.level=self.newlevel; self.matches+=1; self.encore=False
+                      if tag=='li' and self.item is not None and self.depth==1:
+                          t=' '.join(''.join(self.item).split())
+                          if t: self.songs.append(('(EN)' if self.encore else '')+t)
+                          self.item=None
+                      if tag=='ol' and self.depth: self.depth-=1
+              p=DayLists()
+              p.feed(body)
+              if p.matches!=1 or len(p.songs)<6: return []
+              return [p.songs]
           def extract_yawarakai(body, target_date):
               # Only use ordered song lists under an exact full-date heading.
               class ConcertLists(HTMLParser):
@@ -649,7 +694,13 @@ jobs:
                           if candidates:
                               source['parseMethod']='dated-circled-blocks'
                               source['orderStatus']='provisional: table cell and annotation validation pending'
-                      if host.removeprefix('www.') in ('idoldays.jp','livevault.jp','48pedia.org'):
+                      if search_name=='乃木坂46' and host.removeprefix('www.')=='48pedia.org':
+                          wiki=extract_nogi_wiki(body)
+                          if wiki:
+                              candidates=wiki
+                              source['parseMethod']='site-scoped-list'
+                              source['orderStatus']='provisional: single day heading'
+                      if host.removeprefix('www.') in ('idoldays.jp','livevault.jp'):
                           specialized=extract_site_list(body,host)
                           if len(specialized)==1:
                               source['genericCandidates']=candidates
