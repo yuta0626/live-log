@@ -768,9 +768,13 @@ jobs:
                           parser=PageText()
                           parser.feed(html)
                           body=unicodedata.normalize('NFKC',''.join(parser.parts))
-                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(北海道|東京都|京都府|大阪府|[一-龯]{2,3}県)\s*(.+?)(?=\s*(?:OPEN|START|20\d{2}年|$))'
+                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
+                          # Exercise the same pattern with synthetic metadata before parsing the page.
+                          sample=f'{date.year}年{date.month}月{date.day}日 東京都 テスト会場 OPEN'
+                          probe=re.search(pattern,sample,re.I)
+                          assert probe and probe.group('pref')=='東京都' and probe.group('venue').strip()=='テスト会場'
                           stage='date extraction'
-                          rows=[(m.group(1),m.group(2)) for m in re.finditer(pattern,body,re.I)]
+                          rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(pattern,body,re.I)]
                           official_trace.append('date rows: '+str(len(rows)))
                           stage='title extraction'
                           title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
@@ -783,6 +787,7 @@ jobs:
                           if not rows: official_status='official date or venue not found'
                           stage='venue extraction'
                           for pref,venue in rows:
+                              if not pref or not venue: continue
                               venue=' '.join(venue.split())
                               if 0<len(venue)<100:
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url))
