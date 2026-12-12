@@ -1,5 +1,5 @@
 {
-  "revision": "5056cfc4b9d995d3deb959076f2076fecf33982df5115d59ebe516d5fb70644f",
+  "revision": "2e847460ac232308306acfa2f41fdf5bf83a6895df194149c71ac232d97183b6",
   "checked": {
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg": {
       "reason": "unverified source",
@@ -50,6 +50,10 @@
       "hash": null
     },
     "https://www.thefirsttimes.jp/admin/wp-content/uploads/2026/10/202611030-st-192501.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/Gc1R6KWbsAA1sKU?format=jpg&name=large": {
       "reason": "unverified source",
       "hash": null
     }
