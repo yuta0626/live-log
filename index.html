@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.291</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.292</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1641,7 +1641,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.291</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.292</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1821,7 +1821,7 @@ const liveByDate={};
 const rebuildLiveIndex=()=>{Object.keys(liveByDate).forEach(k=>delete liveByDate[k]);allExpenses.forEach(x=>{const d=normalizeDate(x.date);if(d)liveByDate[`${x.artist}::${d}`]=x})};
 const saveAdded=()=>{localStorage.setItem('liveLogAddedExpenses',JSON.stringify(allExpenses.filter(x=>String(x._id).startsWith('added-'))))};
 const saveGroups=()=>{Object.keys(expenseGroups).forEach(gid=>{const g=expenseGroups[gid];g.ids=(g.ids||[]).filter(id=>allExpenses.some(x=>x._id===id));if(!g.ids.length)delete expenseGroups[gid];else{const first=allExpenses.find(x=>x._id===g.ids[0]);if(first)g.shared={artist:first.artist,liveName:first.liveName,prefecture:first.prefecture,venue:first.venue,tour:first.tour??first.transportLodging,transport:first.transport,lodging:first.lodging,note:first.note||''};}});localStorage.setItem('liveLogExpenseGroups',JSON.stringify(expenseGroups))};
-const saveOverrides=()=>{const obj={};allExpenses.filter(x=>String(x._id).startsWith('base-')).forEach(x=>{const i=x._id.slice(5);obj[x._id]={year:x.year,date:x.date,artist:x.artist,prefecture:x.prefecture,liveName:x.liveName,venue:x.venue,ticket:x.ticket,tour:x.tour??x.transportLodging,transport:x.transport,lodging:x.lodging,transportLodging:null,total:calcTotal(x),setlist:x.setlist||'',note:x.note||''}});localStorage.setItem('liveLogExpenseOverrides',JSON.stringify(obj))};
+const saveOverrides=()=>{const obj={};allExpenses.filter(x=>String(x._id).startsWith('base-')).forEach(x=>{const i=x._id.slice(5);obj[x._id]={year:x.year,date:x.date,artist:x.artist,prefecture:x.prefecture,liveName:x.liveName,venue:x.venue,ticket:x.ticket,tour:x.tour??x.transportLodging,transport:x.transport,lodging:x.lodging,transportLodging:null,total:calcTotal(x),setlist:x.setlist||'',officialLogoUrl:x.officialLogoUrl||'',note:x.note||''}});localStorage.setItem('liveLogExpenseOverrides',JSON.stringify(obj))};
 const normalizeStoredLiveNames=()=>{let changed=false;allExpenses.forEach(x=>{const next=cleanLiveName(x.liveName,x.artist,x.date),venue=normalizeVenueName(x.venue);if(next!==String(x.liveName||'')){x.liveName=next;changed=true}if(venue!==String(x.venue||'')){x.venue=venue;changed=true}});if(changed){try{saveAdded();saveOverrides()}catch(_){}}};
 const numVal=v=>typeof v==='number'&&Number.isFinite(v)?v:0;
 const ticketCost=x=>numVal(x.ticket);
@@ -4662,7 +4662,7 @@ function externalSequenceEqual263(a,b){
  if(!Array.isArray(a)||!Array.isArray(b)||!a.length||a.length!==b.length||a.some(isSetlistPlaceholder)||b.some(isSetlistPlaceholder))return false;
  return a.every((x,i)=>normalize(x)===normalize(b[i]));
 }
-function commitSearchTransfer290(snapshot){
+function commitSearchTransfer290(snapshot,logoUrl=''){
  const {artist,date,result,officialResult,fallbackPerformance:f}=snapshot,rec=result.recommendation;
  const current=allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date);
  if(current.length>1||current.length!==snapshot.existingCount||!rec?.songs?.length||rec.supportCount<2)throw Error('転記条件を満たしません。再検索してください。');
@@ -4675,6 +4675,7 @@ function commitSearchTransfer290(snapshot){
  if(!prepared.some(x=>x.registered)||prepared.some(x=>!x.clean||/[\r\n]/.test(x.clean)))throw Error('楽曲照合を確認できません。');
  const old=current[0],next=old?{...old}:{_id:'added-setoli-'+crypto.randomUUID(),artist,date,year:Number(date.slice(0,4)),ticket:null,transport:null,lodging:null,total:0};
  for(const key of ['liveName','venue','prefecture'])next[key]=officialResult?.[key]||f?.[key]||next[key]||'';
+ if(logoUrl){const u=new URL(logoUrl);if(u.protocol!=='https:'||u.username||u.password)throw Error('ロゴはHTTPS画像URLを指定してください。');next.officialLogoUrl=u.href;}
  next.setlist=prepared.map((x,i)=>(i===rec.encoreStartIndex?'ENCORE\n':'')+(x.registered||x.clean)).join('\n');
  const keys=['liveLogAddedExpenses','liveLogExpenseOverrides','liveLogSongMarks','liveLogLastUpdated'];
  const before=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
@@ -4682,11 +4683,11 @@ function commitSearchTransfer290(snapshot){
  const added=parse(keys[0],[]),overrides=parse(keys[1],{}),marks=parse(keys[2],{});
  if(!Array.isArray(added)||!overrides||Array.isArray(overrides)||typeof overrides!=='object'||!marks||Array.isArray(marks)||typeof marks!=='object')throw Error('保存形式が不正です。');
  if(old&&String(old._id).startsWith('base-')){
-  overrides[old._id]={...(overrides[old._id]||{}),liveName:next.liveName,venue:next.venue,prefecture:next.prefecture,setlist:next.setlist};
+  overrides[old._id]={...(overrides[old._id]||{}),liveName:next.liveName,venue:next.venue,prefecture:next.prefecture,setlist:next.setlist,...(next.officialLogoUrl?{officialLogoUrl:next.officialLogoUrl}:{})};
  }else if(old){
   const i=added.findIndex(x=>x._id===old._id);
   if(i<0)throw Error('保存済み実績を特定できません。');
-  added[i]={...added[i],liveName:next.liveName,venue:next.venue,prefecture:next.prefecture,setlist:next.setlist};
+  added[i]={...added[i],liveName:next.liveName,venue:next.venue,prefecture:next.prefecture,setlist:next.setlist,...(next.officialLogoUrl?{officialLogoUrl:next.officialLogoUrl}:{})};
  }else added.push(next);
  for(const x of prepared)if(x.registered)marks[artist+'::'+x.registered+'::'+date]=true;
  const now=new Date().toISOString();
@@ -4694,7 +4695,8 @@ function commitSearchTransfer290(snapshot){
  const targetKey=old&&String(old._id).startsWith('base-')?keys[1]:keys[0];
  const changed=[targetKey,keys[2],keys[3]];
  const backupKey='liveLogTransferBackup290';
- if(localStorage.getItem(backupKey)!==null)throw Error('前回の転記バックアップが残っています。安全のため追加転記を保留します。');
+ const previous=localStorage.getItem(backupKey);
+ if(previous!==null&&JSON.parse(previous).completed!==true)throw Error('未完了の転記バックアップが残っています。追加転記を保留します。');
  localStorage.setItem(backupKey,JSON.stringify({artist,date,createdAt:now,before}));
  const written=[];
  try{
@@ -4705,6 +4707,7 @@ function commitSearchTransfer290(snapshot){
   for(const k of written.reverse())try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}catch(_){failed=true;}
   throw Error(failed?'復元に失敗しました。再操作せずバックアップを保持してください。':'保存失敗：変更前の保存データに戻しました。バックアップを保持しています。');
  }
+ localStorage.setItem(backupKey,JSON.stringify({artist,date,createdAt:now,before,completed:true}));
  if(old)Object.assign(old,next);else allExpenses.push(next);
  for(const x of prepared)if(x.registered)savedSongMarks[artist+'::'+x.registered+'::'+date]=true;
  if(lastUpdatedElement)lastUpdatedElement.textContent=formatLastUpdated(now);
@@ -4795,8 +4798,12 @@ function showSavedSearchResult(snapshot){
    add(line,'span',String(song),'flex:1;overflow-wrap:anywhere');
   });
   const footer=add(dialog,'div','','position:sticky;bottom:0;background:#20242b;padding:12px 0 0;text-align:right');
+  const logoHeading=add(dialog,'h4','公演ロゴ（任意）','margin:20px 0 6px');
+  const logoHelp=add(dialog,'p','登録済みの公演ロゴは自動表示します。その他は確認済みの画像URLを指定できます。未指定でも転記できます。','font-size:12px');
+  const logoInput=add(dialog,'input','','width:100%;box-sizing:border-box;padding:8px');logoInput.type='url';logoInput.placeholder='https://…（公演ロゴ画像URL）';
+  dialog.insertBefore(logoHeading,footer);dialog.insertBefore(logoHelp,footer);dialog.insertBefore(logoInput,footer);
   const apply=add(footer,'button','確認して転記（テスト）','padding:8px 12px;margin-right:8px;cursor:pointer');
-  apply.onclick=()=>{if(!confirm('対象公演にセットリストを転記します。既存費用と楽曲マークは削除しません。実行しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot);document.getElementById('setoliStatus').textContent=message;alert(message);dialog.close();}catch(e){alert(String(e.message||e));}};
+  apply.onclick=()=>{if(!confirm('対象公演にセットリストを転記します。既存費用と楽曲マークは削除しません。実行しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;alert(message);dialog.close();}catch(e){alert(String(e.message||e));}};
   const close=add(footer,'button','閉じる','padding:8px 24px;border:1px solid #515966;border-radius:6px;background:#303640;color:#e2e5e9;cursor:pointer');close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});document.body.append(dialog);dialog.showModal();
 
 }
