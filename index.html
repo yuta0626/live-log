@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.276</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.277</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1641,7 +1641,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.276</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.277</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1657,7 +1657,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
   </div>
   <div class="live-actions">
     <button type="button" class="primary-btn" id="setoliTransferBtn">転記</button> <button type="button" class="secondary-btn" id="workflowAuth269">GitHub認証設定</button>
-     <button type="button" class="secondary-btn" id="setoliReopenDiagnostic">前回の診断ログを再表示</button>
+     <button type="button" class="secondary-btn" id="setoliReopenDiagnostic">前回の検索・転記結果を再表示</button>
     <span class="muted" id="setoliStatus" aria-live="polite">アーティスト名と公演日を入力してください。</span>
   </div>
   <div id="setoliCandidates" class="hidden" style="margin-top:10px">
@@ -3086,7 +3086,7 @@ function reopenSavedSetoliDiagnostic(){
   document.getElementById('setoliDiagnosticClose').focus();
  }catch(error){document.getElementById('setoliCopyStatus').textContent='保存ログを読み込めませんでした：'+String(error&&error.message||error);}
 }
-document.getElementById('setoliReopenDiagnostic').addEventListener('click',reopenSavedSetoliDiagnostic);
+document.getElementById('setoliReopenDiagnostic').addEventListener('click',reopenLatestSearchResult);
 function comparisonEscape(value){
  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
@@ -4624,6 +4624,66 @@ function externalSequenceEqual263(a,b){
  if(!Array.isArray(a)||!Array.isArray(b)||!a.length||a.length!==b.length||a.some(isSetlistPlaceholder)||b.some(isSetlistPlaceholder))return false;
  return a.every((x,i)=>normalize(x)===normalize(b[i]));
 }
+function showSavedSearchResult(snapshot){
+ const {artist,date,result,officialResult}=snapshot;
+  const rec=result.recommendation;
+  const dialog=document.createElement('dialog');
+  dialog.style.cssText='box-sizing:border-box;width:min(94vw,760px);max-width:94vw;max-height:85vh;overflow:auto;padding:20px;border:1px solid #454b55;border-radius:12px;color:#e2e5e9;background:#20242b;font:14px/1.6 system-ui,sans-serif;text-align:left;white-space:normal';
+  const add=(parent,tag,txt,style='')=>{const e=document.createElement(tag);e.textContent=txt;e.style.cssText=style;parent.append(e);return e;};
+  add(dialog,'h3','検索・比較結果（確認用）','font-size:19px;margin:0 0 8px');
+  add(dialog,'p',artist+' ／ '+date,'margin:0 0 8px');
+  add(dialog,'p',rec?.songs?.length?'推奨 '+rec.songs.length+'曲 ／ 一致 '+rec.supportCount+'サイト':'推奨セトリを選定できませんでした。','font-weight:bold;font-size:17px;margin:0 0 16px');
+  add(dialog,'h4','調査サイト','margin:12px 0 6px');
+  const table=add(dialog,'table','','width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px');
+  const tr=add(table,'tr','');
+  for(const [label,width] of [['サイト','46%'],['曲数','15%'],['比較結果','39%']])add(tr,'th',label,'width:'+width+';padding:7px 4px;background:#303640;text-align:left;border-bottom:1px solid #454b55');
+  const sources=[...(result.sources||[])].sort((a,b)=>Number(!!rec?.urls?.includes(b.url))-Number(!!rec?.urls?.includes(a.url))||(b.songs?.length||0)-(a.songs?.length||0));
+  for(const source of sources){
+   const n=source.songs?.length||0,match=rec?.urls?.includes(source.url);
+   const row=add(table,'tr','','background:'+(match?'#253b32':'#20242b'));
+   const cell=()=>add(row,'td','','padding:7px 4px;border-bottom:1px solid #414650;vertical-align:top;overflow-wrap:anywhere');
+   const name=cell();
+   try{const u=new URL(source.url);if(u.protocol==='https:'){const link=add(name,'a',u.hostname.replace(/^www\./,''),'color:#a4c8f5;text-decoration:underline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}
+   cell().textContent=n?n+'曲':'—';
+   const state=cell();state.textContent=match?'一致':n?'要比較':source.fetchStatus==='received HTML'?'曲目抽出できず':'取得できず';state.style.color=match?'#9bd6ae':'#b4bbc5';
+  }
+  const prepared=snapshot.prepared;
+  const matched=prepared.filter(x=>x.registered).length;
+  add(dialog,'h4','公式公演情報（確認用）','margin:20px 0 6px');
+  for(const [label,key] of [['公演名','liveName'],['会場','venue'],['都道府県','prefecture']]){
+   add(dialog,'div',label+'：'+(officialResult?.[key]||'（未取得）'),'padding:4px 0');
+  }
+  if(officialResult?.url&&/^https:\/\//i.test(officialResult.url)){
+   const link=add(dialog,'a','公式参照ページ','color:#a4c8f5');link.href=officialResult.url;link.target='_blank';link.rel='noopener noreferrer';
+  }else add(dialog,'p','公式情報を確認できませんでした。未取得項目は既存実績に反映しません。','color:#b4bbc5');
+  add(dialog,'h4','転記前の楽曲照合','margin:20px 0 6px');
+  add(dialog,'p','楽曲一覧と一致 '+matched+'曲 ／ 未照合 '+(prepared.length-matched)+'曲','margin:4px 0;color:#b4bbc5');
+  const existing={length:snapshot.existingCount};
+  add(dialog,'p',existing.length>1?'同日複数実績：転記保留':existing.length===1?'既存実績あり：上書き前の確認が必要':'新規実績候補','margin:4px 0;color:#b4bbc5');
+  for(const x of prepared.filter(x=>!x.registered||x.registered!==x.raw)){
+   add(dialog,'div',x.raw+' → '+(x.registered||'未照合（転記保留）'),'padding:4px;border-bottom:1px solid #414650;overflow-wrap:anywhere');
+  }
+  add(dialog,'p','確認のみ。公演情報・実績・楽曲マークは変更していません。','font-size:12px;color:#b4bbc5');
+  add(dialog,'h4','推奨セットリスト','margin:20px 0 6px');
+  (rec?.songs||[]).forEach((song,i)=>{
+   if(i===rec.encoreStartIndex)add(dialog,'div','アンコール','font-weight:bold;background:#303640;padding:6px;margin-top:8px');
+   const line=add(dialog,'div','','display:flex;gap:8px;padding:5px 4px;border-bottom:1px solid #303640;white-space:normal');
+   add(line,'span',String(i+1).padStart(2,'0'),'flex:0 0 28px;color:#b4bbc5;text-align:right');
+   add(line,'span',String(song),'flex:1;overflow-wrap:anywhere');
+  });
+  const footer=add(dialog,'div','','position:sticky;bottom:0;background:#20242b;padding:12px 0 0;text-align:right');
+  const close=add(footer,'button','閉じる','padding:8px 24px;border:1px solid #515966;border-radius:6px;background:#303640;color:#e2e5e9;cursor:pointer');close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});document.body.append(dialog);dialog.showModal();
+
+}
+function reopenLatestSearchResult(){
+ try{
+  const raw=localStorage.getItem('liveLogLastSearchResult277');
+  if(!raw){reopenSavedSetoliDiagnostic();return;}
+  const snapshot=JSON.parse(raw);
+  if(!snapshot||!Array.isArray(snapshot.prepared)||!snapshot.result)throw new Error('保存形式が不正です');
+  showSavedSearchResult(snapshot);
+ }catch(e){document.getElementById('setoliStatus').textContent='前回の検索結果を再表示できません：'+String(e.message||e);}
+}
 async function fetchSetoliAndTransfer(){
  const button=document.getElementById('setoliTransferBtn'),status=document.getElementById('setoliStatus');
  const artist=resolveLivelogArtist(document.getElementById('setoliArtist').value),date=document.getElementById('setoliDate').value;
@@ -4664,56 +4724,15 @@ async function fetchSetoliAndTransfer(){
    new Promise(resolve=>{officialTimer=setTimeout(()=>resolve(null),45000);})
   ]);
   clearTimeout(officialTimer);
-  const dialog=document.createElement('dialog');
-  dialog.style.cssText='box-sizing:border-box;width:min(94vw,760px);max-width:94vw;max-height:85vh;overflow:auto;padding:20px;border:1px solid #454b55;border-radius:12px;color:#e2e5e9;background:#20242b;font:14px/1.6 system-ui,sans-serif;text-align:left;white-space:normal';
-  const add=(parent,tag,txt,style='')=>{const e=document.createElement(tag);e.textContent=txt;e.style.cssText=style;parent.append(e);return e;};
-  add(dialog,'h3','検索・比較結果（確認用）','font-size:19px;margin:0 0 8px');
-  add(dialog,'p',artist+' ／ '+date,'margin:0 0 8px');
-  add(dialog,'p',rec?.songs?.length?'推奨 '+rec.songs.length+'曲 ／ 一致 '+rec.supportCount+'サイト':'推奨セトリを選定できませんでした。','font-weight:bold;font-size:17px;margin:0 0 16px');
-  add(dialog,'h4','調査サイト','margin:12px 0 6px');
-  const table=add(dialog,'table','','width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px');
-  const tr=add(table,'tr','');
-  for(const [label,width] of [['サイト','46%'],['曲数','15%'],['比較結果','39%']])add(tr,'th',label,'width:'+width+';padding:7px 4px;background:#303640;text-align:left;border-bottom:1px solid #454b55');
-  const sources=[...(result.sources||[])].sort((a,b)=>Number(!!rec?.urls?.includes(b.url))-Number(!!rec?.urls?.includes(a.url))||(b.songs?.length||0)-(a.songs?.length||0));
-  for(const source of sources){
-   const n=source.songs?.length||0,match=rec?.urls?.includes(source.url);
-   const row=add(table,'tr','','background:'+(match?'#253b32':'#20242b'));
-   const cell=()=>add(row,'td','','padding:7px 4px;border-bottom:1px solid #414650;vertical-align:top;overflow-wrap:anywhere');
-   const name=cell();
-   try{const u=new URL(source.url);if(u.protocol==='https:'){const link=add(name,'a',u.hostname.replace(/^www\./,''),'color:#a4c8f5;text-decoration:underline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}
-   cell().textContent=n?n+'曲':'—';
-   const state=cell();state.textContent=match?'一致':n?'要比較':source.fetchStatus==='received HTML'?'曲目抽出できず':'取得できず';state.style.color=match?'#9bd6ae':'#b4bbc5';
-  }
   const prepared=(rec?.songs||[]).map(raw=>{
    const clean=String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
    const alias=/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
    return {raw,clean,registered:registeredComparisonSongTitle(alias,artist)};
   });
   const matched=prepared.filter(x=>x.registered).length;
-  add(dialog,'h4','公式公演情報（確認用）','margin:20px 0 6px');
-  for(const [label,key] of [['公演名','liveName'],['会場','venue'],['都道府県','prefecture']]){
-   add(dialog,'div',label+'：'+(officialResult?.[key]||'（未取得）'),'padding:4px 0');
-  }
-  if(officialResult?.url&&/^https:\/\//i.test(officialResult.url)){
-   const link=add(dialog,'a','公式参照ページ','color:#a4c8f5');link.href=officialResult.url;link.target='_blank';link.rel='noopener noreferrer';
-  }else add(dialog,'p','公式情報を確認できませんでした。未取得項目は既存実績に反映しません。','color:#b4bbc5');
-  add(dialog,'h4','転記前の楽曲照合','margin:20px 0 6px');
-  add(dialog,'p','楽曲一覧と一致 '+matched+'曲 ／ 未照合 '+(prepared.length-matched)+'曲','margin:4px 0;color:#b4bbc5');
-  const existing=allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date);
-  add(dialog,'p',existing.length>1?'同日複数実績：転記保留':existing.length===1?'既存実績あり：上書き前の確認が必要':'新規実績候補','margin:4px 0;color:#b4bbc5');
-  for(const x of prepared.filter(x=>!x.registered||x.registered!==x.raw)){
-   add(dialog,'div',x.raw+' → '+(x.registered||'未照合（転記保留）'),'padding:4px;border-bottom:1px solid #414650;overflow-wrap:anywhere');
-  }
-  add(dialog,'p','確認のみ。公演情報・実績・楽曲マークは変更していません。','font-size:12px;color:#b4bbc5');
-  add(dialog,'h4','推奨セットリスト','margin:20px 0 6px');
-  (rec?.songs||[]).forEach((song,i)=>{
-   if(i===rec.encoreStartIndex)add(dialog,'div','アンコール','font-weight:bold;background:#303640;padding:6px;margin-top:8px');
-   const line=add(dialog,'div','','display:flex;gap:8px;padding:5px 4px;border-bottom:1px solid #303640;white-space:normal');
-   add(line,'span',String(i+1).padStart(2,'0'),'flex:0 0 28px;color:#b4bbc5;text-align:right');
-   add(line,'span',String(song),'flex:1;overflow-wrap:anywhere');
-  });
-  const footer=add(dialog,'div','','position:sticky;bottom:0;background:#20242b;padding:12px 0 0;text-align:right');
-  const close=add(footer,'button','閉じる','padding:8px 24px;border:1px solid #515966;border-radius:6px;background:#303640;color:#e2e5e9;cursor:pointer');close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});document.body.append(dialog);dialog.showModal();
+  const snapshot={artist,date,result:{recommendation:rec,sources:(result.sources||[]).map(s=>({url:s.url,songs:s.songs,fetchStatus:s.fetchStatus}))},officialResult,prepared,existingCount:allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date).length};
+  try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(snapshot));}catch(e){status.textContent='検索結果の保存に失敗しました。';}
+  showSavedSearchResult(snapshot);
   status.textContent='検索結果を受信しました。今回は確認のみで実績は変更していません。';
  }catch(e){status.textContent=String(e.message||e);}
  finally{button.disabled=false;}
