@@ -393,7 +393,7 @@
           "title": "乃木坂46 5th AL ”My respect” Memorial Live in 有明 Arena ...",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 346624,
+          "receivedCharacters": 346670,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -401,7 +401,7 @@
           "title": "乃木坂46｜アンダーライブ 32nd セトリ【全8公演】",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 106481,
+          "receivedCharacters": 106603,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -409,7 +409,7 @@
           "title": "乃木坂46 40thSGアンダーライブ セットリスト&フォトレポート",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 432821,
+          "receivedCharacters": 432873,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -423,7 +423,7 @@
           "title": "乃木坂46結成10周年記念セレモニー セトリまとめ",
           "searchRelevance": 2,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 387557,
+          "receivedCharacters": 387682,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -532,7 +532,60 @@
       ],
       "comparison": [],
       "normalizedComparison": [],
-      "pairwiseAlignment": []
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://meaning-of-goodbye.com/super-star-live-2024/",
+            "https://nogizaka46.u-ff.com/setlist-choustatan2024/"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "できっこないを やらなくちゃ",
+              "女々しくて",
+              "世界は恋に落ちている",
+              "明日も",
+              "aitai",
+              "stand by me, stand by you.",
+              "罪と罰",
+              "アップルティー",
+              "拝啓、少年よ",
+              "家族になろうよ",
+              "おジャ魔女カーニバル!!",
+              "dreamland",
+              "ハナミズキ",
+              "もらい泣き",
+              "おどるポンポコリン",
+              "絶望の一秒前",
+              "いつの日にか、あの歌を・・・",
+              "バンドエイド剥がすような別れ方",
+              "熱狂の捌け口",
+              "「じゃあね」が切ない",
+              "考えないようにする",
+              "心にもないこと",
+              "17分間",
+              "おひとりさま天国",
+              "ロマンスのスタート",
+              "actually...",
+              "乃木坂の詩"
+            ],
+            "encoreStartIndex": 24,
+            "splits": [],
+            "spellingDifferences": [
+              {
+                "index": 16,
+                "left": "いつの日にか、あの歌を・・・",
+                "right": "いつの日にか、あの歌を",
+                "reason": "terminal ellipsis"
+              }
+            ]
+          },
+          "matchMethod": "terminal-ellipsis",
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ]
     }
   ]
 }
