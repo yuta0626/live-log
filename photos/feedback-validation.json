@@ -1,0 +1,66 @@
+{
+  "examples": 275,
+  "method": "leave-one-out excluding perceptual near duplicates",
+  "margins": {
+    "0.0": {
+      "preferred": {
+        "correct": 133,
+        "wrong": 4,
+        "hold": 0
+      },
+      "excluded": {
+        "correct": 113,
+        "wrong": 25,
+        "hold": 0
+      }
+    },
+    "0.015": {
+      "preferred": {
+        "correct": 131,
+        "wrong": 3,
+        "hold": 3
+      },
+      "excluded": {
+        "correct": 104,
+        "wrong": 18,
+        "hold": 16
+      }
+    },
+    "0.025": {
+      "preferred": {
+        "correct": 128,
+        "wrong": 2,
+        "hold": 7
+      },
+      "excluded": {
+        "correct": 95,
+        "wrong": 9,
+        "hold": 34
+      }
+    },
+    "0.04": {
+      "preferred": {
+        "correct": 116,
+        "wrong": 2,
+        "hold": 19
+      },
+      "excluded": {
+        "correct": 79,
+        "wrong": 6,
+        "hold": 53
+      }
+    },
+    "0.06": {
+      "preferred": {
+        "correct": 93,
+        "wrong": 1,
+        "hold": 43
+      },
+      "excluded": {
+        "correct": 56,
+        "wrong": 4,
+        "hold": 78
+      }
+    }
+  }
+}
