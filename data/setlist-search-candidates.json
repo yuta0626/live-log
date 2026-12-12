@@ -9,7 +9,7 @@
           "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502367,
+          "receivedCharacters": 502238,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -30,7 +30,8 @@
             "beautiful glider",
             "カルマ",
             "天体観測"
-          ]
+          ],
+          "eligibleForOrderComparison": true
         },
         {
           "url": "https://www.livefans.jp/groups/10767",
@@ -43,7 +44,7 @@
           "url": "https://motoryokoblog.com/?p=38410",
           "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141221,
+          "receivedCharacters": 140677,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -66,7 +67,8 @@
             "(EN)スノースマイル",
             "(EN)ダイヤモンド",
             "(EN)真っ赤な空を見ただろうか"
-          ]
+          ],
+          "eligibleForOrderComparison": true
         },
         {
           "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
@@ -84,7 +86,7 @@
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
           "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 474092,
+          "receivedCharacters": 473409,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -98,7 +100,7 @@
           "url": "https://www.livefans.jp/events/79363",
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199858,
+          "receivedCharacters": 199860,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -110,16 +112,16 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "ゼロ",
-            "グッドラック",
-            "ホリデイ",
-            "三ツ星カルテット",
-            "ギルド",
-            "66号線",
-            "Smile",
-            "宇宙飛行士への手紙",
             "R.I.P.",
+            "宇宙飛行士への手紙",
+            "ギルド",
+            "ゼロ",
             "分別奮闘記",
+            "グッドラック",
+            "Smile",
+            "66号線",
+            "三ツ星カルテット",
+            "ホリデイ",
             "fire sign",
             "メーデー",
             "angel fall",
@@ -130,7 +132,9 @@
             "スノースマイル",
             "ダイヤモンド",
             "真っ赤な空を見ただろうか"
-          ]
+          ],
+          "orderStatus": "unreliable: observed varying order",
+          "eligibleForOrderComparison": false
         }
       ],
       "comparison": [
@@ -185,33 +189,6 @@
           "domains": [
             "motoryokoblog.com"
           ]
-        },
-        {
-          "songs": [
-            "ゼロ",
-            "グッドラック",
-            "ホリデイ",
-            "三ツ星カルテット",
-            "ギルド",
-            "66号線",
-            "smile",
-            "宇宙飛行士への手紙",
-            "r.i.p.",
-            "分別奮闘記",
-            "fire sign",
-            "メーデー",
-            "angel fall",
-            "supernova",
-            "beautiful glider",
-            "カルマ",
-            "天体観測",
-            "スノースマイル",
-            "ダイヤモンド",
-            "真っ赤な空を見ただろうか"
-          ],
-          "domains": [
-            "livefans.jp"
-          ]
         }
       ],
       "normalizedComparison": [
@@ -226,8 +203,8 @@
             "smile",
             "グッドラック",
             "r.i.p",
-            "ホリデイ *acoustic",
-            "fire sign *acoustic",
+            "ホリデイ",
+            "fire sign",
             "星の鳥",
             "メーデー",
             "angel fall",
@@ -265,33 +242,6 @@
           ],
           "domains": [
             "motoryokoblog.com"
-          ]
-        },
-        {
-          "songs": [
-            "ゼロ",
-            "グッドラック",
-            "ホリデイ",
-            "三ツ星カルテット",
-            "ギルド",
-            "66号線",
-            "smile",
-            "宇宙飛行士への手紙",
-            "r.i.p.",
-            "分別奮闘記",
-            "fire sign",
-            "メーデー",
-            "angel fall",
-            "supernova",
-            "beautiful glider",
-            "カルマ",
-            "天体観測",
-            "スノースマイル",
-            "ダイヤモンド",
-            "真っ赤な空を見ただろうか"
-          ],
-          "domains": [
-            "livefans.jp"
           ]
         }
       ]
