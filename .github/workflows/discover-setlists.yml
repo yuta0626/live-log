@@ -195,7 +195,24 @@ jobs:
                   if host in checked:
                       time.sleep(delay)
                   checked.add(host)
-                  body,kind=read_public(source['url'],2000000)
+                  target=source['url']
+                  for hop in range(4):
+                      try:
+                          body,kind=read_public(target,2000000)
+                          break
+                      except urllib.error.HTTPError as e:
+                          if e.code not in (301,302,303,307,308) or hop==3: raise
+                          next_url=urllib.parse.urljoin(target,e.headers.get('Location',''))
+                          dest=urllib.parse.urlsplit(next_url)
+                          if dest.scheme!='https' or dest.hostname!=host or dest.username or dest.password or dest.port not in (None,443):
+                              raise ValueError('Redirect outside permitted host')
+                          if not robot.can_fetch(agent,next_url):
+                              raise ValueError('Redirect robots denied')
+                          if next_url==target: raise ValueError('Redirect loop')
+                          time.sleep(delay)
+                          target=next_url
+                  if target!=source['url']:
+                      source['resolvedUrl']=target
                   source['fetchStatus']='received HTML' if kind=='text/html' else 'unsupported content type'
                   source['receivedCharacters']=len(body)
                   if kind=='text/html':
@@ -236,11 +253,22 @@ jobs:
               key=tuple(unicodedata.normalize('NFKC',x).casefold().strip() for x in source['songs'])
               groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
           comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in groups.items()]
+          def normalized_title(title):
+              title=unicodedata.normalize('NFKC',title).casefold().strip()
+              title=re.sub(r'^\(en\)\s*','',title)
+              title=re.sub(r'\s*\(アコースティック\)$','',title)
+              return title.strip()
+          normalized_groups={}
+          for source in sources:
+              if not source.get('songs'): continue
+              key=tuple(normalized_title(x) for x in source['songs'])
+              normalized_groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
+          normalized_comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in normalized_groups.items()]
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison))
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
