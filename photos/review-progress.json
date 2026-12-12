@@ -1,5 +1,5 @@
 {
-  "revision": "1838a3f4240bc449b6c4adabbc2c33764316e2e83f8594523db3175d52014ec9",
+  "revision": "5056cfc4b9d995d3deb959076f2076fecf33982df5115d59ebe516d5fb70644f",
   "checked": {
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg": {
       "reason": "unverified source",
@@ -19,6 +19,38 @@
     },
     "https://www.billboard-japan.com/scale/news/00000099/99731/800x_image.jpg": {
       "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5026/02/20260222-suna-120001.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.nogizaka46.com/files/46/news/101802_100.jpg": {
+      "reason": "excluded keyword",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/05/20250519-tr-000062.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5000/12/20231204-tr-091000022.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DVPEBjWE--d/2/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://i.pinimg.com/736x/40/b3/21/40b321d70f8e5e5235acb64e36dc5150.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/FarXAC1aAAEwqkB?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/2026/10/202611030-st-192501.jpg": {
+      "reason": "unverified source",
       "hash": null
     }
   }
