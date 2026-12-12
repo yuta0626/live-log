@@ -528,6 +528,49 @@ jobs:
                       if en and line.startswith('〆'): break
                   if songs and en: result.append(songs)
               return result
+          def extract_setoli(body,target_date):
+              # Song links identify titles without collecting adjacent badges or tour statistics.
+              class Probe(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.text=[]
+                      self.links=[]
+                      self.active=None
+                  def handle_starttag(self,tag,attrs):
+                      if tag=='a':
+                          href=dict(attrs).get('href','')
+                          self.active=[href,[],len(self.text)] if re.fullmatch(r'(?:https://(?:www\.)?setoli\.monster)?/song/\d+/?',href) else None
+                  def handle_data(self,data):
+                      self.text.append(data)
+                      if self.active is not None: self.active[1].append(data)
+                  def handle_endtag(self,tag):
+                      if tag=='a' and self.active is not None:
+                          self.links.append(self.active)
+                          self.active=None
+              p=Probe()
+              p.feed(body)
+              text=unicodedata.normalize('NFKC',' '.join(p.text))
+              heading=re.search(r'セットリスト\s*(?:🆕\s*)?速報',text)
+              if not heading: return []
+              header=text[:heading.start()]
+              dates=re.findall(r'(?<!\d)((?:19|20)\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日',header)
+              if set(tuple(map(int,d)) for d in dates)!={(target_date.year,target_date.month,target_date.day)}: return []
+              counts=re.search(r'全\s*(\d+)曲\s*\(\s*本編\s*(\d+)曲\s*[・,]\s*アンコール\s*(\d+)曲\s*\)',header)
+              if not counts: return []
+              total,main,en=map(int,counts.groups())
+              if total!=main+en or not 6<=total<=100: return []
+              start=next((i for i in range(len(p.text)) if '速報' in p.text[i] and 'セットリスト' in ''.join(p.text[max(0,i-5):i+1])),None)
+              if start is None: return []
+              links=[(href,' '.join(''.join(parts).split()),pos) for href,parts,pos in p.links if pos>start]
+              songs=[]
+              prev=start
+              for href,title,pos in links[:total]:
+                  context=unicodedata.normalize('NFKC',' '.join(p.text[prev:pos]))
+                  if not re.search(r'(?<!\d)'+str(len(songs)+1)+r'\s*$',context): return []
+                  if not title or len(title)>150: return []
+                  songs.append(('(EN)' if len(songs)>=main else '')+title)
+                  prev=pos+1
+              return [songs] if len(songs)==total else []
           def extract_livefans(body):
               parser=PageText()
               parser.feed(body)
@@ -776,6 +819,15 @@ jobs:
                               source['orderStatus']='exact dated heading; ordered lists'
                           else:
                               source['yawarakaiDiagnostic']+='; generic candidate retained for review'
+                      if host.removeprefix('www.')=='setoli.monster':
+                          specialized=extract_setoli(body,date)
+                          if specialized:
+                              candidates=specialized
+                              source['parseMethod']='setoli-count-validated'
+                              source['orderStatus']='exact date, sequential song links and published count'
+                          else:
+                              source['dateScopeUnverified']=True
+                              source['siteParserDiagnostic']='Setoli date, sequence or count not verified'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
                           if specialized:
