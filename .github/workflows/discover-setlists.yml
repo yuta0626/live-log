@@ -1108,7 +1108,7 @@ jobs:
                           groups.append(urls)
                   if groups: break
               if len(groups)!=1:
-                  return dict(status='review-required',reason='no unique agreeing group',automaticTransferAllowed=False)
+                  return dict(status='review-required',reason='no unique agreeing group',automaticTransferAllowed=False,comparedCount=len(by_url),agreeingGroups=[list(g) for g in groups],largestSupportCount=len(groups[0]) if groups else 0)
               urls=groups[0]
               # Prefer a source with explicit encore and separate song rows; retain display spelling.
               candidates=[]
@@ -1119,7 +1119,7 @@ jobs:
                   candidates.append((len(rows),d['encoreKnown'],source,rows))
               count,known,source,rows=max(candidates,key=lambda x:(x[0],x[1],x[2]['url']))
               # Never use a merged or diagnostic-only title as the display value without review.
-              return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),automaticTransferAllowed=False,sourceIndependence='unverified')
+              return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),dissentingUrls=[u for u in by_url if u not in urls],automaticTransferAllowed=False,sourceIndependence='unverified')
           recommendation=select_recommendation(eligible,pairwise)
           official_performance=None
           official_status='not attempted'
