@@ -78,6 +78,24 @@ jobs:
                   relevance=8*exact_date+3*short_date+2*(artist.casefold() in normalized)+2*(not generic)-4*generic
                   sources.append(dict(url=url,title=title,searchRelevance=relevance))
               # Search all three query variants within the existing per-run limit.
+          history_path=pathlib.Path('data/setlist-search-candidates.json')
+          history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
+          cached=[]
+          for entry in history.get('searches',[]):
+              if (entry.get('artist'),entry.get('date'))!=(artist,str(date)): continue
+              for old in entry.get('successfulUrls',[])+entry.get('sources',[]):
+                  if not old.get('successfulUrl') and old.get('qualityStatus')!='candidate: completeness unverified': continue
+                  u=urllib.parse.urlsplit(old.get('url',''))
+                  if u.scheme!='https' or not u.hostname or u.username or u.password: continue
+                  if any(x['url']==old['url'] for x in cached): continue
+                  cached.append(dict(url=old['url'],title=old.get('title',''),successfulUrl=True))
+          for old in cached[:4]:
+              existing=next((x for x in sources if x['url']==old['url']),None)
+              if existing is not None:
+                  existing['searchRelevance']=100
+                  existing['previousCandidate']=True
+              else:
+                  sources.append(dict(url=old['url'],title=old['title'],searchRelevance=100,previousCandidate=True))
           sources.sort(key=lambda x:x['searchRelevance'],reverse=True)
           print('Search requests:',attempts,'Candidate domains:',len(domains))
           import urllib.robotparser, urllib.error, socket, ipaddress, time
@@ -673,7 +691,7 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
