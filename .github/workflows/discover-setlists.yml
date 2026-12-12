@@ -159,6 +159,49 @@ jobs:
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
+          def extract_circled_blocks(body):
+              parser=PageText()
+              parser.feed(body)
+              raw=''.join(parser.parts)
+              if artist.casefold() not in unicodedata.normalize('NFKC',raw).casefold(): return []
+              lines=[x.strip() for x in raw.splitlines() if x.strip()]
+              headings=[]
+              for i,line in enumerate(lines):
+                  m=re.fullmatch(r'\d+公演目\s*\((\d{4})/(\d{1,2})/(\d{1,2})(?:昼|夜)?\)',unicodedata.normalize('NFKC',line))
+                  if m:
+                      try: headings.append((i,datetime.date(*map(int,m.groups()))))
+                      except ValueError: pass
+              result=[]
+              for k,(start,d) in enumerate(headings):
+                  if d!=date: continue
+                  end=headings[k+1][0] if k+1<len(headings) else min(len(lines),start+250)
+                  songs=[]
+                  n=0
+                  en=0
+                  reset=False
+                  for line in lines[start+1:end]:
+                      if line.startswith(('〖','【')) and line.endswith(('〗','】')):
+                          reset=True
+                          continue
+                      m=re.match(r'^([①-⑳㉑-㉟㊱-㊿])\s*(.+)$',line)
+                      if m:
+                          num=int(unicodedata.normalize('NFKC',m[1]))
+                          if num!=n+1 and not (reset and num==1): return []
+                          n=num
+                          reset=False
+                          title=m[2].strip()
+                          cover=re.match(r'^[^「]+「([^」]+)」',title)
+                          if cover: title=cover[1]
+                          songs.append(title)
+                          continue
+                      m=re.match(r'^EN(\d+)\s*(.+)$',line,re.I)
+                      if m and songs:
+                          if int(m[1])!=en+1: return []
+                          en+=1
+                          songs.append('(EN)'+m[2].strip())
+                      if en and line.startswith('〆'): break
+                  if songs and en: result.append(songs)
+              return result
           def extract_livefans(body):
               parser=PageText()
               parser.feed(body)
@@ -234,6 +277,11 @@ jobs:
                   source['receivedCharacters']=len(body)
                   if kind=='text/html':
                       candidates=extract(body)
+                      if not candidates:
+                          candidates=extract_circled_blocks(body)
+                          if candidates:
+                              source['parseMethod']='dated-circled-blocks'
+                              source['orderStatus']='provisional: table cell and annotation validation pending'
                       if host in ('www.livefans.jp','livefans.jp') and re.fullmatch(r'/events/\d+/?',u.path):
                           specialized=extract_livefans(body)
                           if specialized:
@@ -263,7 +311,7 @@ jobs:
                               source['orderStatus']='unreliable: observed varying order'
                               source['eligibleForOrderComparison']=False
                           else:
-                              source['eligibleForOrderComparison']=True
+                              source['eligibleForOrderComparison']=source.get('parseMethod')!='dated-circled-blocks'
               except urllib.error.HTTPError as e:
                   source['fetchStatus']='HTTP '+str(e.code)
               except Exception as e:
