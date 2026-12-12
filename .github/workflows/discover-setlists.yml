@@ -676,7 +676,7 @@ jobs:
                           t=t[len(str(i+1)):]
                       if host=='idoldays.jp':
                           t=re.sub(r'YouTube\s*↗\s*\(外部サイト\)$','',t)
-                  if artist=='乃木坂46':
+                  if search_name=='乃木坂46':
                       t=re.sub(r'\s*\((?:センター[:：][^()]+|[一-龯ぁ-んァ-ヶ]{2,12}ソロ|[一-龯ぁ-んァ-ヶ]{2,12}(?:[・、,]\s*[一-龯ぁ-んァ-ヶ]{2,12})+)\)$','',t)
                   key=re.sub(r'[\s、,]+','',normalized_title(t))
                   rows.append(dict(raw=raw,title=t.strip(),key=key,encore=en))
