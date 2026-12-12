@@ -6,35 +6,50 @@
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
-          "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ..."
+          "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
+          "fetchStatus": "HTTP 301"
         },
         {
           "url": "https://www.livefans.jp/groups/10767",
-          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」"
+          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 67228
         },
         {
           "url": "https://motoryokoblog.com/?p=38410",
-          "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ..."
+          "title": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012 セット ...",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 141210
         },
         {
           "url": "https://ameblo.jp/melancholily000/entry-11279927960.html",
-          "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ"
+          "title": "GOLD GLIDER TOUR＊レポセトリまとめ | ＊*･.メランコリ",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 106991
         },
         {
           "url": "https://livelog41.seesaa.net/article/263259212.html",
-          "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07"
+          "title": "BUMP OF CHICKEN | 幕張メッセ | 2012/04/07",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28774
         },
         {
           "url": "https://lsecret-gardenl.com/good-glider-tour/",
-          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ..."
+          "title": "BUMP OF CHICKEN 2011-2012 TOUR “GOOD GLIDER ...",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 473393
         },
         {
           "url": "https://livevault.jp/concerts/621e8c97",
-          "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」"
+          "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 77922
         },
         {
           "url": "https://www.livefans.jp/events/79363",
-          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」"
+          "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 199864
         }
       ]
     }
