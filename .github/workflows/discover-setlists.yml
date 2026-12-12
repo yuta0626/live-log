@@ -51,6 +51,8 @@ jobs:
               (f'"{search_name}" {date.year}/{date.month}/{date.day} セットリスト','ja','jp'),
               (f'"{search_name}" {date.year} {date.month}月{date.day}日 ライブ 曲目 セトリ','ja','jp'),
           ]
+          if search_name=='BUMP OF CHICKEN':
+              queries.append((f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ (site:yawarakai.com OR site:setoli.monster OR site:livefans.jp OR site:motoryokoblog.com)','ja','jp'))
           sources=[]
           seen=set()
           domains=set()
@@ -62,8 +64,10 @@ jobs:
                   with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as response:
                       result=json.load(response)
               except Exception:
+                  if attempts>3: continue
                   raise SystemExit('Search API request failed')
               if result.get('error'):
+                  if attempts>3: continue
                   raise SystemExit('Search API returned an error')
               for row in result.get('organic_results',[])[:10]:
                   url=row.get('link','')
@@ -309,6 +313,13 @@ jobs:
                       if re.fullmatch(r'[-–—\s]*(?:encore|en|アンコール)[-–—\s:：]*',row,re.I):
                           if songs: encore=True
                           continue
+                      em=re.fullmatch(r'(?:en(?:core)?|アンコール)[.\s:-]*(\d{1,3})[.)、:：\s-]+\s*(.{1,200})',row,re.I)
+                      if em and songs:
+                          encore=True
+                          if int(em[1])!=en_count+1: break
+                          en_count+=1
+                          songs.append('(EN)'+em[2].strip())
+                          continue
                       m=re.fullmatch(r'(\d{1,3})[.)、:：-]\s*(.{1,200})',row)
                       if not m:
                           if songs: break
@@ -361,7 +372,7 @@ jobs:
                               title='(EN)'+title
                           songs.append(title)
                       elif songs:
-                          if re.fullmatch(r'(?:アンコール|ENCORE)\s*[:：]?',line,re.I):
+                          if re.fullmatch(r'(?:アンコール|ENCORE|EN)\s*[:：]?',line,re.I):
                               encore=True
                               encore_number=0
                               continue
@@ -703,6 +714,7 @@ jobs:
                   source['fetchStatus']='HTTP '+str(e.code)
               except Exception as e:
                   source['fetchStatus']=type(e).__name__
+                  source['fetchDetail']=str(e)[:200]
               print(host,source.get('fetchStatus'))
           # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
           def candidate_quality(songs):
