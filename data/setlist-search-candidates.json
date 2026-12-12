@@ -9049,7 +9049,7 @@
     {
       "artist": "BUMP",
       "date": "2013-08-09",
-      "requestId": "ccad0825-d65f-4fb2-9c6d-d155f96c04e8",
+      "requestId": "a2772569-8b58-4ac0-85b3-00574e820fc9",
       "sources": [
         {
           "url": "https://www.livefans.jp/events/165476",
@@ -9057,19 +9057,19 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 154447,
+          "receivedCharacters": 154443,
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
+            "花の名",
             "カルマ",
-            "firefly",
-            "プラネタリウム",
             "オンリー ロンリー グローリー",
             "虹を待つ人",
-            "メーデー",
-            "ダイヤモンド",
-            "花の名",
+            "プラネタリウム",
             "Stage of the ground",
+            "ダイヤモンド",
+            "メーデー",
+            "firefly",
             "K",
             "天体観測",
             "ガラスのブルース"
@@ -9078,15 +9078,15 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
+            "花の名",
             "カルマ",
-            "firefly",
-            "プラネタリウム",
             "オンリー ロンリー グローリー",
             "虹を待つ人",
-            "メーデー",
-            "ダイヤモンド",
-            "花の名",
+            "プラネタリウム",
             "Stage of the ground",
+            "ダイヤモンド",
+            "メーデー",
+            "firefly",
             "K",
             "天体観測",
             "ガラスのブルース"
@@ -9099,7 +9099,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/2013-setlist",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 469113,
+          "receivedCharacters": 468704,
           "parseStatus": "single candidate",
           "songs": [
             "Stage of the ground",
@@ -9445,14 +9445,16 @@
           "title": "BUMP OF CHICKEN TOUR 2013 WILLPOLIS セットリスト",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 475915,
+          "receivedCharacters": 475922,
           "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://wisteriany.exblog.jp/21120487/",
           "title": "BUMP@横アリ セットリスト - Lilly - エキサイトブログ",
           "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 92909,
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://rockinon.com/live/detail/86893",
@@ -9476,7 +9478,7 @@
           "title": "【願望セトリ】BUMP OF CHICKEN30周年ツアーで聴きたい ...",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 281014,
+          "receivedCharacters": 281032,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -9484,7 +9486,7 @@
           "title": "BUMP OF CHICKEN TOUR「WILLPOLIS」2013 セットリスト ...",
           "searchRelevance": 1,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 135077,
+          "receivedCharacters": 134838,
           "parseStatus": "no dated numbered block"
         },
         {
