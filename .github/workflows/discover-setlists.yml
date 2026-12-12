@@ -227,6 +227,40 @@ jobs:
               return [songs] if songs else []
           rules={}
           checked=set()
+          def dated_links(body,base):
+              # Capture links together with the date in their enclosing list item or table row.
+              class Rows(HTMLParser):
+                  def __init__(self):
+                      super().__init__(convert_charrefs=True)
+                      self.rows=[]
+                      self.stack=[]
+                  def handle_starttag(self,tag,attrs):
+                      if tag in ('li','tr'): self.stack.append([tag,[],[]])
+                      if tag=='a' and self.stack:
+                          self.stack[-1][2].append(dict(attrs).get('href',''))
+                  def handle_data(self,data):
+                      if self.stack: self.stack[-1][1].append(data)
+                  def handle_endtag(self,tag):
+                      if self.stack and self.stack[-1][0]==tag:
+                          self.rows.append(self.stack.pop())
+              p=Rows()
+              p.feed(body)
+              out=[]
+              for _,parts,links in p.rows:
+                  label=unicodedata.normalize('NFKC',''.join(parts))
+                  if len(label)>500 or len(links)!=1: continue
+                  for m in re.finditer(r'(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日(?:\s*([・~～-])\s*(?:(\d{1,2})月)?(\d{1,2})日)?',label):
+                      try:
+                          first=datetime.date(*map(int,m.groups()[:3]))
+                          last=datetime.date(first.year,int(m[5] or first.month),int(m[6])) if m[6] else first
+                      except ValueError: continue
+                      if date not in (first,last) and not (m[4] in ('~','～','-') and first<=date<=last): continue
+                      target=urllib.parse.urljoin(base,links[0])
+                      u=urllib.parse.urlsplit(target)
+                      if u.scheme=='https' and u.hostname==urllib.parse.urlsplit(base).hostname and not u.fragment and target!=base:
+                          out.append((target,label[:150]))
+              return out
+          assert dated_links('<li><a href="/show">Concert</a> (2024年11月2日・11月3日)</li>','https://example.org/list')==[('https://example.org/show','Concert (2024年11月2日・11月3日)')] if date in (datetime.date(2024,11,2),datetime.date(2024,11,3)) else True
           queue=sources[:10]
           for source in queue:
               if len(queue)>14: raise RuntimeError('Queue limit exceeded')
@@ -304,6 +338,12 @@ jobs:
                               if not any(x in normalized for x in dates): continue
                               if len(queue)>=14 or any(x['url']==target for x in queue): continue
                               child=dict(url=target,title=label[:150],discoveredFrom=source['url'])
+                              queue.append(child)
+                              sources.append(child)
+                      if not candidates and not source.get('discoveredFrom'):
+                          for child_url,label in dated_links(body,target):
+                              if len(queue)>=14 or any(x['url']==child_url for x in queue): continue
+                              child=dict(url=child_url,title=label,discoveredFrom=source['url'],discoveryMethod='dated-list-row')
                               queue.append(child)
                               sources.append(child)
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
