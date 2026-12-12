@@ -33,20 +33,43 @@ jobs:
           date = datetime.date.fromisoformat(os.environ['CONCERT_DATE'])
           if not artist or len(artist)>150 or not os.environ.get('SERPAPI_KEY'):
               raise SystemExit('Invalid input or missing secret')
-          q = f'"{artist}" "{date.year}/{date.month}/{date.day}" (セトリ OR セットリスト OR setlist)'
-          params = dict(engine='google', q=q, hl='ja', gl='jp', api_key=os.environ['SERPAPI_KEY'])
-          try:
-              with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params), timeout=40) as response:
-                  result=json.load(response)
-          except Exception:
-              raise SystemExit('Search API request failed')
-          if result.get('error'):
-              raise SystemExit('Search API returned an error')
+          queries=[
+              (f'"{artist}" {date.year}年{date.month}月{date.day}日 セトリ','ja','jp'),
+              (f'"{artist}" {date.year}/{date.month}/{date.day} セットリスト','ja','jp'),
+              (f'"{artist}" {date.strftime("%B")} {date.day} {date.year} setlist','en','us'),
+          ]
           sources=[]
-          for row in result.get('organic_results',[])[:10]:
-              url=row.get('link','')
-              if urllib.parse.urlsplit(url).scheme=='https':
-                  sources.append(dict(url=url,title=row.get('title','')))
+          seen=set()
+          domains=set()
+          attempts=0
+          for q,hl,gl in queries:
+              attempts+=1
+              params=dict(engine='google',q=q,hl=hl,gl=gl,api_key=os.environ['SERPAPI_KEY'])
+              try:
+                  with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as response:
+                      result=json.load(response)
+              except Exception:
+                  raise SystemExit('Search API request failed')
+              if result.get('error'):
+                  raise SystemExit('Search API returned an error')
+              for row in result.get('organic_results',[])[:10]:
+                  url=row.get('link','')
+                  u=urllib.parse.urlsplit(url)
+                  title=row.get('title','')
+                  desc=(title+' '+row.get('snippet','')+' '+u.path).lower()
+                  if u.scheme!='https' or not u.hostname or u.path.lower().endswith('.pdf'):
+                      continue
+                  if not any(k in desc for k in ('セトリ','セットリスト','setlist','set list','曲目','演奏曲')):
+                      continue
+                  key=(u.hostname,u.path.rstrip('/'))
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  domains.add(u.hostname.removeprefix('www.'))
+                  sources.append(dict(url=url,title=title))
+              if len(domains)>=4:
+                  break
+          print('Search requests:',attempts,'Candidate domains:',len(domains))
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
