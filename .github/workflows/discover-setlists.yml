@@ -371,6 +371,25 @@ jobs:
                   source['fetchStatus']='received HTML' if kind=='text/html' else 'unsupported content type'
                   source['receivedCharacters']=len(body)
                   if kind=='text/html':
+                      # Structural diagnostics only: do not publish page text or change candidate selection.
+                      if host.removeprefix('www.') in ('idoldays.jp','48pedia.org','livevault.jp'):
+                          class StructureProbe(HTMLParser):
+                              def __init__(self):
+                                  super().__init__()
+                                  self.tags={}
+                                  self.markers={}
+                              def handle_starttag(self,tag,attrs):
+                                  if tag in ('ol','ul','li','table','tr','td','h2','h3','article','main','script'):
+                                      self.tags[tag]=self.tags.get(tag,0)+1
+                                  a=dict(attrs)
+                                  for key in ('class','id','itemprop','data-testid','type'):
+                                      for token in (a.get(key) or '').split():
+                                          if len(token)<=100 and re.fullmatch(r'[A-Za-z0-9_:/.-]+',token) and re.search(r'set.?list|song|track|music|breadcrumb|json|concert|wikitable',token,re.I):
+                                              label=tag+':'+key+':'+token
+                                              self.markers[label]=self.markers.get(label,0)+1
+                          probe=StructureProbe()
+                          probe.feed(body)
+                          source['structureDiagnostics']=dict(tags=probe.tags,markers=dict(sorted(probe.markers.items(),key=lambda x:-x[1])[:60]))
                       candidates=extract(body)
                       detailed=extract_explicit_m_blocks(body)
                       if detailed:
