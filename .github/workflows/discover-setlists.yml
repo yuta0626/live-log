@@ -830,6 +830,14 @@ jobs:
                                   official_trace.append('image tags in raw/decoded HTML: '+str(len(re.findall(r'<img\b',html,re.I)))+'/'+str(len(re.findall(r'<img\b',decoded,re.I))))
                                   if not logos:
                                       official_trace.append('image CDN references: '+str(len(re.findall(r'https://[^"\s<>\\]+imagewave\.pictures/[^"\s<>\\]+',decoded))))
+                                  if not logos:
+                                      # Hydration data may contain URLs without rendered image elements.
+                                      refs=list(dict.fromkeys(re.findall(r'https://bump\.imagewave\.pictures/[^"\s<>\\]+',decoded)))
+                                      for ref in refs[:12]:
+                                          pos=decoded.find(ref)
+                                          context=decoded[max(0,pos-180):pos+len(ref)+180]
+                                          official_trace.append('CDN candidate: '+ref[:500])
+                                          official_trace.append('CDN context: '+context[:850])
                                   matches.append(dict(liveName=title,venue=venue,prefecture=pref if pref=='北海道' else pref[:-1],url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
                       except Exception as e:
                           official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
