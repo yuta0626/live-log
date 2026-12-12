@@ -1,5 +1,5 @@
 import os,json,re,time,urllib.request,urllib.parse,datetime
-from photo_quality import assess
+from photo_quality import assess, build_references
 from pathlib import Path
 key=os.environ['SERPAPI_KEY']
 if not key: raise SystemExit('Missing API key')
@@ -55,6 +55,8 @@ if Path('photos/feedback.json').exists():
  blocked.update(json.loads(Path('photos/feedback.json').read_text()).get('urls',[]))
 if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
+build_references(24)
+publish(True)
 before=len(out)
 # Avoid rechecking previously rejected or pending URLs on every search.
 review_path=Path('photos/review.json')
