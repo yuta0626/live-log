@@ -87,6 +87,114 @@ jobs:
                   if len(body)>limit:
                       raise ValueError('Response too large')
                   return body.decode(res.headers.get_content_charset() or 'utf-8',errors='replace'),res.headers.get_content_type()
+          import re, unicodedata
+          from html.parser import HTMLParser
+          class PageText(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.parts=[]
+                  self.skip=0
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('script','style','noscript'): self.skip+=1
+                  if tag in ('p','div','li','br','tr','h1','h2','h3','h4','section'): self.parts.append('\n')
+              def handle_endtag(self,tag):
+                  if tag in ('script','style','noscript'): self.skip=max(0,self.skip-1)
+                  if tag in ('p','div','li','tr','h1','h2','h3','h4','section'): self.parts.append('\n')
+              def handle_data(self,data):
+                  if not self.skip: self.parts.append(data)
+          def extract(body):
+              parser=PageText()
+              parser.feed(body)
+              lines=[x.strip() for x in unicodedata.normalize('NFKC',''.join(parser.parts)).splitlines() if x.strip()]
+              if artist.casefold() not in ' '.join(lines).casefold():
+                  return []
+              pattern=re.compile(r'((?:19|20)\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})')
+              anchors=[]
+              for i,line in enumerate(lines):
+                  for m in pattern.finditer(line):
+                      try: anchors.append((i,datetime.date(*map(int,m.groups()))))
+                      except ValueError: pass
+              candidates=[]
+              for i,d in anchors:
+                  if d!=date: continue
+                  end=next((j for j,other in anchors if j>i and other!=date),len(lines))
+                  songs=[]
+                  for line in lines[i+1:min(end,i+250)]:
+                      m=re.match(r'^(?:M\s*)?(\d{1,3})[.)、:：-]\s*(.{1,100})
+          checked=set()
+          for source in sources[:10]:
+              u=urllib.parse.urlsplit(source['url'])
+              host=u.hostname
+              try:
+                  if host not in rules:
+                      robot=urllib.robotparser.RobotFileParser()
+                      try:
+                          body,_=read_public('https://'+host+'/robots.txt',512000)
+                          robot.parse(body.splitlines())
+                      except urllib.error.HTTPError as e:
+                          if e.code!=404:
+                              raise
+                          robot.parse(['User-agent: *','Disallow:'])
+                      rules[host]=robot
+                  robot=rules[host]
+                  if not robot.can_fetch(agent,source['url']):
+                      source['fetchStatus']='robots denied'
+                      continue
+                  delay=max(1,robot.crawl_delay(agent) or 0)
+                  rate=robot.request_rate(agent)
+                  if rate:
+                      delay=max(delay,rate.seconds/max(1,rate.requests))
+                  if delay>10:
+                      source['fetchStatus']='rate limit requires longer delay'
+                      continue
+                  if host in checked:
+                      time.sleep(delay)
+                  checked.add(host)
+                  body,kind=read_public(source['url'],2000000)
+                  source['fetchStatus']='received HTML' if kind=='text/html' else 'unsupported content type'
+                  source['receivedCharacters']=len(body)
+                  if kind=='text/html':
+                      candidates=extract(body)
+                      source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
+                      if len(candidates)==1:
+                          source['songs']=candidates[0]
+
+              except urllib.error.HTTPError as e:
+                  source['fetchStatus']='HTTP '+str(e.code)
+              except Exception as e:
+                  source['fetchStatus']=type(e).__name__
+              print(host,source.get('fetchStatus'))
+          groups={}
+          for source in sources:
+              if not source.get('songs'): continue
+              key=tuple(unicodedata.normalize('NFKC',x).casefold().strip() for x in source['songs'])
+              groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
+          print('Matching candidate groups:',[len(v) for v in groups.values()])
+          path=pathlib.Path('data/setlist-search-candidates.json')
+          path.parent.mkdir(exist_ok=True)
+          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
+          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources))
+          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print('Candidate URLs:',len(sources))
+          PY
+      - name: Publish candidate URLs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/setlist-search-candidates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public setlist candidate URLs"
+          git pull --rebase
+          git push
+,line,re.I)
+                      if m and int(m[1])==len(songs)+1:
+                          songs.append(m[2].strip())
+                      elif songs:
+                          if re.fullmatch(r'アンコール|ENCORE|MC',line,re.I): continue
+                          break
+                  if songs and songs not in candidates: candidates.append(songs)
+              return candidates
           rules={}
           checked=set()
           for source in sources[:10]:
