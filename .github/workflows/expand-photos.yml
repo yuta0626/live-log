@@ -16,6 +16,6 @@ jobs:
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add photos/blog-index.json
+          git add photos/blog-index.json index.html
           git diff --cached --quiet || git commit -m "Expand background photo index"
           git push
