@@ -98,7 +98,13 @@ jobs:
                   exact_date=any(d in normalized for d in dates)
                   short_date=any(d in normalized for d in date_variants)
                   generic=u.path.rstrip('/').casefold() in ('','/setlist','/setlists','/concerts') or '/category/' in u.path.casefold() or '/groups/' in u.path.casefold()
-                  relevance=8*exact_date+3*short_date+5*artist_evidence(normalized)+2*(not generic)-4*generic
+                  # Single-concert sites: reject explicit conflicting title dates, not tour archives.
+                  h=u.hostname.removeprefix('www.')
+                  single=(h=='dailysetlist.net' and re.fullmatch(r'/archives/\d+/?',u.path)) or (h=='setoli.monster' and re.fullmatch(r'/live/\d+/?',u.path)) or (h=='livefans.jp' and re.fullmatch(r'/events/\d+/?',u.path))
+                  title_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})(?!\d)',normalize('NFKC',title))
+                  if single and title_dates and (date.year,date.month,date.day) not in [tuple(map(int,d)) for d in title_dates]: continue
+                  if h=='setoli.monster' and not re.fullmatch(r'/live/\d+/?',u.path): continue
+                  relevance=8*exact_date+3*short_date+5*artist_evidence(normalized)+2*(not generic)-4*generic+8*bool(single and exact_date)
                   sources.append(dict(url=url,title=title,searchRelevance=relevance))
               # Search all three query variants within the existing per-run limit.
           history_path=pathlib.Path('data/setlist-search-candidates.json')
@@ -586,7 +592,7 @@ jobs:
                   u=urllib.parse.urlsplit(source['url'])
                   h=u.hostname.removeprefix('www.')
                   irrelevant=h=='instagram.com' or (h=='livefans.jp' and (u.path.startswith('/songs/') or u.path=='/'))
-                  return (irrelevant,h not in preferred)
+                  return (irrelevant,h not in preferred,-source.get('searchRelevance',0))
               sources.sort(key=fetch_priority)
           queue=[]
           initial_hosts=set()
