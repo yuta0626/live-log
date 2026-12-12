@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 0 1 * *'
+concurrency:
+  group: expand-photo-index
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -25,6 +28,8 @@ jobs:
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add photos/blog-index.json photos/review.json photos/quality-report.json
+          git add -- photos/
+          git diff --cached --quiet && exit 0
           git diff --cached --quiet || git commit -m "Expand background photo index"
+          git pull --rebase
           git push
