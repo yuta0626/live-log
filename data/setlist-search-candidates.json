@@ -699,20 +699,86 @@
               "。 \n \n 曲順の出典: 公式公開情報 (外部サイト) ( 2026年10月3日(土) 確認) \n \n \n 確認状態の見方 \n \n 未確認"
             ]
           },
+          "genericCandidates": [
+            [
+              "ホーム",
+              "/乃木坂46",
+              "/公演情報",
+              "/SETL!ST"
+            ]
+          ],
+          "parseMethod": "site-scoped-list",
+          "orderStatus": "provisional: scoped list, item text validation pending",
           "parseStatus": "single candidate",
           "songs": [
-            "ホーム",
-            "/乃木坂46",
-            "/公演情報",
-            "/SETL!ST"
+            "1SE・Overture",
+            "2ここにはないもの",
+            "3ありがちな恋愛",
+            "4制服のマネキン",
+            "5ハウス!",
+            "6ダンケシェーン",
+            "7私、起きる。",
+            "8のような存在",
+            "9僕のこと、知ってる?",
+            "10扇風機",
+            "11あの日、僕は咄嗟に嘘をついた",
+            "12Hard to say",
+            "13Another Ghost",
+            "14Threefold choice",
+            "15サヨナラ stay with me",
+            "16路面電車の街",
+            "17他の星から",
+            "18空扉YouTube ↗(外部サイト)",
+            "19全部 夢のままYouTube ↗(外部サイト)",
+            "20Wilderness worldYouTube ↗(外部サイト)",
+            "21インフルエンサーYouTube ↗(外部サイト)",
+            "22深読み",
+            "23いつかできるから今日できる",
+            "24あらかじめ語られるロマンス",
+            "25ジコチューで行こう！YouTube ↗(外部サイト)",
+            "26君に叱られたYouTube ↗(外部サイト)",
+            "27裸足でSummerYouTube ↗(外部サイト)",
+            "28Sing Out!YouTube ↗(外部サイト)",
+            "(EN)29キャラバンは眠らない",
+            "(EN)30他人のそら似",
+            "(EN)31これから",
+            "(EN)32乃木坂の詩"
           ],
           "eligibleForOrderComparison": false,
-          "qualityStatus": "navigation detected",
+          "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "ホーム",
-            "/乃木坂46",
-            "/公演情報",
-            "/SETL!ST"
+            "1SE・Overture",
+            "2ここにはないもの",
+            "3ありがちな恋愛",
+            "4制服のマネキン",
+            "5ハウス!",
+            "6ダンケシェーン",
+            "7私、起きる。",
+            "8のような存在",
+            "9僕のこと、知ってる?",
+            "10扇風機",
+            "11あの日、僕は咄嗟に嘘をついた",
+            "12Hard to say",
+            "13Another Ghost",
+            "14Threefold choice",
+            "15サヨナラ stay with me",
+            "16路面電車の街",
+            "17他の星から",
+            "18空扉YouTube ↗(外部サイト)",
+            "19全部 夢のままYouTube ↗(外部サイト)",
+            "20Wilderness worldYouTube ↗(外部サイト)",
+            "21インフルエンサーYouTube ↗(外部サイト)",
+            "22深読み",
+            "23いつかできるから今日できる",
+            "24あらかじめ語られるロマンス",
+            "25ジコチューで行こう！YouTube ↗(外部サイト)",
+            "26君に叱られたYouTube ↗(外部サイト)",
+            "27裸足でSummerYouTube ↗(外部サイト)",
+            "28Sing Out!YouTube ↗(外部サイト)",
+            "(EN)29キャラバンは眠らない",
+            "(EN)30他人のそら似",
+            "(EN)31これから",
+            "(EN)32乃木坂の詩"
           ]
         },
         {
@@ -803,14 +869,87 @@
               "修正はセトリタブから。 \n \n \n 乃木坂46の東京ドーム(2023年5月17日水曜日)のセットリスト・ライブ参戦記録です。セトリ投稿・感"
             ]
           },
-          "parseStatus": "no dated numbered block"
+          "genericCandidates": [],
+          "parseMethod": "site-scoped-list",
+          "orderStatus": "provisional: scoped list, item text validation pending",
+          "parseStatus": "single candidate",
+          "songs": [
+            "1Overture",
+            "2ここにはないもの",
+            "3ありがちな恋愛",
+            "4制服のマネキン",
+            "5ハウス!",
+            "6ダンケシェーン",
+            "7私、起きる。",
+            "8のような存在",
+            "9僕のこと、知ってる?",
+            "10扇風機",
+            "11あの日 僕は咄嗟に嘘をついた",
+            "12Hard to say",
+            "13Another Ghost",
+            "14Threefold choice",
+            "15サヨナラ Stay with me",
+            "16路面電車の街",
+            "17他の星から",
+            "18空扉",
+            "19全部 夢のまま",
+            "20Wilderness world",
+            "21インフルエンサー",
+            "22深読み",
+            "23いつかできるから今日できる",
+            "24あらかじめ語られるロマンス",
+            "25ジコチューで行こう!",
+            "26君に叱られた",
+            "27裸足でSummer",
+            "28Sing Out !",
+            "(EN)E1キャラバンは眠らない",
+            "(EN)E2他人のそら似",
+            "(EN)E3これから",
+            "(EN)E4乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "1Overture",
+            "2ここにはないもの",
+            "3ありがちな恋愛",
+            "4制服のマネキン",
+            "5ハウス!",
+            "6ダンケシェーン",
+            "7私、起きる。",
+            "8のような存在",
+            "9僕のこと、知ってる?",
+            "10扇風機",
+            "11あの日 僕は咄嗟に嘘をついた",
+            "12Hard to say",
+            "13Another Ghost",
+            "14Threefold choice",
+            "15サヨナラ Stay with me",
+            "16路面電車の街",
+            "17他の星から",
+            "18空扉",
+            "19全部 夢のまま",
+            "20Wilderness world",
+            "21インフルエンサー",
+            "22深読み",
+            "23いつかできるから今日できる",
+            "24あらかじめ語られるロマンス",
+            "25ジコチューで行こう!",
+            "26君に叱られた",
+            "27裸足でSummer",
+            "28Sing Out !",
+            "(EN)E1キャラバンは眠らない",
+            "(EN)E2他人のそら似",
+            "(EN)E3これから",
+            "(EN)E4乃木坂の詩"
+          ]
         },
         {
           "url": "https://motoryokoblog.com/?p=38366",
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京 ...",
           "searchRelevance": 9,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 132579,
+          "receivedCharacters": 132867,
           "parseStatus": "single candidate",
           "songs": [
             "ここにはないもの",
@@ -904,7 +1043,7 @@
           "title": "乃木坂46 齋藤飛鳥 卒業コンサートのセトリや座席表",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 124281,
+          "receivedCharacters": 124243,
           "parseStatus": "single candidate",
           "songs": [
             "【乃木坂46 齋藤飛鳥 卒業コンサート】セットリスト"
@@ -934,7 +1073,7 @@
           "title": "乃木坂46 齋藤飛鳥 卒業コンサート",
           "searchRelevance": 4,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 118920,
+          "receivedCharacters": 118921,
           "structureDiagnostics": {
             "tags": {
               "script": 8,
@@ -1399,7 +1538,80 @@
               "ンサート」休演に関するお知らせ  - 乃木坂46公式サイト 2023年5月16日 \n \n \n \n 11.  ^   齋藤飛鳥卒コン影ナレを"
             ]
           },
-          "parseStatus": "no dated numbered block"
+          "genericCandidates": [],
+          "parseMethod": "site-scoped-list",
+          "orderStatus": "provisional: scoped list, item text validation pending",
+          "parseStatus": "single candidate",
+          "songs": [
+            "OVERTURE",
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "Hard to say",
+            "Another Ghost（齋藤飛鳥ソロ）",
+            "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）",
+            "サヨナラ Stay with me",
+            "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）",
+            "他の星から（齋藤飛鳥、遠藤さくら）",
+            "空扉（センター：梅澤美波）",
+            "全部 夢のまま（センター：与田祐希）",
+            "Wilderness world",
+            "インフルエンサー（センター：齋藤飛鳥、山下美月）",
+            "深読み",
+            "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）",
+            "裸足でSummer",
+            "Sing Out!",
+            "キャラバンは眠らない",
+            "他人のそら似",
+            "これから",
+            "乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "OVERTURE",
+            "ここにはないもの",
+            "ありがちな恋愛",
+            "制服のマネキン",
+            "ハウス!",
+            "ダンケシェーン",
+            "私、起きる。",
+            "のような存在",
+            "僕のこと、知ってる?",
+            "扇風機",
+            "あの日 僕は咄嗟に嘘をついた",
+            "Hard to say",
+            "Another Ghost（齋藤飛鳥ソロ）",
+            "Threefold choice（齋藤飛鳥、岩本蓮加、小川彩）",
+            "サヨナラ Stay with me",
+            "路面電車の街（齋藤飛鳥、賀喜遥香、山下美月）",
+            "他の星から（齋藤飛鳥、遠藤さくら）",
+            "空扉（センター：梅澤美波）",
+            "全部 夢のまま（センター：与田祐希）",
+            "Wilderness world",
+            "インフルエンサー（センター：齋藤飛鳥、山下美月）",
+            "深読み",
+            "いつかできるから今日できる（センター：齋藤飛鳥、久保史緒里）",
+            "あらかじめ語られるロマンス",
+            "ジコチューで行こう!",
+            "君に叱られた（センター：賀喜遥香、ドラム：齋藤飛鳥）",
+            "裸足でSummer",
+            "Sing Out!",
+            "キャラバンは眠らない",
+            "他人のそら似",
+            "これから",
+            "乃木坂の詩"
+          ]
         },
         {
           "url": "https://nogizaka46.net/setlist/jingu2023.html",
@@ -1517,7 +1729,80 @@
           ]
         }
       ],
-      "pairwiseAlignment": []
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://livevault.jp/concerts/afeb8705"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://motoryokoblog.com/?p=38366"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://idoldays.jp/setlists/3c9e7c0b-e16e-4bc7-b203-b2502ad3cb90/nogizaka46-saito-asuka-graduation-concert-day1-2023",
+            "https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E9%BD%8B%E8%97%A4%E9%A3%9B%E9%B3%A5_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://livevault.jp/concerts/afeb8705",
+            "https://motoryokoblog.com/?p=38366"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://livevault.jp/concerts/afeb8705",
+            "https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E9%BD%8B%E8%97%A4%E9%A3%9B%E9%B3%A5_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=38366",
+            "https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E9%BD%8B%E8%97%A4%E9%A3%9B%E9%B3%A5_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ]
     }
   ]
 }
