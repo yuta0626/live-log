@@ -8383,7 +8383,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "4b64fad8-b863-4efe-aa06-6d63d92ba863",
+      "requestId": "f377741b-1f75-47b7-bd13-6d601bfc24f0",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -8392,7 +8392,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502758,
+          "receivedCharacters": 501338,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8575,7 +8575,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141557,
+          "receivedCharacters": 141192,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -9140,7 +9140,7 @@
           "title": "BUMP OF CHICKEN 2012 TOUR 「GOLD GLIDER TOUR」",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 199864,
+          "receivedCharacters": 199858,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -9700,15 +9700,17 @@
         "liveName": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012",
         "venue": "国立代々木競技場第一体育館",
         "prefecture": "東京",
-        "url": "https://www.bumpofchicken.com/live_information/215"
+        "url": "https://www.bumpofchicken.com/live_information/215",
+        "officialLogoUrl": ""
       },
       "officialStatus": "verified date",
       "officialTrace": [
-        "search results: 1",
+        "official index year candidates: 1",
         "https://www.bumpofchicken.com/live_information/215",
         "robots received",
         "page characters: 237004",
-        "date rows: 1"
+        "date rows: 1",
+        "explicit concert image candidates: 0"
       ],
       "fallbackPerformance": null
     }
