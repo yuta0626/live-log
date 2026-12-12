@@ -133,12 +133,22 @@ jobs:
                   if d!=date: continue
                   end=next((j for j,other in anchors if j>i and other!=date),len(lines))
                   songs=[]
+                  encore=False
+                  encore_number=0
                   for line in lines[i+1:min(end,i+250)]:
                       m=re.match(r'^(?:M\s*)?(\d{1,3})[.)、:：-]\s*(.{1,100})$',line,re.I)
-                      if m and int(m[1])==len(songs)+1:
-                          songs.append(m[2].strip())
+                      if m and (int(m[1])==len(songs)+1 or (encore and int(m[1])==encore_number+1)):
+                          title=m[2].strip()
+                          if encore:
+                              encore_number+=1
+                              title='(EN)'+title
+                          songs.append(title)
                       elif songs:
-                          if re.fullmatch(r'アンコール|ENCORE|MC',line,re.I): continue
+                          if re.fullmatch(r'(?:アンコール|ENCORE)\s*[:：]?',line,re.I):
+                              encore=True
+                              encore_number=0
+                              continue
+                          if re.fullmatch(r'MC',line,re.I): continue
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
@@ -242,6 +252,11 @@ jobs:
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
                           source['songs']=candidates[0]
+                          if host in ('www.livefans.jp','livefans.jp'):
+                              source['orderStatus']='unreliable: observed varying order'
+                              source['eligibleForOrderComparison']=False
+                          else:
+                              source['eligibleForOrderComparison']=True
               except urllib.error.HTTPError as e:
                   source['fetchStatus']='HTTP '+str(e.code)
               except Exception as e:
@@ -249,7 +264,7 @@ jobs:
               print(host,source.get('fetchStatus'))
           groups={}
           for source in sources:
-              if not source.get('songs'): continue
+              if not source.get('songs') or not source.get('eligibleForOrderComparison'): continue
               key=tuple(unicodedata.normalize('NFKC',x).casefold().strip() for x in source['songs'])
               groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
           comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in groups.items()]
@@ -257,10 +272,11 @@ jobs:
               title=unicodedata.normalize('NFKC',title).casefold().strip()
               title=re.sub(r'^\(en\)\s*','',title)
               title=re.sub(r'\s*\(アコースティック\)$','',title)
+              title=re.sub(r'\s*\*acoustic$', '',title)
               return title.strip()
           normalized_groups={}
           for source in sources:
-              if not source.get('songs'): continue
+              if not source.get('songs') or not source.get('eligibleForOrderComparison'): continue
               key=tuple(normalized_title(x) for x in source['songs'])
               normalized_groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
           normalized_comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in normalized_groups.items()]
