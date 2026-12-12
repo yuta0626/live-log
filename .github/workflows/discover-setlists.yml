@@ -637,7 +637,7 @@ jobs:
           assert dated_links('<li><a href="/show">Concert</a> (2024年11月2日・11月3日)</li>','https://example.org/list')==[('https://example.org/show','Concert (2024年11月2日・11月3日)')] if date in (datetime.date(2024,11,2),datetime.date(2024,11,3)) else True
           # Preserve four slots for dated child links; favor diverse domains in the initial ten.
           if search_name=='BUMP OF CHICKEN':
-              preferred=('lsecret-gardenl.com','fuk-iju.com','yawarakai.com','seesaawiki.jp','motoryokoblog.com','setoli.monster','livevault.jp','dailysetlist.net','livefans.jp')
+              preferred=('lsecret-gardenl.com','fuk-iju.com','yawarakai.com','seesaawiki.jp','motoryokoblog.com','setoli.monster','livevault.jp','dailysetlist.net','livefans.jp','lignea.co.jp')
               def fetch_priority(source):
                   u=urllib.parse.urlsplit(source['url'])
                   h=u.hostname.removeprefix('www.')
@@ -956,7 +956,7 @@ jobs:
               if i!=len(a) or j!=len(b): return None
               return dict(songs=[title for _,title in merged],encoreStartIndex=next((k for k,(en,_) in enumerate(merged) if en),None),splits=splits)
           # Provisional parsers may participate in diagnostic comparison, not automatic transfer.
-          eligible=[x for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks','site-scoped-list'))]
+          eligible=[x for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and (x.get('eligibleForOrderComparison') or x.get('parseMethod') in ('dated-circled-blocks','explicit-m-blocks','site-scoped-list'))]
           def ellipsis_key(title):
               return re.sub(r'(?:\.{3,}|…+|・{3,})$', '',title).rstrip() or title
           def align_with_spelling(a,b):
