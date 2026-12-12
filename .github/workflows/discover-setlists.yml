@@ -816,53 +816,7 @@ jobs:
                                   h=re.sub(r'\s*(?:全公演)?(?:セットリスト|セトリ)(?:まとめ)?\s*$','',h).strip()
                               h=re.sub(r'^BUMP OF CHICKEN\s*','',h,flags=re.I).strip()
                               original=h
-                              h=re.sub(rf'\s+{date.year}
-                              if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',h,re.I):
-                                  candidates.add(h.upper())
-                                  title_spellings.setdefault(h.upper(),{}).setdefault(host,set()).add(original)
-                          # Ambiguous archive headings are not votes unless the dated heading identifies the tour.
-                          dated_prefix=line[:m.start()].strip()
-                          dated_prefix=re.sub(r'^BUMP OF CHICKEN\s*','',dated_prefix,flags=re.I)
-                          if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',dated_prefix,re.I):
-                              candidates={dated_prefix.upper()}
-                          if len(candidates)==1:
-                              title_votes.setdefault(next(iter(candidates)),{})[host]=url
-
-                  except Exception: continue
-              winners=[(k,v) for k,v in votes.items() if len(v)>=2]
-              if len(winners)==1:
-                  (venue,pref),refs=winners[0]
-                  fallback=dict(liveName='',venue=venue,prefecture=pref,urls=list(refs.values()),supportCount=len(refs))
-                  titles=[(t,v) for t,v in title_votes.items() if len(v)>=2]
-                  if len(titles)==1:
-                      t,v=titles[0]
-                      spellings={}
-                      for host in v:
-                          for spelling in title_spellings.get(t,{}).get(host,set()):
-                              spellings.setdefault(spelling.upper(),set()).add(host)
-                      full=[s for s,hosts in spellings.items() if len(hosts)>=2 and s!=t]
-                      display=full[0] if len(full)==1 else t
-                      fallback.update(liveName=search_name+' '+display,titleUrls=list(v.values()),titleSupportCount=len(v))
-          print('Official performance:',official_status)
-
-          path=pathlib.Path('data/setlist-search-candidates.json')
-          path.parent.mkdir(exist_ok=True)
-          data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
-          data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)])[:20],comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,fallbackPerformance=fallback))
-          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-          print('Candidate URLs:',len(sources))
-          PY
-      - name: Publish candidate URLs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/setlist-search-candidates.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update public setlist candidate URLs"
-          git pull --rebase
-          git push
-,'',h).strip()
+                              h=re.sub(rf'\s+{date.year}$','',h).strip()
                               if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 &!._-]{2,80}(?:TOUR|LIVE|CONCERT)',h,re.I):
                                   candidates.add(h.upper())
                           # Ambiguous archive headings are not votes unless the dated heading identifies the tour.
