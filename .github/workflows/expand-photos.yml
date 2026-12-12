@@ -1,0 +1,21 @@
+name: Expand photo index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/expand-photos.yml'
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/expand_photos.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add photos/blog-index.json
+          git diff --cached --quiet || git commit -m "Expand background photo index"
+          git push
