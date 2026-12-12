@@ -62,6 +62,8 @@ jobs:
                   queries.append((f'"{search_name}" "{date.year}" {date.month}月{date.day}日 セトリ site:{site}','ja','jp'))
           if search_name=='BUMP OF CHICKEN':
               queries.append((f'site:livefans.jp/events/ "{search_name}" "{date.year}.{date.month:02}.{date.day:02}"','ja','jp'))
+          if search_name=='BUMP OF CHICKEN':
+              queries.append((f'site:livefans.jp/groups/ "{search_name}" "{date.year}/{date.month:02}/{date.day:02}"','ja','jp'))
           sources=[]
           seen=set()
           domains=set()
@@ -647,7 +649,14 @@ jobs:
               out=[]
               for _,parts,links in p.rows:
                   label=unicodedata.normalize('NFKC',''.join(parts))
-                  if len(label)>500 or len(links)!=1: continue
+                  if len(label)>500: continue
+                  event_links=list(dict.fromkeys(h for h in links if re.fullmatch(r'/events/\d+/?',urllib.parse.urlsplit(h).path)))
+                  if urllib.parse.urlsplit(base).hostname.removeprefix('www.')=='livefans.jp' and len(event_links)==1:
+                      dates=re.findall(r'(?<!\d)(\d{4})[./-](\d{1,2})[./-](\d{1,2})(?!\d)',label)
+                      if len(set(dates))==1 and tuple(map(int,dates[0]))==(date.year,date.month,date.day):
+                          target=urllib.parse.urljoin(base,event_links[0])
+                          if urllib.parse.urlsplit(target).hostname==urllib.parse.urlsplit(base).hostname: out.append((target,label[:150]))
+                  if len(links)!=1: continue
                   for m in re.finditer(r'(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日(?:\s*([・~～-])\s*(?:(\d{1,2})月)?(\d{1,2})日)?',label):
                       try:
                           first=datetime.date(*map(int,m.groups()[:3]))
