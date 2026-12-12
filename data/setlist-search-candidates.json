@@ -10853,6 +10853,992 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2014-04-06",
+      "requestId": "13b5662a-11eb-4321-a890-0d759cabe74c",
+      "sources": [
+        {
+          "url": "https://let-bygones-be-bygones.com/2014/04/06/bump-of-chicken-willpolis-2014/",
+          "title": "BUMP OF CHICKEN WILLPOLIS 2014(04/06[Sun]) 幕張 ...",
+          "searchRelevance": 18,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 73426,
+          "parseStatus": "ambiguous"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 18,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210267,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "WILL",
+              "stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "サザンクロス",
+              "(please)forgive",
+              "友達の唄",
+              "smile",
+              "宇宙飛行士への手紙",
+              "睡眠時間",
+              "グロリアスレボリューション",
+              "ray",
+              "トーチ",
+              "white note",
+              "天体観測",
+              "ガラスのブルース",
+              "(EN)リトルブレイバー",
+              "(EN)ダイヤモンド",
+              "(EN)真っ赤な空を見ただろうか"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "WILL",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間",
+            "グロリアスレボリューション",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リトルブレイバー",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "WILL",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間",
+            "グロリアスレボリューション",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リトルブレイバー",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "WILL",
+                "title": "WILL",
+                "key": "will",
+                "encore": false
+              },
+              {
+                "raw": "stage of the ground",
+                "title": "stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "サザンクロス",
+                "title": "サザンクロス",
+                "key": "サザンクロス",
+                "encore": false
+              },
+              {
+                "raw": "(please)forgive",
+                "title": "(please)forgive",
+                "key": "(please)forgive",
+                "encore": false
+              },
+              {
+                "raw": "友達の唄",
+                "title": "友達の唄",
+                "key": "友達の唄",
+                "encore": false
+              },
+              {
+                "raw": "smile",
+                "title": "smile",
+                "key": "smile",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "睡眠時間",
+                "title": "睡眠時間",
+                "key": "睡眠時間",
+                "encore": false
+              },
+              {
+                "raw": "グロリアスレボリューション",
+                "title": "グロリアスレボリューション",
+                "key": "グロリアスレボリューション",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "トーチ",
+                "title": "トーチ",
+                "key": "トーチ",
+                "encore": false
+              },
+              {
+                "raw": "white note",
+                "title": "white note",
+                "key": "whitenote",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "(EN)リトルブレイバー",
+                "title": "リトルブレイバー",
+                "key": "リトルブレイバー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/entry/20140407/p1",
+          "title": "BUMP OF CHICKEN「WILLPOLIS 2014」 4/6＠幕張メッセ",
+          "searchRelevance": 10,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 54862,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "「BUMP OF CHICKEN WILLPOLIS 2014」全公演セトリ",
+          "searchRelevance": 7,
+          "resolvedUrl": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 489789,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "WILL",
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "サザンクロス",
+              "(please)forgive",
+              "友達の唄",
+              "smile",
+              "宇宙飛行士への手紙",
+              "睡眠時間(アコースティックバージョン)",
+              "グロリアスレボリューション (アコースティックバージョン)",
+              "ray",
+              "トーチ",
+              "white note",
+              "天体観測",
+              "ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "WILL",
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間(アコースティックバージョン)",
+            "グロリアスレボリューション (アコースティックバージョン)",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リトルブレイバー",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "WILL",
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間(アコースティックバージョン)",
+            "グロリアスレボリューション (アコースティックバージョン)",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リトルブレイバー",
+            "(EN)ダイヤモンド",
+            "(EN)真っ赤な空を見ただろうか"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "WILL",
+                "title": "WILL",
+                "key": "will",
+                "encore": false
+              },
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "サザンクロス",
+                "title": "サザンクロス",
+                "key": "サザンクロス",
+                "encore": false
+              },
+              {
+                "raw": "(please)forgive",
+                "title": "(please)forgive",
+                "key": "(please)forgive",
+                "encore": false
+              },
+              {
+                "raw": "友達の唄",
+                "title": "友達の唄",
+                "key": "友達の唄",
+                "encore": false
+              },
+              {
+                "raw": "smile",
+                "title": "smile",
+                "key": "smile",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "睡眠時間(アコースティックバージョン)",
+                "title": "睡眠時間(アコースティックバージョン)",
+                "key": "睡眠時間(アコースティックバージョン)",
+                "encore": false
+              },
+              {
+                "raw": "グロリアスレボリューション (アコースティックバージョン)",
+                "title": "グロリアスレボリューション (アコースティックバージョン)",
+                "key": "グロリアスレボリューション(アコースティックバージョン)",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "トーチ",
+                "title": "トーチ",
+                "key": "トーチ",
+                "encore": false
+              },
+              {
+                "raw": "white note",
+                "title": "white note",
+                "key": "whitenote",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "(EN)リトルブレイバー",
+                "title": "リトルブレイバー",
+                "key": "リトルブレイバー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://livevault.jp/concerts/01139afd",
+          "title": "グランディ・21 セキスイハイムスーパーアリーナ",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 81279,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 37,
+              "main": 1,
+              "h2": 3,
+              "ol": 2,
+              "li": 20
+            },
+            "markers": {
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1,
+              "p:class:tracking-widest": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ol",
+                "heading": "セットリスト（BUMP OF CHICKEN BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」 6/15 グランディ・21 セキスイハイムスーパーアリーナ）",
+                "items": 16,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "セットリスト（BUMP OF CHICKEN BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」 6/15 グランディ・21 セキスイハイムスーパーアリーナ）",
+                "items": 4,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": []
+          },
+          "parseStatus": "single candidate",
+          "songs": [
+            "1WILL",
+            "2Stage of the ground",
+            "3firefly",
+            "4虹を待つ人",
+            "5サザンクロス",
+            "6(please)forgive",
+            "7友達の唄",
+            "8Smile",
+            "9宇宙飛行士への手紙",
+            "10睡眠時間",
+            "11歩く幽霊",
+            "12ray",
+            "13トーチ",
+            "14white note",
+            "15天体観測",
+            "16ガラスのブルース",
+            "(EN)E1ランプ",
+            "(EN)E2プレゼント",
+            "(EN)E3メーデー",
+            "(EN)E4DANNY"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "1WILL",
+            "2Stage of the ground",
+            "3firefly",
+            "4虹を待つ人",
+            "5サザンクロス",
+            "6(please)forgive",
+            "7友達の唄",
+            "8Smile",
+            "9宇宙飛行士への手紙",
+            "10睡眠時間",
+            "11歩く幽霊",
+            "12ray",
+            "13トーチ",
+            "14white note",
+            "15天体観測",
+            "16ガラスのブルース",
+            "(EN)E1ランプ",
+            "(EN)E2プレゼント",
+            "(EN)E3メーデー",
+            "(EN)E4DANNY"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "1WILL",
+                "title": "1WILL",
+                "key": "1will",
+                "encore": false
+              },
+              {
+                "raw": "2Stage of the ground",
+                "title": "2Stage of the ground",
+                "key": "2stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "3firefly",
+                "title": "3firefly",
+                "key": "3firefly",
+                "encore": false
+              },
+              {
+                "raw": "4虹を待つ人",
+                "title": "4虹を待つ人",
+                "key": "4虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "5サザンクロス",
+                "title": "5サザンクロス",
+                "key": "5サザンクロス",
+                "encore": false
+              },
+              {
+                "raw": "6(please)forgive",
+                "title": "6(please)forgive",
+                "key": "6(please)forgive",
+                "encore": false
+              },
+              {
+                "raw": "7友達の唄",
+                "title": "7友達の唄",
+                "key": "7友達の唄",
+                "encore": false
+              },
+              {
+                "raw": "8Smile",
+                "title": "8Smile",
+                "key": "8smile",
+                "encore": false
+              },
+              {
+                "raw": "9宇宙飛行士への手紙",
+                "title": "9宇宙飛行士への手紙",
+                "key": "9宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "10睡眠時間",
+                "title": "10睡眠時間",
+                "key": "10睡眠時間",
+                "encore": false
+              },
+              {
+                "raw": "11歩く幽霊",
+                "title": "11歩く幽霊",
+                "key": "11歩く幽霊",
+                "encore": false
+              },
+              {
+                "raw": "12ray",
+                "title": "12ray",
+                "key": "12ray",
+                "encore": false
+              },
+              {
+                "raw": "13トーチ",
+                "title": "13トーチ",
+                "key": "13トーチ",
+                "encore": false
+              },
+              {
+                "raw": "14white note",
+                "title": "14white note",
+                "key": "14whitenote",
+                "encore": false
+              },
+              {
+                "raw": "15天体観測",
+                "title": "15天体観測",
+                "key": "15天体観測",
+                "encore": false
+              },
+              {
+                "raw": "16ガラスのブルース",
+                "title": "16ガラスのブルース",
+                "key": "16ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "(EN)E1ランプ",
+                "title": "E1ランプ",
+                "key": "e1ランプ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E2プレゼント",
+                "title": "E2プレゼント",
+                "key": "e2プレゼント",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E3メーデー",
+                "title": "E3メーデー",
+                "key": "e3メーデー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E4DANNY",
+                "title": "E4DANNY",
+                "key": "e4danny",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://dailysetlist.net/archives/5446",
+          "title": "2015年8月4日 - [ - BUMP OF CHICKEN",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 167146,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://onedayjunctions.hatenablog.com/entry/2014/08/01/025707",
+          "title": "【セトリあり】WILLPOLIS 2014 FINAL - One Day Junctions",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 77553,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2014-setlist/",
+          "title": "2014年 イベントライブ セトリまとめ | The Chickens",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/events/223519",
+          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 188018,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://livevault.jp/concerts/f11d7351",
+          "title": "BUMP OF CHICKEN TOUR ホームシック衛星2024 有明 ...",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/events/2099",
+          "title": "BUMP OF CHICKEN ＠ ROLLING HALL (韓国) (2004.12.19)",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/songs/1977/page:3",
+          "title": "Stage of the ground",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://makeitmetal.jp/song/bump-of-chicken-68/",
+          "title": "アリア（BUMP OF CHICKEN）のライブ演奏回数・セトリ",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 129267,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://livevault.jp/concerts/2bb25d04",
+          "title": "BUMP OF CHICKEN TOUR 2019 aurora ark Zepp Sapporo ...",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "title": "BUMP OF CHICKEN｜ライブ2023 セトリ be there【全20公演】",
+          "searchRelevance": 7,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 124937,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/103318",
+          "title": "BUMP OF CHICKEN WILLPOLIS 2014 全公演・日替わり曲",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/songs/64400",
+          "title": "Smile - BUMP OF CHICKEN",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/songs/214154",
+          "title": "WILL/BUMP OF CHICKEN(バンプ・オブ・チキン)の演奏された ...",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.livefans.jp/groups/36149",
+          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38404",
+          "title": "BUMP OF CHICKEN TOUR WILLPOLIS 2014 セットリスト ...",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://www.livefans.jp/groups/37316",
+          "title": "BUMP OF CHICKEN Live at STUDIO COAST",
+          "searchRelevance": 1
+        },
+        {
+          "url": "https://livemylove.seesaa.net/category/21195880-3.html",
+          "title": "BUMP OF CHICKEN: (3) MusicRead ツアーレポート2014",
+          "searchRelevance": 1
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "「BUMP OF CHICKEN WILLPOLIS 2014」全公演セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://livevault.jp/concerts/01139afd",
+          "title": "グランディ・21 セキスイハイムスーパーアリーナ",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "will",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間",
+            "グロリアスレボリューション",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(en)リトルブレイバー",
+            "(en)ダイヤモンド",
+            "(en)真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "will",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間(アコースティックバージョン)",
+            "グロリアスレボリューション (アコースティックバージョン)",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(en)リトルブレイバー",
+            "(en)ダイヤモンド",
+            "(en)真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "1will",
+            "2stage of the ground",
+            "3firefly",
+            "4虹を待つ人",
+            "5サザンクロス",
+            "6(please)forgive",
+            "7友達の唄",
+            "8smile",
+            "9宇宙飛行士への手紙",
+            "10睡眠時間",
+            "11歩く幽霊",
+            "12ray",
+            "13トーチ",
+            "14white note",
+            "15天体観測",
+            "16ガラスのブルース",
+            "(en)e1ランプ",
+            "(en)e2プレゼント",
+            "(en)e3メーデー",
+            "(en)e4danny"
+          ],
+          "domains": [
+            "livevault.jp"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "will",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間",
+            "グロリアスレボリューション",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "リトルブレイバー",
+            "ダイヤモンド",
+            "真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "will",
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please)forgive",
+            "友達の唄",
+            "smile",
+            "宇宙飛行士への手紙",
+            "睡眠時間(アコースティックバージョン)",
+            "グロリアスレボリューション (アコースティックバージョン)",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "リトルブレイバー",
+            "ダイヤモンド",
+            "真っ赤な空を見ただろうか"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "1will",
+            "2stage of the ground",
+            "3firefly",
+            "4虹を待つ人",
+            "5サザンクロス",
+            "6(please)forgive",
+            "7友達の唄",
+            "8smile",
+            "9宇宙飛行士への手紙",
+            "10睡眠時間",
+            "11歩く幽霊",
+            "12ray",
+            "13トーチ",
+            "14white note",
+            "15天体観測",
+            "16ガラスのブルース",
+            "e1ランプ",
+            "e2プレゼント",
+            "e3メーデー",
+            "e4danny"
+          ],
+          "domains": [
+            "livevault.jp"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://livevault.jp/concerts/01139afd"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+            "https://livevault.jp/concerts/01139afd"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false
+      },
+      "officialPerformance": {
+        "liveName": "BUMP OF CHICKEN WILLPOLIS 2014",
+        "venue": "幕張メッセ国際展示場9・10・11ホール",
+        "prefecture": "千葉",
+        "url": "https://www.bumpofchicken.com/live_information/332",
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/b40039b8-30ba-4b40-40b0-c2e7842f5f00/public"
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 4",
+        "https://www.bumpofchicken.com/live_information/335",
+        "robots received",
+        "page characters: 234994",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/334",
+        "robots received",
+        "page characters: 235034",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/333",
+        "robots received",
+        "page characters: 235187",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/332",
+        "robots received",
+        "page characters: 237955",
+        "date rows: 1",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0"
+      ],
+      "fallbackPerformance": null
     }
   ]
 }
