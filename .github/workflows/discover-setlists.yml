@@ -65,6 +65,11 @@ jobs:
           domains=set()
           attempts=0
           for q,hl,gl in queries:
+              # Avoid redundant domain searches when a date-matched result is already available.
+              if attempts>=5 and search_name=='BUMP OF CHICKEN':
+                  site=q.rsplit('site:',1)[-1].split('/')[0]
+                  if any(urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.')==site and x.get('searchRelevance',0)>=18 for x in sources):
+                      continue
               attempts+=1
               params=dict(engine='google',q=q,hl=hl,gl=gl,api_key=os.environ['SERPAPI_KEY'])
               try:
@@ -601,7 +606,9 @@ jobs:
               songs=[]
               for m in re.finditer(r'曲の詳細を見る[\s\S]{0,200}?曲の紐付けについて指摘/訂正する\s*([^\n]+)',section):
                   title=m[1].strip()
-                  if not title or len(title)>100 or title.startswith(('iTunes','レコチョク','HMV','Amazon')): return []
+                  if not title or len(title)>100 or title.startswith(('iTunes','レコチョク','HMV','Amazon')):
+                      songs=[]
+                      break
                   songs.append(title)
               if songs and len(songs)==section.count('曲の詳細を見る'): return [songs]
               # Alternate layout: explicit numbered rows, only within the bounded setlist section.
