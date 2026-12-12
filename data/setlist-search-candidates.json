@@ -7718,7 +7718,7 @@
     {
       "artist": "BUMP",
       "date": "2012-07-04",
-      "requestId": "0d03a278-3ede-4dd9-8e3c-828fcc14f1fb",
+      "requestId": "937cf430-b772-42d4-b5de-e5a0f3b3ef8d",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
@@ -7727,7 +7727,7 @@
           "previousCandidate": true,
           "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 502337,
+          "receivedCharacters": 501935,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -7916,7 +7916,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 141159,
+          "receivedCharacters": 141567,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8097,7 +8097,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 210370,
+          "receivedCharacters": 210291,
           "parseStatus": "single candidate",
           "songs": [
             "三ツ星カルテット",
@@ -8515,11 +8515,6 @@
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://ameblo.jp/u-ta-chan/entry-11297089440.html",
-          "title": "「代々木 セトリ」他 ★ 7/7 2012 BUMP OF CHICKEN",
-          "searchRelevance": 7
-        },
-        {
           "url": "https://livevault.jp/concerts/621e8c97",
           "title": "BUMP OF CHICKEN 2011-12 TOUR 「GOOD GLIDER TOUR」",
           "searchRelevance": 7,
@@ -8553,6 +8548,11 @@
             "dateContexts": []
           },
           "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 7
         },
         {
           "url": "https://www.livefans.jp/groups/10767",
