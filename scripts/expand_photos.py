@@ -34,18 +34,25 @@ def publish(force=False):
   pulled=subprocess.run(['git','pull','--rebase'],capture_output=True,text=True,timeout=90)
   if pulled.returncode:
    conflicted=subprocess.run(['git','diff','--name-only','--diff-filter=U'],capture_output=True,text=True,check=True,timeout=30).stdout.splitlines()
-   if conflicted!=['photos/reference-features.json']:
+   supported={'photos/reference-features.json','photos/feedback-validation.json'}
+   if not conflicted or any(path not in supported for path in conflicted):
     raise RuntimeError('Photo checkpoint rebase conflict (no files overwritten): '+repr(conflicted)+' '+pulled.stderr[-800:])
-   path=Path('photos/reference-features.json')
-   upstream=json.loads(subprocess.check_output(['git','show',':2:photos/reference-features.json'],timeout=30))
-   local=json.loads(subprocess.check_output(['git','show',':3:photos/reference-features.json'],timeout=30))
-   combined=merge_reference_caches(upstream,local)
-   tmp=path.with_suffix('.tmp')
-   tmp.write_text(json.dumps(combined,separators=(',',':')))
-   tmp.replace(path)
-   subprocess.run(['git','add','--',str(path)],check=True,timeout=30)
+   for filename in conflicted:
+    path=Path(filename)
+    upstream=json.loads(subprocess.check_output(['git','show',':2:'+filename],timeout=30))
+    local=json.loads(subprocess.check_output(['git','show',':3:'+filename],timeout=30))
+    if filename=='photos/reference-features.json':
+     combined=merge_reference_caches(upstream,local)
+    else:
+     # This report is a reproducible summary, not cumulative state. Keep
+     # the most recent complete validation to avoid mixing separate runs.
+     combined=local if len(local.get('errors',[]))>=len(upstream.get('errors',[])) else upstream
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(combined,separators=(',',':')))
+    tmp.replace(path)
+    subprocess.run(['git','add','--',filename],check=True,timeout=30)
    subprocess.run(['git','-c','core.editor=true','rebase','--continue'],check=True,timeout=90)
-   print('Merged concurrent reference-cache updates without discarding either side',flush=True)
+   print('Merged concurrent photo checkpoint updates without discarding feature caches',flush=True)
   pushed=subprocess.run(['git','push'],capture_output=True,text=True,timeout=90)
   if pushed.returncode==0:
    last_publish=time.monotonic()
