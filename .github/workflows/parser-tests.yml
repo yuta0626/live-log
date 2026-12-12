@@ -23,7 +23,7 @@ jobs:
           end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
-          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation'}
+          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
           fixtures={'_yaw_test','_multi','_inline','_double','_dated_test'}
           env=dict(globals())
           count=0
@@ -63,18 +63,13 @@ jobs:
           for record in data['searches']:
               if record['artist'] not in ('BUMP','乃木坂','乃木坂46','BUMP OF CHICKEN'): continue
               env['search_name']='BUMP OF CHICKEN' if record['artist'].startswith('BUMP') else '乃木坂46'
-              eligible=[x for x in record['sources'] if x.get('eligibleForOrderComparison') and x.get('songs')]
-              for x in eligible: x['diagnosticSequence']=diag(x)
-              pairs=[]
-              for i,x in enumerate(eligible):
-                  for y in eligible[i+1:]:
-                      if urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(y['url']).hostname.removeprefix('www.'): continue
-                      dx,dy=x['diagnosticSequence'],y['diagnosticSequence']
-                      lx=dx['rows'][int(dx['openingOverture']):]
-                      ly=dy['rows'][int(dy['openingOverture']):]
-                      if [z['key'] for z in lx]!=[z['key'] for z in ly]: continue
-                      boundary='unknown' if not(dx['encoreKnown'] and dy['encoreKnown']) else ('same' if [z['encore'] for z in lx]==[z['encore'] for z in ly] else 'different')
-                      pairs.append(dict(urls=[x['url'],y['url']],diagnosticAlignment=dict(status='song-order-aligned',encoreBoundary=boundary)))
+              env['sources']=record['sources']
+              # Execute the exact production eligibility and comparison statements.
+              start=next(i for i,n in enumerate(tree.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='eligible' for t in n.targets))
+              end=next(i for i,n in enumerate(tree.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='recommendation' for t in n.targets))
+              exec(compile(ast.Module(body=tree.body[start:end+1],type_ignores=[]),'production-replay','exec'),env)
+              eligible=env['eligible']
+              pairs=env['pairwise']
               result=env['select_recommendation'](eligible,pairs)
               print('Stored concert replay:',record['artist'],record['date'],result['status'],result.get('supportCount',0),len(result.get('songs',[])))
               assert not result['automaticTransferAllowed']
