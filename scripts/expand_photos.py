@@ -22,10 +22,10 @@ if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
 for x in out+ [{'src':u,'title':''} for u in sorted(existing)]:
  reason, fingerprint=assess(x,exclude,hashes,blocked)
- if reason: review.append({'src':x['src'],'reason':reason})
+ if reason: review.append({'src':x['src'],'reason':reason,'autoExclude':reason in {'manual exclusion','excluded keyword','announcement text','editorial article','similar to manually excluded image','feedback similarity favors exclusion'}})
 Path('photos/review.json').write_text(json.dumps({'candidates':review},ensure_ascii=False,indent=2))
 before=len(out)
-seen=existing|{x['src'] for x in out}
+seen=existing|{x['src'] for x in out}|blocked
 queries=['乃木坂46 ライブ 集合写真','乃木坂46 ライブ ユニット 歌唱','乃木坂46 ライブ ソロ 歌唱','乃木坂46 真夏の全国ツアー ライブ写真','乃木坂46 バースデーライブ 写真','乃木坂46 卒業コンサート ライブ写真','乃木坂46 5期生 6期生 ライブ写真','乃木坂46 メンバー オフショット','乃木坂46 メンバー 2ショット','乃木坂46 ブログ オフショット','乃木坂46 卒業メンバー ライブ 舞台裏','乃木坂46 ライブ 舞台裏']
 month=datetime.datetime.now(datetime.timezone.utc).month
 names=['遠藤さくら','賀喜遥香','井上和','池田瑛紗','川﨑桜','梅澤美波','久保史緒里','齋藤飛鳥','山下美月','西野七瀬','白石麻衣','生田絵梨花']
