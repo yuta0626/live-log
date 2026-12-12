@@ -1,5 +1,5 @@
 {
-  "revision": "8e747a37ac92a131b814543352fbb6bd4d7053cfae1b3c3ec544ad25ab555b6c",
+  "revision": "35c6b87ddab9a6c7b28c0f5e8c9393f65ae5bceb37dc5469fb87319dc8c207ee",
   "checked": {
     "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/2/image.jpg": {
       "reason": "unverified source",
@@ -30,6 +30,774 @@
       "hash": null
     },
     "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/05/20250519-tr-000062.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5000/12/20231204-tr-091000022.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DVPEBjWE--d/2/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://i.pinimg.com/736x/40/b3/21/40b321d70f8e5e5235acb64e36dc5150.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/FarXAC1aAAEwqkB?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/2026/10/202611030-st-192501.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/Gc1R6KWbsAA1sKU?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DR0LxZ5k70J/0/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.1242.com/wp-content/uploads/2023/02/F2_1949WEBRS.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.chunichi.co.jp/image/article/size1/c/1/b/6/c1b698933adc082d33865d307b727b4f_1.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3904110006454018895": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/125839/8": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.tbs.co.jp/tbs-ch/information/2026_0322_2200/thumbs/2026_0322_2200.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://realsound.jp/wp-content/uploads/2026/02/20260224-nogizaka-99.jpeg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.sponichi.co.jp/entertainment/news/2026/05/22/jpeg/20260522s10041000060000p_view.webp": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.chunichi.co.jp/image/article/size1/b/e/e/a/beeaace54c6562559c08ad50bbd5b693_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DcdyeK5kp7W/4/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DWCivoTk4mx/1/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/card_img/2125107255288717314/5GVizUld?format=jpg&name=medium": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://i.pinimg.com/736x/49/91/67/4991677948361cfe5a74fc3a7d43dc40.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://mezamashi.ismcdn.jp/mwimgs/5/c/382/img_5c941392372d9d5cf75353d0268843ff945440.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/threads/DQw5JJWEhqe/0/image.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3904110031208797373": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/GeXRMUWbwAAleoq?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://preresearch.image.itmedia.co.jp/nl/articles/1612/10/kotanaka_20161210_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/123786/36": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.nogizaka46.com/files/46/news/102386_1.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7677072946544020757&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://fanplus.co.jp/static2//prod/public/fanplus/contents/information/02b05cf4fd566173a91f3b24b861ba6e.jpeg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmVomjzPtH8kIHvnt3to5swIX2iP8kgQmjfNcxk1hPjB89Mo9UCg-WiQ11Zw2OPWF5zfL8KFjopd7K4wYdmjjIW-o53p5j5vGOhtrqCy_pkmrjqNm_nHgCtwi6tpSBjelFvDCIGIR6uM0/s1600/E___NH3dxRVAAA4Okn.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9Q9WM4dIF1sOJyJ3dNWmbXgdECPVFVeoa2RBQnshWUYb5To3sMDUdqJYEKWG7LyVNwDWZ1PPsqWujVky6HY83tnweTjJTTFy96Bme1vwETF0_zNMCl56h9Jnd_OfnBcx0K0Hr4TF-iA8/s1600/190101_DvwM_X-WsAUL74G.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://japan-newslounge.com/wp-content/uploads/2024/03/20240310nogizaka13.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKr5gLJ9QxgMUQqeYtmCefMMfp_Zfai9qhz86VGV1Ytc6KiCHkmZG7jE2o3lAOkZyoAIdbFdLhtugO3iYiIi6XeJhLYpfNSVBbqQo2_mokrhIKJGIML3qPezq5iKGvnIEzfoGoAEgMod8/s1600/2106240001.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lp.p.pia.jp/shared/materials/40a7e001-4745-46ef-8927-5bbf15022e59/origin.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://cdn.amebaowndme.com/madrid-prd/madrid-web/images/sites/140201/84d9508206e04166c6ab9be9a23b3736_59a5ffe308fdefd1189505e43fdeeb74.jpg?width=605": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://image.news.livedoor.com/newsimage/stf/0/5/05cde_1770_3d7f76d1_e527b766.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://i.pinimg.com/236x/21/9a/c4/219ac4f0f14ba1585eeb336f27059fa5.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/22741/62/22741-62-02231a768ef5b8f0bf8c8597be0cc9e6-2369x1421.png?format=jpeg&auto=webp&quality=85%2C65&width=1950&height=1350&fit=bounds": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://static.mercdn.net/item/detail/orig/photos/m74957735466_1.jpg?1767015599": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.crank-in.net/img/db/1463548_1200.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/22741/94/22741-94-5589595b1515db762e3b69313b6da9ad-1918x945.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://prtimes.jp/i/13546/1210/resize/d13546-1210-895433-2.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXmZ0hN0xci0rczSb650T8n3OcNUHwvCDcggCCIxlAymy13QeZ6wQpICsHh8jKnbIXrGpRMQbyOPBsfyvM4bFtTaV3NAl-Zm5zaqp1dvVuLXGm1ehoDX1T_JqRrCIkgoLnV8t-KQ5T1ps/s1600/orig%2523DSYh5fzU8AA-iVZ.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.musicman.co.jp/wp-content/uploads/2023/01/e0228bc0be6ef7d04c52193ac602fd7d.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://realsound.jp/wp-content/uploads/2021/02/B4_1287.jpeg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3884222030766293062": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://galpo.info/sites/default/files/2025-02/%E4%B9%83%E6%9C%A8%E5%9D%8246_6%E6%9C%9F%E7%94%9F_%E6%98%A5%E7%B5%84_0.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5025/04/20250407-tr-000072.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://spice.eplus.jp/images/UiBwOLxoSqimPc9ypAa64pGOyVIJ1UgQmW1Y9R3Fz8Gd3quJzkeiKljzT1u9K0Dm/": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7519809608584645908&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2026/08/24000545/a7428d7d8a8f3f2c08839b15be4e7d1e.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.4gamer.net/games/402/G040245/20201218102/TN/001.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://soen.tokyo/wp-content/uploads/2026/05/%E4%BF%AE%E6%AD%A31.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/GoU_k-3XQAA-VdH?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://e.usen.com/image/07607cc84cf587cc4cabe2e8a3fc82c60a691992.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.crank-in.net/img/db/231101117174271_1200.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.nogizaka46.com/files/46/news/101220_1.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.musicman.co.jp/wp-content/uploads/2026/08/1fa5ea1ab574e3789b16d0a0a5656818-1560x1162.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://mezamashi.ismcdn.jp/mwimgs/5/5/382/img_55d02b46ad159d8ec39f57f79bf35c6f2353448.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.nihon-u.ac.jp/assets/_A2_1320.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.musicman.co.jp/wp-content/uploads/2020/12/SRXL_280-4.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.sonymusicshop.jp/img/1/item/MAT/O00/000/MATO000006824_SHOP_jpg.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/112233/0": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.edgeline-tokyo.com/wp-content/uploads/2026/02/20260221nogi0024.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7641518623735123208&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://new-img.barks.jp/image/review/1000256220/Nogizaka46_13thBDL_6.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3844681316231517767": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/125839/10": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://hochi.news/images/2024/02/10/20240210-OHT1I51284-L.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/8d758b2d69c59a803f033a9afbaf5341ffb8cbb4b170fcd114386b69599eda56/i-img1200x900-17902343871012tu1hqs16709.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://realsound.jp/wp-content/uploads/2018/07/20180708-nogi13.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lp.p.pia.jp/shared/materials/1def4bbc-34f2-450f-b204-33d352ce7e4a/origin.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.at-s.com/media/wp-content/uploads/tvg-news-import/images/newsimg-53a55b3517c295a9bf1f4801cb4c72cd.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://news.walkerplus.com/article/101424/561601_615.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.sonymusicshop.jp/img/1/item/MAT/O00/000/MATO000009191_SHOP__650_650_102400_jpg.jpg?tf=gray": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://ogre.natalie.mu/media/news/music/2014/0106/DSC_6446_1.jpg?imwidth=750&imdensity=1": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://news.walkerplus.com/article/1395823/17263158_615.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.billboard-japan.com/scale/news/00000097/97320/800x_image.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2021/03/A2_2593jpg.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7710225242924403988&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://spice.eplus.jp/images/qVYHltzubPyg9gRE0YyiLeoMX9HWjoOEv2KwLuE5A8hC3vCaLSd8NZ42KD9u2eeL/": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://vos.line-scdn.net/news-images/linenews-issue-1968/rssitem-8198274/a486abe46e1329ee0f655feb5fe74798c95355e7.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://lp.p.pia.jp/shared/materials/609fa73e-2d22-411a-a8f7-69ccfd6c8ec1/origin.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSIw2VnGTVgY_pRNaLzMaqeq8nO0zftcjJNppfR4bwN7l9L6aU8egVh2vycvfIAVfWiHJxMAUeb2ruJ3Nl19GaRr_MylQXXOX5-wUmW-iYC-yXs25W2DcxuXiAQSuaDPPaXhKKI-1GFhI/s1600/210612.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.tokyoheadline.com/wp-content/uploads/nogi3.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://award-inc.co.jp/wp-content/uploads/2026/03/22741-82-731fe30b814c0bafd352fcbe0328b6f8-3900x2925-1.webp": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/64643/3187/64643-3187-c27c5b63ca82448365f54198c3233621-1920x1080.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://pbs.twimg.com/amplify_video_thumb/2126999500292345856/img/wYHXpFmtO91B04j8.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://image.news.livedoor.com/newsimage/stf/3/5/35697_1433_6f11eb4cfb79da9c9da259dcfc673c82.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://prtimes.jp/i/3481/803/resize/d3481-803-388823-0.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.1242.com/wp-content/uploads/2021/08/E1_0280RS.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.crank-in.net/img/db/237107110176272_650.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://static.mercdn.net/item/detail/orig/photos/m57017927131_1.jpg?1790353909": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2023/02/C1_3286-700x467.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.billboard-japan.com/scale/news/00000057/57287/800x_image.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://new-img.barks.jp/image/review/1000256220/Nogizaka46_13thBDL_5.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://tokushima.ismcdn.jp/mwimgs/3/7/700/img_3742cbd878aa094032b9f568efe4a552455996.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.crank-in.net/img/db/243044228211139_650.jpg": {
+      "reason": "text-heavy image",
+      "hash": "af99700fd1966986"
+    },
+    "https://times-abema.ismcdn.jp/mwimgs/e/1/375w/img_e17ed1340a639d9a6fddcb4bd38257d7491473.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/123786/29": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/5889/2529/5889-2529-61258b3e387785b9bfd1445b6ad482bc-2000x1333.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1859083668262931": {
+      "reason": "excluded keyword",
+      "hash": null
+    },
+    "https://sakurazaka46.com/files/14/iffr8jf9rj09rj9fr9jfr.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.sanyonews.jp/image/article/size1/5/5/1/5/5515bdf132493c4797ea42c3c0f9340b_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lp.p.pia.jp/shared/materials/1d6f40fb-b789-45cd-bdc1-316d85feaeb3/origin.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.tiktok.com/api/img/?itemId=7554906601623194898&location=0&aid=1988": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://img.fril.jp/img/829126486/l/2852968495.jpg?1777673166": {
+      "reason": "excluded keyword",
+      "hash": null
+    },
+    "https://pbs.twimg.com/media/HZQ0ZqGaQAATyO_?format=jpg&name=large": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://contents.oricon.co.jp/upimg/news/2335000/2334887/20240704_225808_p_o_15936963.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://news.ntv.co.jp/gimage/n24/articles/24d868d2996e4162beb95462fbe3d954/9d81f6bb-ae28-4bb8-9cdc-7735399e4d36.jpg?w=1200": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://storage.mantan-web.jp/w=960,h=640,f=webp:auto/images/2021/05/08/20210508dog00m200047000c/001_size8.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2026/08/24001054/5d1ccb19964e3426295ca9052b97c8cd-600x400.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://asset.watch.impress.co.jp/img/avw/docs/1312/192/10th-1_s.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://prtimes.jp/i/14607/329/resize/d14607-329-288834-0.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.chunichi.co.jp/image/article/size1/4/6/8/e/468ee78146f4e8de15c7cb9df80bf39b_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.1242.com/wp-content/uploads/2021/08/E2_5310RS.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.keio-ag.co.jp/wp-2018/wp-content/uploads/2026/02/32bfdb1e58539eb37c5d7ce24e37f0a8.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://hochi.news/images/2022/05/15/20220515-OHT1I51338-L.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-FJq0GvIntf3woIweAcNsRA2DVd4BBGIF0ityF57wPDJoBFAsWYAb25eCjoAwBTh4erz3h0S--xfCwh-2JxuHZuX79fRcvbwsh6EefkjTI3fvt69Fx99cg2Y5k9vrWlfINuf5BIwQti1kttko2K13rA==": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/123786/47": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://contents.oricon.co.jp/upimg/news/2456000/2455603/20260521_000423_p_o_13150144.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5026/06/20260614-eri-1144001.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.nikkansports.com/entertainment/news/img/202604060001532-w500_2.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://static.sanyonews.jp/image/article/size1/8/d/9/2/8d924c499a425b580daef99bc5dc26b3_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2026/02/B7_2532-700x467.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://cocotame.jp/wp-content/uploads/2018/03/nogizaka_sumaho.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://award-inc.co.jp/wp-content/uploads/2024/01/22741-47-94b7678cbf8688ddb13bf478d5cb5124-1983x1488-1.webp": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://contents.oricon.co.jp/upimg/news/2283000/2282916/20230615_164153_p_o_15591793.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.sonymusicsolutions.co.jp/files/2/sms/assets/images/top/info/_%E4%B9%83%E6%9C%A8%E5%9D%8246%20BIRTHDAY%20LIVE%20%E3%82%B3%E3%83%A9%E3%83%BC%E3%82%B8%E3%83%A5.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://blogger.googleusercontent.com/img/a/AVvXsEiiiQ_ronZeRao2yj3bUBnsqGR8zOcsRB1vls5X4xSjKO2QpmtMPov0vtNztcfUDkWsg6WjZfwXcJQhb82AuSnwL9_7oomK3OuNx3SngXWUHvizZtsPhpVMxhxxYJnHPk3JKguUznACvhoOMM76eX-qeOCy6m-IbdxKsgW7FDxjYPirRpsJZhynAewiPQ=w640-h480": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2026/05/B1_12762-700x467.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.walkerplus.com/article/1328531/16251898_615.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2026/08/24001053/7a8fcaa4361c43f27470bf74731306ee-600x400.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://img.cf.47news.jp/public/photo/056f901fe64b98e1cad4f8cb548f4483/photo.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1671040134119834&get_thumbnail=1": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.jiji.com/news/handmade/topic/d4_ent/nog460-_D5_1767.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://img.youtube.com/vi/P_lJRCJAWg0/hqdefault.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://times-abema.ismcdn.jp/mwimgs/4/5/375w/img_458cd33b3491e204082abfba0e89301d564161.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://spice.eplus.jp/images/ArSwtnCcRWZveGV9ofYaivX8IunBqtDpPQDNXmsgqdp9ICtQA6PZ8DqrTF8mCrfW/": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://storage.mantan-web.jp/w=960,h=598,f=webp:auto/images/2023/11/04/20231104dog00m200036000c/001_size8.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2021/06/sub2-47.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://assets.st-note.com/production/uploads/images/345043613/rectangle_large_type_2_d3dbed27489df25004a9e31c9ceae376.jpeg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2026/08/24001056/6354b9cd311a11210ca15e8032837c31-600x400.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.mercdn.net/item/detail/orig/photos/m50291598232_1.jpg?1776491462": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://image.news.livedoor.com/newsimage/stf/7/8/78c07_1830_b13fcfaf_83892d19.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://etb-media-photo.s3.ap-northeast-1.amazonaws.com/wp-content/uploads/2024/01/26154909/n46_11thbdl_tujyo_bd_day1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5026/02/20260222-suna-120005.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://times-abema.ismcdn.jp/mwimgs/2/0/375w/img_2073d611703ded3b515f213257e3606a2708453.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.ntv.co.jp/gimage/n24/articles/71a17e40ca4e4745a7f1049890958e02/fc2acdc8-77ea-4d1b-91ea-ace74441ba44.JPG?w=1200": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://images.rollingstonejapan.com/articles/32000/32966/wysiwyg/655afd1cc3c9c1f33784cca5efeea926.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lemino.docomo.ne.jp/ft/0000046/images/campaign_02.webp": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2025/05/19104120/7ac20ba5473e8207731476d487188a12.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://chie-pctr.c.yimg.jp/dk/iwiz-chie/que-12330863607?w=309&cch=709&up=0&exp=3600": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://cocotame.jp/wp-content/uploads/2019/03/1903xx-n46asia01-09.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.mercdn.net/item/detail/orig/photos/m74379848351_3.jpg?1779910006": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://news.walkerplus.com/article/170344/1005284_615.jpg": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2026/05/A4_3262-700x467.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://tunegate.me/userfiles/images/_B1_1622.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.edgeline-tokyo.com/wp-content/uploads/2026/02/20260221nogi0018.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.musicman.co.jp/wp-content/uploads/2022/11/3aae3cb2b099f11a5f06f8a4914f45f5.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.chunichi.co.jp/image/article/size1/f/f/9/e/ff9ecd9b28f335c0bce8e14b6736b44f_1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://%E4%BD%93%E9%A8%93%E5%8B%9F%E9%9B%86.com/contents/wp-content/uploads/1670396424996.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://cocotame.jp/wp-content/uploads/2019/03/1903xx-n46asia01-02.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://static.mercdn.net/item/detail/orig/photos/m50291598232_5.jpg?1776491462": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://images.rollingstonejapan.com/articles/32000/32966/415x850/6a38c25ad7ef4c305aa5b8948a478114.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://atogaki.com/images/2020/01/sakamichi0001_r1_c1.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://portal.auone.jp/media/thumbnails/2026/12/06/https___news_mynavi_jp_article_20261206-5498428__w900.webp": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://navicon.jp/nimage2/066/190/CAPT18.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://media.eiga.com/images/buzz/79330/d170ccb8ee92310e/640.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/64643/4389/64643-4389-d8e6bf82f4ea46e2638343df28dc856c-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://portal.auone.jp/media/thumbnails/2026/11/23/https___news_jp_i_1497570721366016149_w1200.webp": {
+      "reason": "excluded keyword",
+      "hash": null
+    },
+    "https://www.billboard-japan.com/scale/news/00000122/122612/800x_image.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/110708/2": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://spice.eplus.jp/images/AgOySyFOf5G1AaXV1v02Nsh0bivsbrCeRCTs5Woo6fkQH5Evs06eHJrxwfE2u5Ib/": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3871456677724247206": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://bezzy.jp/cms/wp-content/uploads/2025/05/Nogizaka46_13thBDL_1-1920x1280.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://realsound.jp/wp-content/uploads/2026/01/20260118-nogizaka-02.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.thefirsttimes.jp/admin/wp-content/uploads/5000/06/20240629-st-112601.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2026/08/01182424/d1e84c58bd4cdcbf47151285901c2ad2.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://image.news.livedoor.com/newsimage/stf/e/3/e37f8_1770_1ee6c53e_dae356ec.jpg": {
+      "reason": "image unavailable or analysis failed",
+      "hash": null
+    },
+    "https://bezzy.jp/cms/wp-content/uploads/2025/05/Nogizaka46_13thBDL_28-1920x1280.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.musicman.co.jp/wp-content/uploads/2021/02/9f40d259ddd8becae562065a521be9a7.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://bezzy.jp/cms/wp-content/uploads/2025/05/Nogizaka46_13thBDL_4-1920x1280.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://prcdn.freetls.fastly.net/release_image/64643/124/64643-124-da74073525eef45abc6d5b7d0b01a37d-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260": {
+      "reason": "manual exclusion",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2026/08/17c83532865ed2b785da2b4d0431579b-700x1050.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://encount.press/wp-content/uploads/2025/02/24083505/7cc62be6f2eeae6850a1614a6ddc8e36.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://nogizaka46.net/wp-content/uploads/2023/04/%E9%8A%AD%E6%B9%AF%E3%83%A9%E3%83%97%E3%82%BD%E3%83%87%E3%82%A3-%E3%83%9F%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%96.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://assets.st-note.com/production/uploads/images/344955949/rectangle_large_type_2_c7260c62cc0552552ea6f27e0bd41dd5.jpg?width=1200": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://news.walkerplus.com/article/1399629/17376860_615.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3864287919415204963": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://www.lvtimes.net/wp-content/uploads/2023/02/O1_4359-700x467.jpg": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZZO2182106003102017000000-PN1-5.jpg?s=904af7dd2cad21d14db2f3dd38e2b451": {
+      "reason": "unverified source",
+      "hash": null
+    },
+    "https://imgs.ototoy.jp/news/image.php/123786/33": {
       "reason": "unverified source",
       "hash": null
     }
