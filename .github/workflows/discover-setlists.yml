@@ -289,11 +289,51 @@ jobs:
               key=tuple(normalized_title(x) for x in source['songs'])
               normalized_groups.setdefault(key,set()).add(urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.'))
           normalized_comparison=[dict(songs=list(k),domains=sorted(v)) for k,v in normalized_groups.items()]
+          def tagged_sequence(songs):
+              encore=False
+              result=[]
+              for song in songs:
+                  if re.match(r'^\(en\)',unicodedata.normalize('NFKC',song),re.I): encore=True
+                  result.append((encore,normalized_title(song)))
+              return result
+          def align_sequences(a,b):
+              i=j=0
+              merged=[]
+              splits=[]
+              while i<len(a) and j<len(b):
+                  if a[i]==b[j]:
+                      merged.append(a[i]); i+=1; j+=1; continue
+                  matched=False
+                  for reverse in (False,True):
+                      x,y,xi,yi=(b,a,j,i) if reverse else (a,b,i,j)
+                      parts=[p.strip() for p in x[xi][1].split('~')]
+                      if len(parts)<2 or len(parts)>5 or not all(parts): continue
+                      expanded=[(x[xi][0],p) for p in parts]
+                      if y[yi:yi+len(parts)]!=expanded: continue
+                      merged.extend(expanded)
+                      splits.append(dict(combined=x[xi][1],parts=parts))
+                      if reverse: j+=1; i+=len(parts)
+                      else: i+=1; j+=len(parts)
+                      matched=True
+                      break
+                  if not matched: return None
+              if i!=len(a) or j!=len(b): return None
+              return dict(songs=[title for _,title in merged],encoreStartIndex=next((k for k,(en,_) in enumerate(merged) if en),None),splits=splits)
+          eligible=[x for x in sources if x.get('songs') and x.get('eligibleForOrderComparison')]
+          pairwise=[]
+          for i,a in enumerate(eligible):
+              for b in eligible[i+1:]:
+                  if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
+                  match=align_sequences(tagged_sequence(a['songs']),tagged_sequence(b['songs']))
+                  pairwise.append(dict(urls=[a['url'],b['url']],status='aligned' if match else 'different',alignment=match))
+          assert align_sequences([(False,'a~b'),(True,'c')],[(False,'a'),(False,'b'),(True,'c')])['songs']==['a','b','c']
+          assert align_sequences([(False,'a~b')],[(False,'a'),(True,'b')]) is None
+          assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison))
+          data['searches'].append(dict(artist=artist,date=str(date),sources=sources,comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
