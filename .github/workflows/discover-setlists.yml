@@ -980,11 +980,11 @@ jobs:
                                           thumbnail=props.get('thumbnail')
                                           alt=props.get('thumbnailAlt')
                                           page_title=props.get('title')
-                                          if all(isinstance(v,str) for v in (thumbnail,alt,page_title)) and image_key(title)==image_key(page_title)==image_key(alt):
+                                          if all(isinstance(v,str) for v in (thumbnail,alt,page_title)) and image_key(title)==image_key(page_title) and bool(alt.strip()):
                                               parsed=urllib.parse.urlsplit(thumbnail)
                                               if parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password:
                                                   logos=[thumbnail]
-                                                  official_trace.append('logo verified by pageProps title and thumbnailAlt')
+                                                  official_trace.append('logo verified by exact pageProps title and associated thumbnail')
                                       except (ValueError,TypeError,AttributeError) as e:
                                           official_trace.append('logo hydration parse: '+type(e).__name__)
                                   logos=list(dict.fromkeys(logos))
