@@ -23,7 +23,7 @@ jobs:
           end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
-          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans'}
+          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows'}
           fixtures={'_yaw_test','_multi','_inline','_double','_dated_test'}
           env=dict(globals())
           count=0
@@ -46,5 +46,10 @@ jobs:
           assert env['extract_livefans'](livefans)==[[f'曲{i}' for i in range(1,7)]]
           assert not env['extract_livefans'](livefans.replace('2026/11/08','2026/11/07'))
           count+=5
+          observed='ART 18:00\nグリーンズ:06-6882-1224\n\n2026/11/8(日)\n兵庫公演 GLION ARENA KOBE\nOPEN 17:00 / START 18:00\nグリーンズ:06-6882-1224\n\n2026/11/21(土)\n香川公演 あなぶきアリーナ香川\nOPEN 17:00 / START 18:00\n'
+          assert env['official_schedule_rows'](observed,d)==[('兵庫','GLION ARENA KOBE')]
+          assert env['official_schedule_rows'](observed,datetime.date(2026,11,21))==[('香川','あなぶきアリーナ香川')]
+          assert not env['official_schedule_rows'](observed,datetime.date(2026,11,7))
+          count+=3
           print(f'{count} parser regression assertions passed')
           PY
