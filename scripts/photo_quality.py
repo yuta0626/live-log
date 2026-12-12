@@ -13,7 +13,14 @@ def model():
 @lru_cache(maxsize=128)
 def robots(origin):
  r=urllib.robotparser.RobotFileParser(origin+'/robots.txt')
- try:r.read()
+ try:
+  req=urllib.request.Request(origin+'/robots.txt',headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
+  with urllib.request.urlopen(req,timeout=4) as response:
+   content=response.read(256000).decode('utf-8',errors='replace')
+  r.parse(content.splitlines())
+ except urllib.error.HTTPError as exc:
+  if exc.code!=404:return None
+  r.parse(['User-agent: *','Disallow:'])
  except Exception:return None
  return r
 @lru_cache(maxsize=256)
@@ -58,7 +65,10 @@ def references():
  d=json.loads(path.read_text())
  good=[];bad=[];bad_hash=[]
  for label,group in [('preferred',good),('urls',bad)]:
-  for u in dict.fromkeys(d.get(label,[])):
+  # Cap reference downloads: fetching hundreds of examples blocked previous runs for hours.
+  urls=list(dict.fromkeys(d.get(label,[])))
+  step=max(1,len(urls)//8)
+  for u in urls[::step][:8]:
    try:
     im=load_image(u)
     group.append(embedding(im))
