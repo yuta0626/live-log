@@ -706,6 +706,22 @@ jobs:
                           normalized=unicodedata.normalize('NFKC',' '.join(pp.parts))
                           source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'202[0-9]\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
                       candidates=extract(body)
+                      # Preserve diagnostic evidence for all major sources, including older concerts.
+                      if host.removeprefix('www.') in ('seesaawiki.jp','livevault.jp','livefans.jp','dailysetlist.net','setoli.monster'):
+                          probe=PageText()
+                          probe.feed(body)
+                          probe_text=unicodedata.normalize('NFKC',''.join(probe.parts))
+                          source['siteParserDiagnostic']='generic candidates: '+str(len(candidates))
+                          source['dateEvidence']=[m.group(0) for m in re.finditer(r'(?<!\d)(?:19|20)\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}(?:日)?(?!\d)',probe_text)][:30]
+                          if host.removeprefix('www.') in ('seesaawiki.jp','dailysetlist.net'):
+                              numbered=extract_dated_numbered_site(body,date)
+                              ordered,detail=extract_yawarakai(body,date)
+                              alternatives=[x[0] for x in (numbered,ordered) if len(x)==1 and len(x[0])>=6]
+                              if alternatives and all(x==alternatives[0] for x in alternatives) and (not candidates or len(alternatives[0])>=max(map(len,candidates))):
+                                  candidates=[alternatives[0]]
+                                  source['parseMethod']='dated-numbered-site'
+                                  source['siteParserDiagnostic']='unique dated heading; numbered or ordered list'
+
                       detailed=extract_explicit_m_blocks(body)
                       if detailed:
                           candidates=detailed
