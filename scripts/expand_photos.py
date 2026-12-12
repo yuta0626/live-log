@@ -18,7 +18,7 @@ checkpoint=Path('photos/review-progress.json')
 import hashlib
 revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__file__).read_bytes()+ (Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
 progress=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
-if progress.get('revision')!=revision: progress={'revision':revision,'checked':progress.get('checked',{})}
+if progress.get('revision')!=revision: progress={'revision':revision,'checked':{}}
 checked=progress['checked']
 deadline=time.monotonic()+45*60
 import subprocess, signal
@@ -84,7 +84,22 @@ review_path=Path('photos/review.json')
 previous_review=json.loads(review_path.read_text()) if review_path.exists() else {}
 known_review={x['src']:x for x in previous_review.get('candidates',[]) if isinstance(x,dict) and x.get('src')}
 known_pending={x['src']:x for x in previous_review.get('pending',[]) if isinstance(x,dict) and x.get('src')}
-seen=existing|{x['src'] for x in out}|blocked|set(known_review)|set(known_pending)
+seen=existing|{x['src'] for x in out}|blocked|set(known_review)
+# Reconsider a bounded subset of previously uncertain new candidates.
+retry_pool=[x for u,x in known_pending.items() if u not in seen and x.get('source')][:24]
+seen.update(set(known_pending))
+for entry in retry_pool:
+ if time.monotonic()>deadline-120: break
+ u=entry['src']
+ reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
+ if reason: continue
+ out.append({k:entry[k] for k in ('src','title','source') if k in entry})
+ known_pending.pop(u,None)
+ checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
+ atomic(p,{'photos':out,'history':previous.get('history',[])})
+ atomic(checkpoint,progress)
+ publish()
+
 queries=['乃木坂46 ライブ 集合写真','乃木坂46 ライブ ユニット 歌唱','乃木坂46 ライブ ソロ 歌唱','乃木坂46 真夏の全国ツアー ライブ写真','乃木坂46 バースデーライブ 写真','乃木坂46 卒業コンサート ライブ写真','乃木坂46 5期生 6期生 ライブ写真','乃木坂46 メンバー オフショット','乃木坂46 メンバー 2ショット','乃木坂46 ブログ オフショット','乃木坂46 卒業メンバー ライブ 舞台裏','乃木坂46 ライブ 舞台裏']
 month=datetime.datetime.now(datetime.timezone.utc).month
 names=['遠藤さくら','賀喜遥香','井上和','池田瑛紗','川﨑桜','梅澤美波','久保史緒里','齋藤飛鳥','山下美月','西野七瀬','白石麻衣','生田絵梨花']
