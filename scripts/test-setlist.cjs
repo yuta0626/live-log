@@ -21,3 +21,19 @@ env.commitSearchTransfer290(snap);
 assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'A\nB\nC\nD\nE\nF\nENCORE\nA');
 assert.equal(JSON.parse(data.get('liveLogTransferBackup290')).completed,true);
 console.log('Setlist comparison and transfer passed');
+
+const provisional={...b,eligibleForOrderComparison:false,parseMethod:'site-scoped-list',qualityStatus:'candidate: completeness unverified'};
+const corroborate=(source,changes={})=>env.catalogueCompare305({
+ sources:[a,source],pairwiseAlignment:[{urls:[a.url,source.url],diagnosticAlignment:{
+  status:'song-order-aligned',count:7,encoreBoundary:'same',...changes
+ }}]
+},'乃木坂').recommendation;
+assert.equal(corroborate(provisional).encoreStartIndex,6);
+assert.equal(corroborate(provisional).status,'recommended-for-review');
+assert.equal(compare(a,provisional).recommendation,null);
+for(const changes of [{dateScopeUnverified:true},{url:a.url},{qualityStatus:'navigation detected'},
+ {diagnosticSequence:row('b','ABCDEFB',6).diagnosticSequence},
+ {diagnosticSequence:row('b','ABCDEFA',5).diagnosticSequence}])
+ assert.equal(corroborate({...provisional,...changes}),null);
+for(const change of [{count:8},{encoreBoundary:'unknown'},{encoreBoundary:'different'}])
+ assert.equal(corroborate(provisional,change),null);

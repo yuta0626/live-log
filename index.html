@@ -4714,9 +4714,24 @@ function catalogueCompare305(result,artist){
    return JSON.stringify([title,n]);
   });
  };
- const votes=new Map(eligible.map(x=>[x,new Set(occurrences(x.registeredSongs))]));
+ // A provisional list may only corroborate an eligible source for review.
+ // Require the server's full alignment and independently verify catalogue order.
+ const corroborated=new Map();
+ for(const pair of result.pairwiseAlignment||[]){
+  const d=pair.diagnosticAlignment;
+  if(d?.status!=='song-order-aligned'||d.encoreBoundary!=='same'||pair.urls?.length!==2)continue;
+  const anchor=eligible.find(x=>pair.urls.includes(x.url));
+  if(!anchor)continue;
+  const other=rows.find(x=>pair.urls.includes(x.url)&&hostKey(x)&&hostKey(x)!==hostKey(anchor));
+  if(!other||other.eligibleForOrderComparison!==false||other.dateScopeUnverified||other.parseMethod!=='site-scoped-list'||other.qualityStatus!=='candidate: completeness unverified')continue;
+  if(anchor.encoreStartIndex==null||anchor.encoreStartIndex!==other.encoreStartIndex||
+     d.count!==anchor.registeredSongs.length||JSON.stringify(anchor.registeredSongs)!==JSON.stringify(other.registeredSongs))continue;
+  if(!corroborated.has(anchor))corroborated.set(anchor,new Set());
+  corroborated.get(anchor).add(other);
+ }
+ const votes=new Map(rows.map(x=>[x,new Set(occurrences(x.registeredSongs))]));
  const compatible=(a,b)=>sub(a.registeredSongs,b.registeredSongs)&&a.registeredSongs.length>=Math.ceil(b.registeredSongs.length*.8);
- const candidates=eligible.map(x=>{const supporters=eligible.filter(y=>compatible(y,x));return {x,supporters,count:new Set(supporters.map(host)).size};}).filter(x=>x.count>=2&&[...votes.get(x.x)].every(t=>new Set(x.supporters.filter(y=>votes.get(y).has(t)).map(host)).size>=2));
+ const candidates=eligible.map(x=>{const supporters=[...new Set([...eligible.filter(y=>compatible(y,x)),...(corroborated.get(x)||[])])];return {x,supporters,count:new Set(supporters.map(host)).size};}).filter(x=>x.count>=2&&[...votes.get(x.x)].every(t=>new Set(x.supporters.filter(y=>votes.get(y).has(t)).map(host)).size>=2));
  candidates.sort((a,b)=>b.count-a.count||b.x.registeredSongs.length-a.x.registeredSongs.length||Number(b.x.encoreStartIndex!==null)-Number(a.x.encoreStartIndex!==null)||a.x.url.localeCompare(b.x.url));
  const best=candidates[0],tie=best&&candidates.some(c=>c.count===best.count&&c.x.registeredSongs.length===best.x.registeredSongs.length&&JSON.stringify(c.x.registeredSongs)!==JSON.stringify(best.x.registeredSongs));
  const boundaryVotes=new Map();
@@ -4726,7 +4741,7 @@ function catalogueCompare305(result,artist){
  const rec=best&&!tie?{songs:best.x.registeredSongs,encoreStartIndex:boundary,encoreBoundaryUnverified:boundary===null,supportCount:best.count,urls:best.supporters.map(x=>x.url),status:'recommended-for-review'}:null;
  for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(x.dateScopeUnverified){x.comparisonDetail='公演日未確認・比較対象外';continue;}if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?'曲目抽出できず':(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const aa=occurrences(a),bb=occurrences(b);
    const missing=b.filter((_,i)=>!aa.includes(bb[i])),extra=a.filter((_,i)=>!bb.includes(aa[i]));
-   const order=sub(a.filter((_,i)=>bb.includes(aa[i])),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push('曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
+   const order=sub(a.filter((_,i)=>bb.includes(aa[i])),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push(rec?.urls.includes(x.url)?'曲順・アンコール照合済み（補助資料）':'曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
  return {recommendation:rec,sources:rows};
 }
 function showSavedSearchResult(snapshot){
