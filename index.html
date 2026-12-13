@@ -4942,21 +4942,22 @@ async function fetchSetoliAndTransfer(){
  const artist=resolveLivelogArtist(document.getElementById('setoliArtist').value),date=document.getElementById('setoliDate').value;
  if(button.disabled||!artist||!date){if(!button.disabled)status.textContent='アーティスト名と日時を入力してください。';return;}
  const token= sessionStorage.getItem('liveLogWorkflowToken269');
- if(!token){status.textContent='GitHub認証設定を先に行ってください。';return;}
+ const host=!token&&localStorage.getItem(workflowHostKey);
+ if(!token&&(!host||!localStorage.getItem(workflowSessionKey))){status.textContent='初回のみGitHub認証設定から検索Workerを連携してください。';return;}
  button.disabled=true;
  const api='https://api.github.com/repos/yuta0626/live-log';
  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
  try{
   const requestId=crypto.randomUUID();
   status.textContent='GitHub検索処理を起動しています…';
-  const response=await fetch(api+'/actions/workflows/discover-setlists.yml/dispatches',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{artist,date,request_id:requestId}})});
+  const response=host?await workflowRequest(host,'/dispatch',{artist,date,request_id:requestId}):await fetch(api+'/actions/workflows/discover-setlists.yml/dispatches',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{artist,date,request_id:requestId}})});
   if(!response.ok)throw new Error('GitHub起動失敗 HTTP '+response.status);
   const started=Date.now();
   let result=null;
   while(Date.now()-started<12*60*1000){
    status.textContent='検索・比較結果を待っています… '+Math.floor((Date.now()-started)/1000)+'秒';
    await new Promise(resolve=>setTimeout(resolve,5000));
-   const res=await fetch(api+'/contents/data/setlist-search-candidates.json?ref=main&t='+Date.now(),{headers:{...headers,Accept:'application/vnd.github.raw+json'},cache:'no-store'});
+   const res=host?await workflowRequest(host,'/result'):await fetch(api+'/contents/data/setlist-search-candidates.json?ref=main&t='+Date.now(),{headers:{...headers,Accept:'application/vnd.github.raw+json'},cache:'no-store'});
    if(!res.ok){if(res.status===404)continue;const detail=await res.json().catch(()=>({}));const remaining=res.headers.get('x-ratelimit-remaining');throw new Error('結果取得失敗 HTTP '+res.status+(detail.message?'：'+detail.message:'')+(remaining==='0'?'（API利用回数上限）':''));}
    const data=await res.json();
    result=data.searches?.find(x=>x.requestId===requestId&&x.artist===artist&&x.date===date);
@@ -4991,11 +4992,79 @@ async function fetchSetoliAndTransfer(){
  }catch(e){status.textContent=String(e.message||e);}
  finally{button.disabled=false;}
 }
-document.getElementById('workflowAuth269').addEventListener('click',()=>{
- const token=window.prompt('GitHub認証トークンを入力してください（このタブのセッションのみ保存）。空欄で削除。');
- if(token===null)return;
- if(token.trim())sessionStorage.setItem('liveLogWorkflowToken269',token.trim());else sessionStorage.removeItem('liveLogWorkflowToken269');
- document.getElementById('setoliStatus').textContent=token.trim()?'認証設定を保存しました。':'認証設定を削除しました。';
+const workflowHostKey='liveLogWorker319',workflowSessionKey='liveLogSession319';
+async function workflowCall(host,path,params){
+ const res=await fetch(host+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'error'});
+ if(res.status===401)throw Error('本人確認が必要です。GitHub認証設定から再連携してください。');
+ if(!res.ok&&!(path==='/result'&&res.status===404))throw Error('検索サーバー HTTP '+res.status);
+ return res;
+}
+async function workflowRequest(host,path,params={}){
+ return navigator.locks.request('live-log-auth',async()=>{
+  for(let i=0;i<2;i++){
+   if(host!==localStorage.getItem(workflowHostKey))throw Error('接続先が変更されました。');
+   const session=localStorage.getItem(workflowSessionKey);
+   const res=await workflowCall(host,path,{...params,session});
+   if(res.status===404)return res;
+   const data=await res.json();
+   if(!data.renewed)return {ok:true,json:async()=>data};
+   localStorage.setItem(workflowSessionKey,data.renewed);
+  }
+  throw Error('再連携が必要です。');
+ });
+}
+async function connectWorkflow(host){
+ const popup=window.open('about:blank','_blank','popup,width=580,height=720');
+ if(!popup)throw Error('GitHubのポップアップを許可してください。');
+ const channel=new BroadcastChannel('live-log-login');
+ let timer;
+ try{
+  const {client}=await (await workflowCall(host,'/config',{})).json();
+  if(!client)throw Error('接続先の設定を確認してください。');
+  const state=crypto.randomUUID();
+  const verifier=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+  const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const code=await new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>reject(Error('GitHub連携が時間切れになりました。')),180000);
+   channel.onmessage=e=>{
+    if(e.data?.state===state)e.data.code?resolve(e.data.code):reject(Error('GitHub連携を中止しました。'));
+   };
+   popup.opener=null;
+   popup.location.href='https://github.com/login/oauth/authorize?'+new URLSearchParams({client_id:client,state,redirect_uri:location.origin+'/live-log/github-login.html',code_challenge:challenge,code_challenge_method:'S256'});
+  });
+  const {session}=await (await workflowCall(host,'/login',{code,verifier})).json();
+  if(!session)throw Error('連携に失敗しました。');
+  await navigator.locks.request('live-log-auth',()=>{
+   localStorage.removeItem(workflowSessionKey);
+   localStorage.setItem(workflowHostKey,host);
+   localStorage.setItem(workflowSessionKey,session);
+   sessionStorage.removeItem('liveLogWorkflowToken269');
+  });
+ }finally{clearTimeout(timer);channel.close();popup.close();}
+}
+document.getElementById('workflowAuth269').addEventListener('click',async()=>{
+ const status=document.getElementById('setoliStatus');
+ const value=prompt('初回連携・再連携は自分で公開した検索WorkerのURLを入力。空欄でこの端末の連携を解除。従来の一時トークンも使用できます。',localStorage.getItem(workflowHostKey)||'');
+ if(value===null)return;
+ const input=value.trim();
+ try{
+  if(/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(input)){
+   status.textContent='GitHubで本人確認中…';
+   await connectWorkflow(new URL(input).origin);
+   status.textContent='GitHubと連携しました。次回から自動で接続します。';
+  }else if(!input){
+   await navigator.locks.request('live-log-auth',()=>{
+    localStorage.removeItem(workflowSessionKey);
+    localStorage.removeItem(workflowHostKey);
+    sessionStorage.removeItem('liveLogWorkflowToken269');
+   });
+   status.textContent='この端末の連携を解除しました。';
+  }else if(/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(input)){
+   sessionStorage.setItem('liveLogWorkflowToken269',input);
+   status.textContent='このタブでのみ一時トークンを使用します。';
+  }else status.textContent='自分の検索WorkerのURLを確認してください。';
+ }catch(e){status.textContent=e.message;}
 });
 async function fetchSetoliAndTransferLegacy268(){
  const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;

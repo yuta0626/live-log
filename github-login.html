@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<title>LIVE LOG</title><p>元のタブに戻ってください。</p>
+<script>
+const query=new URLSearchParams(location.search);
+history.replaceState(null,'',location.pathname);
+const channel=new BroadcastChannel('live-log-login');
+channel.postMessage({code:query.get('code'),state:query.get('state')});
+channel.close();
+window.close();
+</script></html>
