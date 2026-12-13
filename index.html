@@ -4700,14 +4700,23 @@ function catalogueCompare305(result,artist){
   }
   raw=raw.map(x=>({...x,encore:x.encore||/\s+(?:ダブル|トリプル)?アンコール\s*$/.test(String(x.title))}));
   const songs=[],excluded=[];let encore=false,encoreStartIndex=null;
-  for(const x of raw){if(x.encore)encore=true;let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜～]/).map(t=>t.trim()).filter(Boolean);const norm=t=>String(t).normalize('NFKC').replace(/[\s・]/g,'').toLowerCase();if(split.length>=2&&split.length<=5&&(result.sources||[]).some(other=>{if(hostKey(other)===hostKey(source)||other.eligibleForOrderComparison!==true)return false;const seq=rawRows(other).map(r=>norm(r.title));return seq.some((_,i)=>split.every((t,j)=>norm(t)===seq[i+j]));}))parts=split;}for(const part of parts){const t=title(part);if(!t){excluded.push(part);continue;}if(encore&&encoreStartIndex===null)encoreStartIndex=songs.length;songs.push(t);}}
+  for(const x of raw){if(x.encore)encore=true;let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜～]/).map(t=>t.trim()).filter(Boolean);const norm=t=>String(t).normalize('NFKC').replace(/[\s・]/g,'').toLowerCase();if(split.length>=2&&split.length<=5&&(result.sources||[]).some(other=>{if(!hostKey(other)||other.dateScopeUnverified||hostKey(other)===hostKey(source)||other.eligibleForOrderComparison!==true)return false;const seq=rawRows(other).map(r=>norm(r.title));return seq.some((_,i)=>split.every((t,j)=>norm(t)===seq[i+j]));}))parts=split;}for(const part of parts){const t=title(part);if(!t){excluded.push(part);continue;}if(encore&&encoreStartIndex===null)encoreStartIndex=songs.length;songs.push(t);}}
   return {...source,registeredSongs:songs,excludedSongs:excluded,encoreStartIndex};
  });
- const eligible=rows.filter(x=>x.registeredSongs.length>=6&&!x.dateScopeUnverified&&x.eligibleForOrderComparison===true);
+ const eligible=rows.filter(x=>hostKey(x)&&x.registeredSongs.length>=6&&!x.dateScopeUnverified&&x.eligibleForOrderComparison===true);
  const sub=(a,b)=>{let i=0;for(const x of b)if(x===a[i])i++;return i===a.length;};
- const host=x=>{try{return new URL(x.url).hostname.replace(/^www\./,'');}catch{return '';}};
+ const host=hostKey;
+ const occurrences=songs=>{
+  const counts=new Map();
+  return songs.map(title=>{
+   const n=(counts.get(title)||0)+1;
+   counts.set(title,n);
+   return JSON.stringify([title,n]);
+  });
+ };
+ const votes=new Map(eligible.map(x=>[x,new Set(occurrences(x.registeredSongs))]));
  const compatible=(a,b)=>sub(a.registeredSongs,b.registeredSongs)&&a.registeredSongs.length>=Math.ceil(b.registeredSongs.length*.8);
- const candidates=eligible.map(x=>{const supporters=eligible.filter(y=>compatible(y,x));return {x,supporters,count:new Set(supporters.map(host)).size};}).filter(x=>x.count>=2&&x.x.registeredSongs.every(t=>new Set(x.supporters.filter(y=>y.registeredSongs.includes(t)).map(host)).size>=2));
+ const candidates=eligible.map(x=>{const supporters=eligible.filter(y=>compatible(y,x));return {x,supporters,count:new Set(supporters.map(host)).size};}).filter(x=>x.count>=2&&[...votes.get(x.x)].every(t=>new Set(x.supporters.filter(y=>votes.get(y).has(t)).map(host)).size>=2));
  candidates.sort((a,b)=>b.count-a.count||b.x.registeredSongs.length-a.x.registeredSongs.length||Number(b.x.encoreStartIndex!==null)-Number(a.x.encoreStartIndex!==null)||a.x.url.localeCompare(b.x.url));
  const best=candidates[0],tie=best&&candidates.some(c=>c.count===best.count&&c.x.registeredSongs.length===best.x.registeredSongs.length&&JSON.stringify(c.x.registeredSongs)!==JSON.stringify(best.x.registeredSongs));
  const boundaryVotes=new Map();
@@ -4715,7 +4724,9 @@ function catalogueCompare305(result,artist){
  const ranked=[...boundaryVotes].sort((a,b)=>b[1].size-a[1].size);
  const boundary=ranked.length&&ranked[0][1].size>=2&&(!ranked[1]||ranked[0][1].size>ranked[1][1].size)?ranked[0][0]:null;
  const rec=best&&!tie?{songs:best.x.registeredSongs,encoreStartIndex:boundary,encoreBoundaryUnverified:boundary===null,supportCount:best.count,urls:best.supporters.map(x=>x.url),status:'recommended-for-review'}:null;
- for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(x.dateScopeUnverified){x.comparisonDetail='公演日未確認・比較対象外';continue;}if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?'曲目抽出できず':(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const missing=b.filter(t=>!a.includes(t)),extra=a.filter(t=>!b.includes(t));const order=sub(a.filter(t=>b.includes(t)),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push('曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
+ for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(x.dateScopeUnverified){x.comparisonDetail='公演日未確認・比較対象外';continue;}if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?'曲目抽出できず':(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const aa=occurrences(a),bb=occurrences(b);
+   const missing=b.filter((_,i)=>!aa.includes(bb[i])),extra=a.filter((_,i)=>!bb.includes(aa[i]));
+   const order=sub(a.filter((_,i)=>bb.includes(aa[i])),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push('曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.excludedSongs.length)notes.push('比較対象外：'+x.excludedSongs.join('、'));x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
  return {recommendation:rec,sources:rows};
 }
 function showSavedSearchResult(snapshot){

@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'scripts/test-setlist.cjs'
       - '.github/workflows/validate-html.yml'
   pull_request:
     paths:
       - 'index.html'
+      - 'scripts/test-setlist.cjs'
       - '.github/workflows/validate-html.yml'
 
 jobs:
@@ -54,3 +56,5 @@ jobs:
           }
           console.log('All required JavaScript DOM references exist in the HTML.');
           NODE
+      - name: Check setlist comparison and transfer
+        run: node scripts/test-setlist.cjs
