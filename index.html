@@ -1654,7 +1654,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
       <input id="setoliArtist" list="setoliArtistOptions" placeholder="例：BUMP OF CHICKEN、乃木坂46" autocomplete="on"><datalist id="setoliArtistOptions"></datalist>
     </label>
     <label style="min-width:170px;flex:1">日時
-      <input id="setoliDate" type="date" min="0001-01-01" max="9999-12-31">
+      <input style="width:170px;max-width:100%" id="setoliDate" type="date" min="0001-01-01" max="9999-12-31">
     </label>
   </div>
   <div class="live-actions">
@@ -5151,6 +5151,15 @@ function rememberSetoliArtist(value){
 }
 document.getElementById('setoliArtist').addEventListener('change',e=>rememberSetoliArtist(e.target.value));
 document.getElementById('setoliTransferBtn').addEventListener('click',()=>rememberSetoliArtist(document.getElementById('setoliArtist').value));
+// Start a blank date at the first segment, leaving the calendar and partial edits native.
+const concertDateField=document.getElementById('setoliDate');
+concertDateField.addEventListener('mousedown',event=>{
+ const field=event.currentTarget;
+ if(event.button!==0||field.value||field.validity.badInput||document.activeElement===field)return;
+ if(field.getBoundingClientRect().right-event.clientX<36)return;
+ event.preventDefault();
+ field.focus();
+});
 ['setoliArtist','setoliDate'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rememberSetoliArtist(document.getElementById('setoliArtist').value);fetchSetoliAndTransfer();}}));
 refreshSetoliArtistOptions();
 document.getElementById('setoliTransferBtn').addEventListener('click',fetchSetoliAndTransfer);
