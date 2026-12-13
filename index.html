@@ -1373,17 +1373,6 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .summary-financial-row .summary-financial-main-value,.summary-financial-row .summary-financial-ticket-value{font-size:inherit!important;font-weight:600!important;letter-spacing:0!important}
 .summary-financial-row .summary-financial-main-value,.summary-financial-row .summary-financial-ticket-value{justify-self:stretch!important}
 #backupTime.backup-stale{color:#e6b66c!important}
-#setoliImportBox .toolbar{align-items:flex-end}
-#setoliImportBox .toolbar>label,#setoliImportBox .setoli-date-field{flex:1 1 240px!important;min-width:0!important}
-#setoliArtist{display:block;width:100%;box-sizing:border-box;min-width:0}
-.setoli-date-row{display:flex;gap:6px;align-items:stretch}
-#setoliDate{min-width:0;width:100%;flex:1;box-sizing:border-box;font-size:16px}
-.setoli-calendar{position:relative;display:grid;place-items:center;flex:0 0 44px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-#setoliPicker{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;padding:0;cursor:pointer}
-#setoliPicker::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
-.setoli-calendar:focus-within{outline:2px solid currentColor}
-#setoliDateError{display:block;color:#ffb599}
-#setoliDateError:empty{display:none}
 #globalPhotoCollage img.photo-one-way{content-visibility:auto;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:5px!important;box-shadow:0 2px 5px #0003!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true">
@@ -1664,17 +1653,9 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
     <label style="min-width:180px;flex:1">アーティスト名
       <input id="setoliArtist" list="setoliArtistOptions" placeholder="例：BUMP OF CHICKEN、乃木坂46" autocomplete="on"><datalist id="setoliArtistOptions"></datalist>
     </label>
-    <div class="setoli-date-field">
-      <label for="setoliDate">日時</label>
-      <div class="setoli-date-row">
-        <input id="setoliDate" type="text" inputmode="numeric" autocomplete="off" placeholder="例：20241201" aria-describedby="setoliDateError">
-        <label class="setoli-calendar" title="カレンダーから選択">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>
-          <input id="setoliPicker" type="date" aria-label="カレンダーから公演日を選択" min="0001-01-01" max="9999-12-31">
-        </label>
-      </div>
-      <small id="setoliDateError" role="alert"></small>
-    </div>
+    <label style="min-width:170px;flex:1">日時
+      <input id="setoliDate" type="date" min="0001-01-01" max="9999-12-31">
+    </label>
   </div>
   <div class="live-actions">
     <button type="button" class="primary-btn" id="setoliTransferBtn">転記</button> <button type="button" class="secondary-btn" id="workflowAuth269">GitHub認証設定</button>
@@ -3728,7 +3709,7 @@ async function fetchSakamichiSnapshot(){
 }
 async function testSakadbPortal(){
  const button=document.getElementById('sakadbTestBtn');
- const targetDate=readSetoliDate(true);
+ const targetDate=String(document.getElementById('setoliDate').value||'').trim();
  button.disabled=true;
  setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（SAKAMICHI PORTAL）',date:targetDate||'未指定',stage:'SAKAMICHI PORTAL検証',events:[]};
  try{
@@ -3789,7 +3770,8 @@ async function testSakadbPortal(){
 
 async function testSakamichiCsvAccess(){
  const button=document.getElementById('sakamichiTestBtn');
- const targetDate=readSetoliDate(true);
+ const dateInput=document.getElementById('setoliDate');
+ const targetDate=String(dateInput.value||'').trim();
  button.disabled=true;
  setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（Sakamichi Universe）',date:targetDate||'未指定',stage:'指定日CSV検索テスト',events:[]};
  try{
@@ -4345,7 +4327,7 @@ async function fetchNogizakaDataMatomeSetlist(date,performanceLabel=''){
 }
 async function testUffNogizakaSetlist(){
  const button=document.getElementById('uffTestBtn');
- const targetDate=readSetoliDate(true);
+ const targetDate=String(document.getElementById('setoliDate').value||'').trim();
  button.disabled=true;
  setoliDiagnostic={startedAt:Date.now(),artist:'乃木坂46（乃木坂46まとめ）',date:targetDate||'未指定',stage:'乃木坂46まとめ接続テスト',events:[]};
  try{
@@ -4955,33 +4937,9 @@ function reopenLatestSearchResult(){
   showSavedSearchResult(snapshot);
  }catch(e){document.getElementById('setoliStatus').textContent='前回の検索結果を再表示できません：'+String(e.message||e);}
 }
-function readSetoliDate(report=false){
- const input=document.getElementById('setoliDate'),picker=document.getElementById('setoliPicker');
- const raw=input.value.normalize('NFKC').replace(/\s+/g,'');
- const parts=raw.match(/^(\d{4})(\d{2})(\d{2})$/)||raw.match(/^(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})日?$/);
- let iso='';
- if(parts){
-  const [,year,month,day]=parts;
-  const candidate=year+'-'+month.padStart(2,'0')+'-'+day.padStart(2,'0');
-  const date=new Date(candidate+'T00:00:00Z');
-  if(+year>0&&Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===candidate)iso=candidate;
- }
- picker.value=iso;
- const invalid=!!(report&&raw&&!iso);
- input.setAttribute('aria-invalid',String(invalid));
- document.getElementById('setoliDateError').textContent=invalid?'正しい公演日を入力してください（例：20241201）':'';
- if(report&&iso)input.value=iso;
- return iso;
-}
-document.getElementById('setoliDate').addEventListener('input',()=>readSetoliDate());
-document.getElementById('setoliDate').addEventListener('blur',()=>readSetoliDate(true));
-document.getElementById('setoliPicker').addEventListener('change',e=>{
- document.getElementById('setoliDate').value=e.target.value;
- readSetoliDate(true);
-});
 async function fetchSetoliAndTransfer(){
  const button=document.getElementById('setoliTransferBtn'),status=document.getElementById('setoliStatus');
- const artist=resolveLivelogArtist(document.getElementById('setoliArtist').value),date=readSetoliDate(true);
+ const artist=resolveLivelogArtist(document.getElementById('setoliArtist').value),date=document.getElementById('setoliDate').value;
  if(button.disabled||!artist||!date){if(!button.disabled)status.textContent='アーティスト名と日時を入力してください。';return;}
  const token= sessionStorage.getItem('liveLogWorkflowToken269');
  if(!token){status.textContent='GitHub認証設定を先に行ってください。';return;}
@@ -5040,7 +4998,7 @@ document.getElementById('workflowAuth269').addEventListener('click',()=>{
  document.getElementById('setoliStatus').textContent=token.trim()?'認証設定を保存しました。':'認証設定を削除しました。';
 });
 async function fetchSetoliAndTransferLegacy268(){
- const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=readSetoliDate(true);
+ const button=document.getElementById('setoliTransferBtn'),artist=document.getElementById('setoliArtist').value.trim(),date=document.getElementById('setoliDate').value;
  if(button.disabled)return;
  if(!artist||!date){setoliStatus.textContent='アーティスト名と日時を入力してください。';return;}
  if(resolveLivelogArtist(artist)==='乃木坂'){button.disabled=true;try{await compareNogizakaSourcesAndTransfer(artist,date);}finally{button.disabled=false;}return;}
