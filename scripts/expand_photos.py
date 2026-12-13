@@ -112,6 +112,9 @@ start=datetime.datetime.fromisoformat(search_state['lastRun'])
 end=datetime.datetime.now(datetime.timezone.utc)
 jst=datetime.timezone(datetime.timedelta(hours=9))
 complete=True
+# One initial historical sweep. Scheduled runs always keep their incremental cutoff.
+archive=os.environ.get('GITHUB_EVENT_NAME')=='push' and not search_state.get('archiveV1')
+print('Collection mode:', 'historical' if archive else 'incremental',flush=True)
 # Old pending entries cannot bypass the publication window.
 retry_pool=[x for u,x in known_pending.items() if u not in seen and x.get('source') and in_window(x.get('publishedAt'),start,end)][:24]
 seen.update(u for u,x in known_pending.items() if not in_window(x.get('publishedAt'),start,end) or x in retry_pool)
@@ -133,9 +136,15 @@ for entry in retry_pool:
 queries=['乃木坂46','乃木坂46 メンバー ブログ site:nogizaka46.com','乃木坂46 site:instagram.com','乃木坂46 オフショット 日常','乃木坂46 ライブ','乃木坂46 メンバー 写真','乃木坂46 ブログ','乃木坂46 楽屋']
 search_start=int(search_state.get('nextQuery',0))%len(queries)
 selected_queries=[queries[(search_start+i)%len(queries)] for i in range(4)]
+if archive:
+ selected_queries=['乃木坂46 ブログ 集合写真 site:nogizaka46.com','乃木坂46 メンバー 日常 休日 ブログ site:nogizaka46.com',
+                   '乃木坂46 楽屋 オフショット','乃木坂46 メンバー 2ショット 自撮り','乃木坂46 インスタグラム site:instagram.com',
+                   '乃木坂46 メンバー プライベート 旅行 日常','乃木坂46 仲良し 集合写真 ブログ','乃木坂46 イベント ライブ 集合写真']
 for q in selected_queries:
- for page in range(1,3):
+ examined=0
+ for page in range(1,2 if archive else 3):
   params={'engine':'google_images','start_date':(start.astimezone(jst)-datetime.timedelta(days=1)).strftime('%Y%m%d'),'q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
+  if archive:params.pop('start_date')
   try:
    with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as f: data=json.load(f)
   except Exception as e:
@@ -156,11 +165,16 @@ for q in selected_queries:
    seen.add(u)
    entry={'src':u,'title':title,'source':source,'people':'unknown'}
    if not group_evidence(entry):continue
-   stamp=published_photo(entry,start,end)
-   if not stamp:
-    rejected.append({'src':u,'reason':'publication window or image attribution unverified'})
-    continue
-   entry['publishedAt']=stamp
+   if archive:
+    if examined>=28:break
+    examined+=1
+    entry['collection']='archiveV1'
+   else:
+    stamp=published_photo(entry,start,end)
+    if not stamp:
+     rejected.append({'src':u,'reason':'publication window or image attribution unverified'})
+     continue
+    entry['publishedAt']=stamp
    reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
    if not reason:
     checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
@@ -212,9 +226,11 @@ automatic=sorted(u for u in inventory-manual-blocked if gate_enabled and
 print('Automatic backgrounds:',len(automatic),'unassessed:',len(inventory-set(checked)),flush=True)
 atomic(review_path,{'autoApproved':automatic,'preferenceGate':gate_enabled,'candidates':list(known_review.values()),'pending':list(known_pending.values())[-2000:]})
 print('Existing review: '+str(reviewed_this_run)+' checked this run; total cached '+str(len(checked)),flush=True)
-Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'automatic_backgrounds':len(automatic),'unassessed':len(inventory-set(checked)),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
-if complete:
- atomic(search_state_path,{'nextQuery':(search_start+len(selected_queries))%len(queries),'lastRun':end.isoformat()})
+Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'mode':'historical' if archive else 'incremental','automatic_backgrounds':len(automatic),'unassessed':len(inventory-set(checked)),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
+if archive:
+ atomic(search_state_path,{**search_state,'archiveV1':{'at':end.isoformat(),'added':len(out)-before,'complete':complete}})
+elif complete:
+ atomic(search_state_path,{**search_state,'nextQuery':(search_start+len(selected_queries))%len(queries),'lastRun':end.isoformat()})
 else:print('Incomplete search; retaining previous publication cutoff',flush=True)
 if len(out)==before:
  publish(True)
