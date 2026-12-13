@@ -1645,7 +1645,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 </div>
 <header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.315</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
-<nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><button type="button" class="secondary-btn" id="photoActive255">背景写真を除外</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
+<nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
 <div class="chartbox" id="setoliImportBox">
   <div class="charttitle">セットリストを検索して転記</div>
@@ -5154,6 +5154,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const activeSources=new Set();
  const exclusionKey='liveLogPhotoExcluded255';
  let excluded=new Set();try{excluded=new Set(JSON.parse(localStorage.getItem(exclusionKey)||'[]'));}catch(e){}
+ const verified=new Set(),recentExclusions=new Set(),manualLikes=new Set();
  const autoExcluded=new Set(),approved=new Set(),reviewReasons=new Map();
  let policyReady=false;
  try{
@@ -5164,7 +5165,9 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   }));
   if(![feedback.urls,feedback.preferred,review.candidates].every(Array.isArray))throw Error('photo policy');
   for(const u of feedback.urls)autoExcluded.add(u);
-  for(const u of feedback.preferred)approved.add(u);
+  for(const u of feedback.preferred){approved.add(u);manualLikes.add(u);}
+  for(const u of feedback.confirmedNogizaka||[])if(manualLikes.has(u))verified.add(u);
+  for(const u of feedback.recentExclusions||[])if(autoExcluded.has(u))recentExclusions.add(u);
   if(review.preferenceGate===true&&Array.isArray(review.autoApproved)){
    const held=new Set([...review.candidates,...(review.pending||[])].map(x=>x.src));
    for(const u of review.autoApproved){
@@ -5180,13 +5183,63 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  }catch(error){console.warn('写真の採用・除外情報を確認できないため背景を停止しました',error);}
  const isExcluded=u=>excluded.has(u)||autoExcluded.has(u);
  const failed=new Set();
- const dialog=document.createElement('dialog');dialog.style.cssText='width:min(96vw,1050px);max-height:90vh;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto';
- dialog.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>写真管理</b><button type="button" data-p="close">閉じる</button><button type="button" data-p="held">保留写真</button><button type="button" data-p="all">全候補（未確認を含む）</button><button type="button" data-p="review">除外候補</button><button type="button" data-p="active">現在の背景写真</button><button type="button" data-p="exclude">選択を一括除外</button><button type="button" data-p="export">判定参考データ保存</button><button type="button" data-p="copyFeedback">判定参考データをコピー</button><button type="button" data-p="import">除外情報読込</button><input type="file" accept=".json" hidden></div><p data-p="status"></p><p data-p="help" style="font-size:13px"></p><div data-p="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px"></div><div style="display:flex;gap:12px;justify-content:center;margin:12px"><button data-p="prev">前へ</button><span data-p="page"></span><button data-p="next">次へ</button></div><p data-p="history"></p>';
+ const dialog=document.createElement('dialog');
+ dialog.id='photoManager';
+ dialog.setAttribute('aria-labelledby','photoManagerTitle');
+ dialog.innerHTML=`
+ <style>
+ #photoManager{width:min(96vw,1030px);max-width:96vw;max-height:90dvh;padding:0;background:var(--panel,#171d28);color:var(--txt);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ #photoManager::backdrop,.photoZoom::backdrop{background:#050912b8}
+ #photoManager .pm-body{display:flex;flex-direction:column;max-height:89dvh}
+ #photoManager header,#photoManager footer,#photoManager .pm-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;position:static;background:none}
+ #photoManager header{border-bottom:1px solid var(--line)}
+ #photoManager header b{margin-right:auto;font-size:17px}
+ #photoManager button,#photoManager select{font-size:13px;line-height:1.4;padding:7px 10px;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel,#171d28);color:inherit;cursor:pointer}
+ #photoManager button:disabled{opacity:.5;cursor:default}
+ #photoManager button:hover:not(:disabled){background:#7484af33}
+ #photoManager [hidden]{display:none!important}
+ #photoManager [data-p=grid]{overflow:auto;overscroll-behavior:contain;min-height:100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:14px 10px;padding:8px 14px}
+ #photoManager .pm-card{min-width:0;position:relative;display:flex;flex-direction:column;gap:5px}
+ #photoManager .pm-card img{width:100%;height:125px;object-fit:contain;background:#0003;border-radius:9px;cursor:zoom-in}
+ #photoManager .pm-card input{position:absolute;top:4px;left:4px;width:19px;height:19px;accent-color:#8868cb}
+ #photoManager .pm-actions{display:flex;gap:4px}
+ #photoManager .pm-actions button{flex:auto;font-size:12px;padding:5px 2px}
+ #photoManager .pm-actions .pm-like{background:#8060c932}
+ #photoManager footer{border-top:1px solid var(--line);justify-content:center;font-size:13px}
+ #photoManager .pm-tools,.pm-note{font-size:12px}
+ #photoManager .pm-note{opacity:.84;margin:0 14px 6px}
+ #photoManager [data-p=morePanel]{padding:8px 14px;border-bottom:1px solid var(--line)}
+ #photoManager [data-p=morePanel] button{margin:3px}
+ #photoManager [data-p=history]{max-height:48px;overflow:auto;font-size:12px}
+ .photoZoom{padding:0;border:none;background:transparent;max-width:96vw;max-height:94dvh;overflow:hidden}
+ .photoZoom img{display:block;max-width:94vw;max-height:90dvh;object-fit:contain}
+ .photoZoom button{position:absolute;right:6px;top:6px;background:#111c;color:white;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer}
+ @media(max-width:520px){#photoManager [data-p=grid]{grid-template-columns:repeat(2,minmax(0,1fr))}#photoManager header{gap:5px;padding:8px 10px}#photoManager header b{font-size:15px}#photoManager button,#photoManager select{padding:6px 8px}}
+ </style>
+ <div class="pm-body">
+ <header><b id="photoManagerTitle">写真管理</b><button data-p="more" aria-expanded="false" aria-label="その他の操作">その他 ▾</button><button data-p="close" aria-label="写真管理を閉じる">✕</button></header>
+ <div data-p="morePanel" hidden><button data-p="export">判定参考データ保存</button><button data-p="copyFeedback">コピー</button><button data-p="import">データ読込</button><input type="file" accept=".json" hidden><div data-p="history"></div></div>
+ <div class="pm-tools"><select data-p="filter" aria-label="写真の絞り込み"></select><button data-p="undo" hidden>元に戻す</button><button data-p="exclude" hidden></button><span data-p="status" role="status"></span></div>
+ <div class="pm-note" data-p="help"></div>
+ <div data-p="grid"></div>
+ <footer><button data-p="prev" aria-label="前のページ">‹</button><span data-p="page"></span><button data-p="next" aria-label="次のページ">›</button></footer>
+ </div>`;
  document.body.append(dialog);
- const preferredKey='liveLogPhotoPreferred257';let preferred=new Set();try{preferred=new Set(JSON.parse(localStorage.getItem(preferredKey)||'[]'));}catch(_){}const selected=new Set();let page=0,mode='all';const pageSize=60;
- const confirmedKey='liveLogPhotoConfirmedNogizaka';
- let confirmed=new Set();
+ const ui=name=>dialog.querySelector('[data-p="'+name+'"]');
+ function outsideToClose(popup){
+  popup.addEventListener('click',event=>{
+   if(event.target!==popup)return;
+   const r=popup.getBoundingClientRect();
+   if(event.clientX<r.left||event.clientX>=r.right||event.clientY<r.top||event.clientY>=r.bottom)popup.close();
+  });
+ }
+ outsideToClose(dialog);
+ const preferredKey='liveLogPhotoPreferred257',confirmedKey='liveLogPhotoConfirmedNogizaka';
+ let preferred=new Set(),confirmed=new Set();
+ try{preferred=new Set(JSON.parse(localStorage.getItem(preferredKey)||'[]'));}catch(_){}
  try{confirmed=new Set(JSON.parse(localStorage.getItem(confirmedKey)||'[]'));}catch(_){}
+ const selected=new Set(),pageSize=48;
+ let page=0,mode='active',undo=null;
  const hasNogizakaEvidence=u=>{
   const title=String(metadata.get(u)?.title||'').normalize('NFKC');
   if(/イコラブ|ノイミー|ニアジョイ|≒JOY|ももクロ|対バン|合同出演|[0-9]+組(?:が)?(?:集合|出演|集結)|櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー/i.test(title+' '+u))return false;
@@ -5194,42 +5247,144 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   try{const url=new URL(u);official=url.protocol==='https:'&&/(^|\.)nogizaka46\.com$/.test(url.hostname);}catch{}
   return official||/乃木坂\s*46|\bnogizaka\s*46\b/i.test(title);
  };
- const canDisplay=u=>policyReady&&!isExcluded(u)&&((approved.has(u)||preferred.has(u))&&hasNogizakaEvidence(u)||preferred.has(u)&&confirmed.has(u));
+ const canDisplay=u=>policyReady&&!isExcluded(u)&&(
+  ((approved.has(u)||preferred.has(u))&&hasNogizakaEvidence(u))||
+  (approved.has(u)&&verified.has(u))||(preferred.has(u)&&confirmed.has(u)));
  const needsConfirmation=u=>!isExcluded(u)&&!hasNogizakaEvidence(u)&&!canDisplay(u);
  const feedbackData=()=>({format:'LIVE_LOG_PHOTO_EXCLUSIONS',urls:[...excluded],
   preferred:[...preferred].filter(u=>!isExcluded(u)),
   confirmedNogizaka:[...confirmed].filter(u=>preferred.has(u)&&!isExcluded(u))});
+ const photoGroup=u=>isExcluded(u)?(recentExclusions.has(u)||(excluded.has(u)&&!autoExcluded.has(u))?'recent':'excluded'):canDisplay(u)?'active':'held';
+ const filters={active:'採用中',recent:'新たに除外',held:'保留中',review:'自動判定の除外候補',visible:'いま表示中',all:'全候補'};
+ const available=()=>new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src));
+ const selectPhotos=(name,visible)=>urls.filter(u=>{
+  if(name==='visible')return visible.has(u)&&canDisplay(u);
+  if(name==='review')return reviewReasons.has(u)&&!autoExcluded.has(u)&&!excluded.has(u);
+  if(name==='all')return !isExcluded(u);
+  return photoGroup(u)===name;
+ });
+ const snapshot=()=>({preferred,confirmed,excluded});
+ function commitChoice(next,message,remember=true){
+  const before=snapshot(),changed=[];
+  try{
+   for(const [field,key] of [['preferred',preferredKey],['confirmed',confirmedKey],['excluded',exclusionKey]]){
+    if(next[field]===before[field])continue;
+    const old=localStorage.getItem(key);
+    localStorage.setItem(key,JSON.stringify([...next[field]]));
+    changed.push([key,old]);
+   }
+  }catch(_){
+   for(const [k,v] of changed.reverse())try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(_){}
+   ui('status').textContent='保存できませんでした';return;
+  }
+  undo=remember?before:null;
+  ({preferred,confirmed,excluded}=next);
+  for(const img of root.querySelectorAll('img')){
+   if(!isExcluded(img.dataset.src))continue;
+   img._photoAnimation?.cancel();activeSources.delete(img.dataset.src);img.remove();
+  }
+  selected.clear();draw();ui('status').textContent=message;
+ }
  const adoptPhoto=(u,img)=>{
   if(isExcluded(u)||!img.naturalWidth)return;
-  const held=needsConfirmation(u);
-  if(held&&!confirm('乃木坂46のメンバーだけが写っている、好みの写真だと確認しましたか？ この端末で背景に採用します。'))return;
-  const next=new Set([...preferred,u]);
-  try{
-   localStorage.setItem(preferredKey,JSON.stringify([...next]));
-   if(held){
-    const checked=new Set([...confirmed,u]);
-    localStorage.setItem(confirmedKey,JSON.stringify([...checked]));
-    confirmed=checked;
-   }
-   preferred=next;
-   selected.delete(u);
-   draw();
-  }catch(_){alert('採用情報を保存できません');}
+  const next=snapshot();
+  next.preferred=new Set([...preferred,u]);
+  if(needsConfirmation(u))next.confirmed=new Set([...confirmed,u]);
+  commitChoice(next,'採用しました');
  };
- const saveExcluded=items=>{const next=new Set([...excluded,...items]);try{localStorage.setItem(exclusionKey,JSON.stringify([...next]));}catch(e){alert('除外情報を保存できません');return;}excluded=next;for(const img of root.querySelectorAll('img'))if(excluded.has(img.dataset.src)){img._photoAnimation?.cancel();activeSources.delete(img.dataset.src);img.remove();}selected.clear();draw();};
- const draw=()=>{const list=(mode==='active'?[...new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src))]:mode==='held'?urls.filter(needsConfirmation):mode==='review'?urls.filter(u=>reviewReasons.has(u)):urls).filter(u=>u&&!isExcluded(u));page=Math.max(0,Math.min(page,Math.ceil(list.length/pageSize)-1));dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(canDisplay).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;dialog.querySelector('[data-p=page]').textContent=(page+1)+' / '+Math.max(1,Math.ceil(list.length/pageSize));dialog.querySelector('[data-p=help]').textContent=mode==='held'?'乃木坂46単独と確認できず保留中の写真 '+list.length+'枚。写真を押して拡大し、確認できたものだけ採用してください。判断できない写真はそのままで構いません。':'採用・除外はこのブラウザに保存されます。背景は再読み込みで更新されます。';
- const grid=dialog.querySelector('[data-p=grid]');grid.replaceChildren();for(const u of list.slice(page*pageSize,(page+1)*pageSize)){const cell=document.createElement('div');const img=document.createElement('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.src=u;img.alt=metadata.get(u)?.title||'写真';img.style.cssText='width:100%;height:110px;object-fit:contain;cursor:zoom-in';img.onclick=()=>{const d=document.createElement('dialog');const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=>d.close();const big=document.createElement('img');big.src=u;big.style.cssText='display:block;max-width:85vw;max-height:75vh;object-fit:contain';d.append(close,big);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};const check=document.createElement('input');check.type='checkbox';check.checked=selected.has(u);check.onchange=()=>{if(check.checked)selected.add(u);else selected.delete(u);dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(canDisplay).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;};const b=document.createElement('button');b.textContent='除外';b.onclick=()=>{if(confirm('この写真を除外しますか？'))saveExcluded([u]);};const like=document.createElement('button');const held=needsConfirmation(u);
- like.textContent=held?'乃木坂46と確認して採用':preferred.has(u)?'採用登録済み':canDisplay(u)?'好みとして登録':'背景に採用';
- like.disabled=true;
- const enable=()=>{like.disabled=!img.naturalWidth||(!held&&preferred.has(u));};
- img.addEventListener('load',enable);
- if(img.complete)enable();
- like.onclick=()=>adoptPhoto(u,img);
- cell.append(img,check,b,like);if(reviewReasons.has(u)){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}grid.append(cell);}};
- dialog.addEventListener('click',e=>{const a=e.target.dataset.p;if(a==='close')dialog.close();if(a==='all'||a==='active'||a==='review'||a==='held'){selected.clear();mode=a;page=0;draw();}if(a==='prev'){page--;draw();}if(a==='next'){page++;draw();}if(a==='exclude'&&selected.size&&confirm(selected.size+'枚を除外しますか？'))saveExcluded([...selected]);if(a==='copyFeedback'){const data=JSON.stringify(feedbackData());navigator.clipboard.writeText(data).then(()=>alert('コピーしました。ChatGPTに貼り付けてください。')).catch(()=>alert('コピーできません。判定参考データ保存を利用してください。'));}if(a==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(feedbackData())],{type:'application/json'}));const b=document.createElement('a');b.href=u;b.download='live-log-photo-exclusions.json';b.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}if(a==='import')dialog.querySelector('input[type=file]').click();});
- dialog.querySelector('input[type=file]').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.format!=='LIVE_LOG_PHOTO_EXCLUSIONS'||!Array.isArray(d.urls)||!d.urls.every(u=>typeof u==='string'))throw Error();if(Array.isArray(d.preferred)&&d.preferred.every(u=>typeof u==='string')){preferred=new Set([...preferred,...d.preferred]);localStorage.setItem(preferredKey,JSON.stringify([...preferred]));}if(Array.isArray(d.confirmedNogizaka)&&Array.isArray(d.preferred)){confirmed=new Set([...confirmed,...d.confirmedNogizaka.filter(u=>typeof u==='string'&&d.preferred.includes(u))]);localStorage.setItem(confirmedKey,JSON.stringify([...confirmed]));}saveExcluded(d.urls);}catch(_){alert('除外情報ファイルを読み込めません');}e.target.value='';};
- document.getElementById('photoManage255').onclick=()=>{mode='active';page=0;draw();dialog.showModal();};
- document.getElementById('photoActive255').onclick=()=>{mode='active';page=0;draw();dialog.showModal();};
+ const saveExcluded=items=>{
+  if(!items.length)return;
+  commitChoice({...snapshot(),excluded:new Set([...excluded,...items])},items.length+'枚を除外しました');
+ };
+ const selection=()=>{
+  ui('exclude').hidden=!selected.size;
+  ui('exclude').textContent=selected.size+'枚を除外';
+ };
+ function zoom(u,alt){
+  const d=document.createElement('dialog'),big=document.createElement('img'),close=document.createElement('button');
+  d.className='photoZoom';close.textContent='✕';close.setAttribute('aria-label','拡大写真を閉じる');
+  big.referrerPolicy='no-referrer';big.src=u;big.alt=alt;
+  close.onclick=()=>d.close();d.append(big,close);document.body.append(d);
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+ }
+ function draw(reset=false){
+  const visible=available(),filter=ui('filter'),grid=ui('grid'),top=reset?0:grid.scrollTop;
+  filter.replaceChildren();
+  let list=[];
+  for(const [name,label] of Object.entries(filters)){
+   const rows=selectPhotos(name,visible);
+   filter.add(new Option(label+'（'+rows.length+'）',name));
+   if(name===mode)list=rows;
+  }
+  filter.value=mode;
+  const pages=Math.max(1,Math.ceil(list.length/pageSize));
+  page=Math.max(0,Math.min(page,pages-1));
+  ui('status').textContent='';ui('undo').hidden=!undo;selection();
+  ui('page').textContent=(page+1)+' / '+pages;
+  ui('prev').disabled=!page;ui('next').disabled=page+1>=pages;
+  ui('help').textContent=mode==='held'?'写真を押すと拡大します。乃木坂46だけが写っている好みの写真を採用してください。':
+   mode==='recent'?'直近の提出分と、このブラウザで新たに除外した写真です。':
+   '変更はこのブラウザに保存されます。背景は再読み込みで更新されます。';
+  grid.replaceChildren();
+  if(!list.length)grid.textContent='該当する写真はありません。';
+  for(const u of list.slice(page*pageSize,(page+1)*pageSize)){
+   const cell=document.createElement('div'),img=document.createElement('img');
+   cell.className='pm-card';img.loading='lazy';img.referrerPolicy='no-referrer';
+   img.alt=metadata.get(u)?.title||'写真';img.src=u;img.tabIndex=0;img.setAttribute('role','button');
+   img.onclick=()=>zoom(u,img.alt);
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}};
+   cell.append(img);grid.append(cell);
+   const bar=document.createElement('div');bar.className='pm-actions';cell.append(bar);
+   const action=(label,fn)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=fn;bar.append(btn);return btn;};
+   if(isExcluded(u)){
+    if(!autoExcluded.has(u))action('除外を解除',()=>{const next=snapshot();next.excluded=new Set(excluded);next.excluded.delete(u);commitChoice(next,'除外を解除しました');});
+    else bar.textContent='提出済み';
+    continue;
+   }
+   const check=document.createElement('input');check.type='checkbox';check.checked=selected.has(u);check.setAttribute('aria-label','一括除外に選択');
+   check.onchange=()=>{if(check.checked)selected.add(u);else selected.delete(u);selection();};cell.append(check);
+   if(!canDisplay(u)||(!preferred.has(u)&&!manualLikes.has(u))){
+    const like=action(canDisplay(u)?'好み':needsConfirmation(u)?'確認して採用':'採用',()=>adoptPhoto(u,img));
+    like.className='pm-like';like.disabled=!img.naturalWidth;img.onload=()=>{like.disabled=!img.naturalWidth;};
+   }
+   action('除外',()=>saveExcluded([u]));
+   if(mode==='review'){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}
+  }
+  grid.scrollTop=top;
+ }
+ ui('filter').onchange=e=>{selected.clear();mode=e.target.value;page=0;draw(true);};
+ ui('close').onclick=()=>dialog.close();
+ ui('more').onclick=()=>{const p=ui('morePanel');p.hidden=!p.hidden;ui('more').setAttribute('aria-expanded',String(!p.hidden));};
+ ui('undo').onclick=()=>{if(undo)commitChoice(undo,'元に戻しました',false);};
+ ui('exclude').onclick=()=>saveExcluded([...selected]);
+ ui('prev').onclick=()=>{page--;draw(true);};
+ ui('next').onclick=()=>{page++;draw(true);};
+ ui('copyFeedback').onclick=async()=>{
+  try{await navigator.clipboard.writeText(JSON.stringify(feedbackData()));ui('status').textContent='コピーしました';}
+  catch(_){ui('status').textContent='判定参考データ保存をご利用ください';}
+ };
+ ui('export').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(feedbackData())],{type:'application/json'}));
+  a.download='live-log-photo-exclusions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ const file=dialog.querySelector('input[type=file]');
+ ui('import').onclick=()=>file.click();
+ file.onchange=async()=>{
+  if(!file.files.length)return;
+  try{
+   const d=JSON.parse(await file.files[0].text());
+   if(d.format!=='LIVE_LOG_PHOTO_EXCLUSIONS'||!Array.isArray(d.urls))throw Error();
+   const valid=values=>values.filter(u=>typeof u==='string'&&seen.has(u));
+   const likes=valid(d.preferred||[]);
+   commitChoice({preferred:new Set([...preferred,...likes]),excluded:new Set([...excluded,...valid(d.urls)]),
+    confirmed:new Set([...confirmed,...valid(d.confirmedNogizaka||[]).filter(u=>likes.includes(u))])},'読み込みました');
+  }catch(_){ui('status').textContent='データを読み込めませんでした';}
+  file.value='';
+ };
+ document.getElementById('photoManage255').onclick=()=>{
+  mode='active';page=0;selected.clear();ui('morePanel').hidden=true;ui('more').setAttribute('aria-expanded','false');draw(true);dialog.showModal();
+ };
  fetch(new URL('photos/blog-index.json',document.baseURI)).then(r=>r.json()).then(d=>{dialog.querySelector('[data-p=history]').textContent='更新履歴: '+(d.history||[]).map(x=>x.date+' +'+x.added+'枚').join(' / ');}).catch(()=>{});
 
  const remember=src=>{recent=recent.filter(x=>x!==src);recent.push(src);};
