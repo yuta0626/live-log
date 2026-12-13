@@ -1,37 +1,12 @@
 {
-  "date": "2026-12-13T01:34:12.420276+00:00",
-  "automatic_backgrounds": 28,
+  "date": "2026-12-13T02:14:20.917830+00:00",
+  "automatic_backgrounds": 76,
   "unassessed": 0,
   "existing_reviewed": 1164,
-  "existing_flagged": 217,
-  "existing_pending": 2644,
-  "new_accepted": 1,
-  "new_pending": [
-    {
-      "src": "https://e.usen.com/image/972b93a66173d0a09f89e5ad3b00bd3d88552543.jpg",
-      "reason": "unverified source",
-      "title": "乃木坂46 現役メンバーのオーディション時の写真が話題！6期生春のオーディション締め切りが明日3月5日17時まで！ |  USENの音楽情報サイト「encore（アンコール）」",
-      "source": "https://e.usen.com/news/news-event/4663517.html"
-    }
-  ],
-  "sources": {
-    "e.usen.com": {
-      "checked": 1,
-      "pending": 1
-    },
-    "news.livedoor.com": {
-      "checked": 2,
-      "rejected": 2
-    }
-  },
-  "rejected": [
-    {
-      "src": "https://image.news.livedoor.com/newsimage/stf/c/6/c69c6_1714_7904f418463090866edead6f61c8a79b.jpg",
-      "reason": "editorial article"
-    },
-    {
-      "src": "https://image.news.livedoor.com/newsimage/stf/2/9/29a29_1714_497a60b52e7469d656b1543cd2deb181.jpg",
-      "reason": "editorial article"
-    }
-  ]
+  "existing_flagged": 265,
+  "existing_pending": 1863,
+  "new_accepted": 0,
+  "new_pending": [],
+  "sources": {},
+  "rejected": []
 }
