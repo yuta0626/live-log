@@ -5430,5 +5430,14 @@
       "people": "unknown"
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "added": 879
+    },
+    {
+      "date": "2026-12-13",
+      "added": 26
+    }
+  ]
 }
