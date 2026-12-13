@@ -124,7 +124,32 @@ def _test_pending_rotation():
     assert list(pending) == before and len(calls) == 48
 
 
+def _test_background_policy():
+    """Exercise production gates offline, without downloading either model."""
+    import ast
+    import re
+    import urllib.parse
+    from pathlib import Path
+    tree = ast.parse(Path(__file__).with_name('photo_quality.py').read_text(encoding='utf-8'))
+    funcs = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+             and node.name in ('matches_preference', 'group_evidence')]
+    env = {'re': re, 'urllib': urllib}
+    exec(compile(ast.Module(body=funcs, type_ignores=[]), 'photo_quality.py', 'exec'), env)
+    matches, evidence = env['matches_preference'], env['group_evidence']
+    assert matches([.94,.92,.90],[.80,.79,.78])
+    assert not matches([.94,.92,.90],[.86,.72,.71])  # one close negative
+    assert not matches([.89,.88,.79],[.60,.59,.58])  # third positive too weak
+    assert not matches([.90,.90,.90],[.84,.84,.84])  # mean margin too small
+    assert not matches([.94,.92],[])
+    assert evidence({'src':'https://www.nogizaka46.com/files/image.jpg'})
+    assert evidence({'title':'乃木坂４６ ライブ'})
+    assert not evidence({'src':'https://nogizaka46.com.example.org/file'})
+    for title in ('日向坂46', '乃木坂46の曲を歌うAKB48', '乃木坂46と櫻坂46', ''):
+        assert not evidence({'title':title})
+
+
 if __name__ == '__main__':
+    _test_background_policy()
     _test_pending_rotation()
     _test_merge()
     _test_rebase_roundtrip()
