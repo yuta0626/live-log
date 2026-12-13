@@ -23,8 +23,8 @@ jobs:
           end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
-          names={'extract_artist_heading','PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
-          fixtures={'_yaw_test','_multi','_inline','_double','_dated_test','_compact_encore_test'}
+          names={'annual_wiki','dated_song_table','extract_artist_heading','PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
+          fixtures={'_repeat_en','_yaw_test','_multi','_inline','_double','_dated_test','_compact_encore_test'}
           env=dict(globals())
           count=0
           for node in tree.body:
@@ -36,6 +36,18 @@ jobs:
                   if isinstance(node,ast.Assert): count+=1
           assert count>=8, count
           for artist,day in [('架空バンド',datetime.date(2018,3,4)),('Example Act',datetime.date(2025,12,21))]:
+              check=lambda h: artist in h
+              table='<h2>'+artist+' '+day.isoformat()+'</h2><table><tr><th>No.</th><th>曲名</th></tr>'+''.join(f'<tr><td>{n}</td><td>{n}曲目</td></tr>' for n in range(1,7))+'<tr><td>アンコール</td></tr><tr><td>EN1</td><td>終曲</td></tr></table>'
+              parse=env['dated_song_table']
+              assert parse(table,day,check)[0][-1]=='(EN)終曲'
+              assert not parse(table.replace('>3<','>8<'),day,check)
+              assert not parse(table,day+datetime.timedelta(days=1),check)
+              assert not parse(table,day,lambda h:False)
+              assert not parse(table+table,day,check)
+              archive=f'<title>LIVE {day.year} - {artist}</title><h4>{day.month}月{day.day}日 会場</h4>1.A<br>2.B<br>3.C<br>4.D<br>5.E<br>6.F<br>【アンコール2】<br>7.G'
+              env['artist_evidence']=check
+              assert env['annual_wiki'](archive,day)[0][-1]=='(EN)G'
+              assert not env['annual_wiki'](archive,day.replace(year=day.year-1))
               sample='<h2>'+artist+' '+day.isoformat()+'</h2><p>1.A<br>2.B<br>3.C<br>4.D<br>5.E<br>6.F</p>'
               pattern=re.escape(day.isoformat())
               run=env['extract_artist_heading']
