@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.318</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.319</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1643,7 +1643,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <img src="https://storage.mantan-web.jp/images/2022/05/16/20220516dog00m200054000c/012_size10.jpg" alt="" loading="lazy">
 
 </div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.315</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.319</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2548,7 +2548,7 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
       const item=batch[i],page=pages[i];
       const schedule=setoliOfficialDateVenue(page,date);
       if(!schedule)continue;
-      let heading=(page.match(/^#\s+([^\r\n]+)/m)||[])[1]?.trim()||item.title;
+      let heading=(page.match(/^#\s+([^\n]+)/m)||[])[1]?.trim()||item.title;
       // Markdown化でタイトルと「Dates and Venue」以降の公演日程が同じ行に連結される場合を除去。
       heading=heading.split(/\s+(?:Dates\s+and\s+Venue|Schedule|公演日程)\b/i)[0].trim();
       heading=heading.replace(/\s+(?:19|20)\d{2}[./年-].*$/,'').trim();
@@ -2655,7 +2655,7 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
       // 公演名自体にLIVE/ライブ等を含まないイベントも、括弧内の正式名称を優先する。
       const eventTitle=(flat.match(/(?:が|は)[「『]([^「」『』]{2,160})[」』](?:に|の)/)||[])[1]
         ||(flat.match(/[「『]([^「」『』]{2,160}(?:LIVE|ライブ|コンサート|公演)[^「」『』]{0,50})[」』]/i)||[])[1]
-        ||(page.match(/^#\s+([^\r\n]+)/m)||[])[1]?.replace(/^#\s*/,'');
+        ||(page.match(/^#\s+([^\n]+)/m)||[])[1]?.replace(/^#\s*/,'');
       if(!eventTitle)continue;
       // 公演名に別年の開催年が明記されている記事は、本文中に対象日が引用されていても別公演として除外する。
       const titleYears=[...eventTitle.matchAll(/(?:19|20)\d{2}/g)].map(x=>Number(x[0]));
@@ -4088,7 +4088,7 @@ async function fetchUffNogizakaSetlist(date,referenceVenue='',expectedLiveName='
     .map(m=>m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0'));
    const uniqueScheduleDates=[...new Set(scheduleDates)];
    const targetDayIndex=uniqueScheduleDates.indexOf(date)+1;
-   const sectionHeading=(section.match(/^##\s+([^\r\n]+)/m)||[])[1]||'';
+   const sectionHeading=(section.match(/^##\s+([^\n]+)/m)||[])[1]||'';
    const sectionDayMatch=sectionHeading.match(/Day\s*(\d+)/i);
    const sectionMatchesDate=section.includes(dateLabel)||
     (targetDayIndex>0&&sectionDayMatch&&Number(sectionDayMatch[1])===targetDayIndex);
@@ -4648,7 +4648,7 @@ function commitSearchTransfer290(snapshot,logoUrl=''){
   const verified=compareWithoutCatalogue(result).recommendation;
   if(!verified||JSON.stringify(verified.songs)!==JSON.stringify(rec.songs)||verified.encoreStartIndex!==rec.encoreStartIndex)throw Error('複数サイトの一致を再確認できません。');
  }
- if((!rec.withoutCatalogue&&!prepared.some(x=>x.registered))||prepared.some(x=>!x.clean||/[\r\n]/.test(x.clean)))throw Error('楽曲照合を確認できません。');
+ if((!rec.withoutCatalogue&&!prepared.some(x=>x.registered))||prepared.some(x=>!x.clean||/[\n]/.test(x.clean)))throw Error('楽曲照合を確認できません。');
  const old=current[0],next=old?{...old}:{_id:'added-setoli-'+crypto.randomUUID(),artist,date,year:Number(date.slice(0,4)),ticket:null,transport:null,lodging:null,total:0};
  for(const key of ['liveName','venue','prefecture'])next[key]=officialResult?.[key]||next[key]||'';
  if(logoUrl){const u=new URL(logoUrl);if(u.protocol!=='https:'||u.username||u.password)throw Error('ロゴはHTTPS画像URLを指定してください。');next.officialLogoUrl=u.href;}
@@ -4701,7 +4701,7 @@ function compareWithoutCatalogue(result){
   let encoreStartIndex=null;
   const songs=[];
   for(const raw of source.songs){
-   if(typeof raw!=='string'||/[\r\n]/.test(raw))return row;
+   if(typeof raw!=='string'||/[\n]/.test(raw))return row;
    const song=raw.replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();
    if(!song||/^(?:MC|SE|アンコール|encore|休憩|セットリスト|本編)$/i.test(song))return row;
    if(encoreStartIndex===null&&song!==raw.trim())encoreStartIndex=songs.length;
@@ -4893,9 +4893,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.318\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.319\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.318\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.319\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
