@@ -98,8 +98,14 @@ console.log('One-click adoption, exclusion and undo passed');
 
 const rankCode=html.slice(html.indexOf(' function rankPhotos(){'),html.indexOf(' const hasNogizakaEvidence='));
 const rank=new Function('preferred','excluded','manualLikes','approved','fingerprints',
- "const urls=['a','b','c'],seen=new Set(urls),submitted=new Set(),localHold=new Set(),weights=new Map(),metadata=new Map([['a',{title:'ライブ'}],['b',{title:'ライブ'}]]),bag=['c','b','a'];"+rankCode+';return {bag,localHold}');
+ "const urls=['a','b','c'],seen=new Set(urls),submitted=new Set(),localHold=new Set(),weights=new Map(),metadata=new Map([['a',{title:'ライブ'}],['b',{title:'ライブ'}]]);let bag=['c','b','a'];"+rankCode+';return {bag,localHold}');
 const auto=new Set(['a','b','c']), hashes={a:{hash:'001000000000000f'},b:{hash:'0000000000000000'}};
-assert.deepEqual(rank(new Set(['a']),new Set(),new Set(),auto,hashes).bag,['a','b','c']);
+assert.deepEqual(rank(new Set(['a']),new Set(),new Set(),auto,hashes).bag,['a','c','b']);
 assert.ok(rank(new Set(),new Set(['a']),new Set(),auto,hashes).localHold.has('b'));
 assert.ok(!rank(new Set(),new Set(['a']),new Set(['b']),auto,hashes).localHold.has('b'));
+
+const mix=new Function('metadata',html.slice(html.indexOf(' function photoTopic('),html.indexOf(' function orderPhotos('))+';return diversePhotos;');
+const diversify=mix(new Map(['乃木坂46 13th YEAR BIRTHDAY LIVE','乃木坂46 13周年ライブ 東京','乃木坂46 12th YEAR BIRTHDAY LIVE','乃木坂46 休日','乃木坂46 オフショット'].map((title,i)=>[String(i),{title}])));
+const mixed=diversify(['0','1','2','3','4']);
+assert.deepEqual(mixed,['0','3','4','2','1']);
+console.log('Event and theme diversity passed');

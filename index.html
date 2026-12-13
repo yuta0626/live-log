@@ -5111,7 +5111,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const root=document.getElementById('globalPhotoCollage');if(!root)return;
  root.removeAttribute('data-layout-ready');root.style.setProperty('visibility','hidden','important');
  const original=[...root.querySelectorAll('img')];
- try{const res=await fetch(new URL('photos/blog-index.json',document.baseURI),{cache:'no-store'});if(res.ok){const data=await res.json();for(const e of (data.photos||[])){if(typeof e.src!=='string'||!e.src.startsWith('https://'))continue;const img=document.createElement('img');img.setAttribute('src',e.src);img.title=e.title||'';original.push(img);}}}catch(e){console.warn('追加写真一覧を取得できません',e);}
+ try{const res=await fetch(new URL('photos/blog-index.json',document.baseURI),{cache:'no-store'});if(res.ok){const data=await res.json();for(const e of (data.photos||[])){if(typeof e.src!=='string'||!e.src.startsWith('https://'))continue;const img=document.createElement('span');img.setAttribute('src',e.src);img.title=e.title||'';img.dataset.source=e.source||'';img.dataset.collection=e.collection||'';original.push(img);}}}catch(e){console.warn('追加写真一覧を取得できません',e);}
 
  try{
   const response=await fetch(new URL('photos/manifest.json',document.baseURI).href,{cache:'no-store'});
@@ -5122,7 +5122,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   }}
  }catch(error){console.info('追加写真一覧はまだありません。',error);}
  const urls=[],metadata=new Map(),seen=new Set();
- original.forEach(img=>{const src=String(img.getAttribute('src')||'').trim();if(!src||seen.has(src)||/表紙|宣材|プロフィール|アーティスト写真|cover|profile|_AP_|_art20/i.test(src+' '+(img.getAttribute('title')||'')))return;seen.add(src);urls.push(src);metadata.set(src,{title:img.getAttribute('title')||'',people:img.getAttribute('data-people')||(/ソロ|プロフィール/.test(img.getAttribute('title')||'')?'solo':/集合|全員/.test(img.getAttribute('title')||'')?'group':'unknown')});});
+ original.forEach(img=>{const src=String(img.getAttribute('src')||'').trim();if(!src||seen.has(src)||/表紙|宣材|プロフィール|アーティスト写真|cover|profile|_AP_|_art20/i.test(src+' '+(img.getAttribute('title')||'')))return;seen.add(src);urls.push(src);metadata.set(src,{source:img.dataset.source||'',collection:img.dataset.collection||'',title:img.getAttribute('title')||'',people:img.getAttribute('data-people')||(/ソロ|プロフィール/.test(img.getAttribute('title')||'')?'solo':/集合|全員/.test(img.getAttribute('title')||'')?'group':'unknown')});});
  root.replaceChildren();if(!urls.length)return;
  const historyKey='liveLogNogizakaPhotoSetV241';
  const shuffle=list=>{const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
@@ -5200,6 +5200,8 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  #photoManager [data-p=grid]{overflow:auto;overscroll-behavior:contain;min-height:100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:14px 10px;padding:8px 14px}
  #photoManager .pm-card{min-width:0;position:relative;display:flex;flex-direction:column;gap:5px}
  #photoManager .pm-card img{width:100%;height:125px;object-fit:contain;background:#0003;border-radius:9px;cursor:zoom-in}
+ #photoManager .pm-card .pm-preview{height:125px;display:grid;place-items:center;text-align:center;padding:5px;box-sizing:border-box;background:#8391a526;color:inherit;font-size:12px;border-radius:9px}
+ #photoManager .pm-preview a{color:inherit;text-decoration:underline}
  #photoManager .pm-card input{position:absolute;top:4px;left:4px;width:19px;height:19px;accent-color:#8868cb}
  #photoManager .pm-actions{display:flex;gap:4px}
  #photoManager .pm-actions button{flex:auto;font-size:12px;padding:5px 2px}
@@ -5217,7 +5219,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  </style>
  <div class="pm-body">
  <header><b id="photoManagerTitle">写真管理</b><button data-p="more" aria-expanded="false" aria-label="その他の操作">その他 ▾</button><button data-p="close" aria-label="写真管理を閉じる">✕</button></header>
- <div data-p="morePanel" hidden><button data-p="export">判定参考データ保存</button><button data-p="copyFeedback">コピー</button><button data-p="import">データ読込</button><input type="file" accept=".json" hidden><div data-p="history"></div></div>
+ <div data-p="morePanel" hidden><button data-p="restore">除外を解除</button><button data-p="export">判定参考データ保存</button><button data-p="copyFeedback">コピー</button><button data-p="import">データ読込</button><input type="file" accept=".json" hidden><div data-p="history"></div></div>
  <div class="pm-tools"><select data-p="filter" aria-label="写真の絞り込み"></select><button data-p="undo" hidden>元に戻す</button><button data-p="exclude" hidden></button><span data-p="status" role="status"></span></div>
  <div class="pm-note" data-p="help"></div>
  <div data-p="grid"></div>
@@ -5275,8 +5277,44 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   }
   return diff<=5;
  }
+ function photoTopic(u){
+  const item=metadata.get(u)||{};
+  const t=(item.title||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
+  const birthday=t.match(/(\d{1,2})(?:th|st|rd|nd)?(?:year)?(?:birthday|周年|回目の誕生日|バスラ|バースデー)/);
+  if(birthday)return ['stage','birthday-'+birthday[1]];
+  if(/真夏の全国ツアー|全ツ/.test(t))return ['stage','summer-'+(t.match(/20\d\d/)||[''])[0]];
+  if(/卒業コンサート|卒コン|卒業ライブ|卒業セレモニー/.test(t)){
+   const member=t.match(/([一-龠々ぁ-んァ-ヶ]{2,7})(?:の|が|、)?(?:卒業コンサート|卒コン|卒業ライブ|卒業セレモニー)/);
+   return ['stage','graduation-'+(member?.[1]||'')];
+  }
+  const key=t.replace(/[^\p{L}\p{N}]/gu,'').slice(0,32)||item.source||u;
+  if(/楽屋|オフショット|舞台裏|自撮り|2ショット|ツーショット/.test(t))return ['candid',key];
+  if(/ライブ|ライヴ|公演|コンサート|ツアー|live|tour|歌唱|ステージ|フェス/.test(t))return ['stage',key];
+  if(/ブログ|休日|日常|旅行|ごはん|カフェ|誕生日/.test(t)||u.includes('/diary/'))return ['daily',key];
+  return ['other',key];
+ }
+ // Keep preference order within each event. Interleave events and then themes.
+ function diversePhotos(rows){
+  const themes=new Map();
+  for(const u of rows){
+   const [theme,event]=photoTopic(u);
+   if(!themes.has(theme))themes.set(theme,new Map());
+   const events=themes.get(theme);
+   if(!events.has(event))events.set(event,[]);
+   events.get(event).push(u);
+  }
+  const weave=groups=>{
+   const out=[];
+   for(let i=0,remaining=groups;i===0||remaining.length;i++){
+    remaining=remaining.filter(list=>i<list.length);
+    for(const list of remaining)out.push(list[i]);
+   }
+   return out;
+  };
+  return weave([...themes.values()].map(events=>weave([...events.values()])));
+ }
  function orderPhotos(){
-  bag.sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0));
+  bag=diversePhotos(bag.sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0)));
  }
  rankPhotos();
  const hasNogizakaEvidence=u=>{
@@ -5294,9 +5332,11 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   preferred:[...preferred].filter(u=>!isExcluded(u)),
   confirmedNogizaka:[...confirmed].filter(u=>preferred.has(u)&&!isExcluded(u))});
  const photoGroup=u=>isExcluded(u)?(excluded.has(u)&&!submitted.has(u)?'recent':'excluded'):canDisplay(u)?'active':'held';
- const filters={active:'採用中',recent:'新たに除外',held:'保留中',review:'自動判定の除外候補',visible:'表示中',all:'全候補'};
+ const unavailable=new Set();
+ const filters={active:'採用中',variety:'追加候補',held:'保留中',review:'自動判定の除外候補',visible:'表示中',all:'全候補'};
  const available=()=>new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src));
  const selectPhotos=(name,visible)=>urls.filter(u=>{
+  if(name==='variety')return metadata.get(u)?.collection==='varietyV1'&&photoGroup(u)==='held';
   if(name==='visible')return visible.has(u)&&canDisplay(u);
   if(name==='review')return reviewReasons.has(u)&&!isExcluded(u)&&!canDisplay(u)&&!preferred.has(u);
   if(name==='all')return !isExcluded(u);
@@ -5343,9 +5383,9 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  function zoom(u,alt){
   const d=document.createElement('dialog'),big=document.createElement('img'),close=document.createElement('button');
   d.className='photoZoom';close.textContent='✕';close.setAttribute('aria-label','拡大写真を閉じる');
-  big.referrerPolicy='no-referrer';big.src=u;big.alt=alt;
+  big.style.cursor='zoom-out';big.referrerPolicy='no-referrer';big.src=u;big.alt=alt;
   close.onclick=()=>d.close();d.append(big,close);document.body.append(d);
-  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('click',e=>{if(e.target===d||e.target===big)d.close();});
   d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
  }
  function draw(reset=false){
@@ -5357,24 +5397,60 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    filter.add(new Option(label+'（'+rows.length+'）',name));
    if(name===mode)list=rows;
   }
+  if(mode==='recent'){
+   list=selectPhotos(mode,visible);
+   filter.add(new Option('除外を解除（'+list.length+'）',mode));
+  }
+  if(['active','held','variety','all','review'].includes(mode))list=diversePhotos(list).sort((a,b)=>Number(unavailable.has(a))-Number(unavailable.has(b)));
   filter.value=mode;
   const pages=Math.max(1,Math.ceil(list.length/pageSize));
   page=Math.max(0,Math.min(page,pages-1));
   ui('status').textContent='';ui('undo').hidden=!undo;selection();
   ui('page').textContent=(page+1)+' / '+pages;
   ui('prev').disabled=!page;ui('next').disabled=page+1>=pages;
-  ui('help').textContent=mode==='held'?'写真を押すと拡大します。乃木坂46だけが写っている好みの写真を採用してください。':
+  ui('help').textContent=mode==='variety'?'今回追加した未選別の写真です。採用すると背景に入ります。':
+   mode==='held'?'写真を押すと拡大します。乃木坂46だけが写っている好みの写真を採用してください。':
    mode==='recent'?'このブラウザで除外した未提出の写真だけを表示します。':
    '変更はこのブラウザに保存されます。背景は再読み込みで更新されます。';
   grid.replaceChildren();
   if(!list.length)grid.textContent='該当する写真はありません。';
   for(const u of list.slice(page*pageSize,(page+1)*pageSize)){
    const cell=document.createElement('div'),img=document.createElement('img');
-   cell.className='pm-card';img.loading='lazy';img.referrerPolicy='no-referrer';
-   img.alt=metadata.get(u)?.title||'写真';img.src=u;img.tabIndex=0;img.setAttribute('role','button');
+   cell.className='pm-card';img.referrerPolicy='no-referrer';
+   img.alt=metadata.get(u)?.title||'写真';img.tabIndex=0;img.setAttribute('role','button');
    img.onclick=()=>zoom(u,img.alt);
    img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}};
-   cell.append(img);grid.append(cell);
+   const preview=document.createElement('div');
+   preview.className='pm-preview';cell.append(preview,img);grid.append(cell);
+   let timer;
+   const stop=()=>clearTimeout(timer);
+   function broken(){
+    stop();
+    if(!cell.isConnected)return;
+    unavailable.add(u);img.hidden=true;preview.hidden=false;
+    preview.textContent='写真を読み込めません';
+    const retry=document.createElement('button');
+    retry.textContent='再読み込み';retry.onclick=load;preview.append(retry);
+    const source=metadata.get(u)?.source;
+    if(/^https:\/\//i.test(source)){
+     const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+     link.textContent='掲載元を開く';preview.append(link);
+    }
+    const like=cell.querySelector('.pm-like');if(like)like.disabled=true;
+    if(cell.parentElement===grid)grid.append(cell);
+   }
+   function load(){
+    stop();preview.hidden=false;img.hidden=true;preview.textContent='読み込み中…';
+    timer=setTimeout(broken,15000);
+    img.src=u;
+   }
+   img.onload=()=>{
+    stop();if(img.naturalWidth<8||img.naturalHeight<8){broken();return;}
+    unavailable.delete(u);preview.hidden=true;img.hidden=false;
+    const like=cell.querySelector('.pm-like');if(like)like.disabled=false;
+   };
+   img.onerror=broken;
+   load();
    const bar=document.createElement('div');bar.className='pm-actions';cell.append(bar);
    const action=(label,fn)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=fn;bar.append(btn);return btn;};
    if(isExcluded(u)){
@@ -5386,7 +5462,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    check.onchange=()=>{if(check.checked)selected.add(u);else selected.delete(u);selection();};cell.append(check);
    if(!canDisplay(u)||(!preferred.has(u)&&!manualLikes.has(u))){
     const like=action(canDisplay(u)?'好み':needsConfirmation(u)?'確認して採用':'採用',()=>adoptPhoto(u,img));
-    like.className='pm-like';like.disabled=!img.naturalWidth;img.onload=()=>{like.disabled=!img.naturalWidth;};
+    like.className='pm-like';like.disabled=true;
    }
    action('除外',()=>saveExcluded([u]));
    if(mode==='review'){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}
@@ -5396,6 +5472,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  ui('filter').onchange=e=>{selected.clear();mode=e.target.value;page=0;draw(true);};
  ui('close').onclick=()=>dialog.close();
  ui('more').onclick=()=>{const p=ui('morePanel');p.hidden=!p.hidden;ui('more').setAttribute('aria-expanded',String(!p.hidden));};
+ ui('restore').onclick=()=>{selected.clear();mode='recent';page=0;ui('more').click();draw(true);};
  ui('undo').onclick=()=>{if(undo)commitChoice(undo,'元に戻しました',false);};
  ui('exclude').onclick=()=>saveExcluded([...selected]);
  ui('prev').onclick=()=>{page--;draw(true);};
@@ -5433,7 +5510,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   const recentSet=new Set(recent);let index=bag.findIndex(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));
   if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));orderPhotos();index=bag.findIndex(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));}
   if(index<0&&weights.size){
-   const repeat=recent.filter(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src));
+   const repeat=diversePhotos(recent.filter(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)));
    if(repeat.length){
     const batch=repeat.slice(0,Math.max(1,Math.ceil(repeat.length/2)));
     const returning=new Set(batch);
@@ -5443,7 +5520,13 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    }
   }
   if(index<0){const oldest=recent.find(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src));if(oldest){bag=bag.filter(src=>src!==oldest);bag.unshift(oldest);index=0;}}
-  if(index<0)return null;const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
+  if(index<0)return null;
+  const occupied=new Set([...activeSources].map(s=>photoTopic(s).join(':')));
+  if(occupied.has(photoTopic(bag[index]).join(':'))){
+   const alt=bag.findIndex(s=>canDisplay(s)&&!failed.has(s)&&!activeSources.has(s)&&!recentSet.has(s)&&!occupied.has(photoTopic(s).join(':')));
+   if(alt>=0)index=alt;
+  }
+  const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
  };
  const chooseDirection=(x,y,w,h,speed,neighbors,candidates)=>{
   const pw=pageWidth(),ph=pageHeight();let best=candidates[0],bestScore=Infinity;
