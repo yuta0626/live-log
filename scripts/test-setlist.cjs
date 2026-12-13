@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const html=require('node:fs').readFileSync('index.html','utf8');
-const code=html.slice(html.indexOf('function commitSearchTransfer290('),html.indexOf('function showSavedSearchResult('));
+const code=html.slice(html.indexOf('function cleanSetlistPerformanceAnnotation('),html.indexOf('function registeredComparisonSongTitle('))+String.fromCharCode(10)+html.slice(html.indexOf('function commitSearchTransfer290('),html.indexOf('function showSavedSearchResult('));
 const data=new Map(),noop=()=>{};
 const env={URL,crypto,registeredComparisonSongTitle:t=>t,omitSetlistSong294:()=>false,
  allExpenses:[],savedSongMarks:{},lastUpdatedElement:null,refreshBackup248:noop,rebuildLiveIndex:noop,refreshStats:noop,renderLive:noop,renderSummaries:noop,renderSongs:noop,countSetlist294:s=>s.split('\n').length,
@@ -13,6 +13,7 @@ for(const other of [c,row('www.a','ABCDEFA'),{...b,dateScopeUnverified:true},{..
  assert.equal(compare(a,other).recommendation,null);
 assert.equal(compare(a,b,row('c','ABCDEFZ'),row('d','ABCDEFZ')).recommendation,null);
 assert.equal(compare(a,row('b','ABCDEFA',5)).recommendation.encoreStartIndex,null);
+for(const [raw,expected] of [['アリア (初披露)','アリア'],['アリア（ライブ初披露）','アリア'],['孤独の合唱 *acoustic version','孤独の合唱'],['ダンデライオン *acoustic version','ダンデライオン']]) assert.equal(env.cleanSetlistPerformanceAnnotation(raw),expected);
 const result=compare(a,b,c);
 assert.match(result.sources[2].comparisonDetail,/不足：A/);
 assert.equal(result.recommendation.encoreStartIndex,6);
