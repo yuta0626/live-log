@@ -13,7 +13,7 @@ out=list(previous.get('photos',[]))
 review=[]
 pending=[]
 pending_new=[]
-retry_reasons={'unverified source','image unavailable or analysis failed','visual classification uncertain or excluded','second model disagrees; hold'}
+retry_reasons={'preference uncertain; hold','group not confirmed','unverified source','image unavailable or analysis failed','visual classification uncertain or excluded','second model disagrees; hold'}
 checkpoint=Path('photos/review-progress.json')
 import hashlib
 revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__file__).read_bytes()+ (Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
@@ -84,7 +84,13 @@ if Path('photos/feedback.json').exists():
 if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
 build_references(347, checkpoint=publish)
-feedback_validation()
+gate_enabled=feedback_validation()
+feedback=json.loads(Path('photos/feedback.json').read_text())
+manual=set(feedback.get('preferred',[]))
+# Keep duplicate protection across checkpoints, including previous selections.
+import imagehash
+for entry in checked.values():
+ if entry.get('hash') and entry.get('reason') is None:hashes.append(imagehash.hex_to_hash(entry['hash']))
 publish(True)
 before=len(out)
 # Avoid rechecking previously rejected or pending URLs on every search.
@@ -157,12 +163,12 @@ for q in selected_queries:
   if time.monotonic()>deadline or len(out)-before>=800: break
   time.sleep(1)
  if time.monotonic()>deadline or len(out)-before>=800: break
-# Review up to 200 existing photos within the remaining runtime after searching.
+# Sweep the complete inventory, resuming at the next unchecked URL if time expires.
 # Never hold the next photo search behind a full legacy-review sweep.
 prioritized=out+[{'src':u,'title':''} for u in sorted(existing)]
 reviewed_this_run=0
 for entry in prioritized:
- if reviewed_this_run>=200 or time.monotonic()>deadline-120: break
+ if time.monotonic()>deadline-120: break
  u=entry['src']
  if u in checked: continue
  reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
@@ -178,9 +184,14 @@ for entry in prioritized:
  publish()
 for entry in pending_new:
  known_pending[entry['src']]=entry
-atomic(review_path,{'candidates':list(known_review.values()),'pending':list(known_pending.values())[-2000:]})
+inventory=existing|{x['src'] for x in out}
+automatic=sorted(u for u in inventory-manual-blocked if gate_enabled and
+                 checked.get(u,{}).get('hash') and checked[u].get('reason') is None and
+                 u not in known_review and u not in known_pending)
+print('Automatic backgrounds:',len(automatic),'unassessed:',len(inventory-set(checked)),flush=True)
+atomic(review_path,{'autoApproved':automatic,'preferenceGate':gate_enabled,'candidates':list(known_review.values()),'pending':list(known_pending.values())[-2000:]})
 print('Existing review: '+str(reviewed_this_run)+' checked this run; total cached '+str(len(checked)),flush=True)
-Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
+Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'automatic_backgrounds':len(automatic),'unassessed':len(inventory-set(checked)),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
 if len(out)==before:
  publish(True)
  print('No new candidates')

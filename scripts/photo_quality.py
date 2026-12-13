@@ -103,6 +103,20 @@ def references():
    if label=='urls':bad_hash.append(imagehash.hex_to_hash(entry['hash']))
  print('Usable feedback examples:',len(good),len(bad),flush=True)
  return good,bad,bad_hash
+def matches_preference(g,b):
+ # Descending cosine similarities, three independent reference rows per class.
+ return (len(g)==len(b)==3 and g[2]>.80 and g[2]-b[0]>.05
+         and (sum(g)-sum(b))/3>.08)
+
+def group_evidence(x):
+ import unicodedata
+ u=x.get('src','')
+ title=unicodedata.normalize('NFKC',x.get('title') or '')
+ host=urllib.parse.urlsplit(u).hostname or ''
+ if re.search(r'櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー',title+' '+u,re.I):return False
+ return (host=='nogizaka46.com' or host.endswith('.nogizaka46.com')
+         or bool(re.search(r'乃木坂\s*46|\bnogizaka\s*46\b',title,re.I)))
+
 def feedback_validation():
  # Hold out each example and its near-duplicates to avoid inflated accuracy.
  d=json.loads(Path('photos/feedback.json').read_text())
@@ -116,13 +130,19 @@ def feedback_validation():
  results={}
  errors=[]
  score_rows=[]
+ gate={k:{'passed':0,'tested':0} for k in ('preferred','excluded')}
  for margin in (.0,.015,.025,.04,.06):
   counts={label:{'correct':0,'wrong':0,'hold':0} for label in ('preferred','excluded')}
   for label,v,h in rows:
    scores={}
+   neighbors={}
    for target in counts:
     top=sorted((float(v@w) for other,w,ph in rows if other==target and h-ph>5),reverse=True)[:3]
     if len(top)==3:scores[target]=sum(top)/3
+    neighbors[target]=top
+   if margin==0 and len(scores)==2:
+    gate[label]['tested']+=1
+    gate[label]['passed']+=int(matches_preference(neighbors['preferred'],neighbors['excluded']))
    if margin==0.0 and len(scores)==2: score_rows.append((label,scores['preferred']-scores['excluded']))
    if len(scores)!=2 or abs(scores['preferred']-scores['excluded'])<=margin:
     counts[label]['hold']+=1
@@ -143,7 +163,8 @@ def feedback_validation():
     decision='adopt' if delta>adopt else ('remove' if delta< -remove else 'hold')
     counts[label][decision]+=1
    policies[f'{adopt}/{remove}']=counts
- report={'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors,'asymmetricPolicies':policies,'scoredExamples':len(score_rows),'candidatePolicy':candidate_policy}
+ gate['enabled']=gate['excluded']['tested']>=100 and gate['preferred']['tested']>=100 and gate['excluded']['passed']==0 and gate['preferred']['passed']>0
+ report={'displayGate':gate,'examples':len(rows),'method':'leave-one-out excluding perceptual near duplicates','margins':results,'errors':errors,'asymmetricPolicies':policies,'scoredExamples':len(score_rows),'candidatePolicy':candidate_policy}
  path=Path('photos/feedback-validation.json')
  tmp=path.with_suffix('.tmp')
  tmp.write_text(json.dumps(report,indent=2))
@@ -173,6 +194,8 @@ def feedback_validation():
   tmp.replace(diagnostic_path)
  print('Visual error diagnostics:',len(diagnostic),'/',len(candidates),flush=True)
 
+ return gate['enabled']
+
 def visual_evidence(im):
  # Shared visual signals for future calibration; no decision changes.
  labels=['a candid photograph of Japanese female idols backstage or performing a live concert','a casual personal blog snapshot of Japanese female idols','a magazine editorial fashion portrait or studio photoshoot','a promotional poster advertisement announcement or album cover with text','an official artist profile headshot or merchandise product','an unrelated image or screenshot']
@@ -184,6 +207,7 @@ def visual_evidence(im):
 def assess(x,exclude,hashes,blocked):
  u=x.get('src','')
  if u in blocked:return 'manual exclusion',None
+ if not group_evidence(x):return 'group not confirmed',None
  if exclude.search(x.get('title','')+' '+u):return 'excluded keyword',None
  host=urllib.parse.urlsplit(x.get('source') or u).hostname or ''
  if not any(host==d or host.endswith('.'+d) for d in ('nogizaka46.com','natalie.mu','oricon.co.jp','mantan-web.jp','nikkansports.com','billboard-japan.com','spice.eplus.jp','crank-in.net','ameblo.jp','wikimedia.org','popnroll.tv','livedoor.com','livedoor.jp')):return 'unverified source',None
@@ -211,6 +235,8 @@ def assess(x,exclude,hashes,blocked):
    g=sorted((float(v@a) for a in good),reverse=True)[:3]
    b=sorted((float(v@a) for a in bad),reverse=True)[:3]
    if sum(b)/len(b)>=sum(g)/len(g)+.025:return 'feedback similarity favors exclusion',ph
+   if not matches_preference(g,b):return 'preference uncertain; hold',ph
+  else:return 'preference uncertain; hold',ph
   hashes.append(ph)
   return None,ph
  except Exception:return 'image unavailable or analysis failed',None

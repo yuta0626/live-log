@@ -5165,6 +5165,10 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   if(![feedback.urls,feedback.preferred,review.candidates].every(Array.isArray))throw Error('photo policy');
   for(const u of feedback.urls)autoExcluded.add(u);
   for(const u of feedback.preferred)approved.add(u);
+  if(review.preferenceGate===true&&Array.isArray(review.autoApproved)){
+   const held=new Set([...review.candidates,...(review.pending||[])].map(x=>x.src));
+   for(const u of review.autoApproved)if(!held.has(u))approved.add(u);
+  }
   for(const x of review.candidates){
    if(x.autoExclude===true)autoExcluded.add(x.src);
    reviewReasons.set(x.src,x.reason);

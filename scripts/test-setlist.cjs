@@ -65,3 +65,11 @@ for(const url of ['blocked','other','unreviewed','unknown','cover','shared','htt
 assert.ok(photo(true)('https://www.nogizaka46.com/files/a.jpg'));
 assert.equal(photo(false)('old'),false);
 console.log('Cross-artist comparison and photo policy passed');
+
+const merge=html.slice(html.indexOf('  for(const u of feedback.urls)'),html.indexOf('  policyReady=true;'));
+const decide=new Function('feedback','review','approved','autoExcluded','reviewReasons',merge+';return [...approved].filter(u=>!autoExcluded.has(u))');
+const simulate=enabled=>decide({preferred:['manual'],urls:['removed']},
+ {preferenceGate:enabled,autoApproved:['auto','removed','pending','rejected'],pending:[{src:'pending'}],candidates:[{src:'rejected',autoExclude:true}]},
+ new Set(),new Set(),new Map());
+assert.deepEqual(simulate(true),['manual','auto']);
+assert.deepEqual(simulate(false),['manual']);
