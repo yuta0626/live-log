@@ -4640,11 +4640,15 @@ function commitSearchTransfer290(snapshot,logoUrl=''){
  if(current.length>1||current.length!==snapshot.existingCount||!rec?.songs?.length||rec.supportCount<2)throw Error('転記条件を満たしません。再検索してください。');
  if(current[0]?._groupId)throw Error('まとめ実績は安全のため転記保留です。');
  const prepared=rec.songs.map(raw=>{
-  const clean=String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
-  const alias=/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
+  const clean=rec.withoutCatalogue?raw:String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
+  const alias=rec.withoutCatalogue?clean:/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
   return {clean,registered:registeredComparisonSongTitle(alias,artist)};
  });
- if(!prepared.some(x=>x.registered)||prepared.some(x=>!x.clean||/[\r\n]/.test(x.clean)))throw Error('楽曲照合を確認できません。');
+ if(rec.withoutCatalogue){
+  const verified=compareWithoutCatalogue(result).recommendation;
+  if(!verified||JSON.stringify(verified.songs)!==JSON.stringify(rec.songs)||verified.encoreStartIndex!==rec.encoreStartIndex)throw Error('複数サイトの一致を再確認できません。');
+ }
+ if((!rec.withoutCatalogue&&!prepared.some(x=>x.registered))||prepared.some(x=>!x.clean||/[\r\n]/.test(x.clean)))throw Error('楽曲照合を確認できません。');
  const old=current[0],next=old?{...old}:{_id:'added-setoli-'+crypto.randomUUID(),artist,date,year:Number(date.slice(0,4)),ticket:null,transport:null,lodging:null,total:0};
  for(const key of ['liveName','venue','prefecture'])next[key]=officialResult?.[key]||next[key]||'';
  if(logoUrl){const u=new URL(logoUrl);if(u.protocol!=='https:'||u.username||u.password)throw Error('ロゴはHTTPS画像URLを指定してください。');next.officialLogoUrl=u.href;}
@@ -4686,7 +4690,44 @@ function commitSearchTransfer290(snapshot,logoUrl=''){
  refreshBackup248();rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  return '転記完了：'+countSetlist294(next.setlist,artist)+'曲（未照合 '+prepared.filter(x=>!x.registered&&!omitSetlistSong294(artist,x.clean)).length+'曲）。既存マークの削除なし。';
 }
+function compareWithoutCatalogue(result){
+ const groups=new Map();
+ const sources=(result.sources||[]).map(source=>{
+  const row={...source,comparisonDetail:'比較対象外（公演日・曲順・曲数を確認できません）'};
+  if(source.dateScopeUnverified||source.eligibleForOrderComparison!==true||
+     source.qualityStatus!=='candidate: completeness unverified'||!Array.isArray(source.songs)||source.songs.length<6)return row;
+  let host;
+  try{const u=new URL(source.url);if(u.protocol!=='https:')return row;host=u.hostname.replace(/^www\./,'');}catch{return row;}
+  let encoreStartIndex=null;
+  const songs=[];
+  for(const raw of source.songs){
+   if(typeof raw!=='string'||/[\r\n]/.test(raw))return row;
+   const song=raw.replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();
+   if(!song||/^(?:MC|SE|アンコール|encore|休憩|セットリスト|本編)$/i.test(song))return row;
+   if(encoreStartIndex===null&&song!==raw.trim())encoreStartIndex=songs.length;
+   songs.push(song);
+  }
+  const key=JSON.stringify(songs.map(t=>t.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')));
+  if(!groups.has(key))groups.set(key,{songs,hosts:new Map(),boundaries:new Map(),rows:[]});
+  const group=groups.get(key);
+  group.hosts.set(host,source.url);
+  group.rows.push(row);
+  if(encoreStartIndex!==null){
+   if(!group.boundaries.has(encoreStartIndex))group.boundaries.set(encoreStartIndex,new Set());
+   group.boundaries.get(encoreStartIndex).add(host);
+  }
+  return row;
+ });
+ const ranked=[...groups.values()].sort((a,b)=>b.hosts.size-a.hosts.size);
+ for(const g of ranked)for(const row of g.rows)row.comparisonDetail='全'+g.songs.length+'曲・同じ曲順のサイト数 '+g.hosts.size;
+ const best=ranked[0];
+ if(!best||best.hosts.size<2||best.hosts.size===ranked[1]?.hosts.size||best.boundaries.size>1)return {sources,recommendation:null};
+ const boundary=[...best.boundaries].find(([,hosts])=>hosts.size>=2)?.[0]??null;
+ return {sources,recommendation:{songs:best.songs,urls:[...best.hosts.values()],supportCount:best.hosts.size,
+  encoreStartIndex:boundary,encoreBoundaryUnverified:boundary===null,withoutCatalogue:true,status:'recommended-for-review'}};
+}
 function catalogueCompare305(result,artist){
+ if(typeof imported!=='undefined'&&!imported.songs?.[artist]?.length)return compareWithoutCatalogue(result);
  const cleanAnnotation=raw=>String(raw).replace(/\s*(?:[（(]\s*(?:※?\s*新曲|即興演奏|band\s*\.?\s*ver\.?|バンド(?:アレンジ|バージョン|版)|acoustic(?:\s+version)?|アコースティック(?:バージョン|版)?)\s*[）)]|\*acoustic)\s*$/i,'').replace(/\s+(?:ダブル|トリプル)?アンコール\s*$/,'').trim();
  const title=raw=>{const original=String(raw).replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();const t=cleanAnnotation(original);return registeredComparisonSongTitle(original,artist)||registeredComparisonSongTitle(/^torch$/i.test(t)?'トーチ':/^colony$/i.test(t)?'コロニー':t,artist);};
  const rawRows=source=>source.diagnosticSequence?.comparisonRows||source.diagnosticSequence?.rows||(source.songs||[]).map(t=>({title:t,encore:/\(EN(?:[.\s-]*\d+)?\)/i.test(t)}));
@@ -4807,7 +4848,7 @@ function showSavedSearchResult(snapshot){
   const existing={length:snapshot.existingCount};
   add(dialog,'p',existing.length>1?'同日複数実績：転記保留':existing.length===1?'既存実績あり：転記ボタンで更新':'新規実績候補','margin:4px 0;color:#b4bbc5');
   for(const x of prepared.filter(x=>!x.registered||x.registered!==x.raw)){
-   add(dialog,'div',x.raw+' → '+(x.registered||'未照合（転記保留）'),'padding:4px;border-bottom:1px solid #414650;overflow-wrap:anywhere');
+   add(dialog,'div',x.raw+' → '+(x.registered||(rec?.withoutCatalogue?'曲名のみ転記（台帳なし）':'未照合（転記保留）')),'padding:4px;border-bottom:1px solid #414650;overflow-wrap:anywhere');
   }
   add(dialog,'h4','転記安全性チェック（書き込みなし）','margin:20px 0 6px');
   const current=allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date);
@@ -4938,12 +4979,12 @@ async function fetchSetoliAndTransfer(){
   ]));
   clearTimeout(officialTimer);
   const prepared=(rec?.songs||[]).map(raw=>{
-   const clean=String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
-   const alias=/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
+   const clean=rec.withoutCatalogue?raw:String(raw).replace(/\s*\*acoustic$/i,'').replace(/\s*[（(]アコースティック[）)]$/,'').trim();
+   const alias=rec.withoutCatalogue?clean:/^torch$/i.test(clean)?'トーチ':/^colony$/i.test(clean)?'コロニー':clean;
    return {raw,clean,registered:registeredComparisonSongTitle(alias,artist)};
   });
   const matched=prepared.filter(x=>x.registered).length;
-  const snapshot={artist,date,result:{recommendation:rec,sources:(result.sources||[]).map(s=>({url:s.url,songs:s.songs,fetchStatus:s.fetchStatus,comparisonDetail:s.comparisonDetail,registeredSongs:s.registeredSongs}))},officialResult,officialStatus:result.officialStatus,officialTrace:result.officialTrace,fallbackPerformance:result.fallbackPerformance,prepared,existingCount:allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date).length};
+  const snapshot={artist,date,result:{recommendation:rec,sources:(result.sources||[]).map(s=>({url:s.url,songs:s.songs,dateScopeUnverified:s.dateScopeUnverified,eligibleForOrderComparison:s.eligibleForOrderComparison,qualityStatus:s.qualityStatus,fetchStatus:s.fetchStatus,comparisonDetail:s.comparisonDetail,registeredSongs:s.registeredSongs}))},officialResult,officialStatus:result.officialStatus,officialTrace:result.officialTrace,fallbackPerformance:result.fallbackPerformance,prepared,existingCount:allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date).length};
   try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(snapshot));}catch(e){status.textContent='検索結果の保存に失敗しました。';}
   showSavedSearchResult(snapshot);
   status.textContent='検索結果を受信しました。今回は確認のみで実績は変更していません。';
@@ -5113,29 +5154,46 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const activeSources=new Set();
  const exclusionKey='liveLogPhotoExcluded255';
  let excluded=new Set();try{excluded=new Set(JSON.parse(localStorage.getItem(exclusionKey)||'[]'));}catch(e){}
- const autoExcluded=new Set();
- try{const r=await fetch(new URL('photos/feedback.json',document.baseURI),{cache:'no-store'});if(r.ok){const d=await r.json();for(const u of d.urls||[])autoExcluded.add(u);}}catch(_){}
- try{const r=await fetch(new URL('photos/review.json',document.baseURI),{cache:'no-store'});if(r.ok){const d=await r.json();for(const x of d.candidates||[])if(x.autoExclude===true)autoExcluded.add(x.src);}}catch(_){}
+ const autoExcluded=new Set(),approved=new Set(),reviewReasons=new Map();
+ let policyReady=false;
+ try{
+  const [feedback,review]=await Promise.all(['feedback','review'].map(async name=>{
+   const r=await fetch(new URL('photos/'+name+'.json',document.baseURI),{cache:'no-store'});
+   if(!r.ok)throw Error(name);
+   return r.json();
+  }));
+  if(![feedback.urls,feedback.preferred,review.candidates].every(Array.isArray))throw Error('photo policy');
+  for(const u of feedback.urls)autoExcluded.add(u);
+  for(const u of feedback.preferred)approved.add(u);
+  for(const x of review.candidates){
+   if(x.autoExclude===true)autoExcluded.add(x.src);
+   reviewReasons.set(x.src,x.reason);
+  }
+  policyReady=true;
+ }catch(error){console.warn('写真の採用・除外情報を確認できないため背景を停止しました',error);}
  const isExcluded=u=>excluded.has(u)||autoExcluded.has(u);
  const failed=new Set();
  const dialog=document.createElement('dialog');dialog.style.cssText='width:min(96vw,1050px);max-height:90vh;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto';
- dialog.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>写真管理</b><button type="button" data-p="close">閉じる</button><button type="button" data-p="all">全写真</button><button type="button" data-p="review">除外候補</button><button type="button" data-p="active">現在の背景写真</button><button type="button" data-p="exclude">選択を一括除外</button><button type="button" data-p="export">判定参考データ保存</button><button type="button" data-p="copyFeedback">判定参考データをコピー</button><button type="button" data-p="import">除外情報読込</button><input type="file" accept=".json" hidden></div><p data-p="status"></p><div data-p="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px"></div><div style="display:flex;gap:12px;justify-content:center;margin:12px"><button data-p="prev">前へ</button><span data-p="page"></span><button data-p="next">次へ</button></div><p data-p="history"></p>';
+ dialog.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>写真管理</b><button type="button" data-p="close">閉じる</button><button type="button" data-p="all">全候補（未確認を含む）</button><button type="button" data-p="review">除外候補</button><button type="button" data-p="active">現在の背景写真</button><button type="button" data-p="exclude">選択を一括除外</button><button type="button" data-p="export">判定参考データ保存</button><button type="button" data-p="copyFeedback">判定参考データをコピー</button><button type="button" data-p="import">除外情報読込</button><input type="file" accept=".json" hidden></div><p data-p="status"></p><div data-p="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px"></div><div style="display:flex;gap:12px;justify-content:center;margin:12px"><button data-p="prev">前へ</button><span data-p="page"></span><button data-p="next">次へ</button></div><p data-p="history"></p>';
  document.body.append(dialog);
- const preferredKey='liveLogPhotoPreferred257';let preferred=new Set();try{preferred=new Set(JSON.parse(localStorage.getItem(preferredKey)||'[]'));}catch(_){}const selected=new Set();let page=0,mode='all';const reviewReasons=new Map();fetch(new URL('photos/review.json',document.baseURI),{cache:'no-store'}).then(r=>r.json()).then(d=>{for(const x of d.candidates||[])reviewReasons.set(x.src,x.reason);}).catch(()=>{});const pageSize=60;
+ const preferredKey='liveLogPhotoPreferred257';let preferred=new Set();try{preferred=new Set(JSON.parse(localStorage.getItem(preferredKey)||'[]'));}catch(_){}const selected=new Set();let page=0,mode='all';const pageSize=60;
+ const canDisplay=u=>policyReady&&!isExcluded(u)&&(approved.has(u)||preferred.has(u))&&
+  !/櫻坂|欅坂|日向坂|AKB48|SKE48|NMB48|HKT48|ME:I|≠ME|=LOVE|ももいろクローバー/i.test((metadata.get(u)?.title||'')+' '+u);
+
  const saveExcluded=items=>{const next=new Set([...excluded,...items]);try{localStorage.setItem(exclusionKey,JSON.stringify([...next]));}catch(e){alert('除外情報を保存できません');return;}excluded=next;for(const img of root.querySelectorAll('img'))if(excluded.has(img.dataset.src)){img._photoAnimation?.cancel();activeSources.delete(img.dataset.src);img.remove();}selected.clear();draw();};
- const draw=()=>{const list=(mode==='active'?[...new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src))]:mode==='review'?urls.filter(u=>reviewReasons.has(u)):urls).filter(u=>u&&!isExcluded(u));page=Math.max(0,Math.min(page,Math.ceil(list.length/pageSize)-1));dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(u=>!isExcluded(u)).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;dialog.querySelector('[data-p=page]').textContent=(page+1)+' / '+Math.max(1,Math.ceil(list.length/pageSize));const grid=dialog.querySelector('[data-p=grid]');grid.replaceChildren();for(const u of list.slice(page*pageSize,(page+1)*pageSize)){const cell=document.createElement('div');const img=document.createElement('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.src=u;img.alt=metadata.get(u)?.title||'写真';img.style.cssText='width:100%;height:110px;object-fit:contain;cursor:zoom-in';img.onclick=()=>{const d=document.createElement('dialog');const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=>d.close();const big=document.createElement('img');big.src=u;big.style.cssText='display:block;max-width:85vw;max-height:75vh;object-fit:contain';d.append(close,big);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};const check=document.createElement('input');check.type='checkbox';check.checked=selected.has(u);check.onchange=()=>{if(check.checked)selected.add(u);else selected.delete(u);dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(x=>!isExcluded(x)).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;};const b=document.createElement('button');b.textContent='除外';b.onclick=()=>{if(confirm('この写真を除外しますか？'))saveExcluded([u]);};const like=document.createElement('button');like.textContent=preferred.has(u)?'参考登録済':'採用の参考';like.onclick=()=>{const next=new Set([...preferred,u]);try{localStorage.setItem(preferredKey,JSON.stringify([...next]));preferred=next;like.textContent='参考登録済';}catch(_){alert('保存できません');}};cell.append(img,check,b,like);if(reviewReasons.has(u)){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}grid.append(cell);}};
+ const draw=()=>{const list=(mode==='active'?[...new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src))]:mode==='review'?urls.filter(u=>reviewReasons.has(u)):urls).filter(u=>u&&!isExcluded(u));page=Math.max(0,Math.min(page,Math.ceil(list.length/pageSize)-1));dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(canDisplay).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;dialog.querySelector('[data-p=page]').textContent=(page+1)+' / '+Math.max(1,Math.ceil(list.length/pageSize));const grid=dialog.querySelector('[data-p=grid]');grid.replaceChildren();for(const u of list.slice(page*pageSize,(page+1)*pageSize)){const cell=document.createElement('div');const img=document.createElement('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.src=u;img.alt=metadata.get(u)?.title||'写真';img.style.cssText='width:100%;height:110px;object-fit:contain;cursor:zoom-in';img.onclick=()=>{const d=document.createElement('dialog');const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=>d.close();const big=document.createElement('img');big.src=u;big.style.cssText='display:block;max-width:85vw;max-height:75vh;object-fit:contain';d.append(close,big);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};const check=document.createElement('input');check.type='checkbox';check.checked=selected.has(u);check.onchange=()=>{if(check.checked)selected.add(u);else selected.delete(u);dialog.querySelector('[data-p=status]').textContent='使用対象 '+urls.filter(canDisplay).length+' / 除外 '+new Set([...excluded,...autoExcluded]).size+' / 選択 '+selected.size;};const b=document.createElement('button');b.textContent='除外';b.onclick=()=>{if(confirm('この写真を除外しますか？'))saveExcluded([u]);};const like=document.createElement('button');like.textContent=canDisplay(u)?'背景に採用済み':'乃木坂46の好みの写真として採用';like.onclick=()=>{const next=new Set([...preferred,u]);try{localStorage.setItem(preferredKey,JSON.stringify([...next]));preferred=next;draw();}catch(_){alert('保存できません');}};cell.append(img,check,b,like);if(reviewReasons.has(u)){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}grid.append(cell);}};
  dialog.addEventListener('click',e=>{const a=e.target.dataset.p;if(a==='close')dialog.close();if(a==='all'||a==='active'||a==='review'){mode=a;page=0;draw();}if(a==='prev'){page--;draw();}if(a==='next'){page++;draw();}if(a==='exclude'&&selected.size&&confirm(selected.size+'枚を除外しますか？'))saveExcluded([...selected]);if(a==='copyFeedback'){const data=JSON.stringify({format:'LIVE_LOG_PHOTO_EXCLUSIONS',urls:[...excluded],preferred:[...preferred].filter(u=>!isExcluded(u))});navigator.clipboard.writeText(data).then(()=>alert('コピーしました。ChatGPTに貼り付けてください。')).catch(()=>alert('コピーできません。判定参考データ保存を利用してください。'));}if(a==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify({format:'LIVE_LOG_PHOTO_EXCLUSIONS',urls:[...excluded],preferred:[...preferred]})],{type:'application/json'}));const b=document.createElement('a');b.href=u;b.download='live-log-photo-exclusions.json';b.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}if(a==='import')dialog.querySelector('input[type=file]').click();});
  dialog.querySelector('input[type=file]').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.format!=='LIVE_LOG_PHOTO_EXCLUSIONS'||!Array.isArray(d.urls)||!d.urls.every(u=>typeof u==='string'))throw Error();if(Array.isArray(d.preferred)&&d.preferred.every(u=>typeof u==='string')){preferred=new Set([...preferred,...d.preferred]);localStorage.setItem(preferredKey,JSON.stringify([...preferred]));}saveExcluded(d.urls);}catch(_){alert('除外情報ファイルを読み込めません');}e.target.value='';};
- document.getElementById('photoManage255').onclick=()=>{mode='all';page=0;draw();dialog.showModal();};
+ document.getElementById('photoManage255').onclick=()=>{mode='active';page=0;draw();dialog.showModal();};
  document.getElementById('photoActive255').onclick=()=>{mode='active';page=0;draw();dialog.showModal();};
  fetch(new URL('photos/blog-index.json',document.baseURI)).then(r=>r.json()).then(d=>{dialog.querySelector('[data-p=history]').textContent='更新履歴: '+(d.history||[]).map(x=>x.date+' +'+x.added+'枚').join(' / ');}).catch(()=>{});
 
  const remember=src=>{recent=recent.filter(x=>x!==src);recent.push(src);};
  const saveHistory=()=>{try{localStorage.setItem(historyKey,JSON.stringify({remaining:bag,last:recent.slice(-targetCount()),recent}));}catch(_){}};
  const takeNextSource=()=>{
-  const recentSet=new Set(recent);let index=bag.findIndex(src=>!isExcluded(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));
-  if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&!isExcluded(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));index=bag.findIndex(src=>!isExcluded(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));}
-  if(index<0){const oldest=recent.find(src=>!isExcluded(src)&&!failed.has(src)&&!activeSources.has(src));if(oldest){bag=bag.filter(src=>src!==oldest);bag.unshift(oldest);index=0;}}
+  const recentSet=new Set(recent);let index=bag.findIndex(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));
+  if(index<0){const bagSet=new Set(bag);bag=bag.concat(shuffle(urls.filter(src=>!bagSet.has(src)&&canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src))));index=bag.findIndex(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src)&&!recentSet.has(src));}
+  if(index<0){const oldest=recent.find(src=>canDisplay(src)&&!failed.has(src)&&!activeSources.has(src));if(oldest){bag=bag.filter(src=>src!==oldest);bag.unshift(oldest);index=0;}}
   if(index<0)return null;const src=bag.splice(index,1)[0];activeSources.add(src);remember(src);saveHistory();return src;
  };
  const chooseDirection=(x,y,w,h,speed,neighbors,candidates)=>{
@@ -5190,7 +5248,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    img.dataset.src=next;const info=metadata.get(next);img.title=info?info.title:'';loadAndStart(img,next);
   };
  };
- const count=Math.min(targetCount(),urls.length),initial=[];
+ const count=Math.min(targetCount(),urls.filter(canDisplay).length),initial=[];
  const pw=pageWidth(),ph=pageHeight();syncNogizakaPhotoCollage();
  const occupied=[];
  for(let n=0;n<count;n++){

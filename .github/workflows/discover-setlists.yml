@@ -45,7 +45,8 @@ jobs:
           def compact(s):
               return re.sub(r'[^\w]','',unicodedata.normalize('NFKC',s).casefold())
           def artist_evidence(s):
-              return any(compact(n) in compact(s) for n in names)
+              return any((compact(n) in compact(s)) if compact(n) else n.casefold() in s.casefold() for n in names)
+          full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           queries=[
               (f'"{search_name}" {date.year}年{date.month}月{date.day}日 セトリ','ja','jp'),
               (f'"{search_name}" {date.year}/{date.month}/{date.day} セットリスト','ja','jp'),
@@ -64,6 +65,13 @@ jobs:
               queries.append((f'site:livefans.jp/events/ "{search_name}" "{date.year}.{date.month:02}.{date.day:02}"','ja','jp'))
           if search_name=='BUMP OF CHICKEN':
               queries.append((f'site:livefans.jp/groups/ "{search_name}" "{date.year}/{date.month:02}/{date.day:02}"','ja','jp'))
+          # Supplement broad queries with independent archives for any performer.
+          if search_name!='BUMP OF CHICKEN':
+              queries.extend([
+                  (f'"{search_name}" "{date:%Y.%m.%d}" セトリ (site:livevault.jp OR site:dailysetlist.net OR site:setoli.monster)','ja','jp'),
+                  (f'"{search_name}" {date.year}年{date.month}月{date.day}日 セットリスト (site:motoryokoblog.com OR site:seesaawiki.jp OR site:yawarakai.com OR site:idoldays.jp)','ja','jp'),
+                  (f'"{search_name}" "{date:%B} {date.day}, {date.year}" setlist','en','jp'),
+              ])
           sources=[]
           seen=set()
           domains=set()
@@ -107,7 +115,7 @@ jobs:
                   normalized=normalize('NFKC',urllib.parse.unquote(desc)).casefold()
                   date_variants=set(dates)
                   date_variants.update((f'{date.year}年{date.month:02}月{date.day:02}日',f'{date.month}月{date.day}日',f'{date.month}/{date.day}',date.strftime('%B %d %Y').casefold(),date.strftime('%B %d, %Y').casefold()))
-                  exact_date=any(d in normalized for d in dates)
+                  exact_date=bool(re.search(full_date_pattern,normalized)) or any(v in normalized for v in (f'{date:%B} {date.day}, {date.year}'.casefold(),date.strftime('%B %d, %Y').casefold()))
                   short_date=any(d in normalized for d in date_variants)
                   generic=u.path.rstrip('/').casefold() in ('','/setlist','/setlists','/concerts') or '/category/' in u.path.casefold() or '/groups/' in u.path.casefold()
                   # Single-concert sites: reject explicit conflicting title dates, not tour archives.
@@ -474,6 +482,19 @@ jobs:
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
+          def extract_artist_heading(body,date,full_date_pattern,artist_evidence):
+              # Unknown sites must show artist and date in the same heading.
+              import html
+              headings=re.findall(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]>',body,re.I|re.S)
+              titles=[unicodedata.normalize('NFKC',html.unescape(re.sub('<[^>]*>','',h))) for h in headings]
+              matching=[t for t in titles if re.search(full_date_pattern,t)]
+              if len(matching)==1 and artist_evidence(matching[0]):
+                  numbered=extract_dated_numbered_site(body,date)
+                  ordered,_=extract_yawarakai(body,date)
+                  lists=[v[0] for v in (numbered,ordered) if len(v)==1 and len(v[0])>=6]
+                  if len(numbered)<=1 and len(ordered)<=1 and lists and all(v==lists[0] for v in lists):
+                      return [lists[0]]
+              return []
           def extract_explicit_m_blocks(body):
               p=PageText()
               p.feed(body)
@@ -886,6 +907,11 @@ jobs:
                                   candidates=candidates+specialized
                               else:
                                   candidates=specialized
+                      if not candidates and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster'):
+                          fallback=extract_artist_heading(body,date,full_date_pattern,artist_evidence)
+                          if fallback:
+                              candidates=fallback
+                              source['parseMethod']='dated-artist-heading'
                       if not candidates and host in ('www.livefans.jp','livefans.jp'):
                           page=PageText()
                           page.feed(body)

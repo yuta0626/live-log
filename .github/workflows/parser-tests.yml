@@ -23,7 +23,7 @@ jobs:
           end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="PY")
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
-          names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
+          names={'extract_artist_heading','PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
           fixtures={'_yaw_test','_multi','_inline','_double','_dated_test','_compact_encore_test'}
           env=dict(globals())
           count=0
@@ -35,6 +35,14 @@ jobs:
                   exec(compile(ast.Module(body=[node],type_ignores=[]),'fixture','exec'),env)
                   if isinstance(node,ast.Assert): count+=1
           assert count>=8, count
+          for artist,day in [('架空バンド',datetime.date(2018,3,4)),('Example Act',datetime.date(2025,12,21))]:
+              sample='<h2>'+artist+' '+day.isoformat()+'</h2><p>1.A<br>2.B<br>3.C<br>4.D<br>5.E<br>6.F</p>'
+              pattern=re.escape(day.isoformat())
+              run=env['extract_artist_heading']
+              assert run(sample,day,pattern,lambda title:artist in title)==[['A','B','C','D','E','F']]
+              assert not run(sample,day,pattern,lambda title:False)
+              assert not run(sample+sample,day,pattern,lambda title:True)
+              assert not run(sample,day,'2001-01-01',lambda title:True)
           d=datetime.date(2026,11,8)
           env['date']=d
           env['artist']='BUMP'

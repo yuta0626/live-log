@@ -37,3 +37,30 @@ for(const changes of [{dateScopeUnverified:true},{url:a.url},{qualityStatus:'nav
  assert.equal(corroborate({...provisional,...changes}),null);
 for(const change of [{count:8},{encoreBoundary:'unknown'},{encoreBoundary:'different'}])
  assert.equal(corroborate(provisional,change),null);
+
+env.imported={songs:{}};
+env.registeredComparisonSongTitle=()=>'';
+env.allExpenses.length=0;
+data.clear();
+const rawSite=(host,opts={})=>({...row(host),qualityStatus:'candidate: completeness unverified',
+ songs:['Opening Track','曲２','3月9日','Torch','A + B','(EN)Last'],...opts});
+const direct=(...sources)=>env.catalogueCompare305({sources},'別のバンド');
+const one=rawSite('one'),two=rawSite('two');
+const concert=direct(one,two,rawSite('three'));
+assert.equal(concert.recommendation.supportCount,3);
+assert.equal(concert.recommendation.encoreStartIndex,5);
+for(const altered of [{dateScopeUnverified:true},{eligibleForOrderComparison:false},{url:one.url},
+ {songs:one.songs.slice().reverse()},{songs:one.songs.slice(1)},{qualityStatus:'navigation detected'}])
+ assert.equal(direct(one,rawSite('two',altered)).recommendation,null);
+const inverse={songs:one.songs.slice().reverse()};
+assert.equal(direct(one,two,rawSite('x',inverse),rawSite('y',inverse)).recommendation,null);
+env.commitSearchTransfer290({artist:'別のバンド',date:'2017-10-03',existingCount:0,result:concert});
+assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'Opening Track\n曲２\n3月9日\nTorch\nA + B\nENCORE\nLast');
+assert.deepEqual(JSON.parse(data.get('liveLogSongMarks')),{});
+const policy=html.slice(html.indexOf(' const canDisplay='),html.indexOf(' const saveExcluded='));
+const display=new Function('policyReady','approved','preferred','metadata','isExcluded',policy+';return canDisplay');
+const photo=ready=>display(ready,new Set(['old','blocked','other']),new Set(['new']),new Map([['other',{title:'日向坂46'}]]),u=>u==='blocked');
+assert.ok(photo(true)('old')&&photo(true)('new'));
+for(const url of ['blocked','other','unreviewed'])assert.equal(photo(true)(url),false);
+assert.equal(photo(false)('old'),false);
+console.log('Cross-artist comparison and photo policy passed');
