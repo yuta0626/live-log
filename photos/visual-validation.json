@@ -160,5 +160,17 @@
     "clipPreferred": 0.9982426166534424,
     "clipClass": 1,
     "siglipClass": 1
+  },
+  "https://www.sonymusicshop.jp/img/1/item/SRB/L00/000/SRBL000002032_SHOP__650_650_102400_jpg.jpg?tf=gray": {
+    "label": "excluded",
+    "clipPreferred": 0.34255456924438477,
+    "clipClass": 3,
+    "siglipClass": 0
+  },
+  "https://www.sonymusicshop.jp/img/1/item/SRB/L00/000/SRBL000002455_SHOP__650_650_102400_jpg.jpg?tf=gray": {
+    "label": "excluded",
+    "clipPreferred": 0.08237705379724503,
+    "clipClass": 3,
+    "siglipClass": 0
   }
 }
