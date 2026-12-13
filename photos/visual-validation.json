@@ -1,0 +1,164 @@
+{
+  "https://contents.oricon.co.jp/upimg/news/2273000/2272882/20230324_181017_p_o_79778327.jpg": {
+    "label": "preferred",
+    "clipPreferred": 0.9915413856506348,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://donadona.jp/storage/nogizaka/_thumbs/2025/03/28/4ef8cbb4/img_001.jpg.webp": {
+    "label": "preferred",
+    "clipPreferred": 0.9892135858535767,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://donadona.jp/storage/nogizaka/_thumbs/2026/07/19/08c5fcdc/img_001.jpg.webp": {
+    "label": "preferred",
+    "clipPreferred": 0.9961564540863037,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://jmagazine.myjcom.jp/uploads/260408_inoue_01.jpg": {
+    "label": "preferred",
+    "clipPreferred": 0.9986988306045532,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://pbs.twimg.com/media/GqACoo4a4AAKmfT.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.7066477537155151,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://pbs.twimg.com/amplify_video_thumb/1945025047409954816/img/DJeUK-ytspYPc5ak.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9852604269981384,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://m.media-amazon.com/images/I/81t362xGYgL._AC_UF1000,1000_QL80_.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9870823621749878,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://img-nonno.hpplus.jp/wp-content/uploads/IMG_0161-3-1024x1024.jpeg": {
+    "label": "excluded",
+    "clipPreferred": 0.7775312066078186,
+    "clipClass": 1,
+    "siglipClass": 3
+  },
+  "https://www.snownavi.com/wp/wp-content/uploads/2022/11/22052202_iwatake.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9954249858856201,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://www.sonymusicsolutions.co.jp/files/2/sms/assets/images/top/info/_%E4%B9%83%E6%9C%A8%E5%9D%8246%20BIRTHDAY%20LIVE%20%E3%82%B3%E3%83%A9%E3%83%BC%E3%82%B8%E3%83%A5.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9953306913375854,
+    "clipClass": 1,
+    "siglipClass": 0
+  },
+  "https://www.crank-in.net/img/db/252120296220303_650.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9864680767059326,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://www.sankei.com/resizer/v2/MM6FNJFX3ZOF7GSG5BJEQCG3HI.jpg?auth=88989215d63fa4475edad46c21970171bd47ed4fa784a857b88706860bd8ac79&quality=40&smart=true&width=1200": {
+    "label": "excluded",
+    "clipPreferred": 0.9982327222824097,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://tsimg.azureedge.net/img/2023/06/1687410136_ngzk2023.png": {
+    "label": "excluded",
+    "clipPreferred": 0.6507755517959595,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://www.billboard-japan.com/scale/news/00000057/57287/800x_image.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9842705726623535,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://news.ntv.co.jp/gimage/n24/articles/24d868d2996e4162beb95462fbe3d954/9d81f6bb-ae28-4bb8-9cdc-7735399e4d36.jpg?w=1200": {
+    "label": "excluded",
+    "clipPreferred": 0.9998542070388794,
+    "clipClass": 1,
+    "siglipClass": 0
+  },
+  "https://www.billboard-japan.com/scale/news/00000161/161534/800x_image.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9630236625671387,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://www.4gamer.net/games/402/G040245/20201218102/TN/001.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.6668694615364075,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://contents.oricon.co.jp/upimg/news/2283000/2282916/20230615_164153_p_o_15591793.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9776976108551025,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://news.1242.com/wp-content/uploads/2023/11/5026RS.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9980493187904358,
+    "clipClass": 0,
+    "siglipClass": 1
+  },
+  "https://portal.auone.jp/media/thumbnails/2026/12/11/4892109_w700.webp": {
+    "label": "excluded",
+    "clipPreferred": 0.8773390054702759,
+    "clipClass": 0,
+    "siglipClass": 1
+  },
+  "https://app.famitsu.com/wp-content/uploads/2021/07/01-32.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.8499161601066589,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://iv.okcdn.ru/getVideoPreview?id=6784877333078&idx=12&type=39&tkn=wCWd6exoIFPE-rkdaWu7D1ESobo&fn=vid_x": {
+    "label": "excluded",
+    "clipPreferred": 0.9994767308235168,
+    "clipClass": 0,
+    "siglipClass": 0
+  },
+  "https://nogizaka-media.com/wp-content/uploads/2017/07/44b90f3543b0da8b446dc86a1594e39f.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9942722916603088,
+    "clipClass": 1,
+    "siglipClass": 1
+  },
+  "https://contents.oricon.co.jp/upimg/news/20151016/2060338_201510160205573001444993382c.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9994809627532959,
+    "clipClass": 0,
+    "siglipClass": 1
+  },
+  "https://static.sanyonews.jp/image/article/size1/8/1/5/1/8151c2f175dcbf0f3e69d6259bf54a81_1.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9814531803131104,
+    "clipClass": 0,
+    "siglipClass": 1
+  },
+  "https://contents.oricon.co.jp/upimg/news/20171201/2101574_201712010303774001512117899c.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9750972986221313,
+    "clipClass": 1,
+    "siglipClass": 0
+  },
+  "https://static.chunichi.co.jp/image/article/size1/2/a/0/d/2a0dd90112ed64139e9220545491ad13_1.jpg": {
+    "label": "excluded",
+    "clipPreferred": 0.9982426166534424,
+    "clipClass": 1,
+    "siglipClass": 1
+  }
+}
