@@ -15726,7 +15726,7 @@
     {
       "artist": "BUMP",
       "date": "2014-07-15",
-      "requestId": "ef338e0a-90f9-4290-ba35-8af2b594a91c",
+      "requestId": "400a7b22-8b2f-4e4e-8dfa-b614bd9c37a3",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/2014-setlist/",
@@ -15734,8 +15734,29 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 467178,
-          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "receivedCharacters": 465790,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "Stage of the ground",
+              "firefly",
+              "虹を待つ人",
+              "サザンクロス",
+              "(please)forgive",
+              "友達の唄",
+              "smile",
+              "R.I.P",
+              "メロディーフラッグ",
+              "K",
+              "ray",
+              "トーチ",
+              "white note",
+              "天体観測",
+              "ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
           "parseStatus": "single candidate",
           "songs": [
             "Stage of the ground",
@@ -15752,7 +15773,11 @@
             "トーチ",
             "white note",
             "天体観測",
-            "ガラスのブルース"
+            "ガラスのブルース",
+            "(EN)リリィ",
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
           ],
           "eligibleForOrderComparison": true,
           "qualityStatus": "candidate: completeness unverified",
@@ -15771,7 +15796,11 @@
             "トーチ",
             "white note",
             "天体観測",
-            "ガラスのブルース"
+            "ガラスのブルース",
+            "(EN)リリィ",
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
           ],
           "diagnosticSequence": {
             "rows": [
@@ -15864,10 +15893,34 @@
                 "title": "ガラスのブルース",
                 "key": "ガラスのブルース",
                 "encore": false
+              },
+              {
+                "raw": "(EN)リリィ",
+                "title": "リリィ",
+                "key": "リリィ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ノーヒットノーラン",
+                "title": "ノーヒットノーラン",
+                "key": "ノーヒットノーラン",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)DANNY",
+                "title": "DANNY",
+                "key": "danny",
+                "encore": true
               }
             ],
             "openingOverture": false,
-            "encoreKnown": false
+            "encoreKnown": true
           }
         },
         {
@@ -15876,7 +15929,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 198043,
+          "receivedCharacters": 198047,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2014.07.15",
@@ -15896,16 +15949,16 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "メロディーフラッグ",
-            "虹を待つ人",
-            "firefly",
-            "Stage of the ground",
-            "サザンクロス",
-            "Smile",
-            "友達の唄",
             "(please)forgive",
-            "R.I.P.",
+            "Stage of the ground",
+            "友達の唄",
+            "サザンクロス",
+            "虹を待つ人",
             "WILL",
+            "firefly",
+            "Smile",
+            "R.I.P.",
+            "メロディーフラッグ",
             "K",
             "ray",
             "トーチ",
@@ -15921,16 +15974,16 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "メロディーフラッグ",
-            "虹を待つ人",
-            "firefly",
-            "Stage of the ground",
-            "サザンクロス",
-            "Smile",
-            "友達の唄",
             "(please)forgive",
-            "R.I.P.",
+            "Stage of the ground",
+            "友達の唄",
+            "サザンクロス",
+            "虹を待つ人",
             "WILL",
+            "firefly",
+            "Smile",
+            "R.I.P.",
+            "メロディーフラッグ",
             "K",
             "ray",
             "トーチ",
@@ -15994,7 +16047,9 @@
             "天体観測",
             "ガラスのブルース",
             "(EN)リリィ",
-            "(EN)ノーヒットノーラン"
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
           ],
           "eligibleForOrderComparison": true,
           "qualityStatus": "candidate: completeness unverified",
@@ -16016,7 +16071,9 @@
             "天体観測",
             "ガラスのブルース",
             "(EN)リリィ",
-            "(EN)ノーヒットノーラン"
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
           ],
           "diagnosticSequence": {
             "rows": [
@@ -16127,6 +16184,18 @@
                 "title": "ノーヒットノーラン",
                 "key": "ノーヒットノーラン",
                 "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)DANNY",
+                "title": "DANNY",
+                "key": "danny",
+                "encore": true
               }
             ],
             "openingOverture": true,
@@ -16146,7 +16215,7 @@
           "searchRelevance": 7,
           "resolvedUrl": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 490246,
+          "receivedCharacters": 489664,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "no dated numbered block"
         },
@@ -16236,7 +16305,7 @@
           "searchRelevance": 7,
           "resolvedUrl": "https://lsecret-gardenl.com/%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%E3%83%BC%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 481069,
+          "receivedCharacters": 479929,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "no dated numbered block"
         },
@@ -16351,7 +16420,7 @@
           "title": "東京ドームの座席表：BUMP OF CHICKENの場合 （2014年7 ...",
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 55383,
+          "receivedCharacters": 55382,
           "parseStatus": "no dated numbered block"
         },
         {
@@ -16400,7 +16469,11 @@
             "トーチ",
             "white note",
             "天体観測",
-            "ガラスのブルース"
+            "ガラスのブルース",
+            "(en)リリィ",
+            "(en)ノーヒットノーラン",
+            "(en)ダイヤモンド",
+            "(en)danny"
           ],
           "domains": [
             "lsecret-gardenl.com"
@@ -16425,7 +16498,9 @@
             "天体観測",
             "ガラスのブルース",
             "(en)リリィ",
-            "(en)ノーヒットノーラン"
+            "(en)ノーヒットノーラン",
+            "(en)ダイヤモンド",
+            "(en)danny"
           ],
           "domains": [
             "fuk-iju.com"
@@ -16449,7 +16524,11 @@
             "トーチ",
             "white note",
             "天体観測",
-            "ガラスのブルース"
+            "ガラスのブルース",
+            "リリィ",
+            "ノーヒットノーラン",
+            "ダイヤモンド",
+            "danny"
           ],
           "domains": [
             "lsecret-gardenl.com"
@@ -16474,7 +16553,9 @@
             "天体観測",
             "ガラスのブルース",
             "リリィ",
-            "ノーヒットノーラン"
+            "ノーヒットノーラン",
+            "ダイヤモンド",
+            "danny"
           ],
           "domains": [
             "fuk-iju.com"
@@ -16490,19 +16571,66 @@
           "status": "different",
           "alignment": null,
           "matchMethod": null,
-          "diagnosticAlignment": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              true
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "Stage of the ground",
+                "right": "stage of the ground"
+              },
+              {
+                "index": 7,
+                "left": "R.I.P",
+                "right": "R.I.P."
+              }
+            ]
+          },
           "provisional": false,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
         }
       ],
       "recommendation": {
-        "status": "review-required",
-        "reason": "no unique agreeing group",
-        "automaticTransferAllowed": false,
+        "status": "recommended-for-review",
+        "urls": [
+          "https://lsecret-gardenl.com/2014-setlist/",
+          "https://fuk-iju.com/music/bumpofchicken-setlist/"
+        ],
+        "selectedUrl": "https://lsecret-gardenl.com/2014-setlist/",
+        "songs": [
+          "Stage of the ground",
+          "firefly",
+          "虹を待つ人",
+          "サザンクロス",
+          "(please)forgive",
+          "友達の唄",
+          "smile",
+          "R.I.P",
+          "メロディーフラッグ",
+          "K",
+          "ray",
+          "トーチ",
+          "white note",
+          "天体観測",
+          "ガラスのブルース",
+          "リリィ",
+          "ノーヒットノーラン",
+          "ダイヤモンド",
+          "DANNY"
+        ],
+        "encoreStartIndex": 15,
+        "supportCount": 2,
         "comparedCount": 2,
-        "agreeingGroups": [],
-        "largestSupportCount": 0
+        "dissentingUrls": [],
+        "automaticTransferAllowed": false,
+        "sourceIndependence": "unverified"
       },
       "officialPerformance": {
         "liveName": "BUMP OF CHICKEN Live at STUDIO COAST",
