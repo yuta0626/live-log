@@ -27,7 +27,8 @@ jobs:
           sudo apt-get update -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
           sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install beautifulsoup4 sentencepiece pillow imagehash pytesseract transformers==4.49.0
+          pip install beautifulsoup4 sentencepiece protobuf pillow imagehash pytesseract transformers==4.49.0
+          python -c "import google.protobuf, sentencepiece; from transformers import SiglipProcessor; SiglipProcessor.from_pretrained('google/siglip-base-patch16-224')"
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
