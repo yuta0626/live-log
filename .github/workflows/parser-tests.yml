@@ -24,7 +24,7 @@ jobs:
           tree=ast.parse('\n'.join(x[10:] for x in lines[start+1:end]))
           compile(tree,'discover-setlists','exec')
           names={'PageText','extract_yawarakai','extract_dated_numbered_site','extract_setoli','extract_livefans','official_schedule_rows','remove_known_annotation','normalized_title','diagnostic_sequence','select_recommendation','tagged_sequence','align_sequences'}
-          fixtures={'_yaw_test','_multi','_inline','_double','_dated_test'}
+          fixtures={'_yaw_test','_multi','_inline','_double','_dated_test','_compact_encore_test'}
           env=dict(globals())
           count=0
           for node in tree.body:
