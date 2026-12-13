@@ -161,9 +161,13 @@ def feedback_validation():
   if u in diagnostic or time.monotonic()-start>120:continue
   try:
    im=load_image(u)
-   if str(imagehash.phash(im))!=e['hash']:continue
+   if str(imagehash.phash(im))!=e['hash']:
+    print('Visual diagnostic skipped: image fingerprint changed',flush=True)
+    continue
    diagnostic[u]={'label':label,**visual_evidence(im)}
-  except Exception:continue
+  except Exception as exc:
+   print('Visual diagnostic failed:',type(exc).__name__,str(exc)[:240],flush=True)
+   continue
   tmp=diagnostic_path.with_suffix('.tmp')
   tmp.write_text(json.dumps(diagnostic,indent=2))
   tmp.replace(diagnostic_path)
