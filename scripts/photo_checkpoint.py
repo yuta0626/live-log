@@ -94,7 +94,38 @@ def _test_rebase_roundtrip():
         assert set(final['items']) == {'worker', 'other'}
 
 
+def _test_pending_rotation():
+    """Replay the actual retry loop without network, model or publishing."""
+    from pathlib import Path
+    from types import SimpleNamespace
+    source = Path(__file__).with_name('expand_photos.py').read_text(encoding='utf-8')
+    loop = source[source.index('retry_pool='):source.index('\nqueries=')]
+    pending = {str(i): {'src': str(i), 'source': 'article'} for i in range(55)}
+    calls = []
+
+    def assess(entry, *_):
+        calls.append(entry['src'])
+        return (None, None) if entry['src'] == '4' else ('hold', None)
+
+    env = dict(known_pending=pending, bounded_assess=assess,
+               time=SimpleNamespace(monotonic=lambda: 0), deadline=500,
+               exclude=None, hashes=[], blocked=set(), out=[], checked={},
+               atomic=lambda *_: None, publish=lambda: None, p=None,
+               previous={}, checkpoint=None, progress={})
+    for _ in range(2):
+        env['seen'] = {'0'}
+        exec(loop, env)
+    assert calls == [str(i) for i in range(1, 49)]
+    assert '4' not in pending and env['out'] == [{'src': '4', 'source': 'article'}]
+    assert pending['1']['reason'] == 'hold' and 'reason' not in pending['49']
+    env.update(seen=set(), deadline=60)
+    before = list(pending)
+    exec(loop, env)
+    assert list(pending) == before and len(calls) == 48
+
+
 if __name__ == '__main__':
+    _test_pending_rotation()
     _test_merge()
     _test_rebase_roundtrip()
     print('Photo checkpoint cache merge and Git rebase tests passed')
