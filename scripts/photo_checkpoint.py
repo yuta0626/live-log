@@ -101,13 +101,14 @@ def _test_pending_rotation():
     source = Path(__file__).with_name('expand_photos.py').read_text(encoding='utf-8')
     loop = source[source.index('retry_pool='):source.index('\nqueries=')]
     pending = {str(i): {'src': str(i), 'source': 'article'} for i in range(55)}
+    pending['old']={'src':'old','source':'article','publishedAt':'old'}
     calls = []
 
     def assess(entry, *_):
         calls.append(entry['src'])
         return (None, None) if entry['src'] == '4' else ('hold', None)
 
-    env = dict(known_pending=pending, bounded_assess=assess,
+    env = dict(start=0,end=1,in_window=lambda value,start,end:value!='old',known_pending=pending, bounded_assess=assess,
                time=SimpleNamespace(monotonic=lambda: 0), deadline=500,
                exclude=None, hashes=[], blocked=set(), out=[], checked={},
                atomic=lambda *_: None, publish=lambda: None, p=None,
@@ -129,12 +130,20 @@ def _test_background_policy():
     import ast
     import re
     import urllib.parse
+    import datetime
     from pathlib import Path
     tree = ast.parse(Path(__file__).with_name('photo_quality.py').read_text(encoding='utf-8'))
     funcs = [node for node in tree.body if isinstance(node, ast.FunctionDef)
-             and node.name in ('matches_preference', 'group_evidence')]
-    env = {'re': re, 'urllib': urllib}
+             and node.name in ('matches_preference', 'group_evidence','in_window','published_photo')]
+    env = {'re': re, 'urllib': urllib,'datetime':datetime}
     exec(compile(ast.Module(body=funcs, type_ignores=[]), 'photo_quality.py', 'exec'), env)
+    window=env['in_window']
+    start=datetime.datetime.fromisoformat('2026-10-01T00:17:00+00:00')
+    end=datetime.datetime.fromisoformat('2026-11-01T00:17:00+00:00')
+    assert window('2026-11-01T09:17:00+09:00',start,end)
+    assert window('2026-10-03',start,end)
+    for value in (None,'bad','2026-10-01','2026-10-01T00:17:00Z','2026-11-01T00:17:01Z'):
+        assert not window(value,start,end)
     matches, evidence = env['matches_preference'], env['group_evidence']
     assert matches([.94,.92,.90],[.80,.79,.78])
     assert not matches([.94,.92,.90],[.86,.72,.71])  # one close negative

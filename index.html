@@ -5169,9 +5169,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    const held=new Set([...review.candidates,...(review.pending||[])].map(x=>x.src));
    for(const u of review.autoApproved){
     if(held.has(u))continue;
-    const title=String(metadata.get(u)?.title||'').normalize('NFKC');
-    const officialDiary=/^https:\/\/(?:www\.)?nogizaka46\.com\/files\/46\/diary\//i.test(u);
-    if(officialDiary||/ライブ|コンサート|ツアー|公演|LIVE\b|TOUR\b|オフショット|舞台裏|楽屋|集合写真|ステージ|歌唱|バックステージ/i.test(title))approved.add(u);
+    approved.add(u);
    }
   }
   for(const x of review.candidates){

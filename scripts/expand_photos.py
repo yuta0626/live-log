@@ -1,5 +1,5 @@
 import os,json,re,time,urllib.request,urllib.parse,datetime
-from photo_quality import assess, build_references, feedback_validation
+from photo_quality import assess, build_references, feedback_validation, published_photo, in_window, group_evidence
 from pathlib import Path
 key=os.environ['SERPAPI_KEY']
 if not key: raise SystemExit('Missing API key')
@@ -99,9 +99,15 @@ previous_review=json.loads(review_path.read_text()) if review_path.exists() else
 known_review={x['src']:x for x in previous_review.get('candidates',[]) if isinstance(x,dict) and x.get('src')}
 known_pending={x['src']:x for x in previous_review.get('pending',[]) if isinstance(x,dict) and x.get('src')}
 seen=existing|{x['src'] for x in out}|blocked|set(known_review)
-# Reconsider a bounded subset of previously uncertain new candidates.
-retry_pool=[x for u,x in known_pending.items() if u not in seen and x.get('source')][:24]
-seen.update(set(known_pending))
+search_state_path=Path('photos/search-progress.json')
+search_state=json.loads(search_state_path.read_text())
+start=datetime.datetime.fromisoformat(search_state['lastRun'])
+end=datetime.datetime.now(datetime.timezone.utc)
+jst=datetime.timezone(datetime.timedelta(hours=9))
+complete=True
+# Old pending entries cannot bypass the publication window.
+retry_pool=[x for u,x in known_pending.items() if u not in seen and x.get('source') and in_window(x.get('publishedAt'),start,end)][:24]
+seen.update(u for u,x in known_pending.items() if not in_window(x.get('publishedAt'),start,end) or x in retry_pool)
 for entry in retry_pool:
  if time.monotonic()>deadline-120: break
  u=entry['src']
@@ -111,36 +117,35 @@ for entry in retry_pool:
  if reason:
   known_pending[u]={**entry,'reason':reason}
   continue
- out.append({k:entry[k] for k in ('src','title','source') if k in entry})
+ out.append({k:entry[k] for k in ('src','title','source','publishedAt') if k in entry})
  checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
  atomic(p,{'photos':out,'history':previous.get('history',[])})
  atomic(checkpoint,progress)
  publish()
 
-queries=['乃木坂46 ライブ 集合写真','乃木坂46 ライブ ユニット 歌唱','乃木坂46 ライブ ソロ 歌唱','乃木坂46 真夏の全国ツアー ライブ写真','乃木坂46 バースデーライブ 写真','乃木坂46 卒業コンサート ライブ写真','乃木坂46 5期生 6期生 ライブ写真','乃木坂46 メンバー オフショット','乃木坂46 メンバー 2ショット','乃木坂46 ブログ オフショット','乃木坂46 卒業メンバー ライブ 舞台裏','乃木坂46 ライブ 舞台裏']
-month=datetime.datetime.now(datetime.timezone.utc).month
-names=['遠藤さくら','賀喜遥香','井上和','池田瑛紗','川﨑桜','梅澤美波','久保史緒里','齋藤飛鳥','山下美月','西野七瀬','白石麻衣','生田絵梨花']
-queries[-3:]=[f'乃木坂46 {names[(month+i)%len(names)]} ライブ ブログ オフショット' for i in range(3)]
-# Rotate subjects so each run spends at most eight SerpAPI searches.
-search_state_path=Path('photos/search-progress.json')
-search_state=json.loads(search_state_path.read_text()) if search_state_path.exists() else {}
+queries=['乃木坂46','乃木坂46 メンバー ブログ site:nogizaka46.com','乃木坂46 site:instagram.com','乃木坂46 オフショット 日常','乃木坂46 ライブ','乃木坂46 メンバー 写真','乃木坂46 ブログ','乃木坂46 楽屋']
 search_start=int(search_state.get('nextQuery',0))%len(queries)
-selected_queries=[queries[(search_start+i)%len(queries)] for i in range(min(4,len(queries)))]
-atomic(search_state_path,{'nextQuery':(search_start+len(selected_queries))%len(queries),'lastRun':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+selected_queries=[queries[(search_start+i)%len(queries)] for i in range(4)]
 for q in selected_queries:
  for page in range(1,3):
-  params={'engine':'google_images','q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
+  params={'engine':'google_images','start_date':start.astimezone(jst).strftime('%Y%m%d'),'end_date':end.astimezone(jst).strftime('%Y%m%d'),'q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
   try:
    with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as f: data=json.load(f)
   except Exception as e:
-   print('Search request failed:',type(e).__name__);break
-  if data.get('error'): print('Search API returned an error');break
+   complete=False;print('Search request failed:',type(e).__name__);break
+  if data.get('error'): complete=False;print('Search API returned an error');break
   for x in data.get('images_results',[]):
-   if time.monotonic()>deadline: break
+   if time.monotonic()>deadline: complete=False;break
    u=x.get('original','');title=x.get('title','');source=x.get('link','')
    if not u.startswith('https://') or u in seen or exclude.search(title+' '+u): continue
    seen.add(u)
    entry={'src':u,'title':title,'source':source,'people':'unknown'}
+   if not group_evidence(entry):continue
+   stamp=published_photo(entry,start,end)
+   if not stamp:
+    rejected.append({'src':u,'reason':'publication window or image attribution unverified'})
+    continue
+   entry['publishedAt']=stamp
    reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
    if not reason:
     checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
@@ -149,7 +154,7 @@ for q in selected_queries:
    stats[host]['checked']+=1
    if reason in retry_reasons:
     stats[host]['pending']+=1
-    pending_new.append({'src':u,'reason':reason,'title':title,'source':source})
+    pending_new.append({**entry,'reason':reason})
     continue
    if reason:
     stats[host]['rejected']+=1
@@ -160,9 +165,10 @@ for q in selected_queries:
    atomic(p,{'photos':out,'history':previous.get('history',[])})
    publish()
   print('Candidates:',len(out),flush=True)
-  if time.monotonic()>deadline or len(out)-before>=800: break
+  if time.monotonic()>deadline or len(out)-before>=800: complete=False;break
   time.sleep(1)
- if time.monotonic()>deadline or len(out)-before>=800: break
+ if time.monotonic()>deadline or len(out)-before>=800: complete=False;break
+# Advance the cursor together with the final review, never before a failed search.
 # Sweep the complete inventory, resuming at the next unchecked URL if time expires.
 # Never hold the next photo search behind a full legacy-review sweep.
 prioritized=out+[{'src':u,'title':''} for u in sorted(existing)]
@@ -192,6 +198,9 @@ print('Automatic backgrounds:',len(automatic),'unassessed:',len(inventory-set(ch
 atomic(review_path,{'autoApproved':automatic,'preferenceGate':gate_enabled,'candidates':list(known_review.values()),'pending':list(known_pending.values())[-2000:]})
 print('Existing review: '+str(reviewed_this_run)+' checked this run; total cached '+str(len(checked)),flush=True)
 Path('photos/quality-report.json').write_text(json.dumps({'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'automatic_backgrounds':len(automatic),'unassessed':len(inventory-set(checked)),'existing_reviewed':len(checked),'existing_flagged':len(known_review),'existing_pending':len(known_pending),'new_accepted':len(out)-before,'new_pending':pending_new,'sources':stats,'rejected':rejected},ensure_ascii=False,indent=2))
+if complete:
+ atomic(search_state_path,{'nextQuery':(search_start+len(selected_queries))%len(queries),'lastRun':end.isoformat()})
+else:print('Incomplete search; retaining previous publication cutoff',flush=True)
 if len(out)==before:
  publish(True)
  print('No new candidates')

@@ -10,12 +10,26 @@ from transformers import CLIPModel, CLIPProcessor
 def model():
  name='openai/clip-vit-base-patch32'
  return CLIPModel.from_pretrained(name).eval(),CLIPProcessor.from_pretrained(name)
+import datetime, ipaddress, socket
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):return None
+public_opener=urllib.request.build_opener(NoRedirect())
+
+def public_open(req,timeout):
+ p=urllib.parse.urlsplit(req.full_url)
+ if p.scheme!='https' or not p.hostname or p.username or p.password or p.port not in (None,443):
+  raise ValueError('Public HTTPS URLs only')
+ if not all(ipaddress.ip_address(row[4][0]).is_global for row in socket.getaddrinfo(p.hostname,443)):
+  raise ValueError('Non-public address')
+ return public_opener.open(req,timeout=timeout)
+
 @lru_cache(maxsize=128)
 def robots(origin):
  r=urllib.robotparser.RobotFileParser(origin+'/robots.txt')
  try:
   req=urllib.request.Request(origin+'/robots.txt',headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
-  with urllib.request.urlopen(req,timeout=4) as response:
+  with public_open(req,timeout=4) as response:
    content=response.read(256000).decode('utf-8',errors='replace')
   r.parse(content.splitlines())
  except urllib.error.HTTPError as exc:
@@ -23,8 +37,8 @@ def robots(origin):
   r.parse(['User-agent: *','Disallow:'])
  except Exception:return None
  return r
-@lru_cache(maxsize=256)
-def article_context(url):
+@lru_cache(maxsize=12)
+def article_page(url):
  if not url:return ''
  try:
   p=urllib.parse.urlsplit(url)
@@ -32,10 +46,50 @@ def article_context(url):
   r=robots(p.scheme+'://'+p.netloc)
   if not r or not r.can_fetch('LiveLogPhotoIndex',url):return ''
   from bs4 import BeautifulSoup
-  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'LiveLogPhotoIndex/1.0'}),timeout=6) as f:
+  with public_open(urllib.request.Request(url,headers={'User-Agent':'LiveLogPhotoIndex/1.0'}),timeout=6) as f:
    soup=BeautifulSoup(f.read(500000),'html.parser')
-  return ' '.join(t.get_text(' ',strip=True) for t in soup.select('title,h1,article p')[:12])[:3000]
+  return soup
  except Exception:return ''
+def article_context(url):
+ soup=article_page(url)
+ if not soup:return ''
+ return ' '.join(t.get_text(' ',strip=True) for t in soup.select('title,h1,article p')[:12])[:3000]
+
+def in_window(value,start,end):
+ try:
+  dt=datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+  if dt.tzinfo is None:
+   # Day-only evidence is usable only for complete days in Japan.
+   if len(value)!=10:return False
+   dt=dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
+   return start<dt and dt+datetime.timedelta(days=1)<=end
+  return start<dt<=end
+ except (AttributeError,TypeError,ValueError):return False
+
+def published_photo(entry,start,end):
+ url=entry.get('source','')
+ soup=article_page(url)
+ if not soup:return None
+ images={urllib.parse.urljoin(url,tag.get('content') or tag.get('src') or tag.get('data-src') or '')
+         for tag in soup.select('meta[property="og:image"],meta[name="twitter:image"],article img,main img')}
+ if entry['src'] not in images:return None
+ stamps=[t.get('content') or t.get('datetime') for t in soup.select(
+  'meta[property="article:published_time"],meta[itemprop="datePublished"],time[itemprop="datePublished"],article time[pubdate]')]
+ if not stamps:
+  times=soup.select('article time[datetime]')
+  if len(times)==1 and times[0].find_parent('article').find('img',src=entry['src']):
+   stamps.append(times[0].get('datetime'))
+ for tag in soup.select('script[type="application/ld+json"]'):
+  try:data=json.loads(tag.string or '')
+  except ValueError:continue
+  for obj in data if isinstance(data,list) else [data]:
+   if not isinstance(obj,dict):continue
+   for item in [obj]+(obj.get('@graph') if isinstance(obj.get('@graph'),list) else []):
+    if isinstance(item,dict) and item.get('@type') in ('Article','NewsArticle','BlogPosting','SocialMediaPosting') and 'datePublished' in item:
+     stamps.append(item['datePublished'])
+ if stamps and all(in_window(s,start,end) for s in stamps):return stamps[0]
+ return None
+
 @lru_cache(maxsize=1)
 def second_model():
  from transformers import SiglipModel,SiglipProcessor
@@ -47,7 +101,7 @@ def load_image(u):
  r=robots(parts.scheme+'://'+parts.netloc)
  if r is None or not r.can_fetch('LiveLogPhotoIndex',u):raise ValueError('robots')
  req=urllib.request.Request(u,headers={'User-Agent':'LiveLogPhotoIndex/1.0'})
- with urllib.request.urlopen(req,timeout=8) as f: raw=f.read(8_000_001)
+ with public_open(req,timeout=8) as f: raw=f.read(8_000_001)
  if len(raw)>8_000_000:raise ValueError('oversize')
  im=Image.open(io.BytesIO(raw)).convert('RGB')
  if min(im.size)<200:raise ValueError('low resolution')
@@ -113,7 +167,7 @@ def group_evidence(x):
  u=x.get('src','')
  title=unicodedata.normalize('NFKC',x.get('title') or '')
  host=urllib.parse.urlsplit(u).hostname or ''
- if re.search(r'櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー',title+' '+u,re.I):return False
+ if re.search(r'イコラブ|ノイミー|ニアジョイ|≒JOY|ももクロ|対バン|合同出演|[0-9]+組(?:が)?(?:集合|出演|集結)|櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー',title+' '+u,re.I):return False
  return (host=='nogizaka46.com' or host.endswith('.nogizaka46.com')
          or bool(re.search(r'乃木坂\s*46|\bnogizaka\s*46\b',title,re.I)))
 
@@ -210,7 +264,7 @@ def assess(x,exclude,hashes,blocked):
  if not group_evidence(x):return 'group not confirmed',None
  if exclude.search(x.get('title','')+' '+u):return 'excluded keyword',None
  host=urllib.parse.urlsplit(x.get('source') or u).hostname or ''
- if not any(host==d or host.endswith('.'+d) for d in ('nogizaka46.com','natalie.mu','oricon.co.jp','mantan-web.jp','nikkansports.com','billboard-japan.com','spice.eplus.jp','crank-in.net','ameblo.jp','wikimedia.org','popnroll.tv','livedoor.com','livedoor.jp')):return 'unverified source',None
+ if not host:return 'unverified source',None
  try:
   im=load_image(u)
   ph=imagehash.phash(im)
