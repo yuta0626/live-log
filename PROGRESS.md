@@ -4,4 +4,4 @@
 
 次回の写真収集時は photos/quality-report.json と photos/search-progress.json を確認する。セットリストは台帳外アーティストの実公演での検証が残る。
 
-検索の認証連携を追加。模擬環境でタブ再開・自動更新・単一起動を確認。GitHub App と Worker の設定および実接続は未完了。手順は [worker/SETLIST.md](worker/SETLIST.md)。
+検索の認証連携を追加。模擬環境でタブ再開・自動更新・単一起動を確認。GitHub App と Worker を設定。実環境で設定取得200、未認証起動401を確認。本人の初回承認と検索の通し確認が残る。手順は [worker/SETLIST.md](worker/SETLIST.md)。
