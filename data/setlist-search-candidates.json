@@ -20554,6 +20554,1187 @@
         "image tags in raw/decoded HTML: 0/0"
       ],
       "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2016-05-08",
+      "requestId": "ffa172b6-33b6-4de7-aee0-c47f85f13772",
+      "sources": [
+        {
+          "url": "https://www.livefans.jp/events/565448",
+          "title": "BUMP OF CHICKEN ＠ ナゴヤドーム (愛知県) (2016.05.08)",
+          "searchRelevance": 37,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 185690,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2016.05.08",
+            "2016/05/08",
+            "2016/05/30",
+            "2016/05/20",
+            "2016/05/16",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "parseMethod": "livefans-detail",
+          "parseStatus": "single candidate",
+          "songs": [
+            "ダンデライオン",
+            "カルマ",
+            "K",
+            "パレード",
+            "ファイター",
+            "大我慢大会",
+            "流星群",
+            "宝石になった日",
+            "孤独の合唱",
+            "Hello,world!",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "天体観測"
+          ],
+          "orderStatus": "unreliable: observed varying order",
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "ダンデライオン",
+            "カルマ",
+            "K",
+            "パレード",
+            "ファイター",
+            "大我慢大会",
+            "流星群",
+            "宝石になった日",
+            "孤独の合唱",
+            "Hello,world!",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "天体観測"
+          ]
+        },
+        {
+          "url": "https://lsecret-gardenl.com/bfly-setlist/",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" 全公演 ...",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 477578,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Hello, World!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 *acoustic version",
+            "ダンデライオン *acoustic version",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "(EN)天体観測"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Hello, World!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 *acoustic version",
+            "ダンデライオン *acoustic version",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "(EN)天体観測"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Hello, World!",
+                "title": "Hello, World!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": false
+              },
+              {
+                "raw": "大我慢大会",
+                "title": "大我慢大会",
+                "key": "大我慢大会",
+                "encore": false
+              },
+              {
+                "raw": "孤独の合唱 *acoustic version",
+                "title": "孤独の合唱 *acoustic version",
+                "key": "孤独の合唱*acousticversion",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン *acoustic version",
+                "title": "ダンデライオン *acoustic version",
+                "key": "ダンデライオン*acousticversion",
+                "encore": false
+              },
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "Butterfly",
+                "title": "Butterfly",
+                "key": "butterfly",
+                "encore": false
+              },
+              {
+                "raw": "(EN)天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://livevault.jp/tours/68f4560e",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セトリ ...",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 74249,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 33,
+              "main": 1,
+              "h2": 2
+            },
+            "markers": {
+              "span:class:tracking-widest": 2,
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [],
+            "artistPresent": true,
+            "dateContexts": [
+              "OUR 2016 \"BFLY\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n ",
+              "Y\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n \n \n \n \n 公演一覧 ",
+              " \"BFLY\"」全3公演のセットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブ",
+              "セットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブレポ・掲示板を公演ごとに確"
+            ]
+          },
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2016年4月10日",
+            "2016年5月22日",
+            "2016年4月10日",
+            "2016年5月22日"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演ページの日時・曲目を照合できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/565449",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 182335,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
+          "dateEvidence": [
+            "2016.05.22",
+            "2016/05/22",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/581749",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 193637,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
+          "dateEvidence": [
+            "2016.07.16",
+            "2016/07/16",
+            "2016年7月16日",
+            "2016/07/20",
+            "2017/11/01",
+            "2016/07/19",
+            "2016/07/18",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/581750",
+          "title": "BUMP OF CHICKEN ＠ 日産スタジアム (神奈川県) (2016.07 ...",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 193630,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
+          "dateEvidence": [
+            "2016.07.17",
+            "2016/07/17",
+            "2016年7月16日",
+            "2016/07/20",
+            "2016/07/18",
+            "2016/07/19",
+            "2016/07/18",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/659595",
+          "title": "BUMP OF CHICKEN - ROCK IN JAPAN FESTIVAL 2016",
+          "searchRelevance": 21
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 126528,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210267,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "Hello, World!",
+              "パレード",
+              "K",
+              "カルマ",
+              "ファイター",
+              "宝石になった日",
+              "流星群",
+              "大我慢大会",
+              "孤独の合唱",
+              "ダンデライオン",
+              "GO",
+              "車輪の唄",
+              "supernova",
+              "ray",
+              "虹を待つ人",
+              "Butterfly",
+              "(EN)天体観測"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Hello, World!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
+            "ダンデライオン",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "(EN)天体観測"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Hello, World!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
+            "ダンデライオン",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly",
+            "(EN)天体観測"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Hello, World!",
+                "title": "Hello, World!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": false
+              },
+              {
+                "raw": "大我慢大会",
+                "title": "大我慢大会",
+                "key": "大我慢大会",
+                "encore": false
+              },
+              {
+                "raw": "孤独の合唱",
+                "title": "孤独の合唱",
+                "key": "孤独の合唱",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "Butterfly",
+                "title": "Butterfly",
+                "key": "butterfly",
+                "encore": false
+              },
+              {
+                "raw": "(EN)天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "title": "BUMP OF CHICKEN BFLY 全公演・日替わり曲 | やわろっく",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "title": "BUMP OF CHICKEN be there 全公演セットリスト | やわろっく",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.yawarakai.com/25941",
+          "title": "BUMP OF CHICKEN PATHFINDER 全公演セットリスト",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.yawarakai.com/51490",
+          "title": "【BUMP OF CHICKEN さいたまスーパーアリーナ】ライブ ...",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.yawarakai.com/73340",
+          "title": "【BUMP OF CHICKEN 東京ドーム】ライブ2024 セトリ・座席 ...",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38406",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セット ...",
+          "searchRelevance": 15,
+          "fetchStatus": "URLError",
+          "fetchDetail": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.livefans.jp/groups/76055",
+          "title": "BUMP OF CHICKEN -STADIUM TOUR 2016\"BFLY\"",
+          "searchRelevance": 15
+        },
+        {
+          "url": "https://www.livefans.jp/groups/78648",
+          "title": "2PM ARENA TOUR 2016 \"GALAXY OF 2PM\"",
+          "searchRelevance": 12
+        },
+        {
+          "url": "https://www.livefans.jp/groups/79810",
+          "title": "SiM「THE BEAUTiFUL PEOPLE TOUR 2016」",
+          "searchRelevance": 12
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://www.livefans.jp/events/578409",
+          "title": "SCANDAL TOUR 2016「YELLOW」",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2016-setlist/",
+          "title": "ROCK IN JAPAN FESTIVAL 2016 セットリスト",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/38180",
+          "title": "ロッキンジャパン2019 セトリまとめ | やわろっく",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/25254",
+          "title": "RADWIMPS セトリ 2026｜ユーリンチー 全11公演・日替わり曲",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/18992",
+          "title": "ROCK IN JAPAN 2026 (ロッキン) 全セトリ | やわろっく",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/85654",
+          "title": "ROCK IN JAPAN 2024 (ロッキン) 全セトリ【ひたちなか ...",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.dekakeyou.net/entry/2016/05/09/110222",
+          "title": "BUMP OF CHICKEN「BFLY」＠ナゴヤドームに行きまし ...",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 63443,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://music.fanplus.co.jp/liveReport/20160207029955d86.html",
+          "title": "BUMP OF CHICKEN結成20周年、一夜限りのスペシャルライヴ",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 16729,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://music.fanplus.co.jp/news/201602069562377f9.html",
+          "title": "BUMP OF CHICKEN結成20周年記念日に地元・千葉で2万 ...",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://makeitmetal.jp/artist/bump-of-chicken/",
+          "title": "BUMP OF CHICKENのライブ・セトリ一覧 - OTO SQUARE",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 203170,
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "title": "BFLY 2016 全公演セットリスト・日替わり曲を見る →",
+          "discoveredFrom": "https://www.yawarakai.com/14050",
+          "discoveryMethod": "year-tour-link",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 77231,
+          "genericCandidates": [
+            [
+              "Hello,world!",
+              "パレード",
+              "K",
+              "カルマ",
+              "ファイター",
+              "宝石になった日",
+              "流星群",
+              "大我慢大会",
+              "孤独の合唱 （アコースティック）",
+              "ダンデライオン （アコースティック）",
+              "GO",
+              "車輪の唄",
+              "supernova",
+              "ray",
+              "虹を待つ人",
+              "Butterfly アンコール",
+              "天体観測"
+            ]
+          ],
+          "parseMethod": "yawarakai-dated-list",
+          "orderStatus": "exact dated heading; ordered lists",
+          "yawarakaiDiagnostic": "exact dated heading and ordered lists",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Hello,world!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 （アコースティック）",
+            "ダンデライオン （アコースティック）",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly アンコール",
+            "天体観測"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Hello,world!",
+            "パレード",
+            "K",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 （アコースティック）",
+            "ダンデライオン （アコースティック）",
+            "GO",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "Butterfly アンコール",
+            "天体観測"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Hello,world!",
+                "title": "Hello,world!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": false
+              },
+              {
+                "raw": "大我慢大会",
+                "title": "大我慢大会",
+                "key": "大我慢大会",
+                "encore": false
+              },
+              {
+                "raw": "孤独の合唱 （アコースティック）",
+                "title": "孤独の合唱 (アコースティック)",
+                "key": "孤独の合唱",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン （アコースティック）",
+                "title": "ダンデライオン (アコースティック)",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "Butterfly アンコール",
+                "title": "Butterfly",
+                "key": "butterfly",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://www.yawarakai.com/1150",
+          "title": "BUMP OF CHICKEN セトリ 2016|結成20周年記念 Special Live 20",
+          "discoveredFrom": "https://www.yawarakai.com/14050",
+          "discoveryMethod": "year-tour-link",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 71488,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/3619",
+          "title": "ロッキンジャパン2016「BUMP OF CHICKEN」セトリまとめ",
+          "discoveredFrom": "https://www.yawarakai.com/14050",
+          "discoveryMethod": "year-tour-link",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 69328,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://www.livefans.jp/events/565448",
+          "title": "BUMP OF CHICKEN ＠ ナゴヤドーム (愛知県) (2016.05.08)",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/bfly-setlist/",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" 全公演 ...",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "title": "BFLY 2016 全公演セットリスト・日替わり曲を見る →",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "hello, world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 *acoustic version",
+            "ダンデライオン *acoustic version",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly",
+            "(en)天体観測"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "hello, world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
+            "ダンデライオン",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly",
+            "(en)天体観測"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "hello,world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 (アコースティック)",
+            "ダンデライオン (アコースティック)",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly アンコール",
+            "天体観測"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "hello, world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱 *acoustic version",
+            "ダンデライオン *acoustic version",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly",
+            "天体観測"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "hello, world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
+            "ダンデライオン",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly",
+            "天体観測"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        },
+        {
+          "songs": [
+            "hello,world!",
+            "パレード",
+            "k",
+            "カルマ",
+            "ファイター",
+            "宝石になった日",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
+            "ダンデライオン",
+            "go",
+            "車輪の唄",
+            "supernova",
+            "ray",
+            "虹を待つ人",
+            "butterfly アンコール",
+            "天体観測"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/bfly-setlist/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/bfly-setlist/",
+            "https://www.yawarakai.com/103315"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://www.yawarakai.com/103315"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 17,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "Hello, World!",
+                "right": "Hello,world!"
+              },
+              {
+                "index": 8,
+                "left": "孤独の合唱",
+                "right": "孤独の合唱 （アコースティック）"
+              },
+              {
+                "index": 9,
+                "left": "ダンデライオン",
+                "right": "ダンデライオン （アコースティック）"
+              },
+              {
+                "index": 15,
+                "left": "Butterfly",
+                "right": "Butterfly アンコール"
+              },
+              {
+                "index": 16,
+                "left": "(EN)天体観測",
+                "right": "天体観測"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "recommended-for-review",
+        "urls": [
+          "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "https://www.yawarakai.com/103315"
+        ],
+        "selectedUrl": "https://www.yawarakai.com/103315",
+        "songs": [
+          "Hello,world!",
+          "パレード",
+          "K",
+          "カルマ",
+          "ファイター",
+          "宝石になった日",
+          "流星群",
+          "大我慢大会",
+          "孤独の合唱 (アコースティック)",
+          "ダンデライオン (アコースティック)",
+          "GO",
+          "車輪の唄",
+          "supernova",
+          "ray",
+          "虹を待つ人",
+          "Butterfly",
+          "天体観測"
+        ],
+        "encoreStartIndex": 16,
+        "supportCount": 2,
+        "comparedCount": 3,
+        "dissentingUrls": [
+          "https://lsecret-gardenl.com/bfly-setlist/"
+        ],
+        "automaticTransferAllowed": false,
+        "sourceIndependence": "unverified"
+      },
+      "officialPerformance": {
+        "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+        "venue": "ナゴヤドーム",
+        "prefecture": "愛知",
+        "url": "https://www.bumpofchicken.com/live_information/338",
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/094d4e53-f386-482d-db89-d1c6d5701200/public"
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 2",
+        "https://www.bumpofchicken.com/live_information/338",
+        "robots received",
+        "page characters: 236257",
+        "schedule parser revision: 311",
+        "date rows: 1",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0",
+        "https://www.bumpofchicken.com/live_information/337",
+        "robots received",
+        "page characters: 235212",
+        "schedule text preview: 'SCHEDULE\\n\\n2月11日(木・祝)\\n千葉県 幕張メッセ国際展示場9〜11ホール\\nOPEN 16:00 / START 18:00\\nディスクガレージ(TEL: 050-5533-0888)\\nLivemasters Inc.(03-6379-4744)\\n\\n\\n\\n\\n利用規約\\n\\nプライバシーポリシー\\n\\n特定商取引法に基づく表記\\n© bumpofchicken. All rights Reserved.\\n'",
+        "schedule parser revision: 311",
+        "date rows: 0"
+      ],
+      "fallbackPerformance": null
     }
   ]
 }
