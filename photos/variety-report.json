@@ -1,0 +1,55 @@
+{
+  "recovered": 77,
+  "searched": 400,
+  "added": 104,
+  "queries": [
+    {
+      "topic": "公式ブログ 休日 お出かけ site:nogizaka46.com",
+      "results": 0,
+      "tested": 0,
+      "added": 0
+    },
+    {
+      "topic": "公式ブログ ごはん カフェ site:nogizaka46.com",
+      "results": 0,
+      "tested": 0,
+      "added": 0
+    },
+    {
+      "topic": "ブログ 私服 自撮り site:nogizaka46.com",
+      "results": 0,
+      "tested": 0,
+      "added": 0
+    },
+    {
+      "topic": "ブログ 旅行 夏休み site:nogizaka46.com",
+      "results": 0,
+      "tested": 0,
+      "added": 0
+    },
+    {
+      "topic": "オフショット 楽屋 メンバー 仲良し",
+      "results": 100,
+      "tested": 18,
+      "added": 9
+    },
+    {
+      "topic": "誕生日 お祝い ケーキ メンバー",
+      "results": 100,
+      "tested": 14,
+      "added": 6
+    },
+    {
+      "topic": "休日 プライベート 2ショット",
+      "results": 100,
+      "tested": 14,
+      "added": 10
+    },
+    {
+      "topic": "インスタ オフショット 日常",
+      "results": 100,
+      "tested": 18,
+      "added": 2
+    }
+  ]
+}
