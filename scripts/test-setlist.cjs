@@ -57,7 +57,7 @@ assert.equal(direct(one,two,rawSite('x',inverse),rawSite('y',inverse)).recommend
 env.commitSearchTransfer290({artist:'別のバンド',date:'2017-10-03',existingCount:0,result:concert});
 assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'Opening Track\n曲２\n3月9日\nTorch\nA + B\nENCORE\nLast');
 assert.deepEqual(JSON.parse(data.get('liveLogSongMarks')),{});
-const policy=html.slice(html.indexOf(' const hasNogizakaEvidence='),html.indexOf(' const saveExcluded='));
+const policy='const localHold=new Set(),rankPhotos=()=>{};'+html.slice(html.indexOf(' const hasNogizakaEvidence='),html.indexOf(' const saveExcluded='));
 const display=new Function('policyReady','approved','preferred','metadata','isExcluded','confirmed','verified=new Set()',policy+';return canDisplay');
 const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','festival','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ メンバーの休日'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}],['festival',{title:'乃木坂46、イコラブなど豪華４組集合'}]]),u=>u==='blocked',new Set());
 assert.ok(photo(true)('old')&&photo(true)('new'));
@@ -67,20 +67,20 @@ assert.equal(photo(false)('old'),false);
 console.log('Cross-artist comparison and photo policy passed');
 
 const merge=html.slice(html.indexOf('  for(const u of feedback.urls)'),html.indexOf('  policyReady=true;'));
-const decide=new Function('feedback','review','approved','autoExcluded','reviewReasons','metadata','manualLikes=new Set()','verified=new Set()','recentExclusions=new Set()',merge+';return [...approved].filter(u=>!autoExcluded.has(u))');
+const decide=new Function('feedback','review','approved','autoExcluded','reviewReasons','metadata','manualLikes=new Set()','verified=new Set()','submitted=new Set()',merge+';return [...approved].filter(u=>!autoExcluded.has(u))');
 const simulate=enabled=>decide({preferred:['manual'],urls:['removed']},
  {preferenceGate:enabled,autoApproved:['auto','removed','pending','rejected','blog'],pending:[{src:'pending'}],candidates:[{src:'rejected',autoExclude:true}]},
  new Set(),new Set(),new Map(),new Map(['auto','removed','pending','rejected'].map(u=>[u,{title:'乃木坂46 ブログ'}])));
 assert.deepEqual(simulate(true),['manual','auto','blog']);
 assert.deepEqual(simulate(false),['manual']);
 
-const classify=new Function('approved','preferred','verified','confirmed','excluded','autoExcluded','recentExclusions',
+const classify=new Function('approved','preferred','verified','confirmed','excluded','autoExcluded','submitted',
  'const policyReady=true,metadata=new Map(),isExcluded=u=>excluded.has(u)||autoExcluded.has(u);'+policy+';return photoGroup');
-const labels=classify(new Set(['ok','blocked']),new Set(['local']),new Set(['ok','blocked']),new Set(['local']),new Set(['new']),new Set(['blocked','historic']),new Set(['blocked']));
-assert.deepEqual(['ok','local','new','blocked','historic','unknown'].map(labels),['active','active','recent','recent','excluded','held']);
+const labels=classify(new Set(['ok','blocked']),new Set(['local']),new Set(['ok','blocked']),new Set(['local']),new Set(['new','blocked']),new Set(['blocked','historic']),new Set(['blocked']));
+assert.deepEqual(['ok','local','new','blocked','historic','unknown'].map(labels),['active','active','recent','excluded','excluded','held']);
 console.log('Photo status filters passed');
 
-const exercise=new Function('preferred','confirmed','excluded','autoExcluded','verified','approved','recentExclusions','localStorage','ui',
+const exercise=new Function('preferred','confirmed','excluded','autoExcluded','verified','approved','submitted','localStorage','ui',
  'const preferredKey="preferred",confirmedKey="confirmed",exclusionKey="excluded",policyReady=true,metadata=new Map(),selected=new Set(),root={querySelectorAll:()=>[]},draw=()=>{},isExcluded=u=>excluded.has(u)||autoExcluded.has(u);let undo=null;'+policy+
  'return {adoptPhoto,photoGroup,feedbackData,remove:u=>commitChoice({...snapshot(),excluded:new Set([u])},""),undo:()=>commitChoice(undo,"",false)}');
 const photoStore=new Map(),demo=exercise(...Array.from({length:7},()=>new Set()),{getItem:k=>photoStore.get(k)??null,setItem:(k,v)=>photoStore.set(k,v)},()=>({}));
@@ -95,3 +95,11 @@ assert.deepEqual(demo.feedbackData().preferred,[]);
 demo.undo();
 assert.equal(demo.photoGroup('manual'),'active');
 console.log('One-click adoption, exclusion and undo passed');
+
+const rankCode=html.slice(html.indexOf(' function rankPhotos(){'),html.indexOf(' const hasNogizakaEvidence='));
+const rank=new Function('preferred','excluded','manualLikes','approved','fingerprints',
+ "const urls=['a','b','c'],seen=new Set(urls),submitted=new Set(),localHold=new Set(),weights=new Map(),metadata=new Map([['a',{title:'ライブ'}],['b',{title:'ライブ'}]]),bag=['c','b','a'];"+rankCode+';return {bag,localHold}');
+const auto=new Set(['a','b','c']), hashes={a:{hash:'001000000000000f'},b:{hash:'0000000000000000'}};
+assert.deepEqual(rank(new Set(['a']),new Set(),new Set(),auto,hashes).bag,['a','b','c']);
+assert.ok(rank(new Set(),new Set(['a']),new Set(),auto,hashes).localHold.has('b'));
+assert.ok(!rank(new Set(),new Set(['a']),new Set(['b']),auto,hashes).localHold.has('b'));
