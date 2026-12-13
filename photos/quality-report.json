@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13T02:14:20.917830+00:00",
+  "date": "2026-12-13T02:19:06.791651+00:00",
   "automatic_backgrounds": 76,
   "unassessed": 0,
   "existing_reviewed": 1164,
@@ -8,5 +8,662 @@
   "new_accepted": 0,
   "new_pending": [],
   "sources": {},
-  "rejected": []
+  "rejected": [
+    {
+      "src": "https://pbs.twimg.com/media/HZV73_ja8AAidX9?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZU1AtUaUAAfz-j?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=4555398734721103&get_thumbnail=1",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718368204531207431&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZWF6aza0AA6wFa?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/MhrfmJgJbYw/sardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLCQqXZrBEDjY-q2qwSPt91WQ1eOEA",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-V-2DuCkTkQdLplX7Tq6N8oAluy-KQzLKYNm-_xGQTGp8e_nV_nOkL67mm85mHCe0fn6TXSMj8VkEN8MWLzHM8yDqamGD9FdUXOusHrPlQklK-DYaFqxgvJC-YETHuGJAD3psGWl0WDV9j_b162krBQ==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050511587865094476",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/102489_63745_1.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://news.cdn.nimg.jp/articles/images/20119942/58e23b6cdea05627d538660e814a1e374be455547ea15252774e2502132d2e9c7acd7c249e24f8867fb232af7e91818afe0256787871682ac7559e390e8b20d0",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZV3ZX4XEAAO29R?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/Xxo0DlSPIyA/maxresdefault.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZWJIbgawAAKBfJ?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-bz3iexZWzrI6sS5TkxiGghud53uM0iZyebH0XkL03jVZq9qC-HbahH0mgbYTVQ4shP7nXYt48YHF_88xpctLwOPdD9erGiET5aiXrgYpHTgzM6mL36yWdZwbJFPnwsREOkPBe6NAtRTsK1Pzk3Brqg==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZV892JagAARAdT?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZQwS6PawAA26PO?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZWJrYybgAA_qiV?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://hochi.news/images/2026/12/12/20261212-OHT1I51129-C.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://img.fril.jp/img/870610126/l/3026306712.jpg?1797074894",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/102489_63745_2.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZYTUplbMAE16yK?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m68247886996_1.jpg?1797089361",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZVqaWQbEAAHu0j.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050516227649544232",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-o0ydEVLczZS_Dlj_ulp2eDe2FXYcTZjccoanYHXvOMWzjKshocCUoyeadpUpOGOPntC_-p_9arR2rRcDSuP1pVniYzSpfu_I2ptzG0uRgDn-El2VjMLo5-HPXp2Cg0iKffX9IP1T62WAk223YayqOg==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/OzRc34BqhEk/maxresdefault.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718586227686935816&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://nishispo-static.nishinippon.co.jp/image/article/size2/a/6/a/a/a6aa6d20ceb60589eee970b2b8781222_1.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/news/102489_63745_3.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/7f3e186da3595b5a121d47d0a55ff786bd764b21/i-img1080x1080-1797081514763l70kgt.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/7f3e186da3595b5a121d47d0a55ff786bd764b21/i-img1080x1080-17970815147631n5hx9.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZVweY7bMAEsHhF?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZVV1-5b0AAr_Q6?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://img.fril.jp/img/870613699/l/3026327699.jpg?1797076484",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/Kg0Wvnsh5FU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDh7p159Vnqu0aVD1xoGXgpgy6vOw",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m58900320692_3.jpg?1791442776",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m61235017177_1.jpg?1797070290",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m20001348066_1.jpg?1797084909",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m33035974480_1.jpg?1797066992",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050171369846042440",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://cdn.jmty.jp/articles/images/6b1d1c3317c944899253b494/slide_file.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://nozanoza-note.com/wp-content/uploads/2026/12/nogi_budokan26_thumbnail-320x180.png",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m32625176037_1.jpg?1797055918",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-ChrmzX3grRSqYfUCdytkBPCU2VYBVoKkPda9y6QimQHoDXwYnprFmol3gV5nWMA30O13seO6udyL0hIO9hKp56WU6ThD8YtOVx-54PDH8i_nPN12ohcwy7pc4zLdZIr6Xnd-Hz3hiTwi_96Bw_OjSQ==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718346908963474696&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m90439758167_1.jpg?1797090749",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/7f3e186da3595b5a121d47d0a55ff786bd764b21/i-img1080x1080-1797081526793he1zub.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m99010660502_1.jpg?1797069245",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m36217834884_1.jpg?1797083628",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-unLwrPn6fQ2znnfKryDCOcQDHJlef2FuHKKIZnBN_i608h88VUNZF6BtsLd_Ow1jURNyYaHJdiCg1uYbEdac2HIpVohQC7KGwlv15Lwk6o5kM9p2O9rCfDShWG5LSlv5weGQeV6Up04hF0caW1B2XA==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2t6CCDzMr/0/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7716944263715622164&location=3&aid=1988&index=0",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2SWDjHJIf/0/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/users/e10fe85ecc80d0a94fd2f5319d4c8b86ad1dcce6/i-img1200x1200-1797063607184uyz498.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2SWDjHJIf/4/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m52305186507_1.jpg?1797069896",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg1OOobFUi6/0/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050632776913866188",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://assets.st-note.com/production/uploads/images/348725879/rectangle_large_type_2_61028dcd6091054ac4e5c68af4d20479.png?width=1200",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m86594336135_1.jpg?1797081839",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m10769180746_1.jpg?1797074495",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tokairadio.co.jp/archives/163/202612/large-740702e8958e5dce.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=0",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-DGKJMS3BzSg8u12yGM4kqcO-TKwC-rNSx5blbZaVrqs70z6NCT0wTM0_4k42CIYUHUI-VDgu2h64ze_9dweCDljjxolZjVlSDii3Zesp_undE-G8qudcqHUyVyeyMf-q_66Ofw_V7Xaes23LO9hi8Q==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m80960211539_1.jpg?1797090503",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2vQp0EtXL/1/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=3",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m56114523981_1.jpg?1797093152",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=1",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-36D8NuBpyg3NNc68bTZS1rUYSX1NtQy_37TO3iGsXS0F4qrP1Tvr_nKRYMxNxoSL726RFTJCO_xr7aEZ1oEFZ0cMucejIHdiiPrKvjeY7bPlNrxCB8ZuEZpns0Km0cnLAvgkfAWL_3lRqi24PspS4ivYxXDnGVkyB_IJUAFcdhN7X8v1hRM-VjSG_xjqrlxS7BV8KvAVaYU6ToI2K25751yYWmUYGBMb98SCpt3oBJc=",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m73377490805_3.jpg?1797074146",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://encount.press/wp-content/uploads/2026/12/12131730/3dde225916a2d6b2d4de8e75c84b651a.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/SF-lSsEQ3Po/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLBxeINoDUGTDqvHO1Xz5O7QwN_BfQ",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2vQp0EtXL/0/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=4",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2SWDjHJIf/1/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=5",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m40094364594_1.jpg?1797066640",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m66923826168_1.jpg?1797039010",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=6",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/t8kCEx8zAFo/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGEsgSyhlMA-i85f_Aw4I4O_v2AYY4OoEIOCoAQ==&rs=AOn4CLDMUSXuTjEhxeZ-FcbAliWwDFseHg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://shuen.anosaka.com/assets/share-7a9e34483040.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i2.hdslb.com/bfs/archive/a895a3ea70c79e400169a5c79e8b1b4ac3d97949.jpg@384w_216h_1c",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HZU38efb0AEhDfl?format=jpg&name=large",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/X4N9WgVv_eM/oar2.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLAkhlt72NllsCia-fWvG-_8ZdbJTA",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m38470584177_1.jpg?1797090131",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2ZeaoEg7s/2/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m88179857292_1.jpg?1797066807",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718369843778571528&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i1.hdslb.com/bfs/archive/2fb4c364299c8b36487b899a7cd372da69ab7a8c.jpg@384w_216h_1c",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m73377490805_1.jpg?1797074146",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2vQp0EtXL/4/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mobhs3OXx.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://the-audience-news.com/wp-content/uploads/2026/12/okudairoha_kominamikoji-1024x618.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/SF-lSsEQ3Po/maxresdefault.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2xxUNEgwa/1/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mobE9SSl7.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718411156410371346&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i2.hdslb.com/bfs/archive/44eae9335c51d1b5b68172e5e61b6b10750e3aaf.jpg@384w_216h_1c.webp",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m73377490805_2.jpg?1797074146",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://portal.auone.jp/media/thumbnails/2026/12/12/https___news_jp_i_1504498424379212795_w1000.webp",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/WwmbpDmoBnA/hq720_custom_2.jpg?sqp=CJDc99gG-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB2UVPYMYADBSrwXzNMY-bS3cnEwA",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7717223197866855700&location=3&aid=1988&index=7",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m75152054310_3.jpg?1797060402",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://podcast-static.cf.radiko.jp/4fa89f74-1272-4b9b-b43e-aac5ac2557f4-20261211003853.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2SWDjHJIf/3/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://hochi.news/images/2026/12/12/20261212-OHT1I51479-T.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/MhrfmJgJbYw/maxresdefault.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1811934744272451",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718383981334367494&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/HQqI1v_LOS8/maxresdefault.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050632677089429631",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m38470584177_8.jpg?1797090131",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://img.cf.47news.jp/public/photo/519e52e274e136b37b66e7969cf2e2f0/photo.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://pbs.twimg.com/card_img/2131574660169129984/4oYPNpD5?format=jpg&name=medium",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://saga.ismcdn.jp/mwimgs/a/7/200m/img_a76d79d52606835bca45fdf3077b7fd495174.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718434116982590740&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2vQp0EtXL/3/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1816518843173905",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m55466300423_1.jpg?1797076941",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://cdn.jmty.jp/articles/images/6b1d1d93ef41137c83e75a61/thumb_m_file.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/cpwklCk5_jA/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLDlzwT_BoRdyGuYG5ZuVPJkmIvDvQ",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.fbsbx.com/lookaside/crawler/threads/Dg2vQp0EtXL/2/image.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://cdn.jmty.jp/articles/images/6b1d1cd4bbc1f41e08226e89/thumb_m_file.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i0.hdslb.com/bfs/archive/71946cd8ad39283e930498e3619b9a861bc50038.jpg@384w_216h_1c",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://assets.mercari-shops-static.com/-/large/plain/2JapHqeKipz9ahzKDXoA88.jpg@jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://saga.ismcdn.jp/mwimgs/3/7/200m/img_377a98fdcfe15e8ee222c61c3303503a74184.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://news.radiko.jp/img/article/20261212/8d82a721ac8d66fbd01df19ecff73ad3.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m54158331963_2.jpg?1797090594",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://hochi.news/images/2026/12/12/20261212-OHT1I51131-N.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m75152054310_1.jpg?1797060402",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tokairadio.co.jp/archives/163/202612/large-305efb62f289429e.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://matomedane.jp/page/image/thumb/223089.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://img.neirong.plus/0x0:1920x1080/o/26/04/2604bf90f45c11f1b5c2b18d69a4bf29.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://hochi.news/images/2026/12/12/20261212-OHT1I51484-T.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://realsound.jp/wp-content/uploads/2026/12/20261210-spotify-wrapped-session-01-702x468.jpeg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.asahicom.jp/articles/images/AS20261212004059_commL.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.tiktok.com/api/img/?itemId=7718332584731675912&location=0&aid=1988",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050632611087890681",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://saga.ismcdn.jp/mwimgs/9/b/200m/img_9ba7a291d67031a188c5b97c228bfae387534.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://portal.auone.jp/media/thumbnails/2026/12/12/20261212-OHT1T51172_w188.webp",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/Xxo0DlSPIyA/default.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://static.mercdn.net/item/detail/orig/photos/m17262333732_1.jpg?1797119069",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-DteFIuUgGrPHxNR0Ax8kFITdlj2VBILXUsGaTCoCartXQQlOZ_Wthc8dg6Jl6O9DFKKvSthhPl-oWrOBTU1vKIzwTXkqEYzxAU6IHsllzkhNLp80BYCB7IMpBSf7gSl5rZd6dh6DW7qaQLExPKzDCw==",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mob0QRHBd.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mobpzdF8G.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050632721943317944",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560468375911049",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050516170405674075",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560479876783343",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050384123646104337",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560473006451970",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3335837715332474836",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560475749469559",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050545087569528214",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560470288596542",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050560475120448068",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050537700762692106",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050350592173463901",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4050445063024183203",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4049061693412980340",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4046775267942811595",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://saga.ismcdn.jp/mwimgs/5/6/200m/img_5634ff1086c247940119d4a13fbb51d390882.jpg",
+      "reason": "publication window or image attribution unverified"
+    },
+    {
+      "src": "https://saga.ismcdn.jp/mwimgs/8/d/200m/img_8d72fcfbb538255ae6e52978165301ce90117.jpg",
+      "reason": "publication window or image attribution unverified"
+    }
+  ]
 }
