@@ -5174,6 +5174,9 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
     approved.add(u);
    }
   }
+  for(const x of review.pending||[]){
+   if(['visual classification uncertain or excluded','second model disagrees; hold'].includes(x.reason))reviewReasons.set(x.src,x.reason);
+  }
   for(const x of review.candidates){
    if(x.autoExclude===true)autoExcluded.add(x.src);
    reviewReasons.set(x.src,x.reason);
@@ -5213,7 +5216,11 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  #photoManager [data-p=morePanel] button{margin:3px}
  #photoManager [data-p=history]{max-height:48px;overflow:auto;font-size:12px}
  .photoZoom{padding:0;border:none;background:transparent;max-width:96vw;max-height:94dvh;overflow:hidden}
- .photoZoom img{display:block;max-width:94vw;max-height:90dvh;object-fit:contain}
+ .photoZoom img{display:block;margin:auto;max-width:94vw;max-height:calc(90dvh - 115px);object-fit:contain;cursor:zoom-out}
+ .photoZoom .zoom-tools{background:#171d28;color:white;min-width:min(92vw,340px);padding:10px;text-align:center;border-radius:0 0 12px 12px;font-size:13px}
+ .photoZoom .zoom-tools button{position:static;width:auto;height:40px;border-radius:8px;margin:6px 3px 0;padding:0 13px;background:#343e52;color:white;font-size:14px}
+ .photoZoom .zoom-tools button:first-of-type{background:#5a4b9a}
+ .photoZoom .zoom-tools button:disabled{opacity:.45}
  .photoZoom button{position:absolute;right:6px;top:6px;background:#111c;color:white;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer}
  @media(max-width:520px){#photoManager [data-p=grid]{grid-template-columns:repeat(2,minmax(0,1fr))}#photoManager header{gap:5px;padding:8px 10px}#photoManager header b{font-size:15px}#photoManager button,#photoManager select{padding:6px 8px}}
  </style>
@@ -5333,13 +5340,17 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   confirmedNogizaka:[...confirmed].filter(u=>preferred.has(u)&&!isExcluded(u))});
  const photoGroup=u=>isExcluded(u)?(excluded.has(u)&&!submitted.has(u)?'recent':'excluded'):canDisplay(u)?'active':'held';
  const unavailable=new Set();
- const filters={active:'採用中',variety:'追加候補',held:'保留中',review:'自動判定の除外候補',visible:'表示中',all:'全候補'};
+ const reviewLabel=u=>({
+  'visual classification uncertain or excluded':'写真の種類が好みと異なる可能性',
+  'second model disagrees; hold':'画像判定の結果が不一致',
+  'similar image':'他の写真と似ています',
+  'text-heavy image':'文字の多い画像'
+ })[reviewReasons.get(u)]||'要確認';
+ const filters={active:'採用中',held:'保留中',review:'自動判定の除外候補',visible:'表示中'};
  const available=()=>new Set([...root.querySelectorAll('img')].map(i=>i.dataset.src));
  const selectPhotos=(name,visible)=>urls.filter(u=>{
-  if(name==='variety')return metadata.get(u)?.collection==='varietyV1'&&photoGroup(u)==='held';
   if(name==='visible')return visible.has(u)&&canDisplay(u);
   if(name==='review')return reviewReasons.has(u)&&!isExcluded(u)&&!canDisplay(u)&&!preferred.has(u);
-  if(name==='all')return !isExcluded(u);
   return photoGroup(u)===name;
  });
  const snapshot=()=>({preferred,confirmed,excluded});
@@ -5363,30 +5374,71 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    if(canDisplay(img.dataset.src))continue;
    img._photoAnimation?.cancel();activeSources.delete(img.dataset.src);img.remove();
   }
-  selected.clear();draw();ui('status').textContent=message;
+  selected.clear();if(typeof document==='undefined'||!document.querySelector('.photoZoom[open]'))draw();ui('status').textContent=message;return true;
  }
  const adoptPhoto=(u,img)=>{
   if(isExcluded(u)||!img.naturalWidth)return;
   const next=snapshot();
   next.preferred=new Set([...preferred,u]);
   if(needsConfirmation(u))next.confirmed=new Set([...confirmed,u]);
-  commitChoice(next,'採用しました');
+  return commitChoice(next,'採用しました');
  };
  const saveExcluded=items=>{
   if(!items.length)return;
-  commitChoice({...snapshot(),excluded:new Set([...excluded,...items])},items.length+'枚を除外しました');
+  return commitChoice({...snapshot(),excluded:new Set([...excluded,...items])},items.length+'枚を除外しました');
  };
  const selection=()=>{
   ui('exclude').hidden=!selected.size;
   ui('exclude').textContent=selected.size+'枚を除外';
  };
- function zoom(u,alt){
-  const d=document.createElement('dialog'),big=document.createElement('img'),close=document.createElement('button');
-  d.className='photoZoom';close.textContent='✕';close.setAttribute('aria-label','拡大写真を閉じる');
-  big.style.cursor='zoom-out';big.referrerPolicy='no-referrer';big.src=u;big.alt=alt;
-  close.onclick=()=>d.close();d.append(big,close);document.body.append(d);
+ function zoom(u,list){
+  // Keep the original order even as decisions remove entries from the filter.
+  const queue=list.slice(list.indexOf(u));
+  const d=document.createElement('dialog');
+  d.className='photoZoom';
+  d.innerHTML='<button aria-label="拡大写真を閉じる">✕</button><div class="zoom-tools"><div role="status"></div><button>採用</button><button>除外</button><button>次へ</button></div>';
+  const [close,yes,no,skip]=d.querySelectorAll('button'),status=d.querySelector('[role=status]');
+  let index=-1,big,timer,ready=false,changed=false;
+  function next(){
+   clearTimeout(timer);ready=false;yes.disabled=no.disabled=true;
+   if(big)big.remove();
+   while(++index<queue.length&&index>0&&(unavailable.has(queue[index])||isExcluded(queue[index])))continue;
+   if(index>=queue.length){d.close();return;}
+   const src=queue[index],img=document.createElement('img');
+   big=img;
+   const count=(index+1)+' / '+queue.length;
+   status.textContent=count+'　読み込み中…';
+   yes.hidden=no.hidden=mode==='recent';
+   yes.textContent=needsConfirmation(src)?'確認して採用':canDisplay(src)?'採用を維持':'採用';
+   skip.textContent=index===queue.length-1?'終了':'次へ';
+   function failedPreview(){
+    if(big!==img||!d.open)return;
+    unavailable.add(src);next();
+   }
+   img.onerror=failedPreview;
+   img.onload=()=>{
+    if(big!==img||!d.open)return;
+    if(img.naturalWidth<8||img.naturalHeight<8){failedPreview();return;}
+    clearTimeout(timer);unavailable.delete(src);ready=true;yes.disabled=no.disabled=false;
+    status.textContent=count+(needsConfirmation(src)?'　乃木坂46単独か確認':mode==='review'?'　'+reviewLabel(src):'');
+   };
+   img.referrerPolicy='no-referrer';img.alt=metadata.get(src)?.title||'写真';
+   d.prepend(img);timer=setTimeout(failedPreview,15000);img.src=src;
+  }
+  function choose(keep){
+   if(!ready||!d.open)return;
+   const src=queue[index];
+   if(!(keep?adoptPhoto(src,big):saveExcluded([src]))){status.textContent='保存できませんでした。もう一度お試しください。';return;}
+   changed=true;next();
+  }
+  yes.onclick=()=>choose(true);no.onclick=()=>choose(false);skip.onclick=next;
+  close.onclick=()=>d.close();
   d.addEventListener('click',e=>{if(e.target===d||e.target===big)d.close();});
-  d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+  d.addEventListener('close',()=>{
+   clearTimeout(timer);d.remove();
+   if(changed){draw();ui('status').textContent='選別結果を保存しました';}
+  },{once:true});
+  document.body.append(d);d.showModal();next();
  }
  function draw(reset=false){
   const visible=available(),filter=ui('filter'),grid=ui('grid'),top=reset?0:grid.scrollTop;
@@ -5401,15 +5453,15 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    list=selectPhotos(mode,visible);
    filter.add(new Option('除外を解除（'+list.length+'）',mode));
   }
-  if(['active','held','variety','all','review'].includes(mode))list=diversePhotos(list).sort((a,b)=>Number(unavailable.has(a))-Number(unavailable.has(b)));
+  if(['active','held','review'].includes(mode))list=diversePhotos(list).sort((a,b)=>Number(unavailable.has(a))-Number(unavailable.has(b)));
   filter.value=mode;
   const pages=Math.max(1,Math.ceil(list.length/pageSize));
   page=Math.max(0,Math.min(page,pages-1));
   ui('status').textContent='';ui('undo').hidden=!undo;selection();
   ui('page').textContent=(page+1)+' / '+pages;
   ui('prev').disabled=!page;ui('next').disabled=page+1>=pages;
-  ui('help').textContent=mode==='variety'?'今回追加した未選別の写真です。採用すると背景に入ります。':
-   mode==='held'?'写真を押すと拡大します。乃木坂46だけが写っている好みの写真を採用してください。':
+  ui('help').textContent=mode==='review'?'判定理由を参考に確認してください。自動で除外されることはありません。':
+   mode==='held'?'追加分を含みます。写真を押すと、拡大したまま順に選別できます。':
    mode==='recent'?'このブラウザで除外した未提出の写真だけを表示します。':
    '変更はこのブラウザに保存されます。背景は再読み込みで更新されます。';
   grid.replaceChildren();
@@ -5418,7 +5470,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
    const cell=document.createElement('div'),img=document.createElement('img');
    cell.className='pm-card';img.referrerPolicy='no-referrer';
    img.alt=metadata.get(u)?.title||'写真';img.tabIndex=0;img.setAttribute('role','button');
-   img.onclick=()=>zoom(u,img.alt);
+   img.onclick=()=>zoom(u,list);
    img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}};
    const preview=document.createElement('div');
    preview.className='pm-preview';cell.append(preview,img);grid.append(cell);
@@ -5465,7 +5517,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
     like.className='pm-like';like.disabled=true;
    }
    action('除外',()=>saveExcluded([u]));
-   if(mode==='review'){const reason=document.createElement('small');reason.textContent=reviewReasons.get(u);cell.append(reason);}
+   if(mode==='review'){const reason=document.createElement('small');reason.textContent=reviewLabel(u);cell.append(reason);}
   }
   grid.scrollTop=top;
  }
