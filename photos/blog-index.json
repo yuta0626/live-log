@@ -5553,6 +5553,20 @@
       "source": "https://www.sanyonews.jp/article/1834764",
       "people": "unknown",
       "collection": "archiveV1"
+    },
+    {
+      "src": "https://realsound.jp/wp-content/uploads/2021/02/A3_3355-950x633.jpeg",
+      "title": "乃木坂46が“最初の聖地”で見せたグループの最新形 各期生の思いが紡がれた『9th YEAR BIRTHDAY LIVE』 - Real  Sound｜リアルサウンド",
+      "source": "https://realsound.jp/2021/02/post-712633.html",
+      "people": "unknown",
+      "collection": "archiveV1"
+    },
+    {
+      "src": "https://www.lvtimes.net/wp-content/uploads/2025/10/DSC_0086-700x467.jpg",
+      "title": "乃木坂46、ガルアワ2025AWで3曲披露！会場を熱狂の渦に包みこむ | Liveen Times",
+      "source": "https://www.lvtimes.net/broad/73517/",
+      "people": "unknown",
+      "collection": "archiveV1"
     }
   ],
   "history": [
@@ -5571,6 +5585,10 @@
     {
       "date": "2026-12-13",
       "added": 1
+    },
+    {
+      "date": "2026-12-13",
+      "added": 5
     }
   ]
 }
