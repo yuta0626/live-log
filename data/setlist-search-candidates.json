@@ -21739,70 +21739,15 @@
     {
       "artist": "BUMP",
       "date": "2016-07-16",
-      "requestId": "d23f21ea-8419-4990-8a5b-e0221d3bcd6f",
+      "requestId": "953764df-e5ac-4c70-a4d7-0c481a332ef3",
       "sources": [
-        {
-          "url": "https://dailysetlist.net/archives/36499",
-          "title": "2016年7月16日(土)BUMP OF CHICKEN「STADIUM TOUR ...",
-          "searchRelevance": 40,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 167623,
-          "siteParserDiagnostic": "generic candidates: 2",
-          "dateEvidence": [
-            "2016年7月16日",
-            "2016年7月16日",
-            "2016年7月16日",
-            "2016年7月16日",
-            "2016年7月16日",
-            "2016年5月22日",
-            "2016年2月11日",
-            "2020年8月1日",
-            "2020年8月1日",
-            "2020年7月31日",
-            "2020年7月31日",
-            "2020年7月31日",
-            "2020年7月25日",
-            "2020年7月25日",
-            "2020年7月24日"
-          ],
-          "parseStatus": "ambiguous"
-        },
-        {
-          "url": "https://www.livefans.jp/events/581750",
-          "title": "BUMP OF CHICKEN ＠ 日産スタジアム (神奈川県) (2016.07 ...",
-          "searchRelevance": 40,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 193628,
-          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
-          "dateEvidence": [
-            "2016.07.17",
-            "2016/07/17",
-            "2016年7月16日",
-            "2016/07/20",
-            "2016/07/18",
-            "2016/07/19",
-            "2016/07/18",
-            "2026/07/06",
-            "2026/12/11",
-            "2026/12/11",
-            "2026/12/11",
-            "2026/12/11",
-            "2026/12/10",
-            "2026/12/11",
-            "2026/12/11",
-            "2026/12/11",
-            "2026/12/08",
-            "2026/12/08"
-          ],
-          "dateScopeUnverified": true,
-          "parseStatus": "no dated numbered block"
-        },
         {
           "url": "https://www.livefans.jp/events/581749",
           "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
-          "searchRelevance": 37,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 193635,
+          "receivedCharacters": 193641,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2016.07.16",
@@ -21827,16 +21772,16 @@
           "parseMethod": "livefans-detail",
           "parseStatus": "single candidate",
           "songs": [
-            "カルマ",
-            "流星群",
-            "孤独の合唱",
-            "Hello,world!",
-            "ファイター",
             "宝石になった日",
-            "アリア",
             "パレード",
-            "大我慢大会",
+            "アリア",
+            "ファイター",
+            "カルマ",
+            "Hello,world!",
             "K",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
             "ダンデライオン",
             "GO",
             "車輪の唄",
@@ -21850,16 +21795,16 @@
           "eligibleForOrderComparison": false,
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
-            "カルマ",
-            "流星群",
-            "孤独の合唱",
-            "Hello,world!",
-            "ファイター",
             "宝石になった日",
-            "アリア",
             "パレード",
-            "大我慢大会",
+            "アリア",
+            "ファイター",
+            "カルマ",
+            "Hello,world!",
             "K",
+            "流星群",
+            "大我慢大会",
+            "孤独の合唱",
             "ダンデライオン",
             "GO",
             "車輪の唄",
@@ -21871,18 +21816,12 @@
           ]
         },
         {
-          "url": "https://motoryokoblog.com/?p=38406",
-          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セット ...",
-          "searchRelevance": 26,
-          "fetchStatus": "URLError",
-          "fetchDetail": "<urlopen error timed out>"
-        },
-        {
           "url": "https://lsecret-gardenl.com/bfly-setlist/",
           "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" 全公演 ...",
-          "searchRelevance": 21,
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 477452,
+          "receivedCharacters": 477004,
           "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
           "parseStatus": "single candidate",
           "songs": [
@@ -22043,152 +21982,10 @@
           }
         },
         {
-          "url": "https://livevault.jp/tours/68f4560e",
-          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セトリ ...",
-          "searchRelevance": 21,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 74249,
-          "structureDiagnostics": {
-            "tags": {
-              "script": 33,
-              "main": 1,
-              "h2": 2
-            },
-            "markers": {
-              "span:class:tracking-widest": 2,
-              "span:class:tracking-tight": 1,
-              "svg:class:lucide-music2": 1,
-              "svg:class:lucide-music-2": 1
-            }
-          },
-          "listDiagnostics": {
-            "blocks": [],
-            "artistPresent": true,
-            "dateContexts": [
-              "OUR 2016 \"BFLY\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n ",
-              "Y\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n \n \n \n \n 公演一覧 ",
-              " \"BFLY\"」全3公演のセットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブ",
-              "セットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブレポ・掲示板を公演ごとに確"
-            ]
-          },
-          "siteParserDiagnostic": "generic candidates: 0",
-          "dateEvidence": [
-            "2016年4月10日",
-            "2016年5月22日",
-            "2016年4月10日",
-            "2016年5月22日"
-          ],
-          "dateScopeUnverified": true,
-          "fetchDetail": "公演ページの日時・曲目を照合できず",
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.livefans.jp/events/565449",
-          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
-          "searchRelevance": 21
-        },
-        {
-          "url": "https://www.livefans.jp/events/565446",
-          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
-          "searchRelevance": 21
-        },
-        {
-          "url": "https://www.livefans.jp/events/659595",
-          "title": "BUMP OF CHICKEN - ROCK IN JAPAN FESTIVAL 2016",
-          "searchRelevance": 21
-        },
-        {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 16,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 126528,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
-          "fetchDetail": "対象日の記載を確認できず",
-          "parseStatus": "no dated numbered block"
-        },
-        {
           "url": "https://www.yawarakai.com/103315",
           "title": "BUMP OF CHICKEN BFLY 全公演・日替わり曲 | やわろっく",
-          "searchRelevance": 16
-        },
-        {
-          "url": "https://www.livefans.jp/groups/87497",
-          "title": "VAMPS,In This Moment,Apocalyptica -VAMPS LIVE 2016",
-          "searchRelevance": 12
-        },
-        {
-          "url": "https://livevault.jp/concerts/c88d483d",
-          "title": "STADIUM TOUR 2016\"BFLY\" - 日産スタジアム - LiveVault",
-          "searchRelevance": 10
-        },
-        {
-          "url": "https://www.livefans.jp/users/prf/B56a480823b095c5",
-          "title": "しろ",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://lsecret-gardenl.com/20151231/",
-          "title": "COUNTDOWN JAPAN 15/16 セットリスト",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.yawarakai.com/19694",
-          "title": "サマソニ2026 全セトリ【東京・大阪】 | やわろっく",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.yawarakai.com/25254",
-          "title": "RADWIMPS セトリ 2026｜ユーリンチー 全11公演・日替わり曲",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://favo-music.com/bumpofchicken/setlist/129",
-          "title": "BUMP OF CHICKEN「BFLY」2016年7月16日 日産スタジアム セトリ",
-          "searchRelevance": 32,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 19344,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://wisteriany.exblog.jp/24534631/",
-          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"＠日産 ...",
-          "searchRelevance": 21,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 101149,
-          "fetchDetail": "対象日の記載を確認できず",
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://music.amazon.co.jp/user-playlists/96b4e503f176423a98fc768d4ff4d324jajp",
-          "title": "BUMP OF CHICKEN ライブセットリスト",
-          "searchRelevance": 16,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 26081,
-          "fetchDetail": "対象日の記載を確認できず",
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20220703/",
-          "title": "BUMP OF CHICKEN 2022.07.03 幕張メッセ国際展示場9-11 ...",
-          "searchRelevance": 16,
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 146929,
-          "fetchDetail": "対象日の記載を確認できず",
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://x.com/RSETLISTcom1/status/2115405970457190840",
-          "title": "Post",
-          "searchRelevance": 7,
-          "fetchStatus": "robots denied"
-        },
-        {
-          "url": "https://www.yawarakai.com/103315",
-          "title": "BFLY 2016 全公演セットリスト・日替わり曲を見る →",
-          "discoveredFrom": "https://www.yawarakai.com/14050",
-          "discoveryMethod": "year-tour-link",
+          "searchRelevance": 100,
+          "previousCandidate": true,
           "fetchStatus": "received HTML",
           "receivedCharacters": 77231,
           "genericCandidates": [
@@ -22375,28 +22172,195 @@
           }
         },
         {
-          "url": "https://www.yawarakai.com/1150",
-          "title": "BUMP OF CHICKEN セトリ 2016|結成20周年記念 Special Live 20",
-          "discoveredFrom": "https://www.yawarakai.com/14050",
-          "discoveryMethod": "year-tour-link",
+          "url": "https://dailysetlist.net/archives/36499",
+          "title": "2016年7月16日(土)BUMP OF CHICKEN「STADIUM TOUR ...",
+          "searchRelevance": 40,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 71488,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "receivedCharacters": 167623,
+          "siteParserDiagnostic": "generic candidates: 2",
+          "dateEvidence": [
+            "2016年7月16日",
+            "2016年7月16日",
+            "2016年7月16日",
+            "2016年7月16日",
+            "2016年7月16日",
+            "2016年5月22日",
+            "2016年2月11日",
+            "2020年8月1日",
+            "2020年8月1日",
+            "2020年7月31日",
+            "2020年7月31日",
+            "2020年7月31日",
+            "2020年7月25日",
+            "2020年7月25日",
+            "2020年7月24日"
+          ],
+          "parseStatus": "ambiguous"
+        },
+        {
+          "url": "https://www.livefans.jp/events/581750",
+          "title": "BUMP OF CHICKEN ＠ 日産スタジアム (神奈川県) (2016.07 ...",
+          "searchRelevance": 40,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 193628,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
+          "dateEvidence": [
+            "2016.07.17",
+            "2016/07/17",
+            "2016年7月16日",
+            "2016/07/20",
+            "2016/07/18",
+            "2016/07/19",
+            "2016/07/18",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "dateScopeUnverified": true,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38406",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セット ...",
+          "searchRelevance": 26,
+          "fetchStatus": "URLError",
+          "fetchDetail": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://livevault.jp/tours/68f4560e",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\" セトリ ...",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 74249,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 33,
+              "main": 1,
+              "h2": 2
+            },
+            "markers": {
+              "span:class:tracking-widest": 2,
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [],
+            "artistPresent": true,
+            "dateContexts": [
+              "OUR 2016 \"BFLY\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n ",
+              "Y\" \n \n \n \n \n \n \n 2016年4月10日 〜 2016年5月22日 \n \n 全  3  公演 \n \n \n \n \n 公演一覧 ",
+              " \"BFLY\"」全3公演のセットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブ",
+              "セットリスト(セトリ)・参戦記録。2016年4月10日 〜 2016年5月22日開催。各会場のセトリ速報・ライブレポ・掲示板を公演ごとに確"
+            ]
+          },
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2016年4月10日",
+            "2016年5月22日",
+            "2016年4月10日",
+            "2016年5月22日"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演ページの日時・曲目を照合できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.livefans.jp/events/565449",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+          "searchRelevance": 21
+        },
+        {
+          "url": "https://www.livefans.jp/events/565446",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+          "searchRelevance": 21
+        },
+        {
+          "url": "https://www.livefans.jp/events/659595",
+          "title": "BUMP OF CHICKEN - ROCK IN JAPAN FESTIVAL 2016",
+          "searchRelevance": 21
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.livefans.jp/groups/87497",
+          "title": "VAMPS,In This Moment,Apocalyptica -VAMPS LIVE 2016",
+          "searchRelevance": 12
+        },
+        {
+          "url": "https://livevault.jp/concerts/c88d483d",
+          "title": "STADIUM TOUR 2016\"BFLY\" - 日産スタジアム - LiveVault",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://www.livefans.jp/users/prf/B56a480823b095c5",
+          "title": "しろ",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://lsecret-gardenl.com/20151231/",
+          "title": "COUNTDOWN JAPAN 15/16 セットリスト",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/19694",
+          "title": "サマソニ2026 全セトリ【東京・大阪】 | やわろっく",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/25254",
+          "title": "RADWIMPS セトリ 2026｜ユーリンチー 全11公演・日替わり曲",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://favo-music.com/bumpofchicken/setlist/129",
+          "title": "BUMP OF CHICKEN「BFLY」2016年7月16日 日産スタジアム セトリ",
+          "searchRelevance": 32,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 19344,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://wisteriany.exblog.jp/24534631/",
+          "title": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"＠日産 ...",
+          "searchRelevance": 21,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://music.amazon.co.jp/user-playlists/96b4e503f176423a98fc768d4ff4d324jajp",
+          "title": "BUMP OF CHICKEN ライブセットリスト",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 11506,
           "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://www.yawarakai.com/3619",
-          "title": "ロッキンジャパン2016「BUMP OF CHICKEN」セトリまとめ",
-          "discoveredFrom": "https://www.yawarakai.com/14050",
-          "discoveryMethod": "year-tour-link",
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20220703/",
+          "title": "BUMP OF CHICKEN 2022.07.03 幕張メッセ国際展示場9-11 ...",
+          "searchRelevance": 16,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 69328,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "receivedCharacters": 146929,
           "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://x.com/RSETLISTcom1/status/2115405970457190840",
+          "title": "Post",
+          "searchRelevance": 7,
+          "fetchStatus": "robots denied"
         }
       ],
       "successfulUrls": [
