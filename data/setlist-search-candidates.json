@@ -19087,6 +19087,1473 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2015-08-04",
+      "requestId": "f6f4003b-64d7-4937-adbf-f772199d50b9",
+      "sources": [
+        {
+          "url": "https://dailysetlist.net/archives/5446",
+          "title": "2015年8月4日 - [ - BUMP OF CHICKEN",
+          "searchRelevance": 40,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 167146,
+          "siteParserDiagnostic": "generic candidates: 2",
+          "dateEvidence": [
+            "2015年8月4日",
+            "2015年8月4日",
+            "2015年8月4日",
+            "2015年8月4日",
+            "2015年8月4日",
+            "2016年5月8日",
+            "2016年4月10日",
+            "2020年8月1日",
+            "2020年8月1日",
+            "2020年7月31日",
+            "2020年7月31日",
+            "2020年7月31日",
+            "2020年7月25日",
+            "2020年7月25日",
+            "2020年7月24日"
+          ],
+          "parseStatus": "ambiguous"
+        },
+        {
+          "url": "https://www.livefans.jp/events/458680",
+          "title": "BUMP OF CHICKEN ＠ 横浜アリーナ (神奈川県) (2015.08.04)",
+          "searchRelevance": 37,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 181710,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2015.08.04",
+            "2015/08/04",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "parseMethod": "livefans-detail",
+          "parseStatus": "single candidate",
+          "songs": [
+            "ファイター",
+            "Hello,world!",
+            "太陽",
+            "morning glow",
+            "才悩人応援歌",
+            "パレード",
+            "ハンマーソングと痛みの塔",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "コロニー",
+            "メーデー"
+          ],
+          "orderStatus": "unreliable: observed varying order",
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "ファイター",
+            "Hello,world!",
+            "太陽",
+            "morning glow",
+            "才悩人応援歌",
+            "パレード",
+            "ハンマーソングと痛みの塔",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "コロニー",
+            "メーデー"
+          ]
+        },
+        {
+          "url": "https://lsecret-gardenl.com/special-live2015/",
+          "title": "BUMP OF CHICKEN Special Live 2015 セットリスト",
+          "searchRelevance": 32,
+          "resolvedUrl": "https://lsecret-gardenl.com/special-live2015",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 471688,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "パレード",
+              "Hello World!",
+              "ハンマーソングと痛みの塔",
+              "才悩人応援歌",
+              "morning glow",
+              "ファイター",
+              "太陽",
+              "ギルド",
+              "ハルジオン",
+              "embrace",
+              "虹を待つ人",
+              "乗車権",
+              "supernova",
+              "ガラスのブルース",
+              "ray",
+              "(EN)コロニー",
+              "(EN)メーデー"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "パレード",
+            "Hello World!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "パレード",
+            "Hello World!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "Hello World!",
+                "title": "Hello World!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "morning glow",
+                "title": "morning glow",
+                "key": "morningglow",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "太陽",
+                "title": "太陽",
+                "key": "太陽",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "乗車権",
+                "title": "乗車権",
+                "key": "乗車権",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "(EN)コロニー",
+                "title": "コロニー",
+                "key": "コロニー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://livevault.jp/tours/aff933fe",
+          "title": "BUMP OF CHICKEN Special Live 2015 セトリ・セットリスト ...",
+          "searchRelevance": 32,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 70792,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 34,
+              "main": 1,
+              "h2": 2
+            },
+            "markers": {
+              "span:class:tracking-widest": 3,
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [],
+            "artistPresent": true,
+            "dateContexts": [
+              "ecial Live 2015 \n \n \n \n \n \n \n 2015年7月30日 〜 2015年8月4日 \n \n 全  2  公演 \n \n",
+              "15 \n \n \n \n \n \n \n 2015年7月30日 〜 2015年8月4日 \n \n 全  2  公演 \n \n \n \n \n 公演一覧 ",
+              "ve 2015」全2公演のセットリスト(セトリ)・参戦記録。2015年7月30日 〜 2015年8月4日開催。各会場のセトリ速報・ライブレ",
+              "セットリスト(セトリ)・参戦記録。2015年7月30日 〜 2015年8月4日開催。各会場のセトリ速報・ライブレポ・掲示板を公演ごとに確"
+            ]
+          },
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2015年7月30日",
+            "2015年8月4日",
+            "2015年7月30日",
+            "2015年8月4日"
+          ],
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演ページの日時・曲目を照合できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://livevault.jp/concerts/e417461f",
+          "title": "BUMP OF CHICKEN Special Live 2015 横浜アリーナ 2015/8 ...",
+          "searchRelevance": 32,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 58407,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 33,
+              "main": 1,
+              "h2": 3,
+              "ol": 2,
+              "li": 17
+            },
+            "markers": {
+              "span:class:tracking-tight": 1,
+              "svg:class:lucide-music2": 1,
+              "svg:class:lucide-music-2": 1,
+              "p:class:tracking-widest": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ol",
+                "heading": "セットリスト（BUMP OF CHICKEN Special Live 2015 8/4 横浜アリーナ）",
+                "items": 15,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": [
+              "CKEN Special Live 2015 横浜アリーナ 2015/8/4 セトリ・セットリスト | LiveVault \n \n \n ",
+              "ecial Live 2015 \n \n \n \n \n \n \n 2015年8月4日火曜日 19:00  開演 \n \n 横浜アリーナ \n \n ",
+              " このツアーの他の公演 \n ツアー全公演を見る → \n \n 2015-07-30 インテックス大阪 セトリあり › \n \n \n \n セットリ",
+              " \n \n \n BUMP OF CHICKENの横浜アリーナ(2015年8月4日火曜日)のセットリスト・ライブ参戦記録です。セトリ投稿・感"
+            ]
+          },
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2015/8/4",
+            "2015年8月4日",
+            "2015-07-30",
+            "2015年8月4日"
+          ],
+          "genericCandidates": [],
+          "parseMethod": "site-scoped-list",
+          "orderStatus": "provisional: scoped list, item text validation pending",
+          "parseStatus": "single candidate",
+          "songs": [
+            "1パレード",
+            "2Hello,world!",
+            "3ハンマーソングと痛みの塔",
+            "4才悩人応援歌",
+            "5morning glow",
+            "6ファイター",
+            "7太陽",
+            "8ギルド",
+            "9ハルジオン",
+            "10embrace",
+            "11虹を待つ人",
+            "12乗車権",
+            "13supernova",
+            "14ガラスのブルース",
+            "15ray",
+            "(EN)E1コロニー",
+            "(EN)E2メーデー"
+          ],
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "1パレード",
+            "2Hello,world!",
+            "3ハンマーソングと痛みの塔",
+            "4才悩人応援歌",
+            "5morning glow",
+            "6ファイター",
+            "7太陽",
+            "8ギルド",
+            "9ハルジオン",
+            "10embrace",
+            "11虹を待つ人",
+            "12乗車権",
+            "13supernova",
+            "14ガラスのブルース",
+            "15ray",
+            "(EN)E1コロニー",
+            "(EN)E2メーデー"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "1パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "2Hello,world!",
+                "title": "Hello,world!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "3ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "4才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "5morning glow",
+                "title": "morning glow",
+                "key": "morningglow",
+                "encore": false
+              },
+              {
+                "raw": "6ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "7太陽",
+                "title": "太陽",
+                "key": "太陽",
+                "encore": false
+              },
+              {
+                "raw": "8ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "9ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "10embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": false
+              },
+              {
+                "raw": "11虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "12乗車権",
+                "title": "乗車権",
+                "key": "乗車権",
+                "encore": false
+              },
+              {
+                "raw": "13supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "14ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "15ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "(EN)E1コロニー",
+                "title": "コロニー",
+                "key": "コロニー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)E2メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 27,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210267,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "パレード",
+              "Hello World!",
+              "ハンマーソングと痛みの塔",
+              "才悩人応援歌",
+              "morning glow",
+              "ファイター",
+              "太陽",
+              "ギルド",
+              "ハルジオン",
+              "embrace",
+              "虹を待つ人",
+              "乗車権",
+              "supernova",
+              "ガラスのブルース",
+              "ray",
+              "(EN)コロニー",
+              "(EN)メーデー"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "パレード",
+            "Hello World!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "パレード",
+            "Hello World!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "Hello World!",
+                "title": "Hello World!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "morning glow",
+                "title": "morning glow",
+                "key": "morningglow",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "太陽",
+                "title": "太陽",
+                "key": "太陽",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "乗車権",
+                "title": "乗車権",
+                "key": "乗車権",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "(EN)コロニー",
+                "title": "コロニー",
+                "key": "コロニー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 27,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 126528,
+          "genericCandidates": [
+            [
+              "パレード",
+              "Hello,world!",
+              "ハンマーソングと痛みの塔",
+              "才悩人応援歌",
+              "morning glow",
+              "ファイター",
+              "太陽",
+              "ギルド",
+              "ハルジオン",
+              "embrace",
+              "虹を待つ人",
+              "乗車券",
+              "supernova",
+              "ガラスのブルース",
+              "ray",
+              "(EN)コロニー",
+              "(EN)メーデー"
+            ]
+          ],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "single candidate",
+          "songs": [
+            "パレード",
+            "Hello,world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車券",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "パレード",
+            "Hello,world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車券",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(EN)コロニー",
+            "(EN)メーデー"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "パレード",
+                "title": "パレード",
+                "key": "パレード",
+                "encore": false
+              },
+              {
+                "raw": "Hello,world!",
+                "title": "Hello,world!",
+                "key": "helloworld!",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "morning glow",
+                "title": "morning glow",
+                "key": "morningglow",
+                "encore": false
+              },
+              {
+                "raw": "ファイター",
+                "title": "ファイター",
+                "key": "ファイター",
+                "encore": false
+              },
+              {
+                "raw": "太陽",
+                "title": "太陽",
+                "key": "太陽",
+                "encore": false
+              },
+              {
+                "raw": "ギルド",
+                "title": "ギルド",
+                "key": "ギルド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "乗車券",
+                "title": "乗車券",
+                "key": "乗車券",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "(EN)コロニー",
+                "title": "コロニー",
+                "key": "コロニー",
+                "encore": true
+              },
+              {
+                "raw": "(EN)メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38420",
+          "title": "BUMP OF CHICKEN Special Live 2015 セットリストまとめ",
+          "searchRelevance": 26,
+          "fetchStatus": "URLError",
+          "fetchDetail": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.livefans.jp/groups/62873",
+          "title": "UVERworld LIVE TOUR 2015 | ライブ・セットリスト情報 ...",
+          "searchRelevance": 12,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 73627,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2015/07/21",
+            "2015/09/13",
+            "2015/07/21",
+            "2015/07/23",
+            "2015/08/04",
+            "2015/08/05",
+            "2015/08/07",
+            "2015/08/12",
+            "2015/08/13",
+            "2015/08/15",
+            "2015/08/17",
+            "2015/08/20",
+            "2015/08/30",
+            "2015/09/02",
+            "2015/09/03",
+            "2015/09/05",
+            "2015/09/06",
+            "2015/09/09",
+            "2015/09/12",
+            "2015/09/13",
+            "2015/09/13",
+            "2016/09/05",
+            "2015/09/12",
+            "2016/06/09",
+            "2015/09/03",
+            "2016/01/31",
+            "2015-07-21",
+            "2015-07-21",
+            "2015-07-23",
+            "2015-07-23"
+          ],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "title": "【BUMP セトリ】BUMP OF CHICKEN TOUR 2026-2027 \" ...",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16907",
+          "title": "BUMP OF CHICKEN TOUR 2019 aurora ark セットリストまとめ",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://lsecret-gardenl.com/2015-setlist/",
+          "title": "2015年 年間セットリスト | The Chickens",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://www.yawarakai.com/25254",
+          "title": "RADWIMPS セトリ 2026｜ユーリンチー 全11公演・日替わり曲",
+          "searchRelevance": 7
+        },
+        {
+          "url": "https://barks.jp/news/749987",
+          "title": "【ライブレポート】BUMP OF CHICKEN、初ライブビューイングで ...",
+          "searchRelevance": 19,
+          "resolvedUrl": "https://barks.jp/news/749987/",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 128597,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://rockinon.com/live/detail/129739",
+          "title": "BUMP OF CHICKEN＠横浜アリーナ - ライブレポート",
+          "searchRelevance": 16,
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://www.instagram.com/p/DdOzdkHEv-U/",
+          "title": "ROCK IN JAPAN FESTIVAL 2026 BUMP OF CHICKEN ...",
+          "searchRelevance": 16,
+          "fetchStatus": "robots denied"
+        },
+        {
+          "url": "https://www.livefans.jp/events/468141",
+          "title": "2015/08/04 (火)",
+          "discoveredFrom": "https://www.livefans.jp/groups/62873",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 197103,
+          "siteParserDiagnostic": "LiveFans event date or scoped song list not verified",
+          "dateEvidence": [
+            "2015.08.04",
+            "2015/08/04",
+            "2026/07/06",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/10",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/11",
+            "2026/12/08",
+            "2026/12/08"
+          ],
+          "dateScopeUnverified": true,
+          "parseStatus": "no dated numbered block"
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://www.livefans.jp/events/458680",
+          "title": "BUMP OF CHICKEN ＠ 横浜アリーナ (神奈川県) (2015.08.04)",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/special-live2015/",
+          "title": "BUMP OF CHICKEN Special Live 2015 セットリスト",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://livevault.jp/concerts/e417461f",
+          "title": "BUMP OF CHICKEN Special Live 2015 横浜アリーナ 2015/8 ...",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "パレード",
+            "hello world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(en)コロニー",
+            "(en)メーデー"
+          ],
+          "domains": [
+            "fuk-iju.com",
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "パレード",
+            "hello,world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車券",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "(en)コロニー",
+            "(en)メーデー"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "パレード",
+            "hello world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車権",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "コロニー",
+            "メーデー"
+          ],
+          "domains": [
+            "fuk-iju.com",
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "パレード",
+            "hello,world!",
+            "ハンマーソングと痛みの塔",
+            "才悩人応援歌",
+            "morning glow",
+            "ファイター",
+            "太陽",
+            "ギルド",
+            "ハルジオン",
+            "embrace",
+            "虹を待つ人",
+            "乗車券",
+            "supernova",
+            "ガラスのブルース",
+            "ray",
+            "コロニー",
+            "メーデー"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/special-live2015/",
+            "https://livevault.jp/concerts/e417461f"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 17,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "パレード",
+                "right": "1パレード"
+              },
+              {
+                "index": 1,
+                "left": "Hello World!",
+                "right": "2Hello,world!"
+              },
+              {
+                "index": 2,
+                "left": "ハンマーソングと痛みの塔",
+                "right": "3ハンマーソングと痛みの塔"
+              },
+              {
+                "index": 3,
+                "left": "才悩人応援歌",
+                "right": "4才悩人応援歌"
+              },
+              {
+                "index": 4,
+                "left": "morning glow",
+                "right": "5morning glow"
+              },
+              {
+                "index": 5,
+                "left": "ファイター",
+                "right": "6ファイター"
+              },
+              {
+                "index": 6,
+                "left": "太陽",
+                "right": "7太陽"
+              },
+              {
+                "index": 7,
+                "left": "ギルド",
+                "right": "8ギルド"
+              },
+              {
+                "index": 8,
+                "left": "ハルジオン",
+                "right": "9ハルジオン"
+              },
+              {
+                "index": 9,
+                "left": "embrace",
+                "right": "10embrace"
+              },
+              {
+                "index": 10,
+                "left": "虹を待つ人",
+                "right": "11虹を待つ人"
+              },
+              {
+                "index": 11,
+                "left": "乗車権",
+                "right": "12乗車権"
+              },
+              {
+                "index": 12,
+                "left": "supernova",
+                "right": "13supernova"
+              },
+              {
+                "index": 13,
+                "left": "ガラスのブルース",
+                "right": "14ガラスのブルース"
+              },
+              {
+                "index": 14,
+                "left": "ray",
+                "right": "15ray"
+              },
+              {
+                "index": 15,
+                "left": "(EN)コロニー",
+                "right": "(EN)E1コロニー"
+              },
+              {
+                "index": 16,
+                "left": "(EN)メーデー",
+                "right": "(EN)E2メーデー"
+              }
+            ]
+          },
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/special-live2015/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "パレード",
+              "hello world!",
+              "ハンマーソングと痛みの塔",
+              "才悩人応援歌",
+              "morning glow",
+              "ファイター",
+              "太陽",
+              "ギルド",
+              "ハルジオン",
+              "embrace",
+              "虹を待つ人",
+              "乗車権",
+              "supernova",
+              "ガラスのブルース",
+              "ray",
+              "コロニー",
+              "メーデー"
+            ],
+            "encoreStartIndex": 15,
+            "splits": []
+          },
+          "matchMethod": "strict",
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/special-live2015/",
+            "https://www.yawarakai.com/14050"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://livevault.jp/concerts/e417461f",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 17,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "1パレード",
+                "right": "パレード"
+              },
+              {
+                "index": 1,
+                "left": "2Hello,world!",
+                "right": "Hello World!"
+              },
+              {
+                "index": 2,
+                "left": "3ハンマーソングと痛みの塔",
+                "right": "ハンマーソングと痛みの塔"
+              },
+              {
+                "index": 3,
+                "left": "4才悩人応援歌",
+                "right": "才悩人応援歌"
+              },
+              {
+                "index": 4,
+                "left": "5morning glow",
+                "right": "morning glow"
+              },
+              {
+                "index": 5,
+                "left": "6ファイター",
+                "right": "ファイター"
+              },
+              {
+                "index": 6,
+                "left": "7太陽",
+                "right": "太陽"
+              },
+              {
+                "index": 7,
+                "left": "8ギルド",
+                "right": "ギルド"
+              },
+              {
+                "index": 8,
+                "left": "9ハルジオン",
+                "right": "ハルジオン"
+              },
+              {
+                "index": 9,
+                "left": "10embrace",
+                "right": "embrace"
+              },
+              {
+                "index": 10,
+                "left": "11虹を待つ人",
+                "right": "虹を待つ人"
+              },
+              {
+                "index": 11,
+                "left": "12乗車権",
+                "right": "乗車権"
+              },
+              {
+                "index": 12,
+                "left": "13supernova",
+                "right": "supernova"
+              },
+              {
+                "index": 13,
+                "left": "14ガラスのブルース",
+                "right": "ガラスのブルース"
+              },
+              {
+                "index": 14,
+                "left": "15ray",
+                "right": "ray"
+              },
+              {
+                "index": 15,
+                "left": "(EN)E1コロニー",
+                "right": "(EN)コロニー"
+              },
+              {
+                "index": 16,
+                "left": "(EN)E2メーデー",
+                "right": "(EN)メーデー"
+              }
+            ]
+          },
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://livevault.jp/concerts/e417461f",
+            "https://www.yawarakai.com/14050"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": true,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://www.yawarakai.com/14050"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "recommended-for-review",
+        "urls": [
+          "https://lsecret-gardenl.com/special-live2015/",
+          "https://livevault.jp/concerts/e417461f",
+          "https://fuk-iju.com/music/bumpofchicken-setlist/"
+        ],
+        "selectedUrl": "https://lsecret-gardenl.com/special-live2015/",
+        "songs": [
+          "パレード",
+          "Hello World!",
+          "ハンマーソングと痛みの塔",
+          "才悩人応援歌",
+          "morning glow",
+          "ファイター",
+          "太陽",
+          "ギルド",
+          "ハルジオン",
+          "embrace",
+          "虹を待つ人",
+          "乗車権",
+          "supernova",
+          "ガラスのブルース",
+          "ray",
+          "コロニー",
+          "メーデー"
+        ],
+        "encoreStartIndex": 15,
+        "supportCount": 3,
+        "comparedCount": 4,
+        "dissentingUrls": [
+          "https://www.yawarakai.com/14050"
+        ],
+        "automaticTransferAllowed": false,
+        "sourceIndependence": "unverified"
+      },
+      "officialPerformance": {
+        "liveName": "「Hello,world!/コロニー」購入者限定ライブ 　BUMP OF CHICKEN Special Live 2015",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "url": "https://www.bumpofchicken.com/live_information/336",
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/35c59a29-172e-468e-49cd-cbda817c0e00/public"
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 1",
+        "https://www.bumpofchicken.com/live_information/336",
+        "robots received",
+        "page characters: 235505",
+        "schedule parser revision: 311",
+        "date rows: 1",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0"
+      ],
+      "fallbackPerformance": null
     }
   ]
 }
