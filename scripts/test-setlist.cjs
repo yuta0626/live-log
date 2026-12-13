@@ -57,10 +57,11 @@ assert.equal(direct(one,two,rawSite('x',inverse),rawSite('y',inverse)).recommend
 env.commitSearchTransfer290({artist:'別のバンド',date:'2017-10-03',existingCount:0,result:concert});
 assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'Opening Track\n曲２\n3月9日\nTorch\nA + B\nENCORE\nLast');
 assert.deepEqual(JSON.parse(data.get('liveLogSongMarks')),{});
-const policy=html.slice(html.indexOf(' const canDisplay='),html.indexOf(' const saveExcluded='));
+const policy=html.slice(html.indexOf(' const hasNogizakaEvidence='),html.indexOf(' const saveExcluded='));
 const display=new Function('policyReady','approved','preferred','metadata','isExcluded',policy+';return canDisplay');
-const photo=ready=>display(ready,new Set(['old','blocked','other']),new Set(['new']),new Map([['other',{title:'日向坂46'}]]),u=>u==='blocked');
+const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ 舞台裏'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}]]),u=>u==='blocked');
 assert.ok(photo(true)('old')&&photo(true)('new'));
-for(const url of ['blocked','other','unreviewed'])assert.equal(photo(true)(url),false);
+for(const url of ['blocked','other','unreviewed','unknown','cover','shared','https://nogizaka46.com.invalid/a.jpg'])assert.equal(photo(true)(url),false);
+assert.ok(photo(true)('https://www.nogizaka46.com/files/a.jpg'));
 assert.equal(photo(false)('old'),false);
 console.log('Cross-artist comparison and photo policy passed');
