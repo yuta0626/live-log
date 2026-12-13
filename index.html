@@ -5167,7 +5167,12 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
   for(const u of feedback.preferred)approved.add(u);
   if(review.preferenceGate===true&&Array.isArray(review.autoApproved)){
    const held=new Set([...review.candidates,...(review.pending||[])].map(x=>x.src));
-   for(const u of review.autoApproved)if(!held.has(u))approved.add(u);
+   for(const u of review.autoApproved){
+    if(held.has(u))continue;
+    const title=String(metadata.get(u)?.title||'').normalize('NFKC');
+    const officialDiary=/^https:\/\/(?:www\.)?nogizaka46\.com\/files\/46\/diary\//i.test(u);
+    if(officialDiary||/ライブ|コンサート|ツアー|公演|LIVE\b|TOUR\b|オフショット|舞台裏|楽屋|集合写真|ステージ|歌唱|バックステージ/i.test(title))approved.add(u);
+   }
   }
   for(const x of review.candidates){
    if(x.autoExclude===true)autoExcluded.add(x.src);
@@ -5183,7 +5188,7 @@ rebuildLiveIndex();refreshStats();renderLive();renderSummaries();renderSongs();
  const preferredKey='liveLogPhotoPreferred257';let preferred=new Set();try{preferred=new Set(JSON.parse(localStorage.getItem(preferredKey)||'[]'));}catch(_){}const selected=new Set();let page=0,mode='all';const pageSize=60;
  const hasNogizakaEvidence=u=>{
   const title=String(metadata.get(u)?.title||'').normalize('NFKC');
-  if(/櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー/i.test(title+' '+u))return false;
+  if(/イコラブ|ノイミー|ニアジョイ|≒JOY|ももクロ|対バン|合同出演|[0-9]+組(?:が)?(?:集合|出演|集結)|櫻坂|欅坂|日向坂|坂道グループ|坂道合同|坂道選抜|(?:AKB|SKE|NMB|HKT|NGT|STU)48|ME:I|≠ME|=LOVE|ももいろクローバー|FRUITS\s*ZIPPER|コラボ|共演|ドリームチーム|をカバー|カバー披露|元乃木坂|ソロデビュー/i.test(title+' '+u))return false;
   let official=false;
   try{const url=new URL(u);official=url.protocol==='https:'&&/(^|\.)nogizaka46\.com$/.test(url.hostname);}catch{}
   return official||/乃木坂\s*46|\bnogizaka\s*46\b/i.test(title);

@@ -59,17 +59,17 @@ assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'Opening Tr
 assert.deepEqual(JSON.parse(data.get('liveLogSongMarks')),{});
 const policy=html.slice(html.indexOf(' const hasNogizakaEvidence='),html.indexOf(' const saveExcluded='));
 const display=new Function('policyReady','approved','preferred','metadata','isExcluded',policy+';return canDisplay');
-const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ 舞台裏'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}]]),u=>u==='blocked');
+const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','festival','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ 舞台裏'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}],['festival',{title:'乃木坂46、イコラブなど豪華４組集合'}]]),u=>u==='blocked');
 assert.ok(photo(true)('old')&&photo(true)('new'));
-for(const url of ['blocked','other','unreviewed','unknown','cover','shared','https://nogizaka46.com.invalid/a.jpg'])assert.equal(photo(true)(url),false);
+for(const url of ['blocked','other','unreviewed','unknown','cover','shared','festival','https://nogizaka46.com.invalid/a.jpg'])assert.equal(photo(true)(url),false);
 assert.ok(photo(true)('https://www.nogizaka46.com/files/a.jpg'));
 assert.equal(photo(false)('old'),false);
 console.log('Cross-artist comparison and photo policy passed');
 
 const merge=html.slice(html.indexOf('  for(const u of feedback.urls)'),html.indexOf('  policyReady=true;'));
-const decide=new Function('feedback','review','approved','autoExcluded','reviewReasons',merge+';return [...approved].filter(u=>!autoExcluded.has(u))');
+const decide=new Function('feedback','review','approved','autoExcluded','reviewReasons','metadata',merge+';return [...approved].filter(u=>!autoExcluded.has(u))');
 const simulate=enabled=>decide({preferred:['manual'],urls:['removed']},
- {preferenceGate:enabled,autoApproved:['auto','removed','pending','rejected'],pending:[{src:'pending'}],candidates:[{src:'rejected',autoExclude:true}]},
- new Set(),new Set(),new Map());
+ {preferenceGate:enabled,autoApproved:['auto','removed','pending','rejected','unrelated'],pending:[{src:'pending'}],candidates:[{src:'rejected',autoExclude:true}]},
+ new Set(),new Set(),new Map(),new Map(['auto','removed','pending','rejected'].map(u=>[u,{title:'乃木坂46 ライブ'}])));
 assert.deepEqual(simulate(true),['manual','auto']);
 assert.deepEqual(simulate(false),['manual']);
