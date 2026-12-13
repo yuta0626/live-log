@@ -16,8 +16,15 @@ pending_new=[]
 retry_reasons={'preference uncertain; hold','group not confirmed','unverified source','image unavailable or analysis failed','visual classification uncertain or excluded','second model disagrees; hold'}
 checkpoint=Path('photos/review-progress.json')
 import hashlib
-revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+Path(__file__).read_bytes()+ (Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
+revision=hashlib.sha256(Path('scripts/photo_quality.py').read_bytes()+(Path('photos/feedback.json').read_bytes() if Path('photos/feedback.json').exists() else b'')+(Path('photos/excluded.json').read_bytes() if Path('photos/excluded.json').exists() else b'')).hexdigest()
 progress=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
+# Migrate the completed inventory only for the identical classifier and feedback.
+if (progress.get('revision')=='1d5e19a18a22b62e9ac8a602160160cf1f4c3e79fb01ffb5a0090d92999de73f'
+    and revision=='a730174eae3b313f7139b633c2591ee53c99f853ba702675caeca11f38b1c940'):
+ progress['revision']=revision
+ atomic_migration=checkpoint.with_suffix('.tmp')
+ atomic_migration.write_text(json.dumps(progress,ensure_ascii=False,indent=2))
+ atomic_migration.replace(checkpoint)
 if progress.get('revision')!=revision: progress={'revision':revision,'checked':{}}
 checked=progress['checked']
 deadline=time.monotonic()+45*60
@@ -128,12 +135,20 @@ search_start=int(search_state.get('nextQuery',0))%len(queries)
 selected_queries=[queries[(search_start+i)%len(queries)] for i in range(4)]
 for q in selected_queries:
  for page in range(1,3):
-  params={'engine':'google_images','start_date':start.astimezone(jst).strftime('%Y%m%d'),'end_date':end.astimezone(jst).strftime('%Y%m%d'),'q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
+  params={'engine':'google_images','start_date':(start.astimezone(jst)-datetime.timedelta(days=1)).strftime('%Y%m%d'),'q':q+' -表紙 -宣材 -プロフィール -生写真 -雑誌 -グラビア -告知 -ポスター -ジャケット','hl':'ja','gl':'jp','ijn':page-1,'api_key':key}
   try:
    with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as f: data=json.load(f)
   except Exception as e:
    complete=False;print('Search request failed:',type(e).__name__);break
-  if data.get('error'): complete=False;print('Search API returned an error');break
+  if data.get('error'):
+   message=str(data['error']).replace(key,'[redacted]')[:180]
+   if re.search(r"hasn.t returned any results|no results (found|for)|did not match any",message,re.I):
+    print('No results for',q,'page',page,flush=True)
+   else:
+    complete=False
+    print('Search API error:',message,flush=True)
+   break
+  print('Image search',q,'page',page,'results',len(data.get('images_results',[])),flush=True)
   for x in data.get('images_results',[]):
    if time.monotonic()>deadline: complete=False;break
    u=x.get('original','');title=x.get('title','');source=x.get('link','')
