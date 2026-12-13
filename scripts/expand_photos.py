@@ -100,9 +100,12 @@ for entry in retry_pool:
  if time.monotonic()>deadline-120: break
  u=entry['src']
  reason,fingerprint=bounded_assess(entry,exclude,hashes,blocked)
- if reason: continue
- out.append({k:entry[k] for k in ('src','title','source') if k in entry})
+ # Move attempted entries behind untried candidates, even on failure.
  known_pending.pop(u,None)
+ if reason:
+  known_pending[u]={**entry,'reason':reason}
+  continue
+ out.append({k:entry[k] for k in ('src','title','source') if k in entry})
  checked[u]={'reason':None,'hash':str(fingerprint) if fingerprint is not None else None}
  atomic(p,{'photos':out,'history':previous.get('history',[])})
  atomic(checkpoint,progress)
