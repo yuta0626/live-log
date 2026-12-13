@@ -144,6 +144,25 @@ def _test_background_policy():
     assert window('2026-10-03',start,end)
     for value in (None,'bad','2026-10-01','2026-10-01T00:17:00Z','2026-11-01T00:17:01Z'):
         assert not window(value,start,end)
+    class Article:
+        def __init__(self, stamp):
+            self.stamp = stamp
+
+        def select(self, selector):
+            if 'og:image' in selector:
+                return [{'content': '/photos/a.jpg'}]
+            if 'published_time' in selector:
+                return [{'content': self.stamp}]
+            return []
+
+    import json
+    env.update(json=json, article_page=lambda url: Article(url.split('/')[-1]))
+    photo = {'src': 'https://example.org/photos/a.jpg', 'source': 'https://example.org/2026-10-03'}
+    published = env['published_photo']
+    assert published(photo, start, end) == '2026-10-03'
+    assert not published(dict(photo, src='https://example.org/photos/b.jpg'), start, end)
+    for date in ('unknown', '2026-09-30', '2026-11-02'):
+        assert not published(dict(photo, source='https://example.org/'+date), start, end)
     matches, evidence = env['matches_preference'], env['group_evidence']
     assert matches([.94,.92,.90],[.80,.79,.78])
     assert not matches([.94,.92,.90],[.86,.72,.71])  # one close negative
