@@ -15726,7 +15726,7 @@
     {
       "artist": "BUMP",
       "date": "2014-07-15",
-      "requestId": "400a7b22-8b2f-4e4e-8dfa-b614bd9c37a3",
+      "requestId": "f839b8f9-cb42-4440-9c31-c5debfbe58cf",
       "sources": [
         {
           "url": "https://lsecret-gardenl.com/2014-setlist/",
@@ -15734,7 +15734,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 465790,
+          "receivedCharacters": 466902,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -15929,7 +15929,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 198047,
+          "receivedCharacters": 198045,
           "siteParserDiagnostic": "generic candidates: 0",
           "dateEvidence": [
             "2014.07.15",
@@ -15950,14 +15950,14 @@
           "parseStatus": "single candidate",
           "songs": [
             "(please)forgive",
-            "Stage of the ground",
-            "友達の唄",
-            "サザンクロス",
-            "虹を待つ人",
-            "WILL",
-            "firefly",
-            "Smile",
             "R.I.P.",
+            "虹を待つ人",
+            "firefly",
+            "サザンクロス",
+            "WILL",
+            "友達の唄",
+            "Smile",
+            "Stage of the ground",
             "メロディーフラッグ",
             "K",
             "ray",
@@ -15975,14 +15975,14 @@
           "qualityStatus": "candidate: completeness unverified",
           "cleanedSongs": [
             "(please)forgive",
-            "Stage of the ground",
-            "友達の唄",
-            "サザンクロス",
-            "虹を待つ人",
-            "WILL",
-            "firefly",
-            "Smile",
             "R.I.P.",
+            "虹を待つ人",
+            "firefly",
+            "サザンクロス",
+            "WILL",
+            "友達の唄",
+            "Smile",
+            "Stage of the ground",
             "メロディーフラッグ",
             "K",
             "ray",
@@ -16002,7 +16002,7 @@
           "searchRelevance": 100,
           "previousCandidate": true,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 210246,
+          "receivedCharacters": 210267,
           "siteParserDiagnostic": "unique dated heading block",
           "genericCandidates": [
             [
@@ -16203,21 +16203,90 @@
           }
         },
         {
-          "url": "https://motoryokoblog.com/?p=43167",
-          "title": "UVERworld LIVE TOUR 2014 全公演セットリストまとめ",
-          "searchRelevance": 12,
+          "url": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "「BUMP OF CHICKEN WILLPOLIS 2014」全公演セトリ",
+          "searchRelevance": 21
+        },
+        {
+          "url": "https://www.yawarakai.com/103318",
+          "title": "BUMP OF CHICKEN WILLPOLIS 2014 全公演・日替わり曲",
+          "searchRelevance": 21,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 100578,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
+          "searchRelevance": 16,
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 39710,
+          "siteParserDiagnostic": "generic candidates: 0",
+          "dateEvidence": [
+            "2014年05月17日",
+            "2013年8月3日",
+            "2013年8月9日",
+            "2013年9月9日",
+            "2013年9月10日",
+            "2013年9月16日",
+            "2013年9月25日",
+            "2013年9月26日",
+            "2013年10月12日",
+            "2013年10月16日",
+            "2013年10月17日",
+            "2013年10月24日",
+            "2013年10月28日",
+            "2014-06-18",
+            "2014-06-02",
+            "2014-05-17",
+            "2014-03-29",
+            "2014-03-13",
+            "2014-03-07",
+            "2014-02-19",
+            "2014-02-15",
+            "2014-02-11",
+            "2014-02-01",
+            "2014-01-31",
+            "2014-01-28",
+            "2013-11-24"
+          ],
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
+          "searchRelevance": 16
+        },
+        {
+          "url": "https://www.livefans.jp/groups/36149",
+          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
+          "searchRelevance": 15
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38404",
+          "title": "BUMP OF CHICKEN TOUR WILLPOLIS 2014 セットリスト ...",
+          "searchRelevance": 15,
           "fetchStatus": "URLError",
           "fetchDetail": "<urlopen error timed out>"
         },
         {
-          "url": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
-          "title": "「BUMP OF CHICKEN WILLPOLIS 2014」全公演セトリ",
-          "searchRelevance": 7,
-          "resolvedUrl": "https://lsecret-gardenl.com/willpolis-2014-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 489664,
-          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
-          "parseStatus": "no dated numbered block"
+          "url": "https://www.livefans.jp/groups/23365",
+          "title": "ツアーポキール - BUMP OF CHICKEN",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16907",
+          "title": "BUMP OF CHICKEN TOUR 2019 aurora ark セットリストまとめ",
+          "searchRelevance": 10
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38420",
+          "title": "BUMP OF CHICKEN Special Live 2015 セットリストまとめ",
+          "searchRelevance": 10
         },
         {
           "url": "https://livevault.jp/concerts/01139afd",
@@ -16297,109 +16366,42 @@
             "2014年6月15日"
           ],
           "dateScopeUnverified": true,
+          "fetchDetail": "公演ページの日時・曲目を照合できず",
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://lsecret-gardenl.com/%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%E3%83%BC%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0/",
-          "title": "楽曲解説「メロディーフラッグ」記憶喪失になった友人に贈った唄",
-          "searchRelevance": 7,
-          "resolvedUrl": "https://lsecret-gardenl.com/%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%E3%83%BC%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0",
+          "url": "https://yaginorecords.hatenadiary.org/entry/20140407/p1",
+          "title": "BUMP OF CHICKEN「WILLPOLIS 2014」 4/6＠幕張メッセ",
+          "searchRelevance": 21,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 479929,
-          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "receivedCharacters": 54862,
+          "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
-          "title": "ライブ セットリスト - BUMP OF CHICKEN (非公式)",
-          "searchRelevance": 7,
+          "url": "https://sonicon.jp/events/f8498dfc-33ec-4144-98d2-c27518c5425d",
+          "title": "BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis",
+          "searchRelevance": 16,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 39710,
-          "siteParserDiagnostic": "generic candidates: 0",
-          "dateEvidence": [
-            "2014年05月17日",
-            "2013年8月3日",
-            "2013年8月9日",
-            "2013年9月9日",
-            "2013年9月10日",
-            "2013年9月16日",
-            "2013年9月25日",
-            "2013年9月26日",
-            "2013年10月12日",
-            "2013年10月16日",
-            "2013年10月17日",
-            "2013年10月24日",
-            "2013年10月28日",
-            "2014-06-18",
-            "2014-06-02",
-            "2014-05-17",
-            "2014-03-29",
-            "2014-03-13",
-            "2014-03-07",
-            "2014-02-19",
-            "2014-02-15",
-            "2014-02-11",
-            "2014-02-01",
-            "2014-01-31",
-            "2014-01-28",
-            "2013-11-24"
-          ],
+          "receivedCharacters": 151409,
+          "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://www.yawarakai.com/14050",
-          "title": "BUMP OF CHICKEN セトリ 2026-2027｜Ratio Clavis 全公演 ...",
-          "searchRelevance": 7,
+          "url": "https://www.therockbase.jp/setlist/bump-of-chicken-setlist-summer-sonic-2026-2026-08-14",
+          "title": "BUMP OF CHICKEN セトリ｜SUMMER SONIC2026 2026/ ...",
+          "searchRelevance": 16,
+          "fetchStatus": "URLError",
+          "fetchDetail": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://livemylove.seesaa.net/category/21195880-5.html",
+          "title": "BUMP OF CHICKEN: (5) MusicRead ツアーレポート2014",
+          "searchRelevance": 15,
           "fetchStatus": "received HTML",
-          "receivedCharacters": 126528,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "receivedCharacters": 42388,
+          "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.livefans.jp/events/223534",
-          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.livefans.jp/events/223519",
-          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.livefans.jp/events/223520",
-          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.yawarakai.com/103318",
-          "title": "BUMP OF CHICKEN WILLPOLIS 2014 全公演・日替わり曲",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://livevault.jp/articles/8",
-          "title": "BUMP OF CHICKENのライブ定番曲ランキングTOP20",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://livevault.jp/artists",
-          "title": "アーティスト一覧 セトリ・ライブ情報 | LiveVault",
-          "searchRelevance": 7
-        },
-        {
-          "url": "https://www.livefans.jp/groups/36149",
-          "title": "BUMP OF CHICKEN TOUR 「WILLPOLIS 2014」",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=38404",
-          "title": "BUMP OF CHICKEN TOUR WILLPOLIS 2014 セットリスト ...",
-          "searchRelevance": 1
-        },
-        {
-          "url": "https://motoryokoblog.com/?p=16907",
-          "title": "BUMP OF CHICKEN TOUR 2019 aurora ark セットリストまとめ",
-          "searchRelevance": 1
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/entry/2014/08/01/025707",
@@ -16407,32 +16409,201 @@
           "searchRelevance": 7,
           "fetchStatus": "received HTML",
           "receivedCharacters": 77553,
+          "fetchDetail": "対象日の記載を確認できず",
           "parseStatus": "no dated numbered block"
         },
         {
-          "url": "https://rockinon.com/live/detail/105817",
-          "title": "電気グルーヴ@LIQUIDROOM ebisu - ライブレポート",
-          "searchRelevance": 7,
-          "fetchStatus": "HTTP 403"
+          "url": "https://x.com/RSETLISTcom1/status/2115405970457190840",
+          "title": "Post",
+          "searchRelevance": 7
         },
         {
-          "url": "https://xn--zckdyub0ktdsa8k0254c2na.com/bump-of-chicken/post-1021",
-          "title": "東京ドームの座席表：BUMP OF CHICKENの場合 （2014年7 ...",
-          "searchRelevance": 7,
+          "url": "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014",
+          "title": "LIVE 2014",
+          "discoveredFrom": "https://seesaawiki.jp/bump-of-chicken/d/%A5%E9%A5%A4%A5%D6%20%A5%BB%A5%C3%A5%C8%A5%EA%A5%B9%A5%C8",
+          "discoveryMethod": "annual-wiki",
           "fetchStatus": "received HTML",
-          "receivedCharacters": 55382,
-          "parseStatus": "no dated numbered block"
-        },
-        {
-          "url": "https://www.yawarakai.com/103318",
-          "title": "WILLPOLIS 2014 全公演セットリスト・日替わり曲を見る →",
-          "discoveredFrom": "https://www.yawarakai.com/14050",
-          "discoveryMethod": "year-tour-link",
-          "fetchStatus": "received HTML",
-          "receivedCharacters": 100578,
-          "genericCandidates": [],
-          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
-          "parseStatus": "no dated numbered block"
+          "receivedCharacters": 49148,
+          "siteParserDiagnostic": "unique dated heading; numbered or ordered list",
+          "dateEvidence": [
+            "2014年10月05日",
+            "2015-01-16",
+            "2015-01-01",
+            "2014-10-05",
+            "2014-06-16",
+            "2014-06-13",
+            "2014-04-23",
+            "2014-04-13",
+            "2014-04-06",
+            "2014-04-05",
+            "2014-04-04"
+          ],
+          "parseMethod": "dated-numbered-site",
+          "parseStatus": "single candidate",
+          "songs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please) forgive",
+            "友達の唄",
+            "Smile",
+            "R.I.P.",
+            "メロディーフラッグ",
+            "K",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リリィ",
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please) forgive",
+            "友達の唄",
+            "Smile",
+            "R.I.P.",
+            "メロディーフラッグ",
+            "K",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(EN)リリィ",
+            "(EN)ノーヒットノーラン",
+            "(EN)ダイヤモンド",
+            "(EN)DANNY"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Stage of the ground",
+                "title": "Stage of the ground",
+                "key": "stageoftheground",
+                "encore": false
+              },
+              {
+                "raw": "firefly",
+                "title": "firefly",
+                "key": "firefly",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "サザンクロス",
+                "title": "サザンクロス",
+                "key": "サザンクロス",
+                "encore": false
+              },
+              {
+                "raw": "(please) forgive",
+                "title": "(please) forgive",
+                "key": "(please)forgive",
+                "encore": false
+              },
+              {
+                "raw": "友達の唄",
+                "title": "友達の唄",
+                "key": "友達の唄",
+                "encore": false
+              },
+              {
+                "raw": "Smile",
+                "title": "Smile",
+                "key": "smile",
+                "encore": false
+              },
+              {
+                "raw": "R.I.P.",
+                "title": "R.I.P.",
+                "key": "r.i.p",
+                "encore": false
+              },
+              {
+                "raw": "メロディーフラッグ",
+                "title": "メロディーフラッグ",
+                "key": "メロディーフラッグ",
+                "encore": false
+              },
+              {
+                "raw": "K",
+                "title": "K",
+                "key": "k",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "トーチ",
+                "title": "トーチ",
+                "key": "トーチ",
+                "encore": false
+              },
+              {
+                "raw": "white note",
+                "title": "white note",
+                "key": "whitenote",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "(EN)リリィ",
+                "title": "リリィ",
+                "key": "リリィ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ノーヒットノーラン",
+                "title": "ノーヒットノーラン",
+                "key": "ノーヒットノーラン",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": true
+              },
+              {
+                "raw": "(EN)DANNY",
+                "title": "DANNY",
+                "key": "danny",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         }
       ],
       "successfulUrls": [
@@ -16449,6 +16620,11 @@
         {
           "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
           "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014",
+          "title": "LIVE 2014",
           "successfulUrl": true
         }
       ],
@@ -16505,6 +16681,32 @@
           "domains": [
             "fuk-iju.com"
           ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please) forgive",
+            "友達の唄",
+            "smile",
+            "r.i.p.",
+            "メロディーフラッグ",
+            "k",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "(en)リリィ",
+            "(en)ノーヒットノーラン",
+            "(en)ダイヤモンド",
+            "(en)danny"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
         }
       ],
       "normalizedComparison": [
@@ -16560,6 +16762,32 @@
           "domains": [
             "fuk-iju.com"
           ]
+        },
+        {
+          "songs": [
+            "stage of the ground",
+            "firefly",
+            "虹を待つ人",
+            "サザンクロス",
+            "(please) forgive",
+            "友達の唄",
+            "smile",
+            "r.i.p",
+            "メロディーフラッグ",
+            "k",
+            "ray",
+            "トーチ",
+            "white note",
+            "天体観測",
+            "ガラスのブルース",
+            "リリィ",
+            "ノーヒットノーラン",
+            "ダイヤモンド",
+            "danny"
+          ],
+          "domains": [
+            "seesaawiki.jp"
+          ]
         }
       ],
       "pairwiseAlignment": [
@@ -16595,24 +16823,101 @@
           "provisional": false,
           "automaticTransferAllowed": false,
           "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2014-setlist/",
+            "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 4,
+                "left": "(please)forgive",
+                "right": "(please) forgive"
+              },
+              {
+                "index": 6,
+                "left": "smile",
+                "right": "Smile"
+              },
+              {
+                "index": 7,
+                "left": "R.I.P",
+                "right": "R.I.P."
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              true,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 0,
+                "left": "stage of the ground",
+                "right": "Stage of the ground"
+              },
+              {
+                "index": 4,
+                "left": "(please)forgive",
+                "right": "(please) forgive"
+              },
+              {
+                "index": 6,
+                "left": "smile",
+                "right": "Smile"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
         }
       ],
       "recommendation": {
         "status": "recommended-for-review",
         "urls": [
           "https://lsecret-gardenl.com/2014-setlist/",
-          "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014"
         ],
-        "selectedUrl": "https://lsecret-gardenl.com/2014-setlist/",
+        "selectedUrl": "https://seesaawiki.jp/bump-lyrics/d/LIVE%202014",
         "songs": [
           "Stage of the ground",
           "firefly",
           "虹を待つ人",
           "サザンクロス",
-          "(please)forgive",
+          "(please) forgive",
           "友達の唄",
-          "smile",
-          "R.I.P",
+          "Smile",
+          "R.I.P.",
           "メロディーフラッグ",
           "K",
           "ray",
@@ -16626,8 +16931,8 @@
           "DANNY"
         ],
         "encoreStartIndex": 15,
-        "supportCount": 2,
-        "comparedCount": 2,
+        "supportCount": 3,
+        "comparedCount": 3,
         "dissentingUrls": [],
         "automaticTransferAllowed": false,
         "sourceIndependence": "unverified"
