@@ -58,8 +58,8 @@ env.commitSearchTransfer290({artist:'別のバンド',date:'2017-10-03',existing
 assert.equal(JSON.parse(data.get('liveLogAddedExpenses'))[0].setlist,'Opening Track\n曲２\n3月9日\nTorch\nA + B\nENCORE\nLast');
 assert.deepEqual(JSON.parse(data.get('liveLogSongMarks')),{});
 const policy=html.slice(html.indexOf(' const hasNogizakaEvidence='),html.indexOf(' const saveExcluded='));
-const display=new Function('policyReady','approved','preferred','metadata','isExcluded',policy+';return canDisplay');
-const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','festival','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ メンバーの休日'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}],['festival',{title:'乃木坂46、イコラブなど豪華４組集合'}]]),u=>u==='blocked');
+const display=new Function('policyReady','approved','preferred','metadata','isExcluded','confirmed',policy+';return canDisplay');
+const photo=ready=>display(ready,new Set(['old','blocked','other','unknown','cover','shared','festival','https://www.nogizaka46.com/files/a.jpg','https://nogizaka46.com.invalid/a.jpg']),new Set(['new']),new Map([['old',{title:'乃木坂46 ライブ'}],['new',{title:'乃木坂４６ メンバーの休日'}],['blocked',{title:'乃木坂46'}],['other',{title:'日向坂46'}],['cover',{title:'乃木坂46の曲を歌うAKB48'}],['shared',{title:'乃木坂46と櫻坂46'}],['festival',{title:'乃木坂46、イコラブなど豪華４組集合'}]]),u=>u==='blocked',new Set());
 assert.ok(photo(true)('old')&&photo(true)('new'));
 for(const url of ['blocked','other','unreviewed','unknown','cover','shared','festival','https://nogizaka46.com.invalid/a.jpg'])assert.equal(photo(true)(url),false);
 assert.ok(photo(true)('https://www.nogizaka46.com/files/a.jpg'));
@@ -73,3 +73,24 @@ const simulate=enabled=>decide({preferred:['manual'],urls:['removed']},
  new Set(),new Set(),new Map(),new Map(['auto','removed','pending','rejected'].map(u=>[u,{title:'乃木坂46 ブログ'}])));
 assert.deepEqual(simulate(true),['manual','auto','blog']);
 assert.deepEqual(simulate(false),['manual']);
+
+const checkHeld=new Function('policyReady','approved','preferred','metadata','isExcluded','confirmed','confirm','localStorage','draw','selected','excluded','preferredKey','confirmedKey',policy+';return {adoptPhoto,canDisplay,needsConfirmation,feedbackData}');
+const removed=new Set(), store=new Map();
+let accept=false;
+const heldUI=checkHeld(true,new Set(),new Set(),new Map(),u=>removed.has(u),new Set(),()=>accept,
+ {setItem:(k,v)=>store.set(k,v)},()=>{},new Set(),removed,'liked','confirmed');
+assert.ok(heldUI.needsConfirmation('untitled'));
+heldUI.adoptPhoto('untitled',{naturalWidth:640});
+assert.equal(heldUI.canDisplay('untitled'),false);
+accept=true;
+heldUI.adoptPhoto('untitled',{naturalWidth:0});
+assert.equal(store.size,0);
+heldUI.adoptPhoto('untitled',{naturalWidth:640});
+assert.ok(heldUI.canDisplay('untitled'));
+assert.equal(heldUI.needsConfirmation('untitled'),false);
+assert.deepEqual(heldUI.feedbackData().confirmedNogizaka,['untitled']);
+removed.add('untitled');
+assert.equal(heldUI.canDisplay('untitled'),false);
+assert.deepEqual(heldUI.feedbackData().preferred,[]);
+assert.deepEqual(heldUI.feedbackData().confirmedNogizaka,[]);
+console.log('Confirmed photo adoption, cancellation and exclusion passed');
