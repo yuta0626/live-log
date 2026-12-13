@@ -90,6 +90,67 @@ if Path('photos/feedback.json').exists():
  blocked.update(json.loads(Path('photos/feedback.json').read_text()).get('urls',[]))
 if Path('photos/excluded.json').exists():
  blocked.update(json.loads(Path('photos/excluded.json').read_text()).get('urls',[]))
+# A one-time, review-first pass over non-concert material. Keep the monthly
+# cutoff and the main inventory's validation checkpoint independent.
+variety_report=Path('photos/variety-report.json')
+if os.environ.get('GITHUB_EVENT_NAME')=='push' and not variety_report.exists():
+ import imagehash
+ review=json.loads(Path('photos/review.json').read_text())
+ history=json.loads(checkpoint.read_text()).get('checked',{})
+ hashes=[imagehash.hex_to_hash(x['hash']) for x in history.values() if x.get('hash')]
+ seen=existing|{x['src'] for x in out}|blocked|{x['src'] for x in review['candidates']}
+ nonstage=re.compile(r'ライブ|公演|コンサート|ツアー|バスラ|卒コン|LIVE|TOUR|BIRTHDAY|フェス|新曲|シングル|ガルアワ|コラボ|アイドル集合',re.I)
+ topics=['公式ブログ 休日 お出かけ site:nogizaka46.com','公式ブログ ごはん カフェ site:nogizaka46.com',
+         'ブログ 私服 自撮り site:nogizaka46.com','ブログ 旅行 夏休み site:nogizaka46.com',
+         'オフショット 楽屋 メンバー 仲良し','誕生日 お祝い ケーキ メンバー',
+         '休日 プライベート 2ショット','インスタ オフショット 日常']
+ report={'recovered':0,'searched':0,'added':0,'queries':[]}
+ def candidate(x,topic):
+  u=x.get('src') or ''
+  source=x.get('source') or ''
+  if not u.startswith('https://') or not source.startswith('https://') or u in seen:return False
+  title=x.get('title') or ''
+  if not group_evidence(x) or exclude.search(title+' '+u) or nonstage.search(title):return False
+  return True
+ def add_candidate(x,topic):
+  seen.add(x['src'])
+  out.append(dict(src=x['src'],title=x.get('title',''),source=x['source'],collection='varietyV1',topic=topic))
+  report['added']+=1
+ # Previously screened through both models, but not enough preference evidence.
+ for x in review['pending']:
+  if x.get('reason')=='preference uncertain; hold' and candidate(x,'保留'):
+   add_candidate(x,'保留')
+   report['recovered']+=1
+ for topic in topics:
+  if time.monotonic()>deadline-120:break
+  params=dict(engine='google_images',q='乃木坂46 '+topic+' -ライブ -ツアー -グラビア -雑誌 -写真集',hl='ja',gl='jp',api_key=key)
+  try:
+   with urllib.request.urlopen('https://serpapi.com/search.json?'+urllib.parse.urlencode(params),timeout=40) as f:data=json.load(f)
+  except Exception as exc:
+   print('Search failed:',type(exc).__name__,flush=True)
+   continue
+  rows=data.get('images_results',[])
+  tested=added=0
+  for item in rows:
+   if tested>=18 or added>=10 or time.monotonic()>deadline-120:break
+   x=dict(src=item.get('original',''),title=item.get('title') or '',source=item.get('link',''))
+   if not candidate(x,topic):continue
+   seen.add(x['src'])
+   tested+=1
+   reason,ph=bounded_assess(x,exclude,hashes,blocked)
+   if ph is None or reason not in (None,'preference uncertain; hold'):continue
+   if reason:hashes.append(ph)
+   add_candidate(x,topic)
+   added+=1
+  report['searched']+=len(rows)
+  report['queries'].append(dict(topic=topic,results=len(rows),tested=tested,added=added))
+  print(topic,len(rows),tested,added,flush=True)
+ if report['added']:
+  atomic(p,{'photos':out,'history':previous.get('history',[])+[dict(date=datetime.date.today().isoformat(),added=report['added'],mode='review')]})
+ atomic(variety_report,report)
+ publish(True)
+ print('New review candidates',report['added'],flush=True)
+ raise SystemExit(0)
 build_references(347, checkpoint=publish)
 gate_enabled=feedback_validation()
 feedback=json.loads(Path('photos/feedback.json').read_text())
@@ -133,7 +194,7 @@ for entry in retry_pool:
  atomic(checkpoint,progress)
  publish()
 
-queries=['乃木坂46','乃木坂46 メンバー ブログ site:nogizaka46.com','乃木坂46 site:instagram.com','乃木坂46 オフショット 日常','乃木坂46 ライブ','乃木坂46 メンバー 写真','乃木坂46 ブログ','乃木坂46 楽屋']
+queries=['乃木坂46','乃木坂46 メンバー ブログ site:nogizaka46.com','乃木坂46 site:instagram.com','乃木坂46 オフショット 日常','乃木坂46 ライブ','乃木坂46 メンバー 旅行 私服','乃木坂46 ブログ 誕生日','乃木坂46 楽屋 2ショット']
 search_start=int(search_state.get('nextQuery',0))%len(queries)
 selected_queries=[queries[(search_start+i)%len(queries)] for i in range(4)]
 if archive:
