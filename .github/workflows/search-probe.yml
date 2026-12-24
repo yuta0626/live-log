@@ -8,7 +8,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,23 +16,20 @@ jobs:
       - run: |
           git rev-parse 'HEAD^{tree}'
           PYTHONPATH=scripts python - <<'PY'
-          import json, time, urllib.request as req, urllib.parse as u
-          from setlist_discovery import PublicAccess, AGENT
-          class NoRedirect(req.HTTPRedirectHandler):
-              def redirect_request(self,*a,**k):return None
-          def read(url,limit):
-              with req.build_opener(NoRedirect()).open(req.Request(url,headers={'User-Agent':AGENT}),timeout=8) as r:
-                  return r.read(limit).decode('utf8','replace'),r.headers.get_content_type()
-          a=PublicAccess(read,time.monotonic()+180)
-          from setlist_discovery import Links
-          for q in ['乃木坂46','Coldplay','YOASOBI']:
-              for base in ['https://api.mwmbl.org/api/v2/search/?q=','https://nogizaka46.u-ff.com/?s=' if q=='乃木坂46' else 'https://www.yawarakai.com/?s=','https://dailysetlist.net/?s=']:
-                  try:
-                      term=q+(' setlist' if q=='Coldplay' else ' セトリ') if 'mwmbl' in base else ('8th YEAR BIRTHDAY' if q=='乃木坂46' else q)
-                      body,kind=a.read(base+u.quote(term),2000000)
-                      if 'json' in kind:rows=json.loads(body)['results']
-                      else:
-                          p=Links();p.feed(body);rows=[(url,t[:100]) for url,t in p.links if any(n in t.lower() for n in [q.lower(),'8th'])]
-                      print(q,base,len(rows),str(rows[:3])[:450])
-                  except Exception as e:print(q,base,str(e)[:120])
+          import os,json,pathlib,textwrap,tempfile,sys
+          from setlist_discovery import normalized_rows328,catalogue_titles
+          root=pathlib.Path.cwd()
+          workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
+          code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
+          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+49')
+          for name,date in [('乃木坂','2020-02-24'),('Coldplay','2017-04-19'),('YOASOBI','2024-11-10')]:
+              with tempfile.TemporaryDirectory() as tmp:
+                  os.chdir(tmp)
+                  pathlib.Path('index.html').symlink_to(root/'index.html')
+                  os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
+                  exec(compile(code,'smoke','exec'),{})
+                  row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
+                  print('RESULT',name,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
+                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
+                  os.chdir(root)
           PY

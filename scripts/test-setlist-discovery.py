@@ -141,6 +141,7 @@ if os.getenv('SAVED_REPLAY'):
     for row in json.loads(pathlib.Path(os.environ['SAVED_REPLAY']).read_text()):
         catalogue=catalogue_titles(row['artist'])
         parsed=normalized_rows328(row['sources'],row['artist'],catalogue)
+        if row['date']=='2019-11-04':continue
         if row['date']=='2019-07-13':
             assert sorted(len(a) for _,a,_,_,_ in parsed)==([10,19,19,19,19,19] if any('kerorin1010.com' in x['url'] for x in row['sources']) else [10,19,19,19,19])
             assert len(partial_sources328(parsed))==1
@@ -247,3 +248,23 @@ for _ in range(3):
     try:a.read('https://invalid.example/concert',100);raise AssertionError('invalid robots allowed')
     except ValueError:pass
 assert a.requests==1
+from setlist_discovery import tour_se332, Evidence332, resume332, article332, engine_links332
+if os.getenv('SAVED_REPLAY'):
+    for e in saved:
+        if e['date']!='2019-11-04':continue
+        sources=Evidence332(e['sources'])
+        sources.tourSE=tour_se332(saved,'BUMP',e['date'],e['officialPerformance'])
+        assert sufficient_consensus(sources,'BUMP',catalogue_titles('BUMP'))
+        assert not tour_se332(saved,'BUMP',e['date'],{'liveName':'Another tour'})
+        assert not sufficient_consensus(sources,'BUMP',catalogue_titles('BUMP')+['aurora arc'])
+checkpoint=dict(old,searchedAt='2026-01-01',sources=[dict(url='https://demo.example/x',songs=seq328,eligibleForOrderComparison=True)])
+history=resume332({'progress331':[checkpoint]},'BUMP',d)
+plan=[]
+assert reuse_prior330(plan,history,'BUMP',d,cat328,names)[0]==1 and plan[0]['songs']==seq328
+assert not resume332({'progress331':[checkpoint]},'Other',d)
+assert resume332({'progress331':[checkpoint],'searches':[dict(checkpoint,searchedAt='2026-02-01')]},'BUMP',d)[-1]['searchedAt']=='2026-02-01'
+body='<title>Test 2024年2月1日 セトリ</title>'+''.join(f'<p>{i}. Song{i}</p>' for i in range(1,8))
+assert article332(body,datetime.date(2024,2,1),lambda s:'Test' in s)
+assert not article332(body,datetime.date(2024,2,2),lambda s:True)
+assert len(engine_links332(json.dumps({'results':[{'url':'https://example.org/show','title':'Test 2024 セトリ'}]}),['Test'],datetime.date(2024,2,1),'engine'))==1
+print('332 tour SE, catalogue protection, checkpoint restore and generic search passed')

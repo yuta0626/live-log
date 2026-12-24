@@ -341,3 +341,12 @@ for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-09-21')){
  const rec=p326.catalogueCompare305(row,'BUMP').recommendation;
  assert.equal(rec.songs.length,19);assert.equal(rec.encoreStartIndex,17);assert.equal(rec.supportCount,3);
 }
+for(const e of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-11-04')){
+ const proof=p326.tourEvidence332(e,records);
+ const r=p326.catalogueCompare305({...e,tourSE332:proof},e.artist);
+ console.log('November replay',proof,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
+ assert.deepEqual(Array.from(r.recommendation.songs),e.sources.find(s=>s.url.includes('fuk-iju.com')&&s.songs?.length).songs.map(t=>t.replace(/^\(EN\)/,'')));
+ assert.equal(r.recommendation.supportCount,3);
+ assert.equal(r.recommendation.encoreStartIndex,17);
+ assert.equal(p326.tourEvidence332({...e,artist:'Other'},records).length,0);
+}

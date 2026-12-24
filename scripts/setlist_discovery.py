@@ -146,10 +146,20 @@ def normalized_rows328(sources,artist='',catalogue=()):
         if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
         parsed.append((host,rows,boundary,x,indices))
     anchors=[(h,list(rows)) for h,rows,b,x,ix in parsed if cat and len(rows)>=6 and all(t in cat for t in rows)]
+    # Require an unmodified complete list and two distinct hosts with different SE counts.
+    learned=set()
+    for entry in getattr(sources,'tourSE',[]):
+        t=entry['title']
+        if t in cat or t in explicit:continue
+        for ah,a in anchors:
+            versions={h:r.count(t) for h,r,b,x,ix in parsed if h!=ah and t in r and [v for v in r if v!=t]==a and (b is None or t not in r[b:])}
+            if len(set(versions.values()))>=2:learned.add((t,tuple(a)))
     corrected=[]
     for h,rows,b,x,ix in parsed:
         omit=[]
         for i,t in enumerate(rows):
+            if (t,tuple(v for v in rows if v!=t)) in learned and (b is None or t not in rows[b:]):
+                omit.append(i);continue
             labels=explicit.get(t,set())-{h}
             if t in cat or not labels: continue
             for ah,a in anchors:
@@ -303,7 +313,7 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         if old.get('songs'):
             # A partial extract remains useful even if the one-time refresh fails.
             item['reusedSavedRows']=True;count+=1
-            if old['url'] in partial and old.get('parserRevision330')!=331:
+            if old['url'] in partial and old.get('parserRevision330')!=332:
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
@@ -321,6 +331,7 @@ def meaningful_candidate330(source,names,date,known_hosts):
     host=u.urlsplit(source['url']).hostname.removeprefix('www.')
     if host in ('search.yahoo.co.jp','google.com','bing.com','duckduckgo.com','instagram.com','x.com','twitter.com','youtube.com'):return False
     if direct_candidate330(source,names,date):return True
+    if source.get('discoveryMethod') in ('engine-query','web-search'):return True
     if host not in known_hosts:return False
     if source.get('discoveryMethod') in ('disputed-song-search','verified-tour-hint','artist-archive','year-tour-link','annual-wiki'):return True
     return source.get('searchRelevance',0)>=35 or source.get('discoveryMethod') in ('site-search','site-index','sitemap','robots-sitemap','learned-sitemap')
@@ -612,10 +623,14 @@ def seeds(names,date,history):
                     add(url,old.get('title',''),100 if successful else min(95, max(5,old.get('searchRelevance',20))+12),old.get('discoveryOnly',False),'previous-url')
             elif old.get('discoveryOnly') and old.get('fetchStatus')=='received sitemap' and not mismatched_date(p.path,date,True):
                 add(url,old.get('title',''),35 if str(date.year) in p.path else 15,True,'learned-sitemap')
-            elif old.get('successfulUrl') and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
+            elif old.get('successfulUrl') and not mismatched_date(p.path,date) and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
                 add(url,old.get('title',''),50 if str(date.year) in norm(old.get('title','')+' '+p.path) else 24,False,'artist-archive')
     defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp','www.setlist.fm']
-    wp=['dailysetlist.net','motoryokoblog.com']
+    wp=['dailysetlist.net','motoryokoblog.com','www.yawarakai.com']
+    defaults+=wp
+    if '乃木坂' in artist_keys:wp+=['nogizaka46.u-ff.com','meaning-of-goodbye.com','n46hako.com']
+    for q,rank in [(artist+' '+str(date)+' setlist',125),(artist+' セトリ',62)]:
+        add('https://api.mwmbl.org/api/v2/search/?'+u.urlencode({'q':q}),q,rank,True,'engine-query')
     if artist=='BUMP OF CHICKEN':
         defaults+=['www.yawarakai.com','lsecret-gardenl.com','fuk-iju.com','lignea.co.jp','seesaawiki.jp']
         wp+=['www.yawarakai.com','lsecret-gardenl.com','fuk-iju.com','lignea.co.jp']
@@ -637,6 +652,8 @@ def seeds(names,date,history):
     terms=conflict_terms329(same.get('sources',[]),artist,catalogue_titles(artist)) if same else []
     for host in hosts:
         if host in wp:
+            for term,rank in [(artist+' '+str(date.year),82),(artist,65),(f'{date.year}年{date.month}月{date.day}日',74)]:
+                add('https://'+host+'/?'+u.urlencode({'s':term}),term,rank,True,'site-search')
             for term in terms:
                 focus=query+' '+term
                 add('https://'+host+'/?'+u.urlencode({'s':focus}),focus,65,True,'disputed-song-search')
@@ -652,3 +669,70 @@ def seeds(names,date,history):
         if item['searchRelevance']<100:
             item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)-min(12,max(0,stat['attempted']-stat['success'])*2)
     return current
+
+def tour_se332(history,artist,date,official):
+    name=(official or {}).get('liveName')
+    if not name:return []
+    seen={}
+    for event in history:
+        if event.get('artist')!=artist or not event.get('date','') or event['date']>=str(date) or (event.get('officialPerformance') or {}).get('liveName')!=name:continue
+        for x in event.get('sources',[]):
+            if not x.get('eligibleForOrderComparison') or x.get('dateScopeUnverified') or x.get('sourceOriginHost') or excluded_source330(x):continue
+            for song in x.get('songs',[]):
+                m=re.fullmatch(r'(.+?)\s*\(s\.?e\.?\)',norm(song))
+                if m:seen.setdefault(re.sub(r'\s+','',m[1]),set()).add(event['date'])
+    return [dict(title=t,dates=sorted(ds),artist=artist,tour=name) for t,ds in seen.items() if len(ds)>=2]
+
+def resume332(history,artist,date):
+    rows=list(history.get('searches',[]))
+    matching=lambda x:x.get('artist')==artist and x.get('date')==str(date)
+    last=next(filter(matching,reversed(rows)),{})
+    for entry in history.get('progress331',[]):
+        if matching(entry) and entry.get('searchedAt','')>last.get('searchedAt','') and entry.get('sources'):
+            rows.append(entry);last=entry
+    return rows
+
+class Evidence332(list):
+    tourSE=()
+
+def engine_links332(body,names,date,origin):
+    data=json.loads(body)
+    if not isinstance(data,dict):return []
+    found={}
+    for r in data.get('results',[]):
+        if not isinstance(r,dict):continue
+        url=canonical(r.get('url',''))
+        if not url:continue
+        label=' '.join(str(r.get(k,'')) for k in ('title','extract','description'))
+        text=norm(label+' '+u.urlsplit(url).path)
+        if not any(key(n) and key(n) in key(text) for n in names) or mismatched_date(text,date):continue
+        if not re.search(r'セトリ|セットリスト|set[ -]?list|ライブレポ',text) or excluded_source330({'title':label}):continue
+        found[url_key(url)]=dict(url=url,title=label[:150],searchRelevance=110 if str(date.year) in text else 55,discoveryMethod='web-search',discoveredFrom=origin)
+    return list(found.values())
+
+def article332(body,date,artist_match):
+    import html
+    # Exact performance heading and a single contiguous numbered list.
+    headline=' '.join(re.findall(r'<(?:title|h1)\b[^>]*>(.*?)</(?:title|h1)>',body,re.I|re.S))
+    headline=unicodedata.normalize('NFKC',html.unescape(re.sub('<[^>]+>','',headline)))
+    if not artist_match(headline) or not re.search('セトリ|セットリスト|set ?list',headline,re.I):return []
+    dates=set(re.findall(r'(?<!\d)(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)',headline))
+    if {tuple(map(int,d)) for d in dates}!={(date.year,date.month,date.day)}:return []
+    body=re.sub(r'<(script|style|nav|aside|footer)\b[^>]*>.*?</\1>','',body,flags=re.I|re.S)
+    body=re.sub(r'</?(?:br|p|li|div|h[1-6]|tr)\b[^>]*>','\n',body,flags=re.I)
+    lines=unicodedata.normalize('NFKC',html.unescape(re.sub('<[^>]+>','',body))).splitlines()
+    songs=[];encore=False;en=0
+    for line in lines:
+        line=line.strip()
+        if not line:continue
+        if re.fullmatch(r'[【\s-]*(?:ダブル|W)?(?:アンコール|encore|en)[\d】\s-]*',line,re.I):
+            encore=bool(songs);continue
+        m=re.fullmatch(r'(EN|M)?[. ]?(\d{1,3})[.、)\s:-]+(.{1,160})',line,re.I)
+        if not m:
+            if songs and re.search(r'\d{4}[年./-]|昼公演|夜公演',line):return []
+            continue
+        if (m[1] or '').lower()=='en':encore=True
+        if int(m[2])!=len(songs)+1 and not (encore and int(m[2])==en+1):return []
+        if encore:en+=1
+        songs.append(('(EN)' if encore else '')+m[3].strip())
+    return [songs] if len(songs)>=6 else []
