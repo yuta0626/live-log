@@ -211738,15 +211738,44 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-24T15:07:06.274016+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "BUMP",
       "date": "2024-09-28",
       "requestId": "54019a96-4ea3-4774-853a-fde3f46e5ef3",
-      "searchedAt": "2026-12-24T15:06:52.185367+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 328,
+        "discovered": 727,
+        "remaining": 428,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 1,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 375,
+        "deferredGeneric": 42,
+        "freshPages": 299,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 292.34,
+        "parseSeconds": 11.94,
+        "comparisonSeconds": 0.05,
+        "resumed": false,
+        "engineQueries": 1,
+        "engineHits": 0,
+        "checkpointsSaved": 2,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 134.8,
+        "deferred404": 4,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240928/",
@@ -211792,7 +211821,149 @@
             "(EN)虹を待つ人",
             "(EN)You were here"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Sleep Walking Orchestra",
+            "Aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "strawberry",
+            "飴玉の唄",
+            "星の鳥",
+            "メーデー",
+            "レム",
+            "SOUVENIR",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "(EN)虹を待つ人",
+            "(EN)You were here"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Sleep Walking Orchestra",
+                "title": "Sleep Walking Orchestra",
+                "key": "sleepwalkingorchestra",
+                "encore": false
+              },
+              {
+                "raw": "Aurora",
+                "title": "Aurora",
+                "key": "aurora",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "青の朔日",
+                "title": "青の朔日",
+                "key": "青の朔日",
+                "encore": false
+              },
+              {
+                "raw": "strawberry",
+                "title": "strawberry",
+                "key": "strawberry",
+                "encore": false
+              },
+              {
+                "raw": "飴玉の唄",
+                "title": "飴玉の唄",
+                "key": "飴玉の唄",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "レム",
+                "title": "レム",
+                "key": "レム",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "木漏れ日と一緒に",
+                "title": "木漏れ日と一緒に",
+                "key": "木漏れ日と一緒に",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "(EN)虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": true
+              },
+              {
+                "raw": "(EN)You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2024",
@@ -215445,7 +215616,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.231,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:54.814411+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=4",
@@ -215458,7 +215635,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 1.0,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:55.820241+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=3",
@@ -215471,7 +215654,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.98,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:56.805079+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_page.xml",
@@ -215484,7 +215673,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:57.806052+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 334,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://wisteriany.exblog.jp/sitemap-article.xml?page=6",
@@ -216789,7 +216984,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 1.181,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:58.991615+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 15956,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://wisteriany.exblog.jp/sitemap.xml",
@@ -216840,7 +217041,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.803,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:06:59.813201+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 318,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2026&month=12",
@@ -216853,7 +217060,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:00.813085+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3998,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2025&month=9",
@@ -216866,7 +217079,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 1.159,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:01.978701+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 13786,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=9",
@@ -216879,7 +217098,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.818,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:02.809490+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=8",
@@ -216892,7 +217117,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:03.812413+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=8",
@@ -216905,7 +217136,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:04.815164+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11363,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_common.xml",
@@ -217344,7 +217581,13 @@
             "attempted": 856,
             "seconds": 767.5340000000008,
             "timed": 855
-          }
+          },
+          "fetchSeconds": 1.332,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:07:06.158785+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 59165,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/",
@@ -223276,7 +223519,149 @@
             "(EN)虹を待つ人",
             "(EN)You were here"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "Sphery Rendezvousのテーマ",
+            "Sleep Walking Orchestra",
+            "Aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "Strawberry",
+            "飴玉の唄",
+            "星の鳥〜メーデー",
+            "レム (Band ver.)",
+            "SOUVENIR",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "(EN)虹を待つ人",
+            "(EN)You were here"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "Sphery Rendezvousのテーマ",
+                "title": "Sphery Rendezvousのテーマ",
+                "key": "spheryrendezvousのテーマ",
+                "encore": false
+              },
+              {
+                "raw": "Sleep Walking Orchestra",
+                "title": "Sleep Walking Orchestra",
+                "key": "sleepwalkingorchestra",
+                "encore": false
+              },
+              {
+                "raw": "Aurora",
+                "title": "Aurora",
+                "key": "aurora",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "車輪の唄",
+                "title": "車輪の唄",
+                "key": "車輪の唄",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "青の朔日",
+                "title": "青の朔日",
+                "key": "青の朔日",
+                "encore": false
+              },
+              {
+                "raw": "Strawberry",
+                "title": "Strawberry",
+                "key": "strawberry",
+                "encore": false
+              },
+              {
+                "raw": "飴玉の唄",
+                "title": "飴玉の唄",
+                "key": "飴玉の唄",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥〜メーデー",
+                "title": "星の鳥〜メーデー",
+                "key": "星の鳥〜メーデー",
+                "encore": false
+              },
+              {
+                "raw": "レム (Band ver.)",
+                "title": "レム (Band ver.)",
+                "key": "レム",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "木漏れ日と一緒に",
+                "title": "木漏れ日と一緒に",
+                "key": "木漏れ日と一緒に",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "(EN)虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": true
+              },
+              {
+                "raw": "(EN)You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://www.yawarakai.com/71145",
@@ -223453,7 +223838,170 @@
           "discoveryMethod": "year-tour-link",
           "deferred330": "取得済みサイトの汎用候補"
         }
-      ]
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240928/",
+          "title": "BUMP OF CHICKEN 2024-09-28 セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/71537",
+          "title": "\n\t\t\t\t\t\t\t【BUMP OF CHICKEN 京セラドーム大阪】ライブ2024 セトリ・座席表・感想\t\t\t\t\t\t",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "sleep walking orchestra",
+            "aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "strawberry",
+            "飴玉の唄",
+            "星の鳥",
+            "メーデー",
+            "レム",
+            "souvenir",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "(en)虹を待つ人",
+            "(en)you were here"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "sphery rendezvousのテーマ",
+            "sleep walking orchestra",
+            "aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "strawberry",
+            "飴玉の唄",
+            "星の鳥〜メーデー",
+            "レム (band ver.)",
+            "souvenir",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "(en)虹を待つ人",
+            "(en)you were here"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "sleep walking orchestra",
+            "aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "strawberry",
+            "飴玉の唄",
+            "星の鳥",
+            "メーデー",
+            "レム",
+            "souvenir",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "虹を待つ人",
+            "you were here"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "sphery rendezvousのテーマ",
+            "sleep walking orchestra",
+            "aurora",
+            "なないろ",
+            "車輪の唄",
+            "記念撮影",
+            "青の朔日",
+            "strawberry",
+            "飴玉の唄",
+            "星の鳥〜メーデー",
+            "レム (band ver.)",
+            "souvenir",
+            "アカシア",
+            "クロノスタシス",
+            "木漏れ日と一緒に",
+            "天体観測",
+            "窓の中から",
+            "虹を待つ人",
+            "you were here"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240928/",
+            "https://www.yawarakai.com/71537"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 2,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "official date or venue not found",
+      "officialTrace": [
+        "official index year candidates: 2",
+        "https://www.bumpofchicken.com/live_information/1320",
+        "robots received",
+        "page characters: 241223",
+        "target date context: 'T 18:00\\nジェイルハウス:052-936-6041\\n\\n2024/9/28(土) 大阪公演 京セラドーム大阪\\nOPEN 16:00 / START 18:00\\nグリーンズ:06-6882-1224\\n\\n2024/9/29(日) 大阪公演 京セラドーム大阪\\nOPEN 16:00 / START 18:00\\nグリーンズ:06-6882-1224\\n\\n2024/10/8(火) 宮城公演 仙台サンプラザ'",
+        "schedule text preview: 'SCHEDULE\\n\\n2024/9/7(土) 埼玉公演 ベルーナドーム\\nOPEN 16:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/9/8(日) 埼玉公演 ベルーナドーム\\nOPEN 16:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/9/15(日) 愛知公演 バンテリンドーム ナゴヤ\\nOPEN 16:00 / START 18:00\\nジェイルハウス:052-936-6041\\n\\n2024/9/16(月・祝) 愛知公演 バンテリンドーム ナゴヤ\\nOPEN 16:0'",
+        "schedule parser revision: 311",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/952",
+        "robots received",
+        "page characters: 238827",
+        "schedule text preview: 'SCHEDULE\\n\\n2024/2/11(日・祝) 神奈川公演 Kアリーナ横浜\\nOPEN 17:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/2/12(月) 神奈川公演 Kアリーナ横浜\\nOPEN 17:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/2/24(土) 愛知公演 ポートメッセなごや第一展示館\\nOPEN 17:00 / START 18:00\\nジェイルハウス:052-936-6041\\n\\n2024/2/25(日) 愛知公演 ポートメッセなごや第一展示館\\nO'",
+        "schedule parser revision: 311",
+        "date rows: 0"
+      ],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
