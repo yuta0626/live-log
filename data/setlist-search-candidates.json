@@ -138747,15 +138747,44 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-24T14:41:17.155232+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "BUMP",
       "date": "2023-04-02",
       "requestId": "925d03df-7a5c-455e-9ffc-ba8ec7b985ae",
-      "searchedAt": "2026-12-24T14:40:20.618603+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 266,
+        "discovered": 718,
+        "remaining": 471,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 377,
+        "deferredGeneric": 55,
+        "freshPages": 247,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 125.11,
+        "parseSeconds": 6.63,
+        "comparisonSeconds": 0.03,
+        "resumed": false,
+        "engineQueries": 1,
+        "engineHits": 0,
+        "checkpointsSaved": 1,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 116.8,
+        "deferred404": 5,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
@@ -138802,7 +138831,156 @@
             "(EN)ガラスのブルース",
             "(EN)くだらない唄"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small world",
+            "魔法の料理 ～君から君へ～",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)ランプ",
+            "(EN)ガラスのブルース",
+            "(EN)くだらない唄"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small world",
+                "title": "Small world",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理 ～君から君へ～",
+                "title": "魔法の料理 ~君から君へ~",
+                "key": "魔法の料理~君から君へ~",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ランプ",
+                "title": "ランプ",
+                "key": "ランプ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              },
+              {
+                "raw": "(EN)くだらない唄",
+                "title": "くだらない唄",
+                "key": "くだらない唄",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2023",
@@ -139258,7 +139436,156 @@
             "ガラスのブルース",
             "くだらない唄"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース",
+            "くだらない唄"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small world",
+                "title": "Small world",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "ランプ",
+                "title": "ランプ",
+                "key": "ランプ",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "くだらない唄",
+                "title": "くだらない唄",
+                "key": "くだらない唄",
+                "encore": false
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": false
+          }
         },
         {
           "url": "https://www.yawarakai.com/47155",
@@ -139328,7 +139655,149 @@
             "(EN)ランプ",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small World",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)ランプ",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small World",
+                "title": "Small World",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ランプ",
+                "title": "ランプ",
+                "key": "ランプ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://lignea.co.jp/?s=BUMP+OF+CHICKEN",
@@ -139624,7 +140093,156 @@
             "(EN)ガラスのブルース",
             "(EN)くだらない唄"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)ランプ",
+            "(EN)ガラスのブルース",
+            "(EN)くだらない唄"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "small world",
+                "title": "small world",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理 〜君から君へ〜",
+                "title": "魔法の料理 〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ランプ",
+                "title": "ランプ",
+                "key": "ランプ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              },
+              {
+                "raw": "(EN)くだらない唄",
+                "title": "くだらない唄",
+                "key": "くだらない唄",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://lsecret-gardenl.com/willpolis-setlist/",
@@ -141635,7 +142253,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.154,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:22.921309+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=6",
@@ -141648,7 +142272,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.987,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:23.917903+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=5",
@@ -141661,7 +142291,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:24.925910+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=4",
@@ -141674,7 +142310,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.984,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:25.920178+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=12",
@@ -141687,7 +142329,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.015,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:26.941076+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=11",
@@ -141700,7 +142348,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.98,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:27.926934+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=10",
@@ -141713,7 +142367,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.977,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:28.910424+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=9",
@@ -141726,7 +142386,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.99,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:29.913894+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=7",
@@ -141739,7 +142405,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:30.915240+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=6",
@@ -141752,7 +142424,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.01,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:31.930884+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=5",
@@ -141765,7 +142443,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:32.925111+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=4",
@@ -141778,7 +142462,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:33.926525+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 359,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=3",
@@ -141791,7 +142481,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.975,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:34.910369+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3736,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=2",
@@ -141804,7 +142500,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.005,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:35.922197+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=1",
@@ -141817,7 +142519,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:36.932303+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=12",
@@ -141830,7 +142538,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.99,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:37.927529+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5867,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=11",
@@ -141843,7 +142557,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:38.931971+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4613,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=10",
@@ -141856,7 +142576,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.993,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:39.931569+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4359,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=9",
@@ -141869,7 +142595,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.977,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:40.915308+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2488,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=8",
@@ -141882,7 +142614,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.006,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:41.926622+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=7",
@@ -141895,7 +142633,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.981,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:42.913495+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=6",
@@ -141908,7 +142652,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.018,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:43.936780+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=3",
@@ -141921,7 +142671,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.961,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:44.902451+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=2",
@@ -141934,7 +142690,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:45.902597+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 8887,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=1",
@@ -141947,7 +142709,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.999,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:46.909736+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5625,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=12",
@@ -141960,7 +142728,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.988,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:47.905079+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11748,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=11",
@@ -141973,7 +142747,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.991,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:48.905921+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=10",
@@ -141986,7 +142766,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.993,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:49.904077+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3490,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=9",
@@ -141999,7 +142785,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.993,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:50.903549+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11873,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=7",
@@ -142012,7 +142804,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:51.902527+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=6",
@@ -142025,7 +142823,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:52.905606+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2986,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=5",
@@ -142038,7 +142842,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.991,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:53.902410+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=4",
@@ -142051,7 +142861,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.004,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:54.911402+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=3",
@@ -142064,7 +142880,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:55.906899+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=2",
@@ -142077,7 +142899,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.992,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:56.904622+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=1",
@@ -142090,7 +142918,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.992,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:57.902780+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=12",
@@ -142103,7 +142937,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:58.903702+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=11",
@@ -142116,7 +142956,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.999,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:59.908059+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2861,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=10",
@@ -142129,7 +142975,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:00.912065+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=9",
@@ -142142,7 +142994,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.986,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:01.903494+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=8",
@@ -142155,7 +143013,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:02.904327+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=7",
@@ -142168,7 +143032,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.995,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:03.903808+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=6",
@@ -142181,7 +143051,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.995,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:04.904387+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=5",
@@ -142194,7 +143070,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:05.906903+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=4",
@@ -142207,7 +143089,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.992,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:06.904455+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=3",
@@ -142220,7 +143108,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.995,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:07.904587+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_page.xml",
@@ -142233,7 +143127,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:08.906959+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 334,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://wisteriany.exblog.jp/sitemap-article.xml?page=6",
@@ -142439,7 +143339,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.003,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:37.935102+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2021&month=8",
@@ -142471,7 +143377,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.802,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:27.933217+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2021&month=6",
@@ -142503,7 +143415,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.008,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:41.933041+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 749,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2020&month=7",
@@ -142535,7 +143453,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.987,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:28.924826+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1005,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2020&month=4",
@@ -142567,7 +143491,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.988,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:38.926929+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 493,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2019&month=11",
@@ -142599,7 +143529,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.972,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:29.901541+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2019&month=8",
@@ -142783,7 +143719,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.004,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:30.910086+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2018&month=3",
@@ -142853,7 +143795,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.01,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:31.925022+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=10",
@@ -142923,7 +143871,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.0,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:32.930093+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=5",
@@ -142993,7 +143947,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.994,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:39.925610+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=12",
@@ -143063,7 +144023,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.992,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:33.930887+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 493,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=5",
@@ -143133,7 +144099,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.991,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:40.921178+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 621,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=1",
@@ -143203,7 +144175,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.982,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:34.917172+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=8",
@@ -143235,7 +144213,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.0,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:22.762855+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=4",
@@ -143267,7 +144251,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.158,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:43.095906+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=2",
@@ -143299,7 +144289,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.149,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:22.916140+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=12",
@@ -143331,7 +144327,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.992,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:23.912864+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=8",
@@ -143363,7 +144365,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.019,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:24.936132+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=4",
@@ -143395,7 +144403,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.996,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:35.917213+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap.xml",
@@ -143408,7 +144422,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.086,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:09.997440+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 15956,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://wisteriany.exblog.jp/sitemap.xml",
@@ -143454,7 +144474,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.883,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:10.902242+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 318,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2026&month=12",
@@ -143467,7 +144493,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:11.903700+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3998,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2025&month=9",
@@ -143480,7 +144512,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.09,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:13.000155+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 13786,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=9",
@@ -143493,7 +144531,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.897,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:13.908311+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=8",
@@ -143506,7 +144550,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.999,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:14.912091+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=8",
@@ -143519,7 +144569,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 0.99,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:15.906745+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11363,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_common.xml",
@@ -143532,7 +144588,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 0.986,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:25.926319+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 324,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2026&month=1",
@@ -143564,7 +144626,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.005,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:36.927027+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2025&month=8",
@@ -143596,7 +144664,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.195,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:27.126332+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2024&month=12",
@@ -143905,7 +144979,13 @@
             "attempted": 432,
             "seconds": 375.7110000000004,
             "timed": 431
-          }
+          },
+          "fetchSeconds": 1.174,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:41:17.090565+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 59165,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/",
@@ -143918,7 +144998,13 @@
             "attempted": 301,
             "seconds": 242.3360000000001,
             "timed": 297
-          }
+          },
+          "fetchSeconds": 1.12,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:40:44.220580+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 110303,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://kerorin1010.com/",
@@ -149547,7 +150633,149 @@
             "(EN)ランプ",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small World",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)ランプ",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small World",
+                "title": "Small World",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ランプ",
+                "title": "ランプ",
+                "key": "ランプ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://www.yawarakai.com/47853",
@@ -149827,7 +151055,476 @@
           "candidateLengths332": [],
           "parseStatus": "no dated numbered block"
         }
-      ]
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
+          "title": "BUMP OF CHICKEN 2023-04-02 セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16908",
+          "title": "\n\t\t\t\t\t\tBUMP OF CHICKEN TOUR 2023 be there 全公演セットリストまとめ\t\t\t\t\t",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "\n \n\n   \n                  セットリスト    \n\n   \n     \n      BUMP OF CHICKEN TOUR 2023 be there 全公演セトリまとめ     \n         \n      この記事ではBUMP OF CHICKENの全国ツアー be",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/48684",
+          "title": "\n\t\t\t\t\t\t\t【BUMP OF CHICKEN 長野】ライブ2023  セトリ・感想\t\t\t\t\t\t",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 ~君から君へ~",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)ランプ",
+            "(en)ガラスのブルース",
+            "(en)くだらない唄"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース",
+            "くだらない唄"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)ランプ",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "lsecret-gardenl.com",
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)ランプ",
+            "(en)ガラスのブルース",
+            "(en)くだらない唄"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 ~君から君へ~",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース",
+            "くだらない唄"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース",
+            "くだらない唄"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "lsecret-gardenl.com",
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "ランプ",
+            "ガラスのブルース",
+            "くだらない唄"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
+            "https://motoryokoblog.com/?p=16908"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
+            "https://www.yawarakai.com/48684"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 20,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 6,
+                "left": "Small world",
+                "right": "small world"
+              },
+              {
+                "index": 7,
+                "left": "魔法の料理〜君から君へ〜",
+                "right": "魔法の料理 〜君から君へ〜"
+              },
+              {
+                "index": 17,
+                "left": "ランプ",
+                "right": "(EN)ランプ"
+              },
+              {
+                "index": 18,
+                "left": "ガラスのブルース",
+                "right": "(EN)ガラスのブルース"
+              },
+              {
+                "index": 19,
+                "left": "くだらない唄",
+                "right": "(EN)くだらない唄"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://www.yawarakai.com/48684"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+            "https://www.yawarakai.com/48684"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "アカシア",
+              "ダンデライオン",
+              "天体観測",
+              "なないろ",
+              "透明飛行船",
+              "クロノスタシス",
+              "small world",
+              "魔法の料理〜君から君へ〜",
+              "プレゼント",
+              "新世界",
+              "souvenir",
+              "gravity",
+              "窓の中から",
+              "月虹",
+              "happy",
+              "ray",
+              "supernova",
+              "ランプ",
+              "ガラスのブルース"
+            ],
+            "encoreStartIndex": 17,
+            "splits": []
+          },
+          "matchMethod": "strict",
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://www.yawarakai.com/48684"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 5,
+        "agreeingGroups": [
+          [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://motoryokoblog.com/?p=16908"
+          ],
+          [
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+            "https://www.yawarakai.com/48684"
+          ]
+        ],
+        "largestSupportCount": 2
+      },
+      "officialPerformance": null,
+      "officialStatus": "official date or venue not found",
+      "officialTrace": [
+        "official index year candidates: 1",
+        "https://www.bumpofchicken.com/live_information/344",
+        "robots received",
+        "page characters: 238505",
+        "target date context: 'RT 18:00\\nFOB新潟(025-229-5000)\\n\\n2023/4/2(日) 長野公演 ビッグハット\\nOPEN 17:00 / START 18:00\\nFOB新潟(025-229-5000)\\n\\n2023/4/8(土) 宮城公演 宮城・セキスイハイムスーパーアリーナ(グランディ・21)\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー(0570-01-9999)\\n\\n202'",
+        "schedule text preview: 'SCHEDULE\\n\\n2023/2/11(土) 東京公演 有明アリーナ\\nOPEN 17:00 / START 18:00\\nライブマスターズ(03-6379-4744)\\nディスクガレージ(050-5533-0888)\\n\\n2023/2/12(日) 東京公演 有明アリーナ\\nOPEN 17:00 / START 18:00\\nライブマスターズ(03-6379-4744)\\nディスクガレージ(050-5533-0888)\\n\\n2023/2/18(土) 福岡公演 マリンメッセ福岡A館\\nOPEN 17:00 / START 18:00\\nキョードー西日本(0570-09-2424)\\n\\n2023/2/19(日) 福岡公演 マリンメッセ福岡A館\\nOPEN 17:00 / START 18:00\\nキョードー西日本(057'",
+        "schedule parser revision: 311",
+        "date rows: 0"
+      ],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
