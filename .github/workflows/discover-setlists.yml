@@ -48,7 +48,7 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos, reuse_same_concert328, normalized_rows328, partial_sources328
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos, reuse_same_concert328, normalized_rows328, partial_sources328, ParallelFetch329, failure_kind329, extract_setlist_fm329, reuse_discovery329
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
@@ -70,7 +70,7 @@ jobs:
                   raise ValueError('Unsupported URL')
               if not all(ipaddress.ip_address(x[4][0]).is_global for x in socket.getaddrinfo(u.hostname,443)):
                   raise ValueError('Non-public address')
-              with opener.open(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=10) as res:
+              with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=10) as res:
                   body=res.read(limit+1)
                   if len(body)>limit:
                       raise ValueError('Response too large')
@@ -599,7 +599,7 @@ jobs:
               header=raw[:start]
               dates=[f'{date.year}/{date.month:02}/{date.day:02}',f'{date.year}/{date.month}/{date.day}',str(date),f'{date.year}.{date.month:02}.{date.day:02}']
               event_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[./年-]\s*(\d{1,2})\s*[./月-]\s*(\d{1,2})(?!\d)',header)
-              if artist.casefold() not in header.casefold() or not event_dates or tuple(map(int,event_dates[-1]))!=(date.year,date.month,date.day):
+              if not artist_evidence(header) or not event_dates or tuple(map(int,event_dates[-1]))!=(date.year,date.month,date.day):
                   return []
               section=raw[start:]
               end=section.find('セットリストの誤りを報告する')
@@ -675,6 +675,7 @@ jobs:
               sources.sort(key=fetch_priority)
           extended_search=os.environ.get('REQUEST_ID','')[14:15]=='8'
           saved_rows_reused=reuse_same_concert328(sources,history.get('searches',[]),artist,date,catalogue,extended_search)
+          saved_discovery_reused=reuse_discovery329(sources,history.get('searches',[]),artist,date) if not extended_search else 0
           queue=[]
           initial_hosts=set()
           sources.sort(key=lambda x:-x.get('searchRelevance',0))
@@ -701,66 +702,199 @@ jobs:
           visited_hosts=Counter()
           successful_hosts={urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.') for x in sources if x.get('reusedSavedRows')}
           deferred_generic=0
+          def official_lookup329():
+              official_performance=None
+              official_status='not attempted'
+              official_trace=[]
+              stage='search'
+              prior=next((x for x in reversed(history.get('searches',[])) if x.get('artist')==artist and x.get('date')==str(date) and x.get('officialPerformance')),None)
+              if prior and date<datetime.date.today()-datetime.timedelta(days=7):
+                  official_performance=prior['officialPerformance'];official_status='verified date (saved)';official_trace=prior.get('officialTrace',[])
+              if search_name=='BUMP OF CHICKEN' and not official_performance:
+                  official_status='not found'
+                  try:
+                      index_url='https://www.bumpofchicken.com/live_information'
+                      candidates=[]
+                      try:
+                          try: robots,_=read_public(index_url.rsplit('/',1)[0]+'/robots.txt',200000)
+                          except urllib.error.HTTPError as e:
+                              if e.code!=404: raise
+                              robots='User-agent: *\nDisallow:'
+                          rp=urllib.robotparser.RobotFileParser()
+                          rp.parse(robots.splitlines())
+                          if rp.can_fetch(agent,index_url):
+                              listing,_=read_public(index_url,8000000)
+                              for href,label in re.findall(r'<a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',listing,re.I|re.S):
+                                  url=urllib.parse.urljoin(index_url,href)
+                                  if re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url) and str(date.year) in re.sub(r'<[^>]+>',' ',label):
+                                      if url not in candidates: candidates.append(url)
+                              official_trace.append('official index year candidates: '+str(len(candidates)))
+                      except Exception as e:
+                          official_trace.append('official index: '+type(e).__name__)
+                      matches=[]
+                      for row in [dict(link=u) for u in candidates]:
+                          if time.monotonic()+15>=access.deadline: break
+                          url=row.get('link','')
+                          if not re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url): continue
+                          try:
+                              official_trace.append(url)
+                              stage='robots'
+                              try:
+                                  robots,_=read_public('https://www.bumpofchicken.com/robots.txt',200000)
+                              except urllib.error.HTTPError as e:
+                                  if e.code!=404: raise
+                                  robots='User-agent: *\nDisallow:'
+                              official_trace.append('robots received')
+                              stage='robots parse'
+                              rp=urllib.robotparser.RobotFileParser()
+                              rp.parse(robots.splitlines())
+                              if not rp.can_fetch(agent,url): continue
+                              stage='page fetch'
+                              html,_=read_public(url,8000000)
+                              official_trace.append('page characters: '+str(len(html)))
+                              stage='HTML parse'
+                              parser=PageText()
+                              parser.feed(html)
+                              body=unicodedata.normalize('NFKC',''.join(parser.parts))
+                              pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
+                              # Exercise the same pattern with synthetic metadata before parsing the page.
+                              sample=f'{date.year}年{date.month}月{date.day}日 東京都 テスト会場 OPEN'
+                              probe=re.search(pattern,sample,re.I)
+                              assert probe and probe.group('pref')=='東京都' and probe.group('venue').strip()=='テスト会場'
+                              stage='date extraction'
+                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(pattern,body,re.I)]
+                              if not rows:
+                                  short_pattern=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*[・:：]\s*(?P<venue>[^\n「]+?)(?=\s*(?:「|OPEN|START|\n|$))'
+                                  rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(short_pattern,body,re.I)]
+                              if not rows:
+                                  # Current tour schedule uses YYYY/M/D(weekday) prefecture公演 venue OPEN.
+                                  tour_pattern=rf'(?<!\d){date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*公演\s*(?P<venue>[^<>]{1,100}?)(?=\s*OPEN\b)'
+                                  rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,body,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                              if not rows:
+                                  spaced=unicodedata.normalize('NFKC',' '.join(parser.parts))
+                                  rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,spaced,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
+                              if not rows:
+                                  date_probe=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)'
+                                  for m in list(re.finditer(date_probe,body))[:3]:
+                                      official_trace.append('target date context: '+repr(body[max(0,m.start()-30):m.end()+160]))
+                                  official_trace.append('schedule text preview: '+repr(body[body.find('SCHEDULE'):body.find('SCHEDULE')+350]) if 'SCHEDULE' in body else 'schedule heading absent')
+                              if not rows:
+                                  line_pattern=rf'(?m)^[ \t]*{date.year}/0?{date.month}/0?{date.day}\([月火水木金土日祝]+\)[ \t]*\n+[ \t]*(?P<pref>[^\s\n]{2,4})公演[ \t]+(?P<venue>[^\n]+)\n+[ \t]*OPEN[ \t]'
+                                  rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(line_pattern,body)]
+                              if not rows:
+                                  rows=official_schedule_rows(body,date)
+                              official_trace.append('schedule parser revision: 311')
+                              official_trace.append('date rows: '+str(len(rows)))
+                              stage='title extraction'
+                              title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
+                              if not title_match:
+                                  official_status='official heading not found'; continue
+                              from html import unescape
+                              title=unescape(re.sub(r'<[^>]+>','',title_match[1])).strip()
+                              if not title or title.upper()=='LIVE':
+                                  official_status='official heading artist mismatch'; continue
+                              if not rows: official_status='official date or venue not found'
+                              stage='venue extraction'
+                              for pref,venue in rows:
+                                  if not pref or not venue: continue
+                                  venue=' '.join(venue.split())
+                                  if 0<len(venue)<100:
+                                      logos=[]
+                                      # Inspect both ordinary HTML and escaped HTML embedded in page hydration.
+                                      variants=[html,unescape(html)]
+                                      decoded=unescape(html).replace(r'\"','"').replace(r'\/','/').replace(r'\u0026','&').replace(r'\u003c','<').replace(r'\u003e','>')
+                                      variants.append(decoded)
+                                      def image_key(s):
+                                          return re.sub(r'\s+','',unicodedata.normalize('NFKC',s).casefold())
+                                      for variant in variants:
+                                          for tag in re.findall(r'<img\b[^>]*>',variant,re.I):
+                                              attrs=dict((k.lower(),unescape(v)) for k,_,v in re.findall(r'([\w-]+)\s*=\s*(["\x27])(.*?)\2',tag,re.S))
+                                              alt=attrs.get('alt','').strip()
+                                              src=urllib.parse.urljoin(url,attrs.get('src') or attrs.get('data-src') or '')
+                                              if alt and (image_key(title)==image_key(alt) or '公演ロゴ' in alt) and src.startswith('https://') and src!=url:
+                                                  logos.append(src)
+                                      hydration=re.search(r'<script\b[^>]*\bid=["\x27]__NEXT_DATA__["\x27][^>]*>(.*?)</script>',html,re.I|re.S)
+                                      if hydration:
+                                          try:
+                                              props=json.loads(hydration[1]).get('props',{}).get('pageProps',{})
+                                              thumbnail=props.get('thumbnail')
+                                              alt=props.get('thumbnailAlt')
+                                              page_title=props.get('title')
+                                              if all(isinstance(v,str) for v in (thumbnail,page_title)) and image_key(title)==image_key(page_title):
+                                                  parsed=urllib.parse.urlsplit(thumbnail)
+                                                  if parsed.scheme=='https' and parsed.hostname=='bump.imagewave.pictures' and not parsed.username and not parsed.password:
+                                                      logos=[thumbnail]
+                                                      official_trace.append('logo verified by exact pageProps title and associated thumbnail')
+                                          except (ValueError,TypeError,AttributeError) as e:
+                                              official_trace.append('logo hydration parse: '+type(e).__name__)
+                                      logos=list(dict.fromkeys(logos))
+                                      official_trace.append('explicit concert image candidates: '+str(len(logos)))
+                                      official_trace.append('image tags in raw/decoded HTML: '+str(len(re.findall(r'<img\b',html,re.I)))+'/'+str(len(re.findall(r'<img\b',decoded,re.I))))
+                                      if not logos:
+                                          official_trace.append('image CDN references: '+str(len(re.findall(r'https://[^"\s<>\\]+imagewave\.pictures/[^"\s<>\\]+',decoded))))
+                                      if not logos:
+                                          # Hydration data may contain URLs without rendered image elements.
+                                          refs=list(dict.fromkeys(re.findall(r'https://bump\.imagewave\.pictures/[^"\s<>\\]+',decoded)))
+                                          for ref in refs[:12]:
+                                              pos=decoded.find(ref)
+                                              context=decoded[max(0,pos-180):pos+len(ref)+180]
+                                              official_trace.append('CDN candidate: '+ref[:500])
+                                              official_trace.append('CDN context: '+context[:850])
+                                      matches.append(dict(liveName=title,venue=venue,prefecture=pref[:-1] if pref.endswith(('都','府','県')) else pref,url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
+                          except Exception as e:
+                              official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
+                      if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
+                          official_performance=matches[0]
+                          official_status='verified date'
+                  except Exception as e:
+                      official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
+              return official_performance,official_status,official_trace
+          from concurrent.futures import ThreadPoolExecutor
+          official_executor=ThreadPoolExecutor(max_workers=1)
+          official_future=official_executor.submit(official_lookup329)
           cursor=0
-          while cursor<len(queue):
-              if time.monotonic()+15>=discovery_deadline:
-                  timed_out=True
-                  stop_reason='実行時間制限'
-                  break
+          parallel=ParallelFetch329(access,workers=6)
+          comparison_seconds=0
+          parse_seconds=0
+          ready_seconds=None
+          # Stop starting new requests when consensus is reached; finish already in-flight
+          # sources and recheck, so a late conflicting result cannot be silently discarded.
+          while cursor<len(queue) or parallel.pending:
+              deadline_reached=time.monotonic()+15>=discovery_deadline
+              if deadline_reached:
+                  timed_out=True;stop_reason='実行時間制限'
               def priority(item):
                   h=urllib.parse.urlsplit(item['url']).hostname.removeprefix('www.')
                   relevance=item.get('searchRelevance',0)
-                  return relevance-12*visited_hosts[h]-(50 if h in successful_hosts and item.get('discoveryOnly') else 0)-(25 if item.get('discoveryOnly') and relevance<30 else 0)
-              best=max(range(cursor,len(queue)),key=lambda i:priority(queue[i]))
-              queue[cursor],queue[best]=queue[best],queue[cursor]
-              source=queue[cursor]
-              cursor+=1
-              u=urllib.parse.urlsplit(source['url'])
-              host=u.hostname
-              if source.get('reusedSavedRows'): continue
-              visited_hosts[u.hostname.removeprefix('www.')]+=1
-              if not extended_search and url_key(source['url']) in suppressed_404 and source.get('searchRelevance',0)<100:
-                  deferred_404+=1
-                  source['fetchDetail']='直近の複数回404のため保留（追加調査で再確認可能）'
-                  continue
-              # Once this domain yielded a dated list, generic archive/index pages add no independent vote.
-              if not extended_search and host.removeprefix('www.') in successful_hosts and source.get('discoveryOnly') and source.get('searchRelevance',0)<65:
-                  deferred_generic+=1
-                  continue
+                  timing=item.get('siteHistory',{});latency=timing.get('seconds',0)/max(1,timing.get('timed',0))
+                  return relevance-min(8,latency)-12*visited_hosts[h]-(50 if h in successful_hosts and item.get('discoveryOnly') else 0)-(25 if item.get('discoveryOnly') and relevance<30 else 0)
+              unanimous=not extended_search and sufficient_consensus(sources,artist,catalogue)
+              while not deadline_reached and not unanimous and len(parallel.pending)<parallel.workers and cursor<len(queue):
+                  busy=parallel.active_hosts()
+                  choices=[i for i in range(cursor,len(queue)) if urllib.parse.urlsplit(queue[i]['url']).hostname.removeprefix('www.') not in busy]
+                  if not choices:break
+                  best=max(choices,key=lambda i:priority(queue[i]))
+                  queue[cursor],queue[best]=queue[best],queue[cursor]
+                  source=queue[cursor];cursor+=1
+                  h=urllib.parse.urlsplit(source['url']).hostname.removeprefix('www.')
+                  if source.get('reusedSavedRows') or source.get('reusedDiscoveryLinks'):continue
+                  if h in access.blocked:
+                      source['fetchDetail']='アクセス拒否・混雑のため保留';continue
+                  if not extended_search and url_key(source['url']) in suppressed_404 and source.get('searchRelevance',0)<100:
+                      deferred_404+=1;source['fetchDetail']='直近の複数回404のため保留（追加調査で再確認可能）';continue
+                  if not extended_search and h in successful_hosts and source.get('discoveryOnly') and source.get('searchRelevance',0)<65:
+                      deferred_generic+=1;continue
+                  visited_hosts[h]+=1;parallel.submit(source)
+              if not parallel.pending:
+                  if unanimous:
+                      consensus_at=access.requests;stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
+                  break
+              source,(target,body,kind,error,fetch_elapsed)=parallel.next()
+              source['fetchSeconds']=fetch_elapsed
+              u=urllib.parse.urlsplit(source['url']);host=u.hostname
+              parse_start=time.monotonic()
               try:
-                  if host not in rules:
-                      robot=urllib.robotparser.RobotFileParser()
-                      try:
-                          body,_=read_public('https://'+host+'/robots.txt',512000)
-                          robot.parse(body.splitlines())
-                      except urllib.error.HTTPError as e:
-                          if e.code!=404:
-                              raise
-                          robot.parse(['User-agent: *','Disallow:'])
-                      rules[host]=robot
-                  robot=rules[host]
-                  if not robot.can_fetch(agent,source['url']):
-                      source['fetchStatus']='robots denied'
-                      continue
-                  delay=max(1,robot.crawl_delay(agent) or 0)
-                  rate=robot.request_rate(agent)
-                  if rate:
-                      delay=max(delay,rate.seconds/max(1,rate.requests))
-                  checked.add(host)
-                  target=source['url']
-                  redirect_seen={target}
-                  for hop in range(4):
-                      try:
-                          body,kind=read_public(target,2000000)
-                          break
-                      except urllib.error.HTTPError as e:
-                          if e.code not in (301,302,303,307,308) or hop==3: raise
-                          next_url=safe_redirect(target,e.headers.get('Location',''),source['url'],redirect_seen)
-                          dest=urllib.parse.urlsplit(next_url)
-                          if not access.policy(dest.hostname).can_fetch(agent,next_url):
-                              raise ValueError('Redirect robots denied')
-                          redirect_seen.add(next_url)
-                          target=next_url
+                  if error:raise error
                   if target!=source['url']:
                       source['resolvedUrl']=target
                   if url_key(target) in resolved:
@@ -772,6 +906,9 @@ jobs:
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
                       enqueue(child)
                   if source.get('discoveryOnly'):
+                      if kind=='text/html':
+                          for child_url,label in dated_links(body,target):
+                              enqueue(dict(url=child_url,title=label,searchRelevance=95,discoveredFrom=source['url'],discoveryMethod='dated-list-row'))
                       if target.endswith('/') and not urllib.parse.urlsplit(target).query:
                           for line in access.robot_bodies.get(host,('',None))[0].splitlines():
                               if line.lower().startswith('sitemap:'):
@@ -839,6 +976,16 @@ jobs:
                           normalized=unicodedata.normalize('NFKC',' '.join(pp.parts))
                           source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'(?:19|20)\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
                       candidates=extract(body)
+                      title_text=re.sub(r'<[^>]*>',' ', ' '.join(re.findall(r'<title\b[^>]*>(.*?)</title>',body,re.I|re.S)))
+                      title_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})(?!\d)',unicodedata.normalize('NFKC',title_text))
+                      wrong_title_date=len(set(title_dates))==1 and tuple(map(int,title_dates[0]))!=(date.year,date.month,date.day)
+                      if host.removeprefix('www.')=='setlist.fm':
+                          candidates=extract_setlist_fm329(body,artist,date,artist_evidence)
+                          if candidates:
+                              source['parseMethod']='setlist-fm-dated-song-rows'
+                          else:
+                              source['dateScopeUnverified']=True
+                              source['fetchDetail']='setlist.fmの公演名・日付・曲目行を確認できず'
                       # Preserve diagnostic evidence for all major sources, including older concerts.
                       if host.removeprefix('www.') in ('seesaawiki.jp','livevault.jp','livefans.jp','dailysetlist.net','setoli.monster'):
                           probe=PageText()
@@ -899,8 +1046,11 @@ jobs:
                           source['siteParserDiagnostic']='unique dated heading block' if len(specialized)==1 else 'dated heading block absent or ambiguous; generic candidate retained for review'
                           if len(specialized)==1:
                               source['genericCandidates']=candidates
-                              candidates=specialized
-                              source['parseMethod']='dated-numbered-site'
+                              if len(candidates)==1 and len(candidates[0])>len(specialized[0]) and candidates[0][:len(specialized[0])]==specialized[0] and any(t.startswith('(EN)') for t in candidates[0]):
+                                  source['parseMethod']='dated-numbered-continuation'
+                              else:
+                                  candidates=specialized
+                                  source['parseMethod']='dated-numbered-site'
                               source['orderStatus']='dated heading and sequential numbering'
                       if host.removeprefix('www.') in ('yawarakai.com','motoryokoblog.com','fuk-iju.com'):
                           ordered,detail=extract_yawarakai(body,date)
@@ -994,7 +1144,7 @@ jobs:
                       if not candidates and not source.get('discoveredFrom'):
                           for child_url,label in dated_links(body,target):
                               if any(x['url']==child_url for x in queue): continue
-                              child=dict(url=child_url,title=label,discoveredFrom=source['url'],discoveryMethod='dated-list-row')
+                              child=dict(url=child_url,title=label,searchRelevance=95,discoveredFrom=source['url'],discoveryMethod='dated-list-row')
                               enqueue(child)
                       if host.removeprefix('www.')=='livevault.jp':
                           probe=PageText()
@@ -1005,18 +1155,21 @@ jobs:
                               if not re.search(full_date_pattern,unicodedata.normalize('NFKC',label)): continue
                               child_url=dest.geturl()
                               if any(x['url']==child_url for x in queue): continue
-                              child=dict(url=child_url,title=label[:150],discoveredFrom=source['url'],discoveryMethod='livevault-tour-date')
+                              child=dict(url=child_url,title=label[:150],searchRelevance=95,discoveredFrom=source['url'],discoveryMethod='livevault-tour-date')
                               enqueue(child)
                           if source.get('parseMethod')!='site-scoped-list':
                               candidates=[]
                               source['dateScopeUnverified']=True
                               source['fetchDetail']='公演ページの日時・曲目を照合できず'
+                      if host.removeprefix('www.')=='setlist.fm' and source.get('dateScopeUnverified'):candidates=[]
                       if not candidates and not source.get('fetchDetail'):
                           visible=PageText()
                           visible.feed(body)
                           plain=unicodedata.normalize('NFKC',''.join(visible.parts))
                           if not re.search(full_date_pattern,plain) and not re.search(r'(?<!\d)0?'+str(date.month)+r'月0?'+str(date.day)+r'日',plain):
                               source['fetchDetail']='対象日の記載を確認できず'
+                      if wrong_title_date:
+                          candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='ページ表題の公演日が対象日と異なる'
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
                           source['songs']=candidates[0]
@@ -1032,17 +1185,23 @@ jobs:
                               source['eligibleForOrderComparison']=source.get('parseMethod') not in ('dated-circled-blocks','explicit-m-blocks','site-scoped-list') and len(source['songs'])>1
               except urllib.error.HTTPError as e:
                   source['fetchStatus']='HTTP '+str(e.code)
+                  source['fetchDetail']=failure_kind329(e)
               except Exception as e:
                   source['fetchStatus']=type(e).__name__
-                  source['fetchDetail']=str(e)[:200]
+                  source['fetchDetail']=failure_kind329(e)
+              finally:
+                  parse_seconds+=time.monotonic()-parse_start
               print(host,source.get('fetchStatus'))
               if source.get('eligibleForOrderComparison') and not source.get('dateScopeUnverified') and not source.get('sourceOriginHost') and len(source.get('songs',[]))>=6:
                   successful_hosts.add(host.removeprefix('www.'))
-              typo_evidence=[]
-              if not extended_search and sufficient_consensus(sources,artist,catalogue,typo_evidence):
-                  consensus_at=access.requests
-                  stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
-                  break
+              t=time.monotonic()
+              if sufficient_consensus(sources,artist,catalogue):
+                  if ready_seconds is None:ready_seconds=round(time.monotonic()-start,2)
+              comparison_seconds+=time.monotonic()-t
+          parallel.close()
+          if not extended_search and sufficient_consensus(sources,artist,catalogue):
+              consensus_at=access.requests;stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
+              if ready_seconds is None:ready_seconds=round(time.monotonic()-start,2)
           if deferred_404 and stop_reason=='候補探索完了':
               stop_reason='候補探索完了（直近404候補は保留）'
           if deferred_generic and stop_reason=='候補探索完了':
@@ -1244,148 +1403,8 @@ jobs:
               # Never use a merged or diagnostic-only title as the display value without review.
               return dict(status='recommended-for-review',urls=list(urls),selectedUrl=source['url'],songs=[x['title'] for x in rows],encoreStartIndex=next((i for i,x in enumerate(rows) if x['encore']),None),supportCount=len(urls),comparedCount=len(by_url),dissentingUrls=[u for u in by_url if u not in urls],automaticTransferAllowed=False,sourceIndependence='unverified')
           recommendation=select_recommendation(eligible,pairwise)
-          official_performance=None
-          official_status='not attempted'
-          official_trace=[]
-          stage='search'
-          if search_name=='BUMP OF CHICKEN':
-              official_status='not found'
-              try:
-                  index_url='https://www.bumpofchicken.com/live_information'
-                  candidates=[]
-                  try:
-                      try: robots,_=read_public(index_url.rsplit('/',1)[0]+'/robots.txt',200000)
-                      except urllib.error.HTTPError as e:
-                          if e.code!=404: raise
-                          robots='User-agent: *\nDisallow:'
-                      rp=urllib.robotparser.RobotFileParser()
-                      rp.parse(robots.splitlines())
-                      if rp.can_fetch(agent,index_url):
-                          listing,_=read_public(index_url,8000000)
-                          for href,label in re.findall(r'<a\b[^>]*href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',listing,re.I|re.S):
-                              url=urllib.parse.urljoin(index_url,href)
-                              if re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url) and str(date.year) in re.sub(r'<[^>]+>',' ',label):
-                                  if url not in candidates: candidates.append(url)
-                          official_trace.append('official index year candidates: '+str(len(candidates)))
-                  except Exception as e:
-                      official_trace.append('official index: '+type(e).__name__)
-                  matches=[]
-                  for row in [dict(link=u) for u in candidates]:
-                      if time.monotonic()+15>=access.deadline: break
-                      url=row.get('link','')
-                      if not re.fullmatch(r'https://www\.bumpofchicken\.com/live_information/\d+/?',url): continue
-                      try:
-                          official_trace.append(url)
-                          stage='robots'
-                          try:
-                              robots,_=read_public('https://www.bumpofchicken.com/robots.txt',200000)
-                          except urllib.error.HTTPError as e:
-                              if e.code!=404: raise
-                              robots='User-agent: *\nDisallow:'
-                          official_trace.append('robots received')
-                          stage='robots parse'
-                          rp=urllib.robotparser.RobotFileParser()
-                          rp.parse(robots.splitlines())
-                          if not rp.can_fetch(agent,url): continue
-                          stage='page fetch'
-                          html,_=read_public(url,8000000)
-                          official_trace.append('page characters: '+str(len(html)))
-                          stage='HTML parse'
-                          parser=PageText()
-                          parser.feed(html)
-                          body=unicodedata.normalize('NFKC',''.join(parser.parts))
-                          pattern=rf'{date.year}年\s*0?{date.month}月\s*0?{date.day}日\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|東京都|京都府|大阪府|[一-龯]{{2,3}}県)\s*(?P<venue>.+?)(?=\s*(?:OPEN|START|20\d{{2}}年|$))'
-                          # Exercise the same pattern with synthetic metadata before parsing the page.
-                          sample=f'{date.year}年{date.month}月{date.day}日 東京都 テスト会場 OPEN'
-                          probe=re.search(pattern,sample,re.I)
-                          assert probe and probe.group('pref')=='東京都' and probe.group('venue').strip()=='テスト会場'
-                          stage='date extraction'
-                          rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(pattern,body,re.I)]
-                          if not rows:
-                              short_pattern=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*[・:：]\s*(?P<venue>[^\n「]+?)(?=\s*(?:「|OPEN|START|\n|$))'
-                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(short_pattern,body,re.I)]
-                          if not rows:
-                              # Current tour schedule uses YYYY/M/D(weekday) prefecture公演 venue OPEN.
-                              tour_pattern=rf'(?<!\d){date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)\s*(?:\([^)]*\)\s*)?(?P<pref>北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|府|県)?\s*公演\s*(?P<venue>[^<>]{1,100}?)(?=\s*OPEN\b)'
-                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,body,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
-                          if not rows:
-                              spaced=unicodedata.normalize('NFKC',' '.join(parser.parts))
-                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(tour_pattern,spaced,re.I) if not re.search(r'(?:19|20)\d{2}\s*[./-]',m.group('venue'))]
-                          if not rows:
-                              date_probe=rf'{date.year}\s*[./-]\s*0?{date.month}\s*[./-]\s*0?{date.day}(?!\d)'
-                              for m in list(re.finditer(date_probe,body))[:3]:
-                                  official_trace.append('target date context: '+repr(body[max(0,m.start()-30):m.end()+160]))
-                              official_trace.append('schedule text preview: '+repr(body[body.find('SCHEDULE'):body.find('SCHEDULE')+350]) if 'SCHEDULE' in body else 'schedule heading absent')
-                          if not rows:
-                              line_pattern=rf'(?m)^[ \t]*{date.year}/0?{date.month}/0?{date.day}\([月火水木金土日祝]+\)[ \t]*\n+[ \t]*(?P<pref>[^\s\n]{2,4})公演[ \t]+(?P<venue>[^\n]+)\n+[ \t]*OPEN[ \t]'
-                              rows=[(m.group('pref'),m.group('venue')) for m in re.finditer(line_pattern,body)]
-                          if not rows:
-                              rows=official_schedule_rows(body,date)
-                          official_trace.append('schedule parser revision: 311')
-                          official_trace.append('date rows: '+str(len(rows)))
-                          stage='title extraction'
-                          title_match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
-                          if not title_match:
-                              official_status='official heading not found'; continue
-                          from html import unescape
-                          title=unescape(re.sub(r'<[^>]+>','',title_match[1])).strip()
-                          if not title or title.upper()=='LIVE':
-                              official_status='official heading artist mismatch'; continue
-                          if not rows: official_status='official date or venue not found'
-                          stage='venue extraction'
-                          for pref,venue in rows:
-                              if not pref or not venue: continue
-                              venue=' '.join(venue.split())
-                              if 0<len(venue)<100:
-                                  logos=[]
-                                  # Inspect both ordinary HTML and escaped HTML embedded in page hydration.
-                                  variants=[html,unescape(html)]
-                                  decoded=unescape(html).replace(r'\"','"').replace(r'\/','/').replace(r'\u0026','&').replace(r'\u003c','<').replace(r'\u003e','>')
-                                  variants.append(decoded)
-                                  def image_key(s):
-                                      return re.sub(r'\s+','',unicodedata.normalize('NFKC',s).casefold())
-                                  for variant in variants:
-                                      for tag in re.findall(r'<img\b[^>]*>',variant,re.I):
-                                          attrs=dict((k.lower(),unescape(v)) for k,_,v in re.findall(r'([\w-]+)\s*=\s*(["\x27])(.*?)\2',tag,re.S))
-                                          alt=attrs.get('alt','').strip()
-                                          src=urllib.parse.urljoin(url,attrs.get('src') or attrs.get('data-src') or '')
-                                          if alt and (image_key(title)==image_key(alt) or '公演ロゴ' in alt) and src.startswith('https://') and src!=url:
-                                              logos.append(src)
-                                  hydration=re.search(r'<script\b[^>]*\bid=["\x27]__NEXT_DATA__["\x27][^>]*>(.*?)</script>',html,re.I|re.S)
-                                  if hydration:
-                                      try:
-                                          props=json.loads(hydration[1]).get('props',{}).get('pageProps',{})
-                                          thumbnail=props.get('thumbnail')
-                                          alt=props.get('thumbnailAlt')
-                                          page_title=props.get('title')
-                                          if all(isinstance(v,str) for v in (thumbnail,page_title)) and image_key(title)==image_key(page_title):
-                                              parsed=urllib.parse.urlsplit(thumbnail)
-                                              if parsed.scheme=='https' and parsed.hostname=='bump.imagewave.pictures' and not parsed.username and not parsed.password:
-                                                  logos=[thumbnail]
-                                                  official_trace.append('logo verified by exact pageProps title and associated thumbnail')
-                                      except (ValueError,TypeError,AttributeError) as e:
-                                          official_trace.append('logo hydration parse: '+type(e).__name__)
-                                  logos=list(dict.fromkeys(logos))
-                                  official_trace.append('explicit concert image candidates: '+str(len(logos)))
-                                  official_trace.append('image tags in raw/decoded HTML: '+str(len(re.findall(r'<img\b',html,re.I)))+'/'+str(len(re.findall(r'<img\b',decoded,re.I))))
-                                  if not logos:
-                                      official_trace.append('image CDN references: '+str(len(re.findall(r'https://[^"\s<>\\]+imagewave\.pictures/[^"\s<>\\]+',decoded))))
-                                  if not logos:
-                                      # Hydration data may contain URLs without rendered image elements.
-                                      refs=list(dict.fromkeys(re.findall(r'https://bump\.imagewave\.pictures/[^"\s<>\\]+',decoded)))
-                                      for ref in refs[:12]:
-                                          pos=decoded.find(ref)
-                                          context=decoded[max(0,pos-180):pos+len(ref)+180]
-                                          official_trace.append('CDN candidate: '+ref[:500])
-                                          official_trace.append('CDN context: '+context[:850])
-                                  matches.append(dict(liveName=title,venue=venue,prefecture=pref[:-1] if pref.endswith(('都','府','県')) else pref,url=url,officialLogoUrl=logos[0] if len(logos)==1 else ''))
-                      except Exception as e:
-                          official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
-                  if matches and len({(m['liveName'],m['venue'],m['prefecture']) for m in matches})==1:
-                      official_performance=matches[0]
-                      official_status='verified date'
-              except Exception as e:
-                  official_status=stage+': '+('HTTP '+str(e.code)+' '+urllib.parse.urlsplit(e.url).hostname+urllib.parse.urlsplit(e.url).path if isinstance(e,urllib.error.HTTPError) else type(e).__name__+(': '+str(e) if isinstance(e,ValueError) and stage!='search' else ''))
+          official_performance,official_status,official_trace=official_future.result()
+          official_executor.shutdown(wait=True)
           fallback=None
           if search_name=='BUMP OF CHICKEN' and not official_performance:
               votes={}
@@ -1393,7 +1412,7 @@ jobs:
               title_spellings={}
               for source in eligible:
                   if time.monotonic()+15>=access.deadline: break
-                  if source['url'] not in recommendation.get('urls',[]): continue
+                  if source['url'] not in (recommendation or {}).get('urls',[]): continue
                   url=source['url']
                   try:
                       host=urllib.parse.urlsplit(url).hostname.removeprefix('www.')
@@ -1456,7 +1475,7 @@ jobs:
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

@@ -10,6 +10,8 @@ from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 import unicodedata
 from collections import OrderedDict
+from threading import RLock
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 AGENT = 'LiveLogSetlistResearch/1.0'
 
@@ -66,7 +68,7 @@ def cited_setlist_host(body,base):
 
 def song_alias(title, artist=''):
     if key(artist) in ('bump','bumpofchicken','バンプオブチキン','バンプ'):
-        return {'メロディフラッグ':'メロディーフラッグ','torch':'トーチ','colony':'コロニー','乗車券':'乗車権','rayfeat.初音ミク':'ray','rayfeat.hatsunemiku':'ray','ray feat.初音ミク':'ray','ray feat. hatsune miku':'ray'}.get(title,title)
+        return {'nijiwomatsuhito':'虹を待つ人','tentaikansoku':'天体観測','sirius':'シリウス','sharinnouta':'車輪の唄','kinensatsuei':'記念撮影','hanashigashitaiyo':'話がしたいよ','makkanasorawomitadarouka':'真っ赤な空を見ただろうか','ribbon':'リボン','bouennomarch':'望遠のマーチ','shinsekai':'新世界','nagareboshinoshotai':'流れ星の正体','lamp':'ランプ','mayday':'メーデー','gekkou':'月虹','planetarium':'プラネタリウム','diamond':'ダイヤモンド','housekininattahi':'宝石になった日','glassnoblues':'ガラスのブルース','メロディフラッグ':'メロディーフラッグ','torch':'トーチ','colony':'コロニー','乗車券':'乗車権','rayfeat.初音ミク':'ray','rayfeat.hatsunemiku':'ray','ray feat.初音ミク':'ray','ray feat. hatsune miku':'ray'}.get(title,title)
     return title
 
 def one_typing_edit(a,b):
@@ -154,6 +156,22 @@ def reuse_same_concert328(sources,history,artist,date,catalogue,extended=False):
         item.update(old);item['reusedSavedRows']=True;count+=1
     return count
 
+def reuse_discovery329(sources,history,artist,date):
+    if date>=datetime.date.today()-datetime.timedelta(days=7):return 0
+    entry=next((x for x in reversed(history) if key(x.get('artist',''))==key(artist) and x.get('date')==str(date)),None)
+    if not entry:return 0
+    present={url_key(x['url']):x for x in sources}
+    old=entry.get('sources',[])
+    origins={url_key(x.get('discoveredFrom','')) for x in old if url_key(x.get('url','')) in present}
+    count=0
+    for x in old:
+        k=url_key(x.get('url',''))
+        if k in origins and k in present and x.get('discoveryOnly') and x.get('fetchStatus') in ('received sitemap','received HTML'):
+            present[k]['reusedDiscoveryLinks']=True
+            present[k]['fetchStatus']=x['fetchStatus'];present[k]['fetchDetail']='保存済みの発見リンクを再利用'
+            count+=1
+    return count
+
 def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
     """Early stop only for full order and compatible boundaries; a typo needs catalogue + two original full lists."""
     groups={}; observed=set(); hosts=set(); parsed=[]
@@ -177,6 +195,59 @@ def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
         seq=tuple(rows);observed.add(seq);hosts.add(host)
         if boundary is not None: groups.setdefault((seq,boundary),set()).add(host)
     return len(observed)==1 and len(hosts)>=3 and len(groups)==1 and len(next(iter(groups.values())))>=2
+
+def conflict_terms329(sources,artist,catalogue):
+    rows=normalized_rows328(sources,artist,catalogue)
+    partial=partial_sources328(rows)
+    cat={re.sub(r'\s+','',norm(t)):t for t in catalogue}
+    groups={}
+    for h,a,b,x,ix in rows:
+        if x['url'] not in partial and len(a)>=6:groups.setdefault(len(a),[]).append((h,a))
+    terms=set()
+    for group in groups.values():
+        for h,a in group:
+            for oh,b in group:
+                if h==oh:continue
+                diff=[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]
+                if len(diff)==1:
+                    i=diff[0];terms.update(t for t in (cat.get(a[i]),cat.get(b[i])) if t)
+    return sorted(terms)
+
+def extract_setlist_fm329(body,artist,date,artist_evidence):
+    """Exact concert title/date, explicit songLabel anchors inside song rows, bounded list."""
+    import html
+    title=re.search(r'<title[^>]*>(.*?)</title>',body,re.I|re.S)
+    if not title:return []
+    text=html.unescape(re.sub(r'<[^>]*>',' ',title[1]))
+    # setlist.fm title uses English month names and shows one date.
+    dates=re.findall(r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(\d{4})\b',text,re.I)
+    if len(dates)!=1 or not artist_evidence(text):return []
+    try:
+        if datetime.datetime.strptime(' '.join(dates[0]),'%B %d %Y').date()!=date:return []
+    except ValueError:return []
+    class Songs(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.row=None;self.anchor=False;self.tape=False;self.encore=False;self.songs=[]
+        def handle_starttag(self,tag,attrs):
+            cls=set((dict(attrs).get('class') or '').split())
+            if tag=='li':
+                self.row=[] if 'song' in cls else None
+                self.tape=bool(cls&{'tape','recorded'})
+                if 'encore' in cls:self.encore=True
+            if self.row is not None and cls&{'tape','recorded'}:self.tape=True
+            if self.row is not None and tag=='a' and 'songLabel' in cls:self.anchor=True
+            if cls&{'encore','encoreLabel'}:self.encore=True
+        def handle_data(self,data):
+            if self.row is not None and self.anchor:self.row.append(data)
+            elif self.row is None and data.strip().casefold()=='encore:':self.encore=True
+        def handle_endtag(self,tag):
+            if tag=='a':self.anchor=False
+            if tag=='li' and self.row is not None:
+                t=' '.join(''.join(self.row).split())
+                if t and len(t)<=200:self.songs.append(('(EN)' if self.encore else '')+t+('(SE)' if self.tape else ''))
+                self.row=None
+    p=Songs();p.feed(body)
+    return [p.songs] if len(p.songs)>=6 else []
 
 def recent_404_urls(history, now=None):
     """Only repeated exact URL 404s with a recent recorded attempt. Never suppress a whole site."""
@@ -221,52 +292,99 @@ class PublicAccess:
         self.robots, self.robot_bodies, self.last, self.blocked = {}, {}, {}, set()
         self.requests = 0
         self.cache=OrderedDict();self.cache_hits=0
+        self.guard=RLock();self.host_locks={};self.network_seconds=0
+    def host_lock(self,url):
+        site=u.urlsplit(url).hostname.removeprefix('www.')
+        with self.guard: return self.host_locks.setdefault(site,RLock())
     def _request(self,url,limit,delay=1):
-        host=u.urlsplit(url).hostname
-        site=host.removeprefix('www.')
-        if site in self.blocked: raise ValueError('Site access blocked or rate limited')
-        wait=max(0, self.last.get(site,-1e10)+delay-self.clock())
-        if self.clock()+wait+13 >= self.deadline: raise TimeoutError('Job time budget exhausted')
-        if wait: self.sleep(wait)
-        self.last[site]=self.clock()
-        self.requests+=1
-        try: return self.raw(url,limit)
-        except urllib.error.HTTPError as e:
-            if e.code in (401,403,429,503): self.blocked.add(site)
-            raise
-    def policy(self,host):
-        if host not in self.robots:
-            url='https://'+host+'/robots.txt'
-            try: body,kind=self._request(url,512000)
+        host=u.urlsplit(url).hostname;site=host.removeprefix('www.')
+        with self.host_lock(url):
+            if site in self.blocked: raise ValueError('Site access blocked or rate limited')
+            wait_time=max(0, self.last.get(site,-1e10)+delay-self.clock())
+            if self.clock()+wait_time+13 >= self.deadline: raise TimeoutError('Job time budget exhausted')
+            if wait_time: self.sleep(wait_time)
+            self.last[site]=self.clock()
+            with self.guard:self.requests+=1
+            t=self.clock()
+            try: return self.raw(url,limit)
             except urllib.error.HTTPError as e:
-                if e.code!=404: raise
-                body,kind='User-agent: *\nDisallow:', 'text/plain'
+                if e.code in (401,403,429,503): self.blocked.add(site)
+                raise
+            finally:
+                with self.guard:self.network_seconds+=max(0,self.clock()-t)
+    def policy(self,host):
+        url='https://'+host+'/robots.txt'
+        with self.host_lock(url):
+            if host in self.robots:return self.robots[host]
+            target=url;seen={url}
+            for _ in range(4):
+                try: body,kind=self._request(target,512000);break
+                except urllib.error.HTTPError as e:
+                    if e.code==404:body,kind='User-agent: *\nDisallow:', 'text/plain';break
+                    if e.code not in (301,302,303,307,308):raise
+                    target=safe_redirect(target,e.headers.get('Location',''),url,seen)
+                    if u.urlsplit(target).path!='/robots.txt':raise ValueError('robots redirect not a robots URL')
+                    seen.add(target)
+            else:raise ValueError('robots redirect limit')
             if kind=='text/html': raise ValueError('Invalid robots response')
-            robot=urllib.robotparser.RobotFileParser()
-            robot.parse(body.splitlines())
-            self.robot_bodies[host]=(body,kind)
-            self.robots[host]=robot
-        return self.robots[host]
+            robot=urllib.robotparser.RobotFileParser();robot.parse(body.splitlines())
+            self.robot_bodies[host]=(body,kind);self.robots[host]=robot
+            return robot
     def read(self,url,limit):
-        if not canonical(url): raise ValueError('Unsupported URL')
-        p=u.urlsplit(url)
-        rule=self.policy(p.hostname)
-        if p.path=='/robots.txt': return self.robot_bodies[p.hostname]
-        if not rule.can_fetch(AGENT,url): raise ValueError('robots denied')
-        delay=max(1,rule.crawl_delay(AGENT) or 0)
-        rate=rule.request_rate(AGENT)
-        if rate: delay=max(delay,rate.seconds/max(1,rate.requests))
-        cache_key=canonical(url)
-        if cache_key in self.cache:
-            body,kind=self.cache[cache_key]
-            if len(body.encode('utf-8'))<=limit:
-                self.cache_hits+=1
-                self.cache.move_to_end(cache_key)
-                return body,kind
-        result=self._request(url,limit,delay)
-        self.cache[cache_key]=result
-        if len(self.cache)>24:self.cache.popitem(last=False)
-        return result
+        if not canonical(url):raise ValueError('Unsupported URL')
+        with self.host_lock(url):
+            p=u.urlsplit(url);rule=self.policy(p.hostname)
+            if p.path=='/robots.txt':return self.robot_bodies[p.hostname]
+            if not rule.can_fetch(AGENT,url):raise ValueError('robots denied')
+            delay=max(1,rule.crawl_delay(AGENT) or 0);rate=rule.request_rate(AGENT)
+            if rate:delay=max(delay,rate.seconds/max(1,rate.requests))
+            cache_key=canonical(url)
+            with self.guard:
+                if cache_key in self.cache:
+                    body,kind=self.cache[cache_key]
+                    if len(body.encode('utf-8'))<=limit:
+                        self.cache_hits+=1;self.cache.move_to_end(cache_key);return body,kind
+            result=self._request(url,limit,delay)
+            with self.guard:
+                self.cache[cache_key]=result
+                if len(self.cache)>24:self.cache.popitem(last=False)
+            return result
+
+def fetch_source329(access,source):
+    start=time.monotonic();original=source['url'];target=original;seen={target}
+    try:
+        for hop in range(4):
+            try:
+                # Larger XML indexes are still bounded; no unlimited HTML download.
+                limit=6000000 if source.get('discoveryOnly') and re.search(r'sitemap|\.xml',u.urlsplit(target).path,re.I) else 2000000
+                body,kind=access.read(target,limit);return target,body,kind,None,round(time.monotonic()-start,3)
+            except urllib.error.HTTPError as e:
+                if e.code not in (301,302,303,307,308) or hop==3:raise
+                target=safe_redirect(target,e.headers.get('Location',''),original,seen);seen.add(target)
+        raise ValueError('Redirect limit')
+    except Exception as e:return target,None,None,e,round(time.monotonic()-start,3)
+
+class ParallelFetch329:
+    """At most one in-flight page per host, bounded global concurrency, as-completed parsing."""
+    def __init__(self,access,workers=6):
+        self.access=access;self.pool=ThreadPoolExecutor(max_workers=workers);self.workers=workers;self.pending={}
+    def active_hosts(self):return {u.urlsplit(s['url']).hostname.removeprefix('www.') for s in self.pending.values()}
+    def submit(self,source):
+        host=u.urlsplit(source['url']).hostname.removeprefix('www.')
+        if len(self.pending)>=self.workers or host in self.active_hosts():raise ValueError('Concurrent host/worker limit')
+        self.pending[self.pool.submit(fetch_source329,self.access,source)]=source
+    def next(self):
+        done,_=wait(self.pending,return_when=FIRST_COMPLETED)
+        f=next(iter(done));return self.pending.pop(f),f.result()
+    def close(self):self.pool.shutdown(wait=True,cancel_futures=True)
+
+def failure_kind329(exc):
+    if isinstance(exc,urllib.error.HTTPError):
+        if exc.code in (401,403,429,503):return 'アクセス拒否・混雑（サイトへの追加通信停止）'
+        if exc.code in (404,410):return 'URLなし（サイト全体は除外しない）'
+        if exc.code in (301,302,303,307,308):return '転送未解決'
+        if exc.code>=500:return '一時的なサーバー障害'
+    return '一時エラー' if isinstance(exc,(TimeoutError,urllib.error.URLError)) else str(exc)[:200]
 
 class Links(HTMLParser):
     def __init__(self):
@@ -348,18 +466,21 @@ def seeds(names,date,history):
             p=u.urlsplit(url)
             if p.hostname not in hosts: hosts[p.hostname]=None
             h=p.hostname.removeprefix('www.')
-            stat=stats.setdefault(h,{'success':0,'attempted':0})
+            stat=stats.setdefault(h,{'success':0,'attempted':0,'seconds':0,'timed':0})
             if url_key(url) not in counted and (old.get('fetchStatus') or old.get('successfulUrl')):
                 counted.add(url_key(url));stat['attempted']+=1
+                if isinstance(old.get('fetchSeconds'),(int,float)):stat['seconds']+=old['fetchSeconds'];stat['timed']+=1
                 if old.get('successfulUrl') or old.get('qualityStatus')=='candidate: completeness unverified':stat['success']+=1
             if exact and not old.get('dateScopeUnverified') and not mismatched_date(old.get('title','')+' '+p.path,date,old.get('discoveryOnly',False)):
                 # Revalidate useful sources; prioritize never-visited candidates over previous misses.
                 successful=old.get('successfulUrl') or old.get('qualityStatus')=='candidate: completeness unverified'
                 if successful or not old.get('fetchStatus'):
                     add(url,old.get('title',''),100 if successful else min(95, max(5,old.get('searchRelevance',20))+12),old.get('discoveryOnly',False),'previous-url')
+            elif old.get('discoveryOnly') and old.get('fetchStatus')=='received sitemap' and not mismatched_date(p.path,date,True):
+                add(url,old.get('title',''),35 if str(date.year) in p.path else 15,True,'learned-sitemap')
             elif old.get('successfulUrl') and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
                 add(url,old.get('title',''),50 if str(date.year) in norm(old.get('title','')+' '+p.path) else 24,False,'artist-archive')
-    defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp']
+    defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp','www.setlist.fm']
     wp=['dailysetlist.net','motoryokoblog.com']
     if artist=='BUMP OF CHICKEN':
         defaults+=['www.yawarakai.com','lsecret-gardenl.com','fuk-iju.com','lignea.co.jp','seesaawiki.jp']
@@ -369,10 +490,22 @@ def seeds(names,date,history):
     elif artist=='乃木坂46':
         defaults+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com','48pedia.org']
         wp+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com']
+    if artist=='BUMP OF CHICKEN' and str(date) in ('2019-07-12','2019-07-13'):
+        known={'2019-07-12':('1100700','1b827194'),'2019-07-13':('1100701','2b82707a')}
+        event,slug=known[str(date)]
+        add('https://www.livefans.jp/events/'+event,artist+' '+str(date),95,False,'verified-link-hint')
+        add('https://www.setlist.fm/setlist/bump-of-chicken/2019/metlife-dome-tokorozawa-japan-'+slug+'.html',artist+' '+str(date),95,False,'verified-link-hint')
+        add('https://www.livefans.jp/groups/147277/',artist+' 2019 aurora ark',70,True,'verified-tour-hint')
+        add('https://kerorin1010.com/2019/07/11/bumplive2019saitama/',artist+' 2019 メットライフドーム',60,False,'verified-multi-date-hint')
     for host in defaults: hosts.setdefault(host,None)
     query=f'{artist} {date.year}年{date.month}月{date.day}日 セトリ'
+    same=next((x for x in matching if x.get('date')==str(date)),None)
+    terms=conflict_terms329(same.get('sources',[]),artist,catalogue_titles(artist)) if same else []
     for host in hosts:
         if host in wp:
+            for term in terms:
+                focus=query+' '+term
+                add('https://'+host+'/?'+u.urlencode({'s':focus}),focus,65,True,'disputed-song-search')
             add('https://'+host+'/?'+u.urlencode({'s':query}),query,38,True)
             add('https://'+host+'/?'+u.urlencode({'s':f'{artist} {date.year} セトリ'}),artist,30,True)
         add('https://'+host+'/sitemap.xml',artist,12,True,'sitemap')

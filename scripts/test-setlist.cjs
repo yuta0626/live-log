@@ -302,3 +302,15 @@ for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
  assert.ok(!reloaded.rows[0].setlist.includes('aurora arc'));
  console.log('July grouped transfer and reload passed');
 }
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
+ const rec=p326.catalogueCompare305(row,'BUMP').recommendation;
+ const slot=rec.songEvidence.slots[8];
+ assert.equal(rec.fullOrderSupportCount,2);
+ assert.equal(rec.encoreSupportCount,2);
+ assert.equal(slot.supportCount,3);
+ assert.equal(slot.alternatives.find(x=>x.title==='ダンデライオン').siteCount,1);
+ assert.equal(slot.alternatives.find(x=>x.title==='真っ赤な空を見ただろうか').sites.filter(x=>x.refs.every(y=>y.partial)).length,1);
+}
+assert.equal(p326.registeredComparisonSongTitle('Makka na Sora wo Mita Darouka','BUMP'),'真っ赤な空を見ただろうか');
+assert.equal(p326.registeredComparisonSongTitle('Makka na Sora wo Mita Darouka','乃木坂'),'');
+console.log('Position evidence, partial-only corroboration and scoped transliteration passed');

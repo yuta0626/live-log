@@ -149,3 +149,48 @@ if os.getenv('SAVED_REPLAY'):
             assert reuse_same_concert328(planned,[row],row['artist'],datetime.date.fromisoformat(row['date']),catalogue)==4
         else: assert sufficient_consensus(row['sources'],row['artist'],catalogue)
 print('Safe annotation/SE, partial and conflict, saved resume passed')
+
+from setlist_discovery import ParallelFetch329, fetch_source329, extract_setlist_fm329, failure_kind329, conflict_terms329, reuse_discovery329
+import time, threading
+# Controlled network latency, not a prediction of real site performance.
+active=set(); peak=[0]; guard=threading.Lock()
+def latency_raw(url,limit):
+    host=urllib.parse.urlsplit(url).hostname
+    with guard:
+        assert host not in active;active.add(host);peak[0]=max(peak[0],len(active))
+    try:
+        time.sleep(.045)
+        if url.endswith('robots.txt'):return 'User-agent: *\nDisallow:', 'text/plain'
+        return '<html>fixture</html>','text/html'
+    finally:
+        with guard:active.remove(host)
+sources329=[dict(url=f'https://h{i}.example/concert') for i in range(6)]
+a=PublicAccess(latency_raw,time.monotonic()+60,sleep=lambda _:None)
+t=time.monotonic()
+for row in sources329:assert fetch_source329(a,row)[3] is None
+serial=time.monotonic()-t
+a=PublicAccess(latency_raw,time.monotonic()+60,sleep=lambda _:None)
+pool=ParallelFetch329(a,6);t=time.monotonic()
+for row in sources329:pool.submit(row)
+try:pool.submit(sources329[0]);raise AssertionError('host limit ignored')
+except ValueError:pass
+while pool.pending:assert pool.next()[1][3] is None
+pool.close();parallel=time.monotonic()-t
+assert peak[0]>=2 and parallel<serial*.65
+print(f'Latency fixture sequential {serial:.3f}s parallel {parallel:.3f}s ({peak[0]} hosts peak)')
+def redirect_raw(url,limit):
+    if url=='https://example.org/robots.txt':
+        raise urllib.error.HTTPError(url,301,'moved',{'Location':'https://www.example.org/robots.txt'},None)
+    if url.endswith('robots.txt'):return 'User-agent: *\nDisallow:', 'text/plain'
+    return 'ok','text/html'
+a=PublicAccess(redirect_raw,time.monotonic()+60,sleep=lambda _:None)
+assert a.read('https://example.org/show',100)==('ok','text/html')
+assert 'URLなし' in failure_kind329(urllib.error.HTTPError('https://x.example/',404,'missing',{},None))
+fixture='<title>BUMP OF CHICKEN Concert Setlist on July 13, 2019</title><ol>'+''.join('<li class="song"><a class="songLabel">'+x+'</a></li>' for x in ['A','B','C','D','E','F'])+'<li class="encore">Encore:</li><li class="song"><a class="songLabel">G</a></li></ol>'
+assert extract_setlist_fm329(fixture,'BUMP',datetime.date(2019,7,13),lambda x:'BUMP' in x)==[['A','B','C','D','E','F','(EN)G']]
+assert not extract_setlist_fm329(fixture,'BUMP',datetime.date(2019,7,12),lambda x:'BUMP' in x)
+if os.getenv('SAVED_REPLAY'):
+    rows=json.loads(pathlib.Path(os.environ['SAVED_REPLAY']).read_text())
+    july=next(x for x in rows if x['date']=='2019-07-13')
+    assert set(conflict_terms329(july['sources'],'BUMP',catalogue_titles('BUMP')))=={'真っ赤な空を見ただろうか','ダンデライオン'}
+print('Parallel scheduler, robots redirects, exact date parser, conflict focus passed')
