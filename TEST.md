@@ -26,3 +26,7 @@
 
 ### ver.331
 保存済み2019-09-21・09-22を追加。番号見出し、記事リンク文字、同名正式曲の保護、部分取得、robots不正応答の反復抑制を確認。既存の単独・グループ転記、キャッシュ、曲順、誤字、SE回帰を継続。途中保存の実GitHub pushは新規公演取得時に確認。
+
+## ver.332
+- parser-tests.yml で保存済み検索を使用。scripts/test-setlist-discovery.py、scripts/test-setlist.cjs、node scripts/test-auth.mjs。別ツアー、台帳登録済み曲、異なる日付、空の検索応答、途中保存、見出し混在を確認。
+- Public search smoke test は一時ディレクトリで履歴なしの短時間実検索を行う。検索条件のみ指定し、記事URLと正解は渡さない。取得と比較成立は別々に判定。公開データを変更しない。
