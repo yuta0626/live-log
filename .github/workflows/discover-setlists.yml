@@ -48,7 +48,7 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, song_alias
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
@@ -1057,7 +1057,7 @@ jobs:
               title=re.sub(r'\s*\*acoustic$', '',title)
               if re.fullmatch(r'(?:[a-z]\.)+[a-z]\.?' ,title):
                   title=title.rstrip('.')
-              return song_alias(title.strip(),artist)
+              return title.strip()
           normalized_groups={}
           for source in sources:
               if not source.get('songs') or not source.get('eligibleForOrderComparison'): continue
