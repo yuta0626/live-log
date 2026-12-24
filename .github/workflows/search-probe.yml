@@ -1,0 +1,34 @@
+name: Public search smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/search-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, time, urllib.request as req, urllib.parse as u
+          from setlist_discovery import PublicAccess, AGENT
+          class NoRedirect(req.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          def read(url,limit):
+              with req.build_opener(NoRedirect()).open(req.Request(url,headers={'User-Agent':AGENT}),timeout=8) as r:
+                  return r.read(limit).decode('utf8','replace'),r.headers.get_content_type()
+          a=PublicAccess(read,time.monotonic()+180)
+          for q in ['乃木坂46 2020年2月24日 セトリ','Coldplay 2024-06-29 setlist','YOASOBI 2024-11-10 セトリ']:
+              for base in ['https://api.mwmbl.org/api/v2/search/?q=','https://dailysetlist.net/wp-json/wp/v2/search?search=','https://www.yawarakai.com/wp-json/wp/v2/search?search=']:
+                  try:
+                      body,kind=a.read(base+u.quote(q),1000000)
+                      d=json.loads(body)
+                      rows=d.get('results',[]) if isinstance(d,dict) else d
+                      print(q,base,len(rows),str(rows[:1])[:250])
+                  except Exception as e:print(q,base,str(e)[:120])
+          PY
