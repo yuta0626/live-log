@@ -1055,6 +1055,14 @@ jobs:
                           normalized=unicodedata.normalize('NFKC',' '.join(pp.parts))
                           source['listDiagnostics']=dict(blocks=lp.blocks,artistPresent=artist.casefold() in normalized.casefold(),dateContexts=[normalized[max(0,m.start()-30):m.end()+30] for m in list(re.finditer(r'(?:19|20)\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}',normalized))[:12]])
                       candidates=extract(body)
+                      if len(candidates)>1:
+                          blocks=re.split(r'<h[2-5]\b[^>]*>\s*(?:セットリスト|セトリ|set ?list)\s*</h[2-5]>',body,flags=re.I)
+                          if len(blocks)==2:
+                              dated=re.findall(r'<(?:h[1-3]|title)\b[^>]*>(.*?)</(?:h[1-3]|title)>',blocks[0],re.I|re.S)
+                              if any(artist_evidence(h) and re.search(full_date_pattern,h) for h in dated):
+                                  scoped=extract('<p>'+artist+' '+str(date)+'</p>'+blocks[1])
+                                  if len(scoped)==1 and scoped[0] in candidates and len(scoped[0])>=6:
+                                      candidates=scoped;source['parseMethod']='dated-setlist-section'
                       title_text=re.sub(r'<[^>]*>',' ', ' '.join(re.findall(r'<title\b[^>]*>(.*?)</title>',body,re.I|re.S)))
                       source['pageTitle']=title_text[:500]
                       title_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})(?!\d)',unicodedata.normalize('NFKC',title_text))
@@ -1257,6 +1265,8 @@ jobs:
                               candidates=numbered;source['parseMethod']='single-event-numbered'
                       if re.search(r'リハーサル|rehearsal|(?:昼公演|昼の部).*?(?:夜公演|夜の部)',heading_text,re.I):
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='リハーサルまたは複数公演の混在'
+                      if host.removeprefix('www.')=='idoldays.jp' and source.get('parseMethod')!='site-scoped-list':
+                          candidates=[];source['fetchDetail']='本編とアンコールの区分を確認できず'
                       if wrong_title_date:
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='ページ表題の公演日が対象日と異なる'
                       source['candidateLengths332']=list(map(len,candidates))

@@ -580,6 +580,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         if not sitemap and mismatched_date(labelnorm,date): continue
         if excluded_source330({'title':label}):continue
         if not sitemap and not artist and not (same and exact and relevant):continue
+        if not artist and exact and relevant and re.search(r'年.*月.*日.+(?:セットリスト|セトリ)',label):continue
         if not same and not (artist and exact and relevant): continue
         if re.search(r'/wp-admin|/wp-login|/login|/logout|/register|/biography|/profile|/discography|/privacy|/contact',p.path,re.I): continue
         if not sitemap and not relevant and not exact and not year: continue
@@ -639,13 +640,6 @@ def seeds(names,date,history):
     elif artist=='乃木坂46':
         defaults+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com','48pedia.org']
         wp+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com']
-    if artist=='BUMP OF CHICKEN' and str(date) in ('2019-07-12','2019-07-13'):
-        known={'2019-07-12':('1100700','1b827194'),'2019-07-13':('1100701','2b82707a')}
-        event,slug=known[str(date)]
-        add('https://www.livefans.jp/events/'+event,artist+' '+str(date),95,False,'verified-link-hint')
-        add('https://www.setlist.fm/setlist/bump-of-chicken/2019/metlife-dome-tokorozawa-japan-'+slug+'.html',artist+' '+str(date),95,False,'verified-link-hint')
-        add('https://www.livefans.jp/groups/147277/',artist+' 2019 aurora ark',70,True,'verified-tour-hint')
-        add('https://kerorin1010.com/2019/07/11/bumplive2019saitama/',artist+' 2019 メットライフドーム',60,False,'verified-multi-date-hint')
     for host in defaults: hosts.setdefault(host,None)
     query=f'{artist} {date.year}年{date.month}月{date.day}日 セトリ'
     same=next((x for x in matching if x.get('date')==str(date)),None)
@@ -719,6 +713,10 @@ def article332(body,date,artist_match):
     dates=set(re.findall(r'(?<!\d)(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)',headline))
     if {tuple(map(int,d)) for d in dates}!={(date.year,date.month,date.day)}:return []
     body=re.sub(r'<(script|style|nav|aside|footer)\b[^>]*>.*?</\1>','',body,flags=re.I|re.S)
+    sections=list(re.finditer(r'<h[2-5]\b[^>]*>\s*(?:セットリスト|セトリ|set ?list)\s*</h[2-5]>',body,re.I))
+    if len(sections)>1:return []
+    if sections:
+        body=re.split(r'<h[2-5]\b[^>]*>\s*(?:アーティスト検索|カレンダー|関連記事)|サブコンテンツ|サイドバー',body[sections[0].end():],flags=re.I)[0]
     articles=re.findall(r'<article\b[^>]*>(.*?)</article>',body,re.I|re.S)
     if len(articles)==1:body=articles[0]
     body=re.split(r'<h[2-5]\b[^>]*>\s*(?:関連記事|おすすめ記事|Related Posts)',body,flags=re.I)[0]

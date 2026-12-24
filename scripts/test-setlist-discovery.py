@@ -268,3 +268,7 @@ assert article332(body,datetime.date(2024,2,1),lambda s:'Test' in s)
 assert not article332(body,datetime.date(2024,2,2),lambda s:True)
 assert len(engine_links332(json.dumps({'results':[{'url':'https://example.org/show','title':'Test 2024 セトリ'}]}),['Test'],datetime.date(2024,2,1),'engine'))==1
 print('332 tour SE, catalogue protection, checkpoint restore and generic search passed')
+section=body.replace('</title>','</title><h3>セットリスト</h3>')+'<p>アンコール</p><p>8.Finale</p>'
+assert article332(section+'<h3>カレンダー</h3>2025年2月2日',datetime.date(2024,2,1),lambda s:True)[0][-1]=='(EN)Finale'
+assert not article332(section+section,datetime.date(2024,2,1),lambda s:True)
+assert not engine_links332('{"results":[]}', ['Test'],d,'engine')
