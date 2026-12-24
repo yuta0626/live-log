@@ -199162,15 +199162,44 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-24T15:03:51.641522+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "BUMP",
       "date": "2024-04-16",
       "requestId": "f233e500-8f4e-4836-8b97-0c851c75b290",
-      "searchedAt": "2026-12-24T15:03:49.163034+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 299,
+        "discovered": 722,
+        "remaining": 449,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 376,
+        "deferredGeneric": 63,
+        "freshPages": 273,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 161.26,
+        "parseSeconds": 13.51,
+        "comparisonSeconds": 0.03,
+        "resumed": false,
+        "engineQueries": 1,
+        "engineHits": 0,
+        "checkpointsSaved": 2,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 123.6,
+        "deferred404": 3,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240416/",
@@ -199219,7 +199248,170 @@
             "(EN)ガラスのブルース",
             "(EN)流星群"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager",
+            "flyby",
+            "(EN)ガラスのブルース",
+            "(EN)流星群"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "arrows",
+                "title": "arrows",
+                "key": "arrows",
+                "encore": false
+              },
+              {
+                "raw": "東京賛歌",
+                "title": "東京賛歌",
+                "key": "東京賛歌",
+                "encore": false
+              },
+              {
+                "raw": "真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": false
+              },
+              {
+                "raw": "かさぶたぶたぶ",
+                "title": "かさぶたぶたぶ",
+                "key": "かさぶたぶたぶ",
+                "encore": false
+              },
+              {
+                "raw": "アリア",
+                "title": "アリア",
+                "key": "アリア",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "銀河鉄道",
+                "title": "銀河鉄道",
+                "key": "銀河鉄道",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥 reprise",
+                "title": "星の鳥 reprise",
+                "key": "星の鳥reprise",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "voyager",
+                "title": "voyager",
+                "key": "voyager",
+                "encore": false
+              },
+              {
+                "raw": "flyby",
+                "title": "flyby",
+                "key": "flyby",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              },
+              {
+                "raw": "(EN)流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2024",
@@ -199700,7 +199892,163 @@
             "ガラスのブルース 2011ver.",
             "流星群"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager＋flyby アンコール",
+            "ガラスのブルース 2011ver.",
+            "流星群"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "arrows",
+                "title": "arrows",
+                "key": "arrows",
+                "encore": false
+              },
+              {
+                "raw": "東京賛歌",
+                "title": "東京賛歌",
+                "key": "東京賛歌",
+                "encore": false
+              },
+              {
+                "raw": "真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": false
+              },
+              {
+                "raw": "かさぶたぶたぶ",
+                "title": "かさぶたぶたぶ",
+                "key": "かさぶたぶたぶ",
+                "encore": false
+              },
+              {
+                "raw": "アリア",
+                "title": "アリア",
+                "key": "アリア",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "銀河鉄道",
+                "title": "銀河鉄道",
+                "key": "銀河鉄道",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥 reprise",
+                "title": "星の鳥 reprise",
+                "key": "星の鳥reprise",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "voyager＋flyby アンコール",
+                "title": "voyager+flyby",
+                "key": "voyager+flyby",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース 2011ver.",
+                "title": "ガラスのブルース 2011ver.",
+                "key": "ガラスのブルース2011ver.",
+                "encore": true
+              },
+              {
+                "raw": "流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?p=16909",
@@ -199775,7 +200123,163 @@
             "ガラスのブルース",
             "流星群"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥〜reprise〜",
+            "カルマ",
+            "voyager/flyby",
+            "ガラスのブルース",
+            "流星群"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "arrows",
+                "title": "arrows",
+                "key": "arrows",
+                "encore": false
+              },
+              {
+                "raw": "東京賛歌",
+                "title": "東京賛歌",
+                "key": "東京賛歌",
+                "encore": false
+              },
+              {
+                "raw": "真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": false
+              },
+              {
+                "raw": "かさぶたぶたぶ",
+                "title": "かさぶたぶたぶ",
+                "key": "かさぶたぶたぶ",
+                "encore": false
+              },
+              {
+                "raw": "アリア",
+                "title": "アリア",
+                "key": "アリア",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "銀河鉄道",
+                "title": "銀河鉄道",
+                "key": "銀河鉄道",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥〜reprise〜",
+                "title": "星の鳥〜reprise〜",
+                "key": "星の鳥〜reprise〜",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "voyager/flyby",
+                "title": "voyager/flyby",
+                "key": "voyager/flyby",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              },
+              {
+                "raw": "流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": false
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": false
+          }
         },
         {
           "url": "https://lsecret-gardenl.com/%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%83%E3%82%AF%E8%A1%9B%E6%98%9F2024%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
@@ -199823,7 +200327,163 @@
             "(EN)ガラスのブルース",
             "(EN)流星群"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 ~reprise~",
+            "カルマ",
+            "voyager, flyby",
+            "(EN)ガラスのブルース",
+            "(EN)流星群"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "星の鳥",
+                "title": "星の鳥",
+                "key": "星の鳥",
+                "encore": false
+              },
+              {
+                "raw": "メーデー",
+                "title": "メーデー",
+                "key": "メーデー",
+                "encore": false
+              },
+              {
+                "raw": "才悩人応援歌",
+                "title": "才悩人応援歌",
+                "key": "才悩人応援歌",
+                "encore": false
+              },
+              {
+                "raw": "ダイヤモンド",
+                "title": "ダイヤモンド",
+                "key": "ダイヤモンド",
+                "encore": false
+              },
+              {
+                "raw": "ハルジオン",
+                "title": "ハルジオン",
+                "key": "ハルジオン",
+                "encore": false
+              },
+              {
+                "raw": "ハンマーソングと痛みの塔",
+                "title": "ハンマーソングと痛みの塔",
+                "key": "ハンマーソングと痛みの塔",
+                "encore": false
+              },
+              {
+                "raw": "プラネタリウム",
+                "title": "プラネタリウム",
+                "key": "プラネタリウム",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "arrows",
+                "title": "arrows",
+                "key": "arrows",
+                "encore": false
+              },
+              {
+                "raw": "東京賛歌",
+                "title": "東京賛歌",
+                "key": "東京賛歌",
+                "encore": false
+              },
+              {
+                "raw": "真っ赤な空を見ただろうか",
+                "title": "真っ赤な空を見ただろうか",
+                "key": "真っ赤な空を見ただろうか",
+                "encore": false
+              },
+              {
+                "raw": "かさぶたぶたぶ",
+                "title": "かさぶたぶたぶ",
+                "key": "かさぶたぶたぶ",
+                "encore": false
+              },
+              {
+                "raw": "アリア",
+                "title": "アリア",
+                "key": "アリア",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "銀河鉄道",
+                "title": "銀河鉄道",
+                "key": "銀河鉄道",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "星の鳥 ~reprise~",
+                "title": "星の鳥 ~reprise~",
+                "key": "星の鳥~reprise~",
+                "encore": false
+              },
+              {
+                "raw": "カルマ",
+                "title": "カルマ",
+                "key": "カルマ",
+                "encore": false
+              },
+              {
+                "raw": "voyager, flyby",
+                "title": "voyager, flyby",
+                "key": "voyagerflyby",
+                "encore": false
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              },
+              {
+                "raw": "(EN)流星群",
+                "title": "流星群",
+                "key": "流星群",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://lignea.co.jp/?s=BUMP+OF+CHICKEN",
@@ -204878,7 +205538,13 @@
             "attempted": 750,
             "seconds": 670.1390000000006,
             "timed": 749
-          }
+          },
+          "fetchSeconds": 0.357,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T15:03:51.527560+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 59165,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/",
@@ -210712,7 +211378,367 @@
           "receivedCharacters": 2916,
           "parseStatus": "discovery only"
         }
-      ]
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240416/",
+          "title": "BUMP OF CHICKEN 2024-04-16 セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/102197",
+          "title": "\n\t\t\t\t\t\t\tBUMP セトリ 2024｜BUMP OF CHICKEN ホームシック衛星2024 全公演セットリスト\t\t\t\t\t\t",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16909",
+          "title": "\n\t\t\t\t\t\tBUMP OF CHICKEN TOUR ホームシック衛星2024 セットリストまとめ\t\t\t\t\t",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%83%E3%82%AF%E8%A1%9B%E6%98%9F2024%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "\n \n\n   \n                  セットリスト    \n\n   \n     \n      BUMP OF CHICKEN TOUR ホームシック衛星2024 全公演セトリ     \n         \n      この記事ではBUMP OF CHICKENの全国ツアー・ホームシック",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager",
+            "flyby",
+            "(en)ガラスのブルース",
+            "(en)流星群"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager+flyby アンコール",
+            "ガラスのブルース 2011ver.",
+            "流星群"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥〜reprise〜",
+            "カルマ",
+            "voyager/flyby",
+            "ガラスのブルース",
+            "流星群"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 ~reprise~",
+            "カルマ",
+            "voyager, flyby",
+            "(en)ガラスのブルース",
+            "(en)流星群"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager",
+            "flyby",
+            "ガラスのブルース",
+            "流星群"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 reprise",
+            "カルマ",
+            "voyager+flyby アンコール",
+            "ガラスのブルース 2011ver.",
+            "流星群"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥〜reprise〜",
+            "カルマ",
+            "voyager/flyby",
+            "ガラスのブルース",
+            "流星群"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "星の鳥",
+            "メーデー",
+            "才悩人応援歌",
+            "ダイヤモンド",
+            "ハルジオン",
+            "ハンマーソングと痛みの塔",
+            "プラネタリウム",
+            "花の名",
+            "arrows",
+            "東京賛歌",
+            "真っ赤な空を見ただろうか",
+            "かさぶたぶたぶ",
+            "アリア",
+            "天体観測",
+            "銀河鉄道",
+            "supernova",
+            "星の鳥 ~reprise~",
+            "カルマ",
+            "voyager, flyby",
+            "ガラスのブルース",
+            "流星群"
+          ],
+          "domains": [
+            "lsecret-gardenl.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240416/",
+            "https://www.yawarakai.com/102197"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240416/",
+            "https://motoryokoblog.com/?p=16909"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20240416/",
+            "https://lsecret-gardenl.com/%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%83%E3%82%AF%E8%A1%9B%E6%98%9F2024%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://www.yawarakai.com/102197",
+            "https://motoryokoblog.com/?p=16909"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://www.yawarakai.com/102197",
+            "https://lsecret-gardenl.com/%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%83%E3%82%AF%E8%A1%9B%E6%98%9F2024%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16909",
+            "https://lsecret-gardenl.com/%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%83%E3%82%AF%E8%A1%9B%E6%98%9F2024%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 4,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "official date or venue not found",
+      "officialTrace": [
+        "official index year candidates: 2",
+        "https://www.bumpofchicken.com/live_information/1320",
+        "robots received",
+        "page characters: 241223",
+        "schedule text preview: 'SCHEDULE\\n\\n2024/9/7(土) 埼玉公演 ベルーナドーム\\nOPEN 16:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/9/8(日) 埼玉公演 ベルーナドーム\\nOPEN 16:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/9/15(日) 愛知公演 バンテリンドーム ナゴヤ\\nOPEN 16:00 / START 18:00\\nジェイルハウス:052-936-6041\\n\\n2024/9/16(月・祝) 愛知公演 バンテリンドーム ナゴヤ\\nOPEN 16:0'",
+        "schedule parser revision: 311",
+        "date rows: 0",
+        "https://www.bumpofchicken.com/live_information/952",
+        "robots received",
+        "page characters: 238827",
+        "target date context: ' 18:00\\nキョードー西日本:0570-09-2424\\n\\n2024/4/16(火) 宮城公演 ゼビオアリーナ仙台\\nOPEN 17:30 / START 18:30\\nジー・アイ・ピー:0570-01-9999\\n\\n2024/4/17(水) 宮城公演 ゼビオアリーナ仙台\\nOPEN 17:30 / START 18:30\\nジー・アイ・ピー:0570-01-9999\\n\\n2024/4/24(水) 東京公演'",
+        "schedule text preview: 'SCHEDULE\\n\\n2024/2/11(日・祝) 神奈川公演 Kアリーナ横浜\\nOPEN 17:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/2/12(月) 神奈川公演 Kアリーナ横浜\\nOPEN 17:00 / START 18:00\\nライブマスターズ:03-6379-4744\\nディスクガレージ:https://www.diskgarage.com/\\n\\n2024/2/24(土) 愛知公演 ポートメッセなごや第一展示館\\nOPEN 17:00 / START 18:00\\nジェイルハウス:052-936-6041\\n\\n2024/2/25(日) 愛知公演 ポートメッセなごや第一展示館\\nO'",
+        "schedule parser revision: 311",
+        "date rows: 0"
+      ],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
