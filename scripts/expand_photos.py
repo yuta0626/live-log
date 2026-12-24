@@ -1,4 +1,8 @@
 import os,json,re,time,urllib.request,urllib.parse,datetime
+from pathlib import Path
+if Path('photos/local-only.json').exists():
+ print('External photo collection paused: user-supplied manifest is active.')
+ raise SystemExit(0)
 from photo_quality import assess, build_references, feedback_validation, published_photo, in_window, group_evidence
 from pathlib import Path
 key=os.environ['SERPAPI_KEY']
