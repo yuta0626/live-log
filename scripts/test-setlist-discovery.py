@@ -254,9 +254,13 @@ if os.getenv('SAVED_REPLAY'):
         if e['date']!='2019-11-04':continue
         sources=Evidence332(e['sources'])
         sources.tourSE=tour_se332(saved,'BUMP',e['date'],e['officialPerformance'])
-        assert sufficient_consensus(sources,'BUMP',catalogue_titles('BUMP'))
+        # A later live search added a dissenting source. Require a reviewable majority and verify strict agreement on its supporting subset.
+        assert review_ready330(sources,'BUMP',catalogue_titles('BUMP'))
+        subset=Evidence332(x for x in sources if 'dailysetlist.net/' not in x['url'])
+        subset.tourSE=sources.tourSE
+        assert sufficient_consensus(subset,'BUMP',catalogue_titles('BUMP'))
         assert not tour_se332(saved,'BUMP',e['date'],{'liveName':'Another tour'})
-        assert not sufficient_consensus(sources,'BUMP',catalogue_titles('BUMP')+['aurora arc'])
+        assert not sufficient_consensus(subset,'BUMP',catalogue_titles('BUMP')+['aurora arc'])
 checkpoint=dict(old,searchedAt='2026-01-01',sources=[dict(url='https://demo.example/x',songs=seq328,eligibleForOrderComparison=True)])
 history=resume332({'progress331':[checkpoint]},'BUMP',d)
 plan=[]

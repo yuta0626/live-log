@@ -40,8 +40,25 @@ def url_key(url):
     p=u.urlsplit(value)
     return (p.hostname.removeprefix('www.'),p.path.rstrip('/') or '/',tuple(sorted(u.parse_qsl(p.query,keep_blank_values=True))))
 
+def in_range333(text,date):
+    for y,m,d,y2,m2,d2 in re.findall(r'(?<!\d)(?:(\d{4})[年./-])?(\d{1,2})[月./-](\d{1,2})日?\s*[~〜～–—-]\s*(?:(\d{4})[年./-])?(?:(\d{1,2})[月./-])?(\d{1,2})(?!\d)',norm(text)):
+        try:
+            end_month=int(m2 or m)
+            rollover=end_month<int(m)
+            year=int(y or date.year-(rollover and date.month<=end_month))
+            start=datetime.date(year,int(m),int(d))
+            end=datetime.date(int(y2 or year+rollover),end_month,int(d2))
+            if start<=date<=end:return True
+        except ValueError:continue
+    return False
+
+def noise333(url):
+    p=u.urlsplit(url)
+    return bool(re.search(r'(?:^|\.)(?:tiktok\.com|instagram\.com|x\.com|twitter\.com|youtube\.com|facebook\.com|youtu\.be)$',p.hostname or '') or re.search(r'/(?:profile|biography|goods|shop|discography|wp-admin|wp-login|login|register|privacy|contact)(?:/|$)',p.path,re.I))
+
 def mismatched_date(text,date,sitemap=False):
     text=norm(text)
+    if in_range333(text,date):return False
     # A range or multiple years can be a tour archive: do not exclude if the target year is present.
     years=set(map(int,re.findall(r'(?<!\d)((?:19|20)\d{2})(?!\d)',text)))
     if years and date.year not in years: return True
@@ -313,11 +330,11 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         if old.get('songs'):
             # A partial extract remains useful even if the one-time refresh fails.
             item['reusedSavedRows']=True;count+=1
-            if old['url'] in partial and old.get('parserRevision330')!=332:
+            if old['url'] in partial and old.get('parserRevision330')!=333:
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
-            retry=direct_candidate330(item,names,date) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=331))
+            retry=(direct_candidate330(item,names,date) or 'Timeout' in status or (old.get('parserRevision330')!=333 and (item.get('discoveryMethod') in ('site-search','artist-archive') or (status=='received HTML' and not item.get('discoveryOnly') and item.get('searchRelevance',0)>=35)))) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=333))
             if retry: item.pop('fetchStatus',None)
             else:
                 item['reusedPriorAttempt']=True;attempts+=1
@@ -327,7 +344,7 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
     return count,links,attempts
 
 def meaningful_candidate330(source,names,date,known_hosts):
-    if excluded_source330(source):return False
+    if noise333(source['url']) or excluded_source330(source):return False
     host=u.urlsplit(source['url']).hostname.removeprefix('www.')
     if host in ('search.yahoo.co.jp','google.com','bing.com','duckduckgo.com','instagram.com','x.com','twitter.com','youtube.com'):return False
     if direct_candidate330(source,names,date):return True
@@ -500,7 +517,12 @@ def fetch_source329(access,source):
             try:
                 # Larger XML indexes are still bounded; no unlimited HTML download.
                 limit=6000000 if source.get('discoveryOnly') and re.search(r'sitemap|\.xml',u.urlsplit(target).path,re.I) else 2000000
-                body,kind=access.read(target,limit);return target,body,kind,None,round(time.monotonic()-start,3)
+                try:body,kind=access.read(target,limit)
+                except (TimeoutError,urllib.error.URLError) as err:
+                    if not isinstance(getattr(err,'reason',err),TimeoutError) or source.get('searchRelevance',0)<80 or source.get('retry333'):raise
+                    source['retry333']=True
+                    body,kind=access.read(target,limit)
+                return target,body,kind,None,round(time.monotonic()-start,3)
             except urllib.error.HTTPError as e:
                 if e.code not in (301,302,303,307,308) or hop==3:raise
                 target=safe_redirect(target,e.headers.get('Location',''),original,seen);seen.add(target)
@@ -561,7 +583,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
     out={}
     for href,label,xml_index in entries:
         url=canonical(u.urljoin(base,href))
-        if not url or url_key(url)==url_key(base): continue
+        if not url or noise333(url) or url_key(url)==url_key(base): continue
         p=u.urlsplit(url)
         labelnorm=norm(label+' '+p.path)
         artist=any(key(n) and key(n) in key(labelnorm) for n in names)
@@ -569,6 +591,11 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         exact=bool(re.search(rf'{date.year}[年./_-]?0?{date.month}[月./_-]?0?{date.day}(?!\d)',labelnorm))
         date_label=bool(re.search(rf'(?<!\d)0?{date.month}[月./-]0?{date.day}(?!\d)',labelnorm))
         relevant=bool(re.search(r'セトリ|セットリスト|set[ -]?list|ライブ|live|concert|tour',labelnorm))
+        strong=bool(re.search(r'セトリ|セットリスト|set[ -]?list|ライブレポ',labelnorm))
+        scoped=any(key(n)==key(p.hostname.split('.')[0]) for n in names if key(n))
+        if scoped and strong and year:artist=True
+        if not xml_index and not exact and not (strong or (relevant and (year or date_label))):continue
+        if not xml_index and not year and not date_label and not strong:continue
         # Avoid login, search pagination unrelated to the target, and navigation links.
         same=p.hostname==u.urlsplit(base).hostname
         sitemap=xml_index and same and bool(re.search(r'sitemap|\.xml',p.path,re.I))
@@ -633,9 +660,15 @@ def seeds(names,date,history):
                 add(url,old.get('title',''),50 if str(date.year) in norm(old.get('title','')+' '+p.path) else 24,False,'artist-archive')
     defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp','www.setlist.fm']
     wp=['dailysetlist.net','motoryokoblog.com','www.yawarakai.com']
+    wp.append('makeitmetal.jp')
     defaults+=wp
+    slug=next((re.sub(r'[^a-z0-9]+','-',n.lower()).strip('-') for n in names if re.fullmatch(r'[A-Za-z0-9 ]+',n)),None)
+    if slug:
+        add(f'https://makeitmetal.jp/live/{slug}-setlist-{date:%Y%m%d}/',f'{artist} {date} セトリ',120,False,'artist-archive')
+    if '乃木坂' in artist_keys:
+        add('https://nogizaka46.u-ff.com/setlist/',artist,105,True,'artist-archive')
     if '乃木坂' in artist_keys:wp+=['nogizaka46.u-ff.com','meaning-of-goodbye.com','n46hako.com']
-    for q,rank in [(artist+' '+str(date)+' setlist',125),(artist+' セトリ',62)]:
+    for q,rank in [(artist+' '+str(date)+' セトリ',48)]:
         add('https://api.mwmbl.org/api/v2/search/?'+u.urlencode({'q':q}),q,rank,True,'engine-query')
     if artist=='BUMP OF CHICKEN':
         defaults+=['www.yawarakai.com','lsecret-gardenl.com','fuk-iju.com','lignea.co.jp','seesaawiki.jp']
@@ -705,8 +738,8 @@ def engine_links332(body,names,date,origin):
     for r in data.get('results',[]):
         if not isinstance(r,dict):continue
         url=canonical(r.get('url',''))
-        if not url:continue
-        label=' '.join(str(r.get(k,'')) for k in ('title','extract','description'))
+        if not url or noise333(url):continue
+        label=' '.join(str(r.get(k,'')) for k in ('title','extract','description','content'))
         text=norm(label+' '+u.urlsplit(url).path)
         if not any(key(n) and key(n) in key(text) for n in names) or mismatched_date(text,date):continue
         if not re.search(r'セトリ|セットリスト|set[ -]?list|ライブレポ',text) or excluded_source330({'title':label}):continue

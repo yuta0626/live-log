@@ -52,7 +52,7 @@ jobs:
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           # A completed search remains authoritative; resume only a newer matching checkpoint.
-          from setlist_discovery import Evidence332, tour_se332, resume332, engine_links332, article332
+          from setlist_discovery import in_range333, noise333, Evidence332, tour_se332, resume332, engine_links332, article332
           search_history=resume332(history,artist,date)
           sources=Evidence332(seeds(names,date,search_history))
           catalogue=catalogue_titles(artist)
@@ -374,11 +374,14 @@ jobs:
               def clean(cell):
                   return ' '.join(unicodedata.normalize('NFKC',html.unescape(re.sub(r'<[^>]+>','',cell))).split())
               parts=re.split(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]>',body,flags=re.S|re.I)
+              title=clean(' '.join(re.findall(r'<title\b[^>]*>(.*?)</title>',body,re.I|re.S)))
+              inherit=artist_evidence(title) and not re.search(r'フェス|festival|出演者|対バン|[×＆&]|vs\.?',title,re.I)
               blocks=[]
               for heading,section in zip(parts[1::2],parts[2::2]):
                   h=clean(heading)
                   dates=re.findall(r'(?<!\d)((?:19|20)\d{2})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)',h)
-                  if not artist_evidence(h) or [tuple(map(int,d)) for d in dates]!=[(target_date.year,target_date.month,target_date.day)]: continue
+                  dated_only=bool(re.match(r'^\s*(?:【|■)?\d{4}[年./-]',h)) and not re.search(r'出演|対バン|昼公演.*夜公演|リハーサル|予想',h)
+                  if not (artist_evidence(h) or (inherit and dated_only)) or [tuple(map(int,d)) for d in dates]!=[(target_date.year,target_date.month,target_date.day)]: continue
                   tables=re.findall(r'<table\b[^>]*>(.*?)</table>',section,re.I|re.S)
                   if len(tables)!=1: continue
                   songs=[]
@@ -696,7 +699,7 @@ jobs:
           timed_out=False
           def enqueue(child):
               url=canonical(child['url'])
-              if not url or url_key(url) in queued: return
+              if not url or noise333(url) or url_key(url) in queued: return
               child['url']=url
               queued.add(url_key(url))
               queue.append(child)
@@ -855,6 +858,7 @@ jobs:
               return official_performance,official_status,official_trace
           from concurrent.futures import ThreadPoolExecutor
           official_executor=ThreadPoolExecutor(max_workers=1)
+          expanded333=False
           official_future=official_executor.submit(official_lookup329)
           cursor=0
           parallel=ParallelFetch329(access,workers=6)
@@ -908,6 +912,13 @@ jobs:
                   return relevance+(100 if direct_candidate330(item,names,date) or item.get('refreshPartial330') else 0)-min(8,latency)-12*visited_hosts[h]-(50 if h in successful_hosts and item.get('discoveryOnly') else 0)-(25 if item.get('discoveryOnly') and relevance<30 else 0)
               if official_future.done() and not sources.tourSE:
                   sources.tourSE=tour_se332(search_history,artist,date,official_future.result()[0])
+              if official_future.done() and not expanded333:
+                  expanded333=True
+                  info=official_future.result()[0] or {}
+                  tour=info.get('liveName','')
+                  if tour:
+                      for site in sorted({urllib.parse.urlsplit(z['url']).hostname for z in sources if z.get('discoveryMethod')=='site-search'}):
+                          enqueue(dict(url='https://'+site+'/?'+urllib.parse.urlencode({'s':tour}),title=tour,discoveryMethod='tour-query',discoveryOnly=True,searchRelevance=90))
               strict=sufficient_consensus(sources,artist,catalogue)
               review=review_ready330(sources,artist,catalogue)
               if review and review_seconds is None:
@@ -956,7 +967,7 @@ jobs:
                   break
               source,(target,body,kind,error,fetch_elapsed)=parallel.next()
               source['fetchSeconds']=fetch_elapsed
-              source['parserRevision330']=332
+              source['parserRevision330']=333
               source['priorAttemptAt330']=datetime.datetime.now(datetime.timezone.utc).isoformat()
               fresh_pages+=1
               u=urllib.parse.urlsplit(source['url']);host=u.hostname
@@ -973,7 +984,7 @@ jobs:
                   source['receivedCharacters']=len(body)
                   if source.get('discoveryMethod')=='engine-query':
                       links=engine_links332(body,names,date,target)
-                      source.update(engineHits=len(links),fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
+                      source.update(rawHits333=len(json.loads(body).get('results',[])),engineHits=len(links),fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
                       for child in links:enqueue(child)
                       continue
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
@@ -1066,7 +1077,7 @@ jobs:
                       title_text=re.sub(r'<[^>]*>',' ', ' '.join(re.findall(r'<title\b[^>]*>(.*?)</title>',body,re.I|re.S)))
                       source['pageTitle']=title_text[:500]
                       title_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})(?!\d)',unicodedata.normalize('NFKC',title_text))
-                      wrong_title_date=len(set(title_dates))==1 and tuple(map(int,title_dates[0]))!=(date.year,date.month,date.day)
+                      wrong_title_date=not in_range333(title_text,date) and len(set(title_dates))==1 and tuple(map(int,title_dates[0]))!=(date.year,date.month,date.day)
                       if host.removeprefix('www.')=='setlist.fm':
                           candidates=extract_setlist_fm329(body,artist,date,artist_evidence)
                           if candidates:
