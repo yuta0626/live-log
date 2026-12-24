@@ -107577,15 +107577,44 @@
       "officialStatus": "not attempted",
       "officialTrace": [],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-24T13:37:07.845626+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "乃木坂",
       "date": "2021-11-20",
       "requestId": "18b6c7f6-820e-4f51-b5ce-cc5748c9d909",
-      "searchedAt": "2026-12-24T13:36:38.546806+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 300,
+        "discovered": 402,
+        "remaining": 121,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 118,
+        "deferredGeneric": 0,
+        "freshPages": 281,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 323.1,
+        "parseSeconds": 24.84,
+        "comparisonSeconds": 0.24,
+        "resumed": false,
+        "engineQueries": 2,
+        "engineHits": 0,
+        "checkpointsSaved": 3,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 211.9,
+        "deferred404": 3,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://api.mwmbl.org/api/v2/search/?q=%E4%B9%83%E6%9C%A8%E5%9D%8246+2021-11-20+setlist",
@@ -108737,7 +108766,13 @@
             "attempted": 155,
             "seconds": 193.0850000000002,
             "timed": 154
-          }
+          },
+          "fetchSeconds": 0.804,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:05.023601+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 132240,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://meaning-of-goodbye.com/post-sitemap.xml",
@@ -108883,7 +108918,13 @@
             "attempted": 155,
             "seconds": 193.0850000000002,
             "timed": 154
-          }
+          },
+          "fetchSeconds": 0.623,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:05.683106+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 840,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://dailysetlist.net/sitemap-archives.xml",
@@ -109000,7 +109041,13 @@
             "attempted": 155,
             "seconds": 193.0850000000002,
             "timed": 154
-          }
+          },
+          "fetchSeconds": 1.751,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:07.437470+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 637104,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music.rakuten.co.jp/",
@@ -111407,7 +111454,233 @@
             "(EN)30ダンケシェーン",
             "(EN)31乃木坂の詩"
           ],
-          "eligibleForOrderComparison": false
+          "eligibleForOrderComparison": false,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "1SE・Overture",
+            "2ごめんねFingers crossedYouTube ↗(外部サイト)",
+            "3ジコチューで行こう！YouTube ↗(外部サイト)",
+            "4太陽ノック",
+            "5おいでシャンプー",
+            "6シンクロニシティYouTube ↗(外部サイト)",
+            "7ざぶんざざぶんYouTube ↗(外部サイト)",
+            "8ファンタスティック3色パン",
+            "9自惚れビーチ",
+            "10ひと夏の長さより…",
+            "11何度目の青空か？",
+            "12日常",
+            "13裸足でSummerYouTube ↗(外部サイト)",
+            "14空扉YouTube ↗(外部サイト)",
+            "15ぐるぐるカーテン",
+            "16ゆっくりと咲く花",
+            "17毎日がBrand new dayYouTube ↗(外部サイト)",
+            "18I see…YouTube ↗(外部サイト)",
+            "19Route 246YouTube ↗(外部サイト)",
+            "20僕は僕を好きになるYouTube ↗(外部サイト)",
+            "21インフルエンサーYouTube ↗(外部サイト)",
+            "22きっかけYouTube ↗(外部サイト)",
+            "23Sing Out!YouTube ↗(外部サイト)",
+            "24夏のFree&Easy",
+            "25ガールズルール",
+            "26君に叱られたYouTube ↗(外部サイト)",
+            "27他人のそら似",
+            "(EN)28最後のTight HugYouTube ↗(外部サイト)",
+            "(EN)29僕だけの光",
+            "(EN)30ダンケシェーン",
+            "(EN)31乃木坂の詩"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "1SE・Overture",
+                "title": "SE・Overture",
+                "key": "se・overture",
+                "encore": false
+              },
+              {
+                "raw": "2ごめんねFingers crossedYouTube ↗(外部サイト)",
+                "title": "ごめんねFingers crossed",
+                "key": "ごめんねfingerscrossed",
+                "encore": false
+              },
+              {
+                "raw": "3ジコチューで行こう！YouTube ↗(外部サイト)",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "4太陽ノック",
+                "title": "太陽ノック",
+                "key": "太陽ノック",
+                "encore": false
+              },
+              {
+                "raw": "5おいでシャンプー",
+                "title": "おいでシャンプー",
+                "key": "おいでシャンプー",
+                "encore": false
+              },
+              {
+                "raw": "6シンクロニシティYouTube ↗(外部サイト)",
+                "title": "シンクロニシティ",
+                "key": "シンクロニシティ",
+                "encore": false
+              },
+              {
+                "raw": "7ざぶんざざぶんYouTube ↗(外部サイト)",
+                "title": "ざぶんざざぶん",
+                "key": "ざぶんざざぶん",
+                "encore": false
+              },
+              {
+                "raw": "8ファンタスティック3色パン",
+                "title": "ファンタスティック3色パン",
+                "key": "ファンタスティック3色パン",
+                "encore": false
+              },
+              {
+                "raw": "9自惚れビーチ",
+                "title": "自惚れビーチ",
+                "key": "自惚れビーチ",
+                "encore": false
+              },
+              {
+                "raw": "10ひと夏の長さより…",
+                "title": "ひと夏の長さより...",
+                "key": "ひと夏の長さより...",
+                "encore": false
+              },
+              {
+                "raw": "11何度目の青空か？",
+                "title": "何度目の青空か?",
+                "key": "何度目の青空か?",
+                "encore": false
+              },
+              {
+                "raw": "12日常",
+                "title": "日常",
+                "key": "日常",
+                "encore": false
+              },
+              {
+                "raw": "13裸足でSummerYouTube ↗(外部サイト)",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "14空扉YouTube ↗(外部サイト)",
+                "title": "空扉",
+                "key": "空扉",
+                "encore": false
+              },
+              {
+                "raw": "15ぐるぐるカーテン",
+                "title": "ぐるぐるカーテン",
+                "key": "ぐるぐるカーテン",
+                "encore": false
+              },
+              {
+                "raw": "16ゆっくりと咲く花",
+                "title": "ゆっくりと咲く花",
+                "key": "ゆっくりと咲く花",
+                "encore": false
+              },
+              {
+                "raw": "17毎日がBrand new dayYouTube ↗(外部サイト)",
+                "title": "毎日がBrand new day",
+                "key": "毎日がbrandnewday",
+                "encore": false
+              },
+              {
+                "raw": "18I see…YouTube ↗(外部サイト)",
+                "title": "I see...",
+                "key": "isee...",
+                "encore": false
+              },
+              {
+                "raw": "19Route 246YouTube ↗(外部サイト)",
+                "title": "Route 246",
+                "key": "route246",
+                "encore": false
+              },
+              {
+                "raw": "20僕は僕を好きになるYouTube ↗(外部サイト)",
+                "title": "僕は僕を好きになる",
+                "key": "僕は僕を好きになる",
+                "encore": false
+              },
+              {
+                "raw": "21インフルエンサーYouTube ↗(外部サイト)",
+                "title": "インフルエンサー",
+                "key": "インフルエンサー",
+                "encore": false
+              },
+              {
+                "raw": "22きっかけYouTube ↗(外部サイト)",
+                "title": "きっかけ",
+                "key": "きっかけ",
+                "encore": false
+              },
+              {
+                "raw": "23Sing Out!YouTube ↗(外部サイト)",
+                "title": "Sing Out!",
+                "key": "singout!",
+                "encore": false
+              },
+              {
+                "raw": "24夏のFree&Easy",
+                "title": "夏のFree&Easy",
+                "key": "夏のfree&easy",
+                "encore": false
+              },
+              {
+                "raw": "25ガールズルール",
+                "title": "ガールズルール",
+                "key": "ガールズルール",
+                "encore": false
+              },
+              {
+                "raw": "26君に叱られたYouTube ↗(外部サイト)",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "27他人のそら似",
+                "title": "他人のそら似",
+                "key": "他人のそら似",
+                "encore": false
+              },
+              {
+                "raw": "(EN)28最後のTight HugYouTube ↗(外部サイト)",
+                "title": "最後のTight Hug",
+                "key": "最後のtighthug",
+                "encore": true
+              },
+              {
+                "raw": "(EN)29僕だけの光",
+                "title": "僕だけの光",
+                "key": "僕だけの光",
+                "encore": true
+              },
+              {
+                "raw": "(EN)30ダンケシェーン",
+                "title": "ダンケシェーン",
+                "key": "ダンケシェーン",
+                "encore": true
+              },
+              {
+                "raw": "(EN)31乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": true,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://idoldays.jp/setlists/038659d3-b70c-4e00-8444-57e135835107/nogizaka46-9th-year-birthday-live-4th-members-2021",
@@ -112638,7 +112911,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 2.121,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:45.581782+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713274,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 9 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/10/",
@@ -112646,7 +112928,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.454,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:47.174876+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 712450,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 10 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/11/",
@@ -112671,7 +112962,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.425,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:48.743144+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713241,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 12 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/13/",
@@ -112679,7 +112979,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.552,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:50.438028+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713253,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 13 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/14/",
@@ -112687,7 +112996,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.468,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:52.045390+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713254,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 14 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/15/",
@@ -112712,7 +113030,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.425,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:53.612695+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713255,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 16 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/17/",
@@ -112737,7 +113064,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.325,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:55.078299+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713240,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 18 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/19/",
@@ -112762,7 +113098,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.299,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:56.525169+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713195,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 20 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/21/",
@@ -112787,7 +113132,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.43,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:58.098808+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713273,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 22 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/23/",
@@ -112812,7 +113166,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.337,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:59.579448+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713320,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 24 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/25/",
@@ -112820,7 +113183,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.431,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:01.150013+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713215,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 25 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/26/",
@@ -112845,7 +113217,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.299,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:02.587456+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713356,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 27 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/28/",
@@ -112870,7 +113251,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.349,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:04.076654+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 713256,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 29 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/30/",
@@ -114493,7 +114883,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.578,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:41.754923+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 715722,
+          "pageTitle": "【動画】乃木坂46(nogizaka46)(2021)【TikTok】 | ページ 125 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official/",
@@ -114501,7 +114900,16 @@
           "searchRelevance": 40,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/"
+          "discoveredFrom": "https://nogizaka46.u-ff.com/tiktok-nogizaka46official2021/",
+          "fetchSeconds": 1.489,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:36:43.387626+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 653625,
+          "pageTitle": "【ポータル】乃木坂46(nogizaka46)(2021-2025)【TikTok】 | 乃木坂46まとめ",
+          "fetchDetail": "対象日の記載を確認できず",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
         },
         {
           "url": "https://idoldays.jp/events/nogizaka46-9th-year-birthday-live-4th-members-2021/calendar.ics",
@@ -114541,8 +114949,43 @@
           "priorAttemptAt330": "2026-12-24T13:34:09.923226+00:00",
           "fetchStatus": "unsupported content type",
           "receivedCharacters": 647
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/sitemap.html",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.338,
+          "parserRevision330": 332,
+          "priorAttemptAt330": "2026-12-24T13:37:07.798614+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 3450,
+          "parseStatus": "discovery only"
         }
-      ]
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://idoldays.jp/setlists/06f3c625-5fbc-4164-800c-b73144544edd/nogizaka46-summer-tour-2021-final-tokyo-dome-day1",
+          "title": "",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [],
+      "normalizedComparison": [],
+      "pairwiseAlignment": [],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 1,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "not attempted",
+      "officialTrace": [],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
