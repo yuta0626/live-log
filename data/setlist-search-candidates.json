@@ -34577,6 +34577,2872 @@
         "image tags in raw/decoded HTML: 0/0"
       ],
       "fallbackPerformance": null
+    },
+    {
+      "artist": "BUMP",
+      "date": "2017-12-10",
+      "requestId": "79092cc0-63fb-436c-aae3-baf51d330ff7",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 154,
+        "discovered": 149,
+        "remaining": 11,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（取得済みサイトの汎用候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "extendedSearch": false
+      },
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/2017-setlist/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 59,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "resolvedUrl": "https://lsecret-gardenl.com/2017-setlist",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 532372,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "single candidate",
+          "songs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "(EN)Merry Christmas",
+            "(EN)ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "(EN)Merry Christmas",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "Ever Lasting Lie",
+                "title": "Ever Lasting Lie",
+                "key": "everlastinglie",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "pinkie",
+                "title": "pinkie",
+                "key": "pinkie",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "三ツ星カルテット",
+                "title": "三ツ星カルテット",
+                "key": "三ツ星カルテット",
+                "encore": false
+              },
+              {
+                "raw": "You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": false
+              },
+              {
+                "raw": "アンサー",
+                "title": "アンサー",
+                "key": "アンサー",
+                "encore": false
+              },
+              {
+                "raw": "分別奮闘記",
+                "title": "分別奮闘記",
+                "key": "分別奮闘記",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "fire sign",
+                "title": "fire sign",
+                "key": "firesign",
+                "encore": false
+              },
+              {
+                "raw": "リボン",
+                "title": "リボン",
+                "key": "リボン",
+                "encore": false
+              },
+              {
+                "raw": "(EN)Merry Christmas",
+                "title": "Merry Christmas",
+                "key": "merrychristmas",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/db/bumpofchicken/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 59,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 8818,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 52,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 52,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 97303,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://fuk-iju.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 52,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 84999,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lignea.co.jp/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 81959,
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://seesaawiki.jp/bump-lyrics/d/LIVE%202017",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "HTTP 404"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://fuk-iju.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 84098,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "title": "BUMP OF CHICKEN 2012 TOUR \"GOLD GLIDER TOUR\" 全 ...",
+          "searchRelevance": 38,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "resolvedUrl": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 501987,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "searchRelevance": 38,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 210352,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "GO",
+              "天体観測",
+              "ray",
+              "宇宙飛行士への手紙",
+              "Ever Lasting Lie",
+              "記念撮影",
+              "pinkie",
+              "花の名",
+              "三ツ星カルテット",
+              "You were here",
+              "アンサー",
+              "分別奮闘記",
+              "宝石になった日",
+              "虹を待つ人",
+              "fire sign",
+              "リボン",
+              "(EN)Merry Christmas",
+              "(EN)ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "(EN)Merry Christmas",
+            "(EN)ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "(EN)Merry Christmas",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "Ever Lasting Lie",
+                "title": "Ever Lasting Lie",
+                "key": "everlastinglie",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "pinkie",
+                "title": "pinkie",
+                "key": "pinkie",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "三ツ星カルテット",
+                "title": "三ツ星カルテット",
+                "key": "三ツ星カルテット",
+                "encore": false
+              },
+              {
+                "raw": "You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": false
+              },
+              {
+                "raw": "アンサー",
+                "title": "アンサー",
+                "key": "アンサー",
+                "encore": false
+              },
+              {
+                "raw": "分別奮闘記",
+                "title": "分別奮闘記",
+                "key": "分別奮闘記",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "fire sign",
+                "title": "fire sign",
+                "key": "firesign",
+                "encore": false
+              },
+              {
+                "raw": "リボン",
+                "title": "リボン",
+                "key": "リボン",
+                "encore": false
+              },
+              {
+                "raw": "(EN)Merry Christmas",
+                "title": "Merry Christmas",
+                "key": "merrychristmas",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 38,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 24412,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 38,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154465,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lignea.co.jp/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN 2017年12月10日 セトリ",
+          "searchRelevance": 38,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 30,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 46679,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 30,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154392,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lignea.co.jp/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 30,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 26,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 26,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://fuk-iju.com/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 26,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://lsecret-gardenl.com/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 24,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 24,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://fuk-iju.com/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 24,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://livevault.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1193,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://www.livefans.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "HTTP 404"
+        },
+        {
+          "url": "https://setoli.monster/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "HTTP 301"
+        },
+        {
+          "url": "https://dailysetlist.net/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10627,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lignea.co.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://seesaawiki.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 841,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "HTTP 404"
+        },
+        {
+          "url": "https://livelog41.seesaa.net/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4937,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setlist.fm/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "HTTP 404"
+        },
+        {
+          "url": "https://www.concertarchives.org/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "HTTP 403"
+        },
+        {
+          "url": "https://idoldays.jp/sitemap.xml",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 12,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 887983,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 76159,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          }
+        },
+        {
+          "url": "https://setoli.monster/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "HTTP 301"
+        },
+        {
+          "url": "https://dailysetlist.net/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 185290,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lignea.co.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://seesaawiki.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 8798,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 110466,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livelog41.seesaa.net/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 93963,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setlist.fm/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 0,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.concertarchives.org/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://idoldays.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 0
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 996113,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.livefans.jp/",
+          "title": "BUMP OF CHICKEN",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 1
+          },
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 40066,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170816",
+          "title": "\n             \n             \n             【画像資料】BUMP OF CHICKEN 年代別＆アルバム別楽曲演奏回数まとめ",
+          "searchRelevance": 40,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/2017-setlist",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 482823,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/db/bumpofchicken/lives/",
+          "title": "公演一覧へ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/db/bumpofchicken/",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 64836,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/db/bumpofchicken/tours/",
+          "title": "ツアー",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/db/bumpofchicken/",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 5815,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://fuk-iju.com/search/BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA/",
+          "title": "\"BUMP OF CHICKEN 2017年12月10日 セトリ\" の検索結果",
+          "searchRelevance": 112,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://fuk-iju.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 84922,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "parseStatus": "ambiguous"
+        },
+        {
+          "url": "https://www.bumpofchicken.com/live_information/2799",
+          "title": "BUMP OF CHICKEN公式の公演案内",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lignea.co.jp/bumpofchicken-setlist/",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 240836,
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lignea.co.jp/bump-of-chicken/",
+          "title": "バンプ ライブ情報｜ツアー日程・会場・チケット",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lignea.co.jp/bumpofchicken-setlist/",
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Site access blocked or rate limited"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16910",
+          "title": "\n\t\t\t\t\t\tBUMP OF CHICKEN TOUR 2017-2018 PATHFINDER セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2017%E5%B9%B412%E6%9C%8810%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 148654,
+          "siteParserDiagnostic": "unique dated heading block",
+          "genericCandidates": [
+            [
+              "GO",
+              "天体観測",
+              "ray",
+              "宇宙飛行士への手紙",
+              "Everlasting lie",
+              "記念撮影",
+              "pinkie",
+              "花の名",
+              "三ツ星カルテット",
+              "You were here",
+              "アンサー",
+              "分別奮闘記",
+              "宝石になった日",
+              "虹を待つ人",
+              "fire sign",
+              "リボン",
+              "Merry Christmas",
+              "ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "dated-numbered-site",
+          "orderStatus": "dated heading and sequential numbering",
+          "parseStatus": "single candidate",
+          "songs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Everlasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "Merry Christmas",
+            "ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Everlasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "Merry Christmas",
+            "ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "Everlasting lie",
+                "title": "Everlasting lie",
+                "key": "everlastinglie",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "pinkie",
+                "title": "pinkie",
+                "key": "pinkie",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "三ツ星カルテット",
+                "title": "三ツ星カルテット",
+                "key": "三ツ星カルテット",
+                "encore": false
+              },
+              {
+                "raw": "You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": false
+              },
+              {
+                "raw": "アンサー",
+                "title": "アンサー",
+                "key": "アンサー",
+                "encore": false
+              },
+              {
+                "raw": "分別奮闘記",
+                "title": "分別奮闘記",
+                "key": "分別奮闘記",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "fire sign",
+                "title": "fire sign",
+                "key": "firesign",
+                "encore": false
+              },
+              {
+                "raw": "リボン",
+                "title": "リボン",
+                "key": "リボン",
+                "encore": false
+              },
+              {
+                "raw": "Merry Christmas",
+                "title": "Merry Christmas",
+                "key": "merrychristmas",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": false
+          }
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_common.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 322,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2111&month=4",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2016&month=3",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2015&month=5",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2015&month=3",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2014&month=8",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2014&month=7",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2014&month=4",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2013&month=12",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 472,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2013&month=7",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2013&month=4",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2013&month=1",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=12",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=10",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=8",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=7",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 472,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=6",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=5",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 714,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=4",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 472,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=3",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=2",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 472,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2012&month=1",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 593,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=12",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 230,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=11",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 593,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=10",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=9",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 593,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=8",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 351,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=7",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 472,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=6",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 714,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=5",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 593,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_periodical.xml?year=2011&month=4",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://yaginorecords.hatenadiary.org/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 835,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/25941",
+          "title": "\n\t\t\t\t\t\t\tBUMP セトリ 2017-2018｜BUMP OF CHICKEN PATHFINDER 全公演セットリスト\t\t\t\t\t\t",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://www.yawarakai.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 95683,
+          "genericCandidates": [
+            [
+              "GO",
+              "天体観測",
+              "ray",
+              "宇宙飛行士への手紙",
+              "Ever Lasting Lie",
+              "記念撮影",
+              "pinkie",
+              "花の名",
+              "三ツ星カルテット",
+              "You were here",
+              "アンサー",
+              "分別奮闘記",
+              "宝石になった日",
+              "虹を待つ人",
+              "fire sign",
+              "リボン アンコール",
+              "Merry Chirstmas",
+              "ガラスのブルース"
+            ]
+          ],
+          "parseMethod": "yawarakai-dated-list",
+          "orderStatus": "exact dated heading; ordered lists",
+          "yawarakaiDiagnostic": "exact dated heading and ordered lists",
+          "parseStatus": "single candidate",
+          "songs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン アンコール",
+            "Merry Chirstmas",
+            "ガラスのブルース"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "GO",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "Ever Lasting Lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "You were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン アンコール",
+            "Merry Chirstmas",
+            "ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "GO",
+                "title": "GO",
+                "key": "go",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "宇宙飛行士への手紙",
+                "title": "宇宙飛行士への手紙",
+                "key": "宇宙飛行士への手紙",
+                "encore": false
+              },
+              {
+                "raw": "Ever Lasting Lie",
+                "title": "Ever Lasting Lie",
+                "key": "everlastinglie",
+                "encore": false
+              },
+              {
+                "raw": "記念撮影",
+                "title": "記念撮影",
+                "key": "記念撮影",
+                "encore": false
+              },
+              {
+                "raw": "pinkie",
+                "title": "pinkie",
+                "key": "pinkie",
+                "encore": false
+              },
+              {
+                "raw": "花の名",
+                "title": "花の名",
+                "key": "花の名",
+                "encore": false
+              },
+              {
+                "raw": "三ツ星カルテット",
+                "title": "三ツ星カルテット",
+                "key": "三ツ星カルテット",
+                "encore": false
+              },
+              {
+                "raw": "You were here",
+                "title": "You were here",
+                "key": "youwerehere",
+                "encore": false
+              },
+              {
+                "raw": "アンサー",
+                "title": "アンサー",
+                "key": "アンサー",
+                "encore": false
+              },
+              {
+                "raw": "分別奮闘記",
+                "title": "分別奮闘記",
+                "key": "分別奮闘記",
+                "encore": false
+              },
+              {
+                "raw": "宝石になった日",
+                "title": "宝石になった日",
+                "key": "宝石になった日",
+                "encore": false
+              },
+              {
+                "raw": "虹を待つ人",
+                "title": "虹を待つ人",
+                "key": "虹を待つ人",
+                "encore": false
+              },
+              {
+                "raw": "fire sign",
+                "title": "fire sign",
+                "key": "firesign",
+                "encore": false
+              },
+              {
+                "raw": "リボン アンコール",
+                "title": "リボン",
+                "key": "リボン",
+                "encore": false
+              },
+              {
+                "raw": "Merry Chirstmas",
+                "title": "Merry Chirstmas",
+                "key": "merrychirstmas",
+                "encore": true
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/0.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Response too large"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/1.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 864336,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/2.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/3.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/4.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/5.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/6.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/7.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/8.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://livevault.jp/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1465910,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://hb.afl.rakuten.co.jp/hgc/g00q072o.bx345bae.g00q072o.bx346975/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15544474%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F19211287%2F&rafcid=wsc_i_is_71884072-8079-4075-918d-c392c65cc091",
+          "title": "BUMP OF CHICKEN TOUR 2017-2018 PATHFINDER SAITAMA SUPER ARENA(初回限定盤)【Blu-ray】 [ BUMP OF CHICKEN ]",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=16910",
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Redirect outside permitted host"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38408",
+          "title": "BUMP OF CHICKEN 結成20周年記念 Special Live「20」セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=16910",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 143993,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38418",
+          "title": "BUMP OF CHICKEN ベストアルバム発売記念ライブ@QVCマリンフィールドセットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=16910",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 144781,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://www.yawarakai.com/14050",
+          "title": "← BUMP OF CHICKEN 最新・歴代セットリストを見る",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://www.yawarakai.com/25941",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 136980,
+          "genericCandidates": [],
+          "yawarakaiDiagnostic": "target date heading absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://fuk-iju.com/search/BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA/",
+          "title": "\"BUMP OF CHICKEN 2017 セトリ\" の検索結果",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://fuk-iju.com/?s=BUMP+OF+CHICKEN+2017+%E3%82%BB%E3%83%88%E3%83%AA",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 84035,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://ameblo.jp/sitemap_index.xml",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5095,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://yaginorecords.hatenadiary.org/sitemap_index.xml",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4937,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/sitemap-pt-post-2017-12.xml",
+          "title": "",
+          "searchRelevance": 50,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://dailysetlist.net/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 235939,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/sitemap-archives.xml",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://dailysetlist.net/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 12967,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/official_blogger_top_sitemap.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 17727,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_sitemap1.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 599428,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_sitemap2.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 598863,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_sitemap3.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 599394,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_sitemap4.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 599550,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_sitemap5.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 437084,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap1.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622664,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap2.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622107,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap3.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622854,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap4.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622676,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap5.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 623347,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap6.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622553,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap7.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 623798,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap8.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622457,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap9.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 624081,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap10.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 623024,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap11.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 623420,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap12.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 622667,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/high_quality_blog_image_sitemap13.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 498996,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap1.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1495052,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap2.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1496436,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap3.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1494745,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap4.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1494543,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap5.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1495763,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap6.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1495639,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap7.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1493090,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap8.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1496710,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap9.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1496393,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap10.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1495141,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap11.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1494359,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap12.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1495207,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/image_sitemap13.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1355900,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/video_sitemap.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 532184,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/blog_navi_sitemap.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 1021,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://ameblo.jp/recipe_markup_1.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://ameblo.jp/sitemap_index.xml",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 52515,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170815",
+          "title": "\n             \n             \n             【過去5年・10年編】BUMP OF CHICKEN 曲別・アルバム別 ライブ演奏回数ランキング",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/column20170816",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 482269,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BCvol.10",
+          "title": "\n \n\n   \n                  コラム    \n\n   \n     \n      メンバー vol.10 – 楽曲キーの分析と変遷     \n         \n      8月8日のLive Blu-ray/DVD『TOUR 2017-2018 PATHFINDER SAITA",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/column20170815",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 496529,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170810-1",
+          "title": "\n             \n             \n             【総合編】BUMP OF CHICKEN 楽曲別演奏回数ランキング",
+          "searchRelevance": 40,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/column20170815",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 541208,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://hb.afl.rakuten.co.jp/hgc/g00q072o.bx345bae.g00q072o.bx346975/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F14249177%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F18032029%2F&rafcid=wsc_i_is_71884072-8079-4075-918d-c392c65cc091",
+          "title": "BUMP OF CHICKEN 結成20周年記念Special Live「20」 LIVE Blu-ray【通常盤 Blu-ray】 [ BUMP OF CHICKEN ]",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=38408",
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Redirect outside permitted host"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170914",
+          "title": "\n \n\n   \n                  コラム    \n\n   \n     \n      PATHFINDERセトリ予想     \n         \n      BUMP OF CHICKEN PATHFINDER TOUR までいよいよあと2日！SNSで皆さんがやっているセトリ予想を",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BCvol.10",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 471961,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170407",
+          "title": "\n \n\n   \n                  コラム    \n\n   \n     \n      恥ずかし島 & 出っ張り 演奏曲一覧と解説     \n         \n      BUMP OF CHICKEN用語の中に「恥ずかし島」・「出っ張り」という言葉があります。この2つは近年のライブ",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/column20170914",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 482960,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/column20170318",
+          "title": "\n \n\n   \n                  News    \n\n   \n     \n      新作リリースはいつ？新曲情報まとめ *3/18     \n         \n      先日、2月11日に生配信で新曲「リボン」を披露したBUMP OF CHICKEN。早く音源をリリースしてほ",
+          "searchRelevance": 40,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://lsecret-gardenl.com/column20170407",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 471029,
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "fetchDetail": "対象日の記載を確認できず",
+          "parseStatus": "no dated numbered block"
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://lsecret-gardenl.com/2017-setlist/",
+          "title": "BUMP OF CHICKEN",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16910",
+          "title": "\n\t\t\t\t\t\tBUMP OF CHICKEN TOUR 2017-2018 PATHFINDER セットリストまとめ\t\t\t\t\t",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/25941",
+          "title": "\n\t\t\t\t\t\t\tBUMP セトリ 2017-2018｜BUMP OF CHICKEN PATHFINDER 全公演セットリスト\t\t\t\t\t\t",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "ever lasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "(en)merry christmas",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "fuk-iju.com",
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "everlasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "merry christmas",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "ever lasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン アンコール",
+            "merry chirstmas",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "ever lasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "merry christmas",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "fuk-iju.com",
+            "lsecret-gardenl.com"
+          ]
+        },
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "everlasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン",
+            "merry christmas",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "go",
+            "天体観測",
+            "ray",
+            "宇宙飛行士への手紙",
+            "ever lasting lie",
+            "記念撮影",
+            "pinkie",
+            "花の名",
+            "三ツ星カルテット",
+            "you were here",
+            "アンサー",
+            "分別奮闘記",
+            "宝石になった日",
+            "虹を待つ人",
+            "fire sign",
+            "リボン アンコール",
+            "merry chirstmas",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "yawarakai.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2017-setlist/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "go",
+              "天体観測",
+              "ray",
+              "宇宙飛行士への手紙",
+              "ever lasting lie",
+              "記念撮影",
+              "pinkie",
+              "花の名",
+              "三ツ星カルテット",
+              "you were here",
+              "アンサー",
+              "分別奮闘記",
+              "宝石になった日",
+              "虹を待つ人",
+              "fire sign",
+              "リボン",
+              "merry christmas",
+              "ガラスのブルース"
+            ],
+            "encoreStartIndex": 16,
+            "splits": []
+          },
+          "matchMethod": "strict",
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2017-setlist/",
+            "https://motoryokoblog.com/?p=16910"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 18,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 4,
+                "left": "Ever Lasting Lie",
+                "right": "Everlasting lie"
+              },
+              {
+                "index": 16,
+                "left": "(EN)Merry Christmas",
+                "right": "Merry Christmas"
+              },
+              {
+                "index": 17,
+                "left": "(EN)ガラスのブルース",
+                "right": "ガラスのブルース"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/2017-setlist/",
+            "https://www.yawarakai.com/25941"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://motoryokoblog.com/?p=16910"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 18,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 4,
+                "left": "Ever Lasting Lie",
+                "right": "Everlasting lie"
+              },
+              {
+                "index": 16,
+                "left": "(EN)Merry Christmas",
+                "right": "Merry Christmas"
+              },
+              {
+                "index": 17,
+                "left": "(EN)ガラスのブルース",
+                "right": "ガラスのブルース"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://www.yawarakai.com/25941"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16910",
+            "https://www.yawarakai.com/25941"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "recommended-for-review",
+        "urls": [
+          "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "https://lsecret-gardenl.com/2017-setlist/",
+          "https://motoryokoblog.com/?p=16910"
+        ],
+        "selectedUrl": "https://lsecret-gardenl.com/2017-setlist/",
+        "songs": [
+          "GO",
+          "天体観測",
+          "ray",
+          "宇宙飛行士への手紙",
+          "Ever Lasting Lie",
+          "記念撮影",
+          "pinkie",
+          "花の名",
+          "三ツ星カルテット",
+          "You were here",
+          "アンサー",
+          "分別奮闘記",
+          "宝石になった日",
+          "虹を待つ人",
+          "fire sign",
+          "リボン",
+          "Merry Christmas",
+          "ガラスのブルース"
+        ],
+        "encoreStartIndex": 16,
+        "supportCount": 3,
+        "comparedCount": 4,
+        "dissentingUrls": [
+          "https://www.yawarakai.com/25941"
+        ],
+        "automaticTransferAllowed": false,
+        "sourceIndependence": "unverified"
+      },
+      "officialPerformance": {
+        "liveName": "BUMP OF CHICKEN TOUR 2017-2018 PATHFINDER",
+        "venue": "セキスイハイムスーパーアリーナ(追加公演)",
+        "prefecture": "宮城",
+        "url": "https://www.bumpofchicken.com/live_information/339",
+        "officialLogoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/710c85aa-7f6d-4691-a26d-8dfd76f50900/public"
+      },
+      "officialStatus": "verified date",
+      "officialTrace": [
+        "official index year candidates: 1",
+        "https://www.bumpofchicken.com/live_information/339",
+        "robots received",
+        "page characters: 241963",
+        "schedule parser revision: 311",
+        "date rows: 1",
+        "logo verified by exact pageProps title and associated thumbnail",
+        "explicit concert image candidates: 1",
+        "image tags in raw/decoded HTML: 0/0"
+      ],
+      "fallbackPerformance": null
     }
   ]
 }
