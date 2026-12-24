@@ -153,3 +153,64 @@ assert.equal(groupContext().rows[2].ticket,123);
 assert.equal(groupContext().rows[2].setlist,'A\nB\nC\nD\nE\nF\nENCORE\nA');
 assert.equal(groupContext().rows[2]._groupId,'g');
 console.log('Grouped base/added transfer, shared fields, redraw, and reload passed');
+
+// ver.326: production catalogue (not mocked), old snapshot, exact alias and completeness.
+const productionCatalogue=JSON.parse(html.split('const imported=')[1].split(';\n')[0]);
+const normalization=html.slice(html.indexOf('const setoliNormalize ='),html.indexOf('// 起動時に過去のセットリスト'));
+const resolver=html.slice(html.indexOf('function isSetlistPlaceholder('),html.indexOf('async function fetchUffNogizakaSetlist('));
+const productionCode=normalization+resolver+html.slice(html.indexOf('function commitSearchTransfer290('),html.indexOf('function showSavedSearchResult('));
+const official='メロディーフラッグ',variant='メロディフラッグ';
+const target=['GO','天体観測','ray','トーチ',official,'記念撮影','pinkie','友達の唄','三ツ星カルテット','You were here','アンサー','分別奮闘記','アリア','Butterfly','fire sign','リボン','ハルジオン','ガラスのブルース'];
+const source326=(host,spelling=variant,boundary=16,extra=[])=>({url:'https://'+host+'.example/',eligibleForOrderComparison:true,qualityStatus:'candidate: completeness unverified',songs:target.flatMap((t,i)=>[...(i===5?extra:[]),(i>=boundary?'(EN)':'')+(i===4?spelling:t)])});
+const raw326={sources:[source326('a'),source326('b'),source326('c',variant,Infinity),source326('d',official)]};
+const old326={artist:'BUMP',date:'2017-09-16',existingCount:1,targetId:'base-0',result:{...raw326,recommendation:{songs:target.filter(x=>x!==official),encoreStartIndex:15}},prepared:[],transferFeedback:'転記完了：17曲'};
+const store326=new Map([['liveLogExpenseGroups',JSON.stringify({g:{ids:['base-0','base-1'],shared:{artist:'BUMP',liveName:'',venue:'',prefecture:'',tour:1000,transport:2000,lodging:3000,note:'shared'}}})],['liveLogAddedExpenses','[]'],['liveLogExpenseOverrides','{}'],['liveLogSongMarks','{}']]);
+const expenses326=[{artist:'BUMP',date:'2017-09-16',ticket:8000,setlist:'old'},{artist:'BUMP',date:'2017-09-17',ticket:9000,setlist:'other'}];
+function context326(){
+ const ctx={URL,crypto,imported:{...productionCatalogue,expenses:expenses326},normalizeDate:x=>x,omitSetlistSong294:(a,t)=>a==='BUMP'&&t==='星の鳥',lastUpdatedElement:null,refreshBackup248:noop,rebuildLiveIndex:noop,refreshStats:noop,renderLive:noop,renderSummaries:noop,renderSongs:noop,countSetlist294:s=>s.split('\n').filter(x=>x!=='ENCORE').length,localStorage:{getItem:k=>store326.get(k)??null,setItem:(k,v)=>store326.set(k,v),removeItem:k=>store326.delete(k)}};
+ ctx.safeLoad=(k,d)=>JSON.parse(store326.get(k)??JSON.stringify(d));
+ vm.createContext(ctx);vm.runInContext(hydrate+productionCode+'\n globalThis.rows=allExpenses;',ctx);return ctx;
+}
+let p326=context326();
+assert.equal(p326.registeredComparisonSongTitle(variant,'BUMP'),official);
+assert.equal(p326.registeredComparisonSongTitle(official,'BUMP'),official);
+assert.equal(p326.registeredComparisonSongTitle(variant,'乃木坂'),'');
+assert.equal(p326.registeredComparisonSongTitle('メロディ','BUMP'),'');
+assert.equal(p326.registeredComparisonSongTitle('乗車券','BUMP'),'乗車権');
+assert.equal(p326.registeredComparisonSongTitle('ray feat. HATSUNE MIKU','BUMP'),'ray');
+p326.imported.songs.Test=[{title:'旗'},{title:'旗！'},{title:'メロディーフラッグ'}];
+assert.equal(p326.registeredComparisonSongTitle('旗','Test'),'旗');
+assert.equal(p326.registeredComparisonSongTitle('旗?','Test'),'');
+assert.equal(p326.registeredComparisonSongTitle(variant,'Test'),'');
+const updated326=p326.recompareSaved326(old326);
+assert.deepEqual(Array.from(updated326.result.recommendation.songs),target);
+assert.equal(updated326.result.recommendation.supportCount,4);
+assert.equal(updated326.result.recommendation.encoreStartIndex,16);
+assert.match(updated326.transferFeedback,/再比較後は未実行/);
+assert.match(p326.commitSearchTransfer290(updated326),/転記完了：18曲/);
+p326=context326();
+assert.equal(p326.rows[0].setlist,[...target.slice(0,16),'ENCORE',...target.slice(16)].join('\n'));
+assert.equal(p326.rows[0].ticket,8000);
+assert.equal(p326.rows[1].setlist,'other');
+assert.equal(p326.rows[0]._groupId,'g');
+assert.equal(JSON.parse(store326.get('liveLogSongMarks'))['BUMP::'+official+'::2017-09-16'],true);
+const unknown=p326.catalogueCompare305({sources:[source326('a',official,16,['未登録曲']),source326('b',official,16,['未登録曲']),source326('c',official,16,['未登録曲'])]},'BUMP').recommendation;
+assert.equal(unknown.songs.length,19);
+assert.equal(unknown.unmatchedSongs[0],'未登録曲');
+const disputed=p326.catalogueCompare305({sources:[source326('a'),source326('b'),source326('c'),source326('d',official,16,['候補A']),{...source326('e',official),songs:[...source326('e',official).songs.slice(0,6),'候補A',...source326('e',official).songs.slice(6)]}]},'BUMP').recommendation;
+assert.equal(disputed.completenessWarning,true);
+assert.throws(()=>p326.commitSearchTransfer290({...updated326,result:{recommendation:disputed}}),/未解決/);
+// A single event and a grouped event both survive storage hydration.
+store326.set('liveLogExpenseGroups','{}');p326=context326();
+assert.match(p326.commitSearchTransfer290(updated326),/18曲/);
+assert.equal(context326().rows[0].setlist.split('\n').length,19);
+console.log('Production title alias, unknowns, old snapshot, 18-song transfer and reload passed');
+// Replay historical public extraction results when available in the repository; no HTTP.
+const records=JSON.parse(require('node:fs').readFileSync('data/setlist-search-candidates.json','utf8')).searches;
+for(const row of records.filter(x=>['2017-09-16','2016-07-16','2023-05-17'].includes(x.date))){
+ const artist=/乃木坂/.test(row.artist)?'乃木坂':'BUMP';
+ const r=p326.catalogueCompare305(row,artist).recommendation;
+ assert.equal(r?.songs.length,row.date==='2017-09-16'?18:row.date==='2023-05-17'?31:18);
+ if(row.date==='2017-09-16'){assert.deepEqual(Array.from(r.songs),target);assert.equal(r.encoreStartIndex,16);}
+}
+console.log('Saved public concert replay passed');

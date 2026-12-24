@@ -48,7 +48,7 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, song_alias
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
@@ -692,6 +692,8 @@ jobs:
               sources.append(child)
           from collections import Counter
           visited_hosts=Counter()
+          successful_hosts=set()
+          deferred_generic=0
           cursor=0
           while cursor<len(queue):
               if time.monotonic()+15>=discovery_deadline:
@@ -700,7 +702,7 @@ jobs:
                   break
               def priority(item):
                   h=urllib.parse.urlsplit(item['url']).hostname.removeprefix('www.')
-                  return item.get('searchRelevance',0)-18*visited_hosts[h]
+                  return item.get('searchRelevance',0)-18*visited_hosts[h]-(45 if h in successful_hosts and not extended_search else 0)
               best=max(range(cursor,len(queue)),key=lambda i:priority(queue[i]))
               queue[cursor],queue[best]=queue[best],queue[cursor]
               source=queue[cursor]
@@ -708,6 +710,10 @@ jobs:
               u=urllib.parse.urlsplit(source['url'])
               visited_hosts[u.hostname.removeprefix('www.')]+=1
               host=u.hostname
+              # Once this domain yielded a dated list, generic archive/index pages add no independent vote.
+              if not extended_search and host.removeprefix('www.') in successful_hosts and source.get('discoveryOnly') and source.get('searchRelevance',0)<65:
+                  deferred_generic+=1
+                  continue
               try:
                   if host not in rules:
                       robot=urllib.robotparser.RobotFileParser()
@@ -1009,10 +1015,14 @@ jobs:
                   source['fetchStatus']=type(e).__name__
                   source['fetchDetail']=str(e)[:200]
               print(host,source.get('fetchStatus'))
-              if not extended_search and sufficient_consensus(sources):
+              if source.get('eligibleForOrderComparison') and not source.get('dateScopeUnverified') and not source.get('sourceOriginHost') and len(source.get('songs',[]))>=6:
+                  successful_hosts.add(host.removeprefix('www.'))
+              if not extended_search and sufficient_consensus(sources,artist):
                   consensus_at=access.requests
-                  stop_reason='3サイト以上の全曲順・アンコール一致（相違なし）'
+                  stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
                   break
+          if deferred_generic and stop_reason=='候補探索完了':
+              stop_reason='候補探索完了（取得済みサイトの汎用候補は保留）'
           # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
           def candidate_quality(songs):
               nav={'ホーム','トップ','公演情報','setl!st','セットリスト','エンタメ','アイドル','カテゴリ','カテゴリー','目次','メニュー'}
@@ -1047,7 +1057,7 @@ jobs:
               title=re.sub(r'\s*\*acoustic$', '',title)
               if re.fullmatch(r'(?:[a-z]\.)+[a-z]\.?' ,title):
                   title=title.rstrip('.')
-              return title.strip()
+              return song_alias(title.strip(),artist)
           normalized_groups={}
           for source in sources:
               if not source.get('songs') or not source.get('eligibleForOrderComparison'): continue

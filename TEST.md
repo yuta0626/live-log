@@ -13,3 +13,5 @@
 
 - `python scripts/test-setlist-discovery.py` で候補の再利用、リンク・サイトマップ、robots、429停止、模擬ワークフローのSerpApi不使用を検証。実ネットワークへは接続しない。
 - ver.325: `node scripts/test-setlist.cjs` のまとめ公演テストでは保存・再読込・共通情報・費用・他日マーク維持・対象ID変更拒否を確認。`python scripts/test-setlist-discovery.py` で対象年月、URL重複、引用元、3サイト早期終了、キャッシュを検証。
+
+- ver.326: `node scripts/test-setlist.cjs` で本番台帳による別名、誤照合、未知曲、候補不一致、旧スナップショットからの18曲再比較、単独・まとめ公演の保存と再読込、保存済み公演の照合を確認。`python scripts/test-setlist-discovery.py` でアーティスト別別名、アンコール未取得と相違、関連性フィルタ、従来の無料探索を検証。外部通信はなし。

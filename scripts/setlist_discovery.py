@@ -62,9 +62,14 @@ def cited_setlist_host(body,base):
             if host!=u.urlsplit(base).hostname.removeprefix('www.'): hosts.add(host)
     return next(iter(hosts)) if len(hosts)==1 else None
 
-def sufficient_consensus(sources):
-    """Conservative early stop: 3 distinct, non-attributed domains, complete identical order and encore; no conflict."""
-    groups={}; observed=set()
+def song_alias(title, artist=''):
+    if key(artist) in ('bump','bumpofchicken','バンプオブチキン','バンプ'):
+        return {'メロディフラッグ':'メロディーフラッグ','torch':'トーチ','colony':'コロニー','乗車券':'乗車権','rayfeat.初音ミク':'ray','rayfeat.hatsunemiku':'ray','ray feat.初音ミク':'ray','ray feat. hatsune miku':'ray'}.get(title,title)
+    return title
+
+def sufficient_consensus(sources, artist=''):
+    """Conservative early stop: 3 distinct non-attributed domains, identical full order; 2 explicit compatible encore boundaries."""
+    groups={}; observed=set(); hosts=set()
     for x in sources:
         if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
         songs=x.get('songs',[])
@@ -76,12 +81,17 @@ def sufficient_consensus(sources):
                 if boundary is None: boundary=i
                 t=re.sub(r'^\(en\)\s*','',t)
             t=re.sub(r'\s*(?:\((?:新曲|初披露|ライブ初披露|この日がライブ初披露|acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic(?: version)?)\s*$','',t,flags=re.I)
-            rows.append(re.sub(r'\s+','',t))
+            inline=bool(re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t))
+            if inline:
+                t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
+                if boundary is None and i+1<len(songs): boundary=i+1
+            rows.append(song_alias(re.sub(r'\s+','',t),artist))
         if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
-        seq=tuple(rows);observed.add(seq)
+        host=u.urlsplit(x['url']).hostname.removeprefix('www.')
+        seq=tuple(rows);observed.add(seq);hosts.add(host)
         if boundary is None: continue
-        groups.setdefault((seq,boundary),set()).add(u.urlsplit(x['url']).hostname.removeprefix('www.'))
-    return len(observed)==1 and len(groups)==1 and len(next(iter(groups.values())))>=3
+        groups.setdefault((seq,boundary),set()).add(host)
+    return len(observed)==1 and len(hosts)>=3 and len(groups)==1 and len(next(iter(groups.values())))>=2
 
 class PublicAccess:
     def __init__(self, raw, deadline, clock=time.monotonic, sleep=time.sleep):
@@ -187,6 +197,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         if not sitemap and mismatched_date(labelnorm,date): continue
         if re.search(r'/wp-admin|/wp-login|/login|/logout|/register|/biography|/profile|/discography|/privacy|/contact',p.path,re.I): continue
         if not sitemap and not relevant and not exact and not year: continue
+        if not sitemap and re.search(r'/(?:tag|author|category|page)/',p.path,re.I) and not (exact or year): continue
         score=65*exact+25*artist+15*year+5*relevant+2*date_label+(35 if sitemap and re.search(rf'{date.year}[-_/]0?{date.month}(?!\d)',p.path) else 0)
         out[url_key(url)]=dict(url=url,title=label[:150],searchRelevance=score,discoveryOnly=sitemap,discoveryMethod='sitemap' if sitemap else 'related-link',discoveredFrom=base)
     return sorted(out.values(),key=lambda x:-x['searchRelevance'])
@@ -246,5 +257,5 @@ def seeds(names,date,history):
         stat=stats.get(h,{'success':0,'attempted':0})
         item['siteHistory']=stat
         if item['searchRelevance']<100:
-            item['searchRelevance']+=min(15,stat['success']*3)
+            item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)
     return current

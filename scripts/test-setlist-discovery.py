@@ -81,7 +81,15 @@ assert sufficient_consensus(three)
 assert not sufficient_consensus(three[:2])
 assert not sufficient_consensus(three+[dict(base,url='https://d.example/',songs=['A','B','C','D','G','(EN)F'])])
 assert not sufficient_consensus([*three[:2],dict(three[2],sourceOriginHost='a.example')])
-assert not sufficient_consensus([*three[:2],dict(three[2],songs=['A','B','C','D','E','F'])]) # boundary requires three
+assert sufficient_consensus([*three[:2],dict(three[2],songs=['A','B','C','D','E','F'])]) # missing boundary is not disagreement
+assert not sufficient_consensus([three[0],dict(three[1],songs=['A','B','C','D','E','F']),dict(three[2],songs=['A','B','C','D','(EN)E','F'])])
 assert cited_setlist_host('<a href="https://other.example/show">セットリスト 出典</a>','https://cache.example/show')=='other.example'
 assert access.read('https://other.example/public',100)[1]=='text/html' and access.cache_hits==1
 print('Priority, deduplication, date exclusion, citation and early stop passed')
+
+variant=dict(base,songs=['A','B','C','D','メロディフラッグ','(EN)F'])
+canonical_variant=dict(base,songs=['A','B','C','D','メロディーフラッグ','(EN)F'])
+assert sufficient_consensus([dict(variant,url='https://a.example/'),dict(variant,url='https://b.example/'),dict(canonical_variant,url='https://c.example/')],'BUMP')
+assert not sufficient_consensus([dict(variant,url='https://a.example/'),dict(variant,url='https://b.example/'),dict(canonical_variant,url='https://c.example/')],'Other Artist')
+assert not discover_links('<a href="/category/bump-live/">BUMP ライブ</a>','text/html','https://cache.example/',names,d,True)
+print('Artist-scoped aliases, missing versus conflicting encore and unrelated category links passed')
