@@ -1150,7 +1150,8 @@ jobs:
           assert align_sequences([(False,'a~b')],[(False,'a'),(False,'c')]) is None
           # Select a reviewable recommendation only from mutually agreeing distinct hosts.
           def select_recommendation(eligible,pairs):
-              import itertools
+              import itertools, time
+              comparison_deadline=time.monotonic()+10
               by_url={x['url']:x for x in eligible}
               edges={}
               for p in pairs:
@@ -1166,7 +1167,7 @@ jobs:
                       neighbors[a].add(b); neighbors[b].add(a)
               groups=[]
               def visit(r,p,x):
-                  if time.monotonic()>=start+465: raise TimeoutError('Comparison deadline')
+                  if time.monotonic()>=comparison_deadline: raise TimeoutError('Comparison deadline')
                   if len(r)+len(p)<(len(groups[0]) if groups else 2): return
                   if not p and not x:
                       if len(r)<2: return
