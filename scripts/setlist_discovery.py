@@ -89,6 +89,22 @@ def catalogue_titles(artist,path='index.html'):
         return [x['title'] for x in data.get(name,[])]
     except (OSError,IndexError,KeyError,ValueError): return []
 
+def excluded_source330(source):
+    if source.get('comparisonExclusion'): return source['comparisonExclusion']
+    heading=norm(source.get('pageTitle') or source.get('title',''))
+    if re.search(r'(?:セトリ|セットリスト|set.?list)[「」\s]*(?:の)?(?:予想|予測|考察|prediction|predicted)|(?:予想|予測|predicted)[\sの]*(?:セトリ|セットリスト|set.?list)',heading):
+        return '予想記事（実演奏資料ではない）'
+    if sum(bool(re.search(r'\([a-z]\)\s*[/／]\s*.+\([a-z]\)',norm(t))) for t in source.get('songs',[]))>=2:
+        return '複数パターン未確定（対象公演の曲順ではない）'
+    return ''
+
+def encore_suffix330(title,cat):
+    t=norm(title).strip()
+    m=re.fullmatch(r'(.*?)\s*\(\s*(?:(?:ダブル|トリプル|double|triple)\s*)?(?:アンコール|encore|en)(?:\s*[#＃]?\s*\d+)?\s*\)[.。…]*',t)
+    if m and re.sub(r'\s+','',t) not in cat and re.sub(r'\s+','',m[1]) in cat:
+        return m[1].strip(),True
+    return t,False
+
 def normalized_rows328(sources,artist='',catalogue=()):
     """Conservative annotation and SE handling; preserve row order and real repetitions."""
     def compact(t): return re.sub(r'\s+','',norm(t).strip())
@@ -96,12 +112,13 @@ def normalized_rows328(sources,artist='',catalogue=()):
     annotation=r'(?:(?:long|short|full|extended|acoustic|band|piano|orchestra)\s*(?:version|ver\.?|mix)|(?:ロング|ショート|アコースティック|バンド|ピアノ)\s*(?:版|バージョン|アレンジ)|恥ずかし島|(?:メイン|センター|サブ|バックステージ|花道|アリーナ|b|c|サテライト)\s*(?:ステージ|stage)|(?:main|center|sub|b|c|satellite)\s*stage)'
     parsed=[]; explicit={}
     for x in sources:
-        if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
+        if excluded_source330(x) or x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
         host=u.urlsplit(x.get('resolvedUrl') or x['url']).hostname.removeprefix('www.')
         rows=[]; indices=[]; boundary=None; encore=False
         for i,raw in enumerate(x.get('songs',[])):
             t=norm(raw).strip()
-            if re.match(r'^\(en\)',t): encore=True;t=re.sub(r'^\(en\)\s*','',t)
+            if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
+            t,labelled=encore_suffix330(t,cat);encore=encore or labelled
             next_encore=bool(re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t))
             t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
             m=re.fullmatch(r'(.*?)\s*\(([^()]*)\)[.。…]*',t)
@@ -195,6 +212,96 @@ def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
         seq=tuple(rows);observed.add(seq);hosts.add(host)
         if boundary is not None: groups.setdefault((seq,boundary),set()).add(host)
     return len(observed)==1 and len(hosts)>=3 and len(groups)==1 and len(next(iter(groups.values())))>=2
+
+def review_ready330(sources,artist='',catalogue=()):
+    parsed=normalized_rows328(sources,artist,catalogue)
+    partial=partial_sources328(parsed)
+    cat={re.sub(r'\s+','',norm(t).strip()) for t in catalogue}
+    hosts={}
+    for h,a,b,x,ix in parsed:
+        if x['url'] in partial or len(a)<6:continue
+        hosts.setdefault(h,[]).append((tuple(a),b))
+    groups={}
+    for host,rows in hosts.items():
+        seqs={a for a,b in rows}
+        bounds={b for a,b in rows if b is not None}
+        if len(seqs)!=1 or len(bounds)>1:continue
+        a=next(iter(seqs));g=groups.setdefault(a,[set(),{}]);g[0].add(host)
+        if bounds:g[1].setdefault(next(iter(bounds)),set()).add(host)
+    rank=sorted(groups.items(),key=lambda p:len(p[1][0]),reverse=True)
+    if not rank:return False
+    seq,(votes,bounds)=rank[0]
+    if cat and not all(t in cat for t in seq):return False
+    if len(votes)<2 or (len(rank)>1 and len(votes)<=len(rank[1][1][0])):return False
+    if len(bounds)!=1 or len(next(iter(bounds.values())))<2:return False
+    # Genuine additional tracks supported by multiple sites cannot be ignored.
+    from collections import Counter
+    base=Counter(seq);extras={}
+    for other,(hs,_) in rank[1:]:
+        for song in Counter(other)-base:extras.setdefault(song,set()).update(hs)
+    return all(len(hs)<2 for hs in extras.values())
+
+def direct_candidate330(source,names,date):
+    method=source.get('discoveryMethod','')
+    if method in ('verified-link-hint','verified-multi-date-hint','dated-list-row','livevault-tour-date','annual-wiki'):return True
+    if source.get('discoveryOnly'):return False
+    text=norm(source.get('title','')+' '+u.urlsplit(source['url']).path)
+    artist=any(key(n) in key(text) for n in names if key(n))
+    exact=bool(re.search(rf'(?<!\d){date.year}\s*[年./_-]\s*0?{date.month}\s*[月./_-]\s*0?{date.day}(?!\d)',text))
+    relevant=bool(re.search(r'セトリ|セットリスト|set[ -]?list|/events/|/concerts/',text))
+    return artist and exact and relevant and not excluded_source330(source)
+
+def reuse_prior330(sources,history,artist,date,catalogue,names):
+    """Keep every old candidate and its result; refetch only unresolved direct pages once per parser revision."""
+    if date>=datetime.date.today()-datetime.timedelta(days=7):return 0,0,0
+    entry=next((x for x in reversed(history) if key(x.get('artist','')) in {key(artist),*(key(n) for n in names)} and x.get('date')==str(date)),None)
+    if not entry:return 0,0,0
+    prior=entry.get('sources',[])
+    partial=partial_sources328(normalized_rows328(prior,artist,catalogue))
+    current={url_key(x['url']):x for x in sources}
+    count=links=attempts=0
+    for old in prior:
+        k=url_key(old.get('url',''))
+        if not k:continue
+        item=current.get(k)
+        if item is None:
+            item=dict(old);sources.append(item);current[k]=item
+        else:
+            keep={k:item[k] for k in ('siteHistory','searchRelevance','discoveryMethod') if k in item}
+            item.update(old);item.update(keep)
+        for flag in ('reusedSavedRows','reusedDiscoveryLinks','reusedPriorAttempt','deferred330'):item.pop(flag,None)
+        reason=excluded_source330(item)
+        if reason:item['comparisonExclusion']=reason;item['eligibleForOrderComparison']=False
+        status=old.get('fetchStatus')
+        try:
+            stamp=datetime.datetime.fromisoformat(old.get('priorAttemptAt330') or entry.get('searchedAt',''))
+            stale=datetime.datetime.now(datetime.timezone.utc)-stamp>=datetime.timedelta(days=7)
+        except (ValueError,TypeError):stale=False
+        if status:item['priorAttemptAt330']=old.get('priorAttemptAt330') or entry.get('searchedAt')
+        if old.get('songs'):
+            # A partial extract remains useful even if the one-time refresh fails.
+            item['reusedSavedRows']=True;count+=1
+            if old['url'] in partial and old.get('parserRevision330')!=330:
+                item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
+        elif status:
+            # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
+            retry=direct_candidate330(item,names,date) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=330))
+            if retry: item.pop('fetchStatus',None)
+            else:
+                item['reusedPriorAttempt']=True;attempts+=1
+                if old.get('discoveryOnly') and status in ('received HTML','received sitemap'):
+                    item['reusedDiscoveryLinks']=True;links+=1
+        # Unattempted links retain the original evidence and order; no artificial search-count cap.
+    return count,links,attempts
+
+def meaningful_candidate330(source,names,date,known_hosts):
+    if excluded_source330(source):return False
+    host=u.urlsplit(source['url']).hostname.removeprefix('www.')
+    if host in ('search.yahoo.co.jp','google.com','bing.com','duckduckgo.com','instagram.com','x.com','twitter.com','youtube.com'):return False
+    if direct_candidate330(source,names,date):return True
+    if host not in known_hosts:return False
+    if source.get('discoveryMethod') in ('disputed-song-search','verified-tour-hint','artist-archive','year-tour-link','annual-wiki'):return True
+    return source.get('searchRelevance',0)>=35 or source.get('discoveryMethod') in ('site-search','site-index','sitemap','robots-sitemap','learned-sitemap')
 
 def conflict_terms329(sources,artist,catalogue):
     rows=normalized_rows328(sources,artist,catalogue)
@@ -435,7 +542,9 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         elif not ((artist and (year or relevant or exact)) or (same and exact and (relevant or discovery_page)) or (same and date_label and relevant)):
             continue
         if not sitemap and mismatched_date(labelnorm,date): continue
-        if not same and not (artist and (exact or year)): continue
+        if excluded_source330({'title':label}):continue
+        if not sitemap and not artist and not (same and exact and relevant):continue
+        if not same and not (artist and exact and relevant): continue
         if re.search(r'/wp-admin|/wp-login|/login|/logout|/register|/biography|/profile|/discography|/privacy|/contact',p.path,re.I): continue
         if not sitemap and not relevant and not exact and not year: continue
         if not sitemap and re.search(r'/(?:tag|author|category|page)/',p.path,re.I) and not (exact or year): continue
@@ -464,7 +573,7 @@ def seeds(names,date,history):
             url=canonical(old.get('url',''))
             if not url: continue
             p=u.urlsplit(url)
-            if p.hostname not in hosts: hosts[p.hostname]=None
+            if (old.get('successfulUrl') or (old.get('songs') and old.get('eligibleForOrderComparison') and not excluded_source330(old))) and p.hostname not in hosts: hosts[p.hostname]=None
             h=p.hostname.removeprefix('www.')
             stat=stats.setdefault(h,{'success':0,'attempted':0,'seconds':0,'timed':0})
             if url_key(url) not in counted and (old.get('fetchStatus') or old.get('successfulUrl')):

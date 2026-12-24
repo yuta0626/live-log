@@ -4,6 +4,10 @@ on:
     paths:
       - '.github/workflows/discover-setlists.yml'
       - '.github/workflows/parser-tests.yml'
+      - 'scripts/setlist_discovery.py'
+      - 'scripts/test-setlist-discovery.py'
+      - 'scripts/test-setlist.cjs'
+      - 'index.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -104,3 +108,16 @@ jobs:
               assert not result['automaticTransferAllowed']
           print(f'{count} parser regression assertions passed')
           PY
+
+      - name: Replay real saved results and offline discovery/transfer fixtures
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('data/setlist-search-candidates.json').read_text())
+          rows=[x for x in data['searches'] if x.get('artist')=='BUMP' and x.get('date') in ('2017-09-16','2017-12-10','2019-07-13')]
+          Path('/tmp/livelog-saved-replay.json').write_text(json.dumps(rows,ensure_ascii=False))
+          PY
+          SAVED_REPLAY=/tmp/livelog-saved-replay.json python scripts/test-setlist-discovery.py
+          SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
+

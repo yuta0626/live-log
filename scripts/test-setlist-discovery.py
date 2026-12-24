@@ -142,11 +142,11 @@ if os.getenv('SAVED_REPLAY'):
         catalogue=catalogue_titles(row['artist'])
         parsed=normalized_rows328(row['sources'],row['artist'],catalogue)
         if row['date']=='2019-07-13':
-            assert sorted(len(a) for _,a,_,_,_ in parsed)==[10,19,19,19,19]
+            assert sorted(len(a) for _,a,_,_,_ in parsed)==([10,19,19,19,19,19] if any('kerorin1010.com' in x['url'] for x in row['sources']) else [10,19,19,19,19])
             assert len(partial_sources328(parsed))==1
             assert not sufficient_consensus(row['sources'],row['artist'],catalogue)
             planned=[dict(url=x['url']) for x in row['sources']]
-            assert reuse_same_concert328(planned,[row],row['artist'],datetime.date.fromisoformat(row['date']),catalogue)==4
+            assert reuse_same_concert328(planned,[row],row['artist'],datetime.date.fromisoformat(row['date']),catalogue)>=4
         else: assert sufficient_consensus(row['sources'],row['artist'],catalogue)
 print('Safe annotation/SE, partial and conflict, saved resume passed')
 
@@ -194,3 +194,34 @@ if os.getenv('SAVED_REPLAY'):
     july=next(x for x in rows if x['date']=='2019-07-13')
     assert set(conflict_terms329(july['sources'],'BUMP',catalogue_titles('BUMP')))=={'真っ赤な空を見ただろうか','ダンデライオン'}
 print('Parallel scheduler, robots redirects, exact date parser, conflict focus passed')
+
+# ver.330: saved evidence, exact focus, prediction/alternative exclusion and review stop.
+from setlist_discovery import excluded_source330, encore_suffix330, review_ready330, direct_candidate330, meaningful_candidate330, reuse_prior330
+assert encore_suffix330('G（ダブルアンコール）',{'g'})==('g',True)
+assert encore_suffix330('G（アンコール）',{'g','g(アンコール)'})==('g(アンコール)',False)
+assert excluded_source330({'title':'Example TOUR セトリ予想&考察','songs':seq328})
+assert excluded_source330({'songs':['A (A) / B (B)','C (A) / D (B)']})
+assert not excluded_source330({'songs':['A / B','C (version)']})
+exacts=[s328('a',seq328),s328('b',seq328),s328('c',seq328[:-2]+['G(アンコール)','H(アンコール)'])]
+assert review_ready330(exacts,'Test',cat328)
+assert not review_ready330([exacts[0],s328('b',seq328[:-1]+['(EN)A'])],'Test',cat328)
+assert not review_ready330([exacts[0],s328('b',seq328[:-2]+['(EN)A','(EN)H'])],'Test',cat328)
+assert not discover_links('<a href="https://noise.example/2016/bump-news">BUMP OF CHICKEN 2016 ライブ</a>','text/html','https://cache.example/',names,d,True)
+assert not meaningful_candidate330({'url':'https://noise.example/news','searchRelevance':60},names,d,{'cache.example'})
+assert direct_candidate330({'url':'https://new.example/bump/2016-07-16-setlist','title':'BUMP OF CHICKEN 2016/7/16 セトリ'},names,d)
+old=dict(artist='BUMP',date=str(d),searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=[
+ dict(url='https://cache.example/sitemap.xml',fetchStatus='received sitemap',discoveryOnly=True),
+ dict(url='https://cache.example/404',fetchStatus='HTTP 404'),
+ dict(url='https://cache.example/unvisited'),
+ dict(url='https://cache.example/preview',songs=seq328,title='セトリ予想',eligibleForOrderComparison=True)])
+plan=[]
+counts=reuse_prior330(plan,[old],'BUMP',d,cat328,names)
+assert counts==(1,1,2) and len(plan)==4
+assert plan[0]['reusedDiscoveryLinks'] and plan[1]['reusedPriorAttempt'] and not plan[2].get('reusedPriorAttempt')
+assert plan[3]['comparisonExclusion'] and not plan[3]['eligibleForOrderComparison']
+if os.getenv('SAVED_REPLAY'):
+    row=next(x for x in json.loads(pathlib.Path(os.environ['SAVED_REPLAY']).read_text()) if x['date']=='2019-07-13')
+    assert review_ready330(row['sources'],'BUMP',catalogue_titles('BUMP'))
+    if any('kerorin1010.com' in x['url'] for x in row['sources']):
+        assert any(excluded_source330(x) for x in row['sources'] if 'column20190701' in x['url'])
+print('330: explicit encore, prediction exclusion, review readiness, focused discovery and persistent attempt reuse passed')

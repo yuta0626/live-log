@@ -239,7 +239,7 @@ const ambiguous={title:'Merry Chirstmase'};p326.imported.songs.BUMP.push(ambiguo
 assert.equal(p326.catalogueCompare305({sources:dec},'BUMP').sources[3].typoCorrections.length,0);
 p326.imported.songs.BUMP.pop();
 assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:'2017-12-10',result:{sources:dec},officialResult:{liveName:'Tour'}},'BUMP','2017-12-10',[]).cacheReplay);
-assert.equal(p326.cachedSnapshot327({artist:'BUMP',date:'2017-12-10',result:{sources:[dec[0],dec[1]]},officialResult:{liveName:'Tour'}},'BUMP','2017-12-10',[]),null);
+assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:'2017-12-10',result:{sources:[dec[0],dec[1]]},officialResult:{liveName:'Tour'}},'BUMP','2017-12-10',[])?.cacheReview);
 // Run the actual saved data when present, not a live request.
 for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2017-12-10')){
  const r=p326.catalogueCompare305(row,'BUMP').recommendation;
@@ -266,7 +266,7 @@ p326.fetchSetoliAndTransfer().then(()=>{assert.ok(presented?.cacheReplay);assert
 for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
  const computed=p326.catalogueCompare305(row,'BUMP'),r=computed.recommendation;
  console.log('July replay:',r?.songs.length,r?.supportCount,r?.encoreStartIndex,r?.extraCandidates);
- assert.equal(r?.songs.length,19);assert.equal(r.supportCount,2);assert.equal(r.encoreStartIndex,17);
+ assert.equal(r?.songs.length,19);assert.equal(r.supportCount,row.sources.some(x=>x.url.includes('kerorin1010.com'))?3:2);assert.equal(r.encoreStartIndex,17);
  assert.equal(r.songs[8],'真っ赤な空を見ただろうか');assert.ok(r.extraCandidates.some(x=>x.title==='ダンデライオン'));
  assert.ok(computed.sources.some(x=>x.partialExtraction328));
  assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:row.date,result:row,officialResult:row.officialPerformance},'BUMP',row.date,[])?.cacheReview);
@@ -305,12 +305,24 @@ for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
 for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
  const rec=p326.catalogueCompare305(row,'BUMP').recommendation;
  const slot=rec.songEvidence.slots[8];
- assert.equal(rec.fullOrderSupportCount,2);
- assert.equal(rec.encoreSupportCount,2);
- assert.equal(slot.supportCount,3);
+ const added=row.sources.some(x=>x.url.includes('kerorin1010.com'));
+ assert.equal(rec.fullOrderSupportCount,added?3:2);
+ assert.equal(rec.encoreSupportCount,added?3:2);
+ assert.equal(slot.supportCount,added?4:3);
+ if(added){assert.ok(slot.unorderedHosts.includes('livefans.jp'));const lf=p326.catalogueCompare305(row,'BUMP').sources.find(x=>x.parseMethod==='livefans-detail');assert.equal(lf.registeredSongs.length,19);assert.equal(lf.eligibleForOrderComparison,false);assert.deepEqual(JSON.parse(JSON.stringify(rec.extraCandidates.map(x=>x.title))),['ダンデライオン']);}
  assert.equal(slot.alternatives.find(x=>x.title==='ダンデライオン').siteCount,1);
  assert.equal(slot.alternatives.find(x=>x.title==='真っ赤な空を見ただろうか').sites.filter(x=>x.refs.every(y=>y.partial)).length,1);
 }
 assert.equal(p326.registeredComparisonSongTitle('Makka na Sora wo Mita Darouka','BUMP'),'真っ赤な空を見ただろうか');
 assert.equal(p326.registeredComparisonSongTitle('Makka na Sora wo Mita Darouka','乃木坂'),'');
 console.log('Position evidence, partial-only corroboration and scoped transliteration passed');
+assert.equal(p326.encoreAnnotation330('B (アンコール)',testArtist).title,'B');
+p326.imported.songs[testArtist].push({title:'B (アンコール)'});
+assert.equal(p326.encoreAnnotation330('B (アンコール)',testArtist),null);
+assert.match(p326.exclusion330({title:'TOUR セトリ予想&考察'}),/予想記事/);
+assert.match(p326.exclusion330({songs:['A (A) / B (B)','C (A) / D (B)']}),/複数パターン/);
+const conflict330=src328('a',['A','B','C','D','F','E','(EN)G','(EN)H']);
+const clean330=p326.catalogueCompare305({sources:[src328('a',seq328),conflict330,src328('b',seq328),src328('c',seq328)]},testArtist);
+assert.equal(clean330.recommendation.supportCount,2);
+assert.equal(clean330.recommendation.fullOrderSupportCount,2);
+console.log('330: guarded encore suffix, preview exclusion and contradictory domain abstention passed');
