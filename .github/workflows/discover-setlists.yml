@@ -48,10 +48,14 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
+          catalogue=catalogue_titles(artist)
+          suppressed_404=recent_404_urls(history.get('searches',[]))
+          typo_evidence=[]
+          deferred_404=0
           cached=[dict(url=x['url'],title=x['title'],successfulUrl=True) for x in sources if x.get('discoveryMethod')=='previous-url' and x['searchRelevance']==100]
           print('Discovery mode: quota-free public site discovery; SerpApi requests: 0')
           import urllib.robotparser, urllib.error, socket, ipaddress, time
@@ -710,6 +714,10 @@ jobs:
               u=urllib.parse.urlsplit(source['url'])
               visited_hosts[u.hostname.removeprefix('www.')]+=1
               host=u.hostname
+              if not extended_search and url_key(source['url']) in suppressed_404 and source.get('searchRelevance',0)<100:
+                  deferred_404+=1
+                  source['fetchDetail']='直近の複数回404のため保留（追加調査で再確認可能）'
+                  continue
               # Once this domain yielded a dated list, generic archive/index pages add no independent vote.
               if not extended_search and host.removeprefix('www.') in successful_hosts and source.get('discoveryOnly') and source.get('searchRelevance',0)<65:
                   deferred_generic+=1
@@ -735,19 +743,18 @@ jobs:
                       delay=max(delay,rate.seconds/max(1,rate.requests))
                   checked.add(host)
                   target=source['url']
+                  redirect_seen={target}
                   for hop in range(4):
                       try:
                           body,kind=read_public(target,2000000)
                           break
                       except urllib.error.HTTPError as e:
                           if e.code not in (301,302,303,307,308) or hop==3: raise
-                          next_url=urllib.parse.urljoin(target,e.headers.get('Location',''))
+                          next_url=safe_redirect(target,e.headers.get('Location',''),source['url'],redirect_seen)
                           dest=urllib.parse.urlsplit(next_url)
-                          if dest.scheme!='https' or not dest.hostname or dest.hostname.removeprefix('www.')!=host.removeprefix('www.') or dest.username or dest.password or dest.port not in (None,443):
-                              raise ValueError('Redirect outside permitted host')
                           if not access.policy(dest.hostname).can_fetch(agent,next_url):
                               raise ValueError('Redirect robots denied')
-                          if next_url==target: raise ValueError('Redirect loop')
+                          redirect_seen.add(next_url)
                           target=next_url
                   if target!=source['url']:
                       source['resolvedUrl']=target
@@ -939,6 +946,15 @@ jobs:
                               if len(numbered)==1:
                                   candidates=numbered
                                   source['parseMethod']='dated-numbered-site'
+                      if not candidates and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster','livevault.jp'):
+                          heading_text=re.sub(r'<[^>]*>',' ',' '.join(re.findall(r'<(?:title|h1)\b[^>]*>(.*?)</(?:title|h1)>',body,re.I|re.S)))
+                          if artist_evidence(heading_text):
+                              ordered,detail=extract_yawarakai(body,date)
+                              if len(ordered)==1 and len(ordered[0])>=6:
+                                  candidates=ordered
+                                  source['parseMethod']='dated-ordered-list'
+                                  source['orderStatus']='artist heading and exact dated ordered list'
+                                  source['siteParserDiagnostic']=detail
                       if not candidates and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster'):
                           fallback=extract_artist_heading(body,date,full_date_pattern,artist_evidence)
                           if fallback:
@@ -1017,10 +1033,13 @@ jobs:
               print(host,source.get('fetchStatus'))
               if source.get('eligibleForOrderComparison') and not source.get('dateScopeUnverified') and not source.get('sourceOriginHost') and len(source.get('songs',[]))>=6:
                   successful_hosts.add(host.removeprefix('www.'))
-              if not extended_search and sufficient_consensus(sources,artist):
+              typo_evidence=[]
+              if not extended_search and sufficient_consensus(sources,artist,catalogue,typo_evidence):
                   consensus_at=access.requests
                   stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
                   break
+          if deferred_404 and stop_reason=='候補探索完了':
+              stop_reason='候補探索完了（直近404候補は保留）'
           if deferred_generic and stop_reason=='候補探索完了':
               stop_reason='候補探索完了（取得済みサイトの汎用候補は保留）'
           # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
@@ -1429,7 +1448,10 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          typo_evidence=[]
+          sufficient_consensus(sources,artist,catalogue,typo_evidence)
+          remember_typos(data,artist,date,typo_evidence)
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

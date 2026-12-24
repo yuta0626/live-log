@@ -214,3 +214,50 @@ for(const row of records.filter(x=>['2017-09-16','2016-07-16','2023-05-17'].incl
  if(row.date==='2017-09-16'){assert.deepEqual(Array.from(r.songs),target);assert.equal(r.encoreStartIndex,16);}
 }
 console.log('Saved public concert replay passed');
+
+// ver.327: public saved 2017-12-10 replay and guarded generic typing corrections.
+const decTarget=['GO','天体観測','ray','宇宙飛行士への手紙','Ever Lasting lie','記念撮影','pinkie','花の名','三ツ星カルテット','You were here','アンサー','分別奮闘記','宝石になった日','虹を待つ人','fire sign','リボン','Merry Christmas','ガラスのブルース'];
+const decSource=(h,wrong='Merry Christmas',boundary=16)=>({url:'https://'+h+'.example/',eligibleForOrderComparison:true,qualityStatus:'candidate: completeness unverified',songs:decTarget.map((t,i)=>(i>=boundary?'(EN)':'')+(i===16?wrong:t))});
+const dec=[decSource('a'),decSource('b'),decSource('c','Merry Christmas',Infinity),decSource('d','Merry Chirstmas')];
+let decResult=p326.catalogueCompare305({sources:dec},'BUMP');
+assert.deepEqual(Array.from(decResult.recommendation.songs),decTarget);
+assert.equal(decResult.recommendation.supportCount,4);
+assert.equal(decResult.recommendation.encoreStartIndex,16);
+assert.equal(decResult.recommendation.typoCorrections[0].from,'Merry Chirstmas');
+assert.equal(decResult.recommendation.typoCorrections[0].supportHosts.length,3);
+assert.equal(decResult.recommendation.extraCandidates.length,0);
+assert.equal(p326.catalogueCompare305({sources:[dec[0],dec[3]]},'BUMP').sources[1].typoCorrections.length,0);
+assert.equal(p326.catalogueCompare305({sources:[dec[0],{...dec[1],url:dec[0].url},dec[3]]},'BUMP').sources[2].typoCorrections.length,0);
+assert.equal(p326.catalogueCompare305({sources:[dec[0],dec[1],decSource('d','Merry Chirstmas',15)]},'BUMP').sources[2].typoCorrections.length,0);
+for(const bad of ['Merry Chirstmas','Merry Christma','Merry Christmass','Merry Xhristmas'])assert.ok(p326.oneTypingEdit327(bad,'Merry Christmas'));
+assert.ok(!p326.oneTypingEdit327('GO','NO'));
+const knownOther={title:'Merry Chirstmas'};p326.imported.songs.BUMP.push(knownOther);
+assert.equal(p326.catalogueCompare305({sources:dec},'BUMP').sources[3].typoCorrections.length,0);
+p326.imported.songs.BUMP.pop();
+const ambiguous={title:'Merry Chirstmase'};p326.imported.songs.BUMP.push(ambiguous);
+assert.equal(p326.catalogueCompare305({sources:dec},'BUMP').sources[3].typoCorrections.length,0);
+p326.imported.songs.BUMP.pop();
+assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:'2017-12-10',result:{sources:dec},officialResult:{liveName:'Tour'}},'BUMP','2017-12-10',[]).cacheReplay);
+assert.equal(p326.cachedSnapshot327({artist:'BUMP',date:'2017-12-10',result:{sources:[dec[0],dec[1]]},officialResult:{liveName:'Tour'}},'BUMP','2017-12-10',[]),null);
+// Run the actual saved data when present, not a live request.
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2017-12-10')){
+ const r=p326.catalogueCompare305(row,'BUMP').recommendation;
+ assert.deepEqual(Array.from(r.songs),decTarget);assert.equal(r.supportCount,4);assert.equal(r.encoreStartIndex,16);
+}
+console.log('Safe contextual typo correction, cache eligibility and December concert passed');
+// Verify same-date standard search can return saved evidence without dispatch, and December grouped save/reload.
+expenses326[0].date='2017-12-10';expenses326[1].date='2017-12-11';
+store326.set('liveLogExpenseGroups',JSON.stringify({g:{ids:['base-0','base-1'],shared:{artist:'BUMP',liveName:'',venue:'',prefecture:'',tour:1000,transport:2000,lodging:3000,note:'shared'}}}));
+p326=context326();
+const decSnapshot={artist:'BUMP',date:'2017-12-10',existingCount:1,targetId:'base-0',result:decResult,officialResult:{liveName:'Tour'}};
+assert.match(p326.commitSearchTransfer290(decSnapshot),/18曲/);
+assert.equal(context326().rows[0].setlist,[...decTarget.slice(0,16),'ENCORE',...decTarget.slice(16)].join('\n'));
+assert.equal(context326().rows[1].setlist,'other');
+assert.equal(context326().rows[0].ticket,8000);
+assert.equal(JSON.parse(store326.get('liveLogSongMarks'))['BUMP::Merry Christmas::2017-12-10'],true);
+const controls={setoliArtist:{value:'BUMP'},setoliDate:{value:'2017-12-10'},setoliTransferBtn:{disabled:false},setoliStatus:{textContent:''}};
+let presented=null;
+Object.assign(p326,{document:{getElementById:k=>controls[k]},resolveLivelogArtist:x=>x,sessionStorage:{getItem:()=>null},workflowOrigin:'https://example.com',workflowConnected:()=>false,startWorkflowLogin:()=>{throw Error('cache should not require sign-in');},workflowRequest:()=>{throw Error('cache should not request server');},fetch:()=>{throw Error('cache should not fetch');},showSavedSearchResult:x=>{presented=x;}});
+store326.set('liveLogLastSearchResult277',JSON.stringify({...decSnapshot,result:{sources:dec}}));
+vm.runInContext(html.slice(html.indexOf('async function fetchSetoliAndTransfer(additional=false)'),html.indexOf('const workflowOrigin=')),p326);
+p326.fetchSetoliAndTransfer().then(()=>{assert.ok(presented?.cacheReplay);assert.match(controls.setoliStatus.textContent,/新規検索0回/);console.log('Cache-first UI skips dispatch and login; December grouped save passed');}).catch(e=>{console.error(e);process.exitCode=1;});

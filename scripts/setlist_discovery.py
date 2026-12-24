@@ -1,6 +1,8 @@
 """Quota-free discovery of public setlist pages, not a search API proxy."""
 import re
 import time
+import datetime
+import json
 import urllib.parse as u
 import urllib.robotparser
 import urllib.error
@@ -55,21 +57,41 @@ def cited_setlist_host(body,base):
     parser=Links();parser.feed(body)
     hosts=set()
     for href,label in parser.links:
-        if not (re.search(r'引用|出典|転載|source',label,re.I) and re.search(r'セトリ|セットリスト|set.?list',label,re.I)): continue
+        if not (re.search(r'引用|出典|転載|source|reference',label,re.I) and re.search(r'セトリ|セットリスト|set.?list',label,re.I)): continue
         url=canonical(u.urljoin(base,href))
         if url:
             host=u.urlsplit(url).hostname.removeprefix('www.')
             if host!=u.urlsplit(base).hostname.removeprefix('www.'): hosts.add(host)
-    return next(iter(hosts)) if len(hosts)==1 else None
+    return sorted(hosts)[0] if hosts else None
 
 def song_alias(title, artist=''):
     if key(artist) in ('bump','bumpofchicken','バンプオブチキン','バンプ'):
         return {'メロディフラッグ':'メロディーフラッグ','torch':'トーチ','colony':'コロニー','乗車券':'乗車権','rayfeat.初音ミク':'ray','rayfeat.hatsunemiku':'ray','ray feat.初音ミク':'ray','ray feat. hatsune miku':'ray'}.get(title,title)
     return title
 
-def sufficient_consensus(sources, artist=''):
-    """Conservative early stop: 3 distinct non-attributed domains, identical full order; 2 explicit compatible encore boundaries."""
-    groups={}; observed=set(); hosts=set()
+def one_typing_edit(a,b):
+    if a==b or min(len(a),len(b))<6 or abs(len(a)-len(b))>1 or not all(re.fullmatch(r"[a-z0-9!'&.\-]+",x) for x in (a,b)): return False
+    if len(a)==len(b):
+        diff=[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]
+        return len(diff)==1 or (len(diff)==2 and diff[1]==diff[0]+1 and a[diff[0]]==b[diff[1]] and a[diff[1]]==b[diff[0]])
+    if len(a)>len(b): a,b=b,a
+    i=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),len(a))
+    return a[i:]==b[i+1:]
+
+def catalogue_titles(artist,path='index.html'):
+    try:
+        from pathlib import Path
+        raw=Path(path).read_text().split('const imported=',1)[1]
+        data=json.JSONDecoder().raw_decode(raw)[0]['songs']
+        name={'bumpofchicken':'BUMP','bump':'BUMP','バンプ':'BUMP','バンプオブチキン':'BUMP','乃木坂46':'乃木坂'}.get(key(artist),artist)
+        return [x['title'] for x in data.get(name,[])]
+    except (OSError,IndexError,KeyError,ValueError): return []
+
+def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
+    """Early stop only for full order and compatible boundaries; a typo needs catalogue + two original full lists."""
+    groups={}; observed=set(); hosts=set(); parsed=[]
+    def compact(t): return re.sub(r'\s+','',norm(t).strip())
+    cat={compact(t) for t in catalogue}
     for x in sources:
         if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
         songs=x.get('songs',[])
@@ -81,17 +103,65 @@ def sufficient_consensus(sources, artist=''):
                 if boundary is None: boundary=i
                 t=re.sub(r'^\(en\)\s*','',t)
             t=re.sub(r'\s*(?:\((?:新曲|初披露|ライブ初披露|この日がライブ初披露|acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic(?: version)?)\s*$','',t,flags=re.I)
-            inline=bool(re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t))
-            if inline:
+            if re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t):
                 t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
                 if boundary is None and i+1<len(songs): boundary=i+1
-            rows.append(song_alias(re.sub(r'\s+','',t),artist))
+            t=compact(t); rows.append(t if t in cat else song_alias(t,artist))
         if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
-        host=u.urlsplit(x['url']).hostname.removeprefix('www.')
+        host=u.urlsplit(x.get('resolvedUrl') or x['url']).hostname.removeprefix('www.')
+        parsed.append((host,rows,boundary,x))
+    anchors=[(h,list(rows),b) for h,rows,b,_ in parsed if cat and all(t in cat for t in rows)]
+    for host,rows,boundary,x in parsed:
+        unknown=[i for i,t in enumerate(rows) if t not in cat] if cat else []
+        if len(unknown)==1:
+            i=unknown[0];old=rows[i];choices=[t for t in cat if one_typing_edit(old,t)]
+            if len(choices)==1 and choices[0] not in rows:
+                target=choices[0]
+                comparable=[(h,a,b) for h,a,b in anchors if h!=host and len(a)==len(rows) and all(t==rows[j] for j,t in enumerate(a) if j!=i)]
+                supporting={h for h,a,b in comparable if a[i]==target and (b is None or boundary is None or b==boundary)}
+                if len(supporting)>=2 and not any(a[i]!=target or (b is not None and boundary is not None and b!=boundary) for h,a,b in comparable):
+                    rows[i]=target
+                    if evidence is not None: evidence.append(dict(url=x['url'],index=i,fromTitle=x['songs'][i],toTitle=next(t for t in catalogue if compact(t)==target),supportHosts=sorted(supporting)))
         seq=tuple(rows);observed.add(seq);hosts.add(host)
-        if boundary is None: continue
-        groups.setdefault((seq,boundary),set()).add(host)
+        if boundary is not None: groups.setdefault((seq,boundary),set()).add(host)
     return len(observed)==1 and len(hosts)>=3 and len(groups)==1 and len(next(iter(groups.values())))>=2
+
+def recent_404_urls(history, now=None):
+    """Only repeated exact URL 404s with a recent recorded attempt. Never suppress a whole site."""
+    now=now or datetime.datetime.now(datetime.timezone.utc)
+    counts={}; last={}
+    for entry in history:
+        seen=set()
+        try: stamp=datetime.datetime.fromisoformat(entry.get('searchedAt','').replace('Z','+00:00'))
+        except (TypeError,ValueError): stamp=None
+        for x in entry.get('sources',[]):
+            k=url_key(x.get('url',''))
+            if not k or k in seen or not x.get('fetchStatus'): continue
+            seen.add(k)
+            if x['fetchStatus']=='HTTP 404':
+                counts[k]=counts.get(k,0)+1
+                if stamp and stamp.tzinfo: last[k]=stamp
+            elif x['fetchStatus'] in ('received HTML','received sitemap'):
+                counts[k]=0;last.pop(k,None)
+    return {k for k,n in counts.items() if n>=2 and k in last and datetime.timedelta(0)<=now-last[k]<datetime.timedelta(days=7)}
+
+def remember_typos(history,artist,date,evidence):
+    ledger=history.setdefault('confirmedTypoHistory',{})
+    for item in evidence:
+        k=json.dumps([artist,item['fromTitle'],item['toTitle']],ensure_ascii=False)
+        previous=ledger.get(k,{})
+        item['previouslyConfirmed']=bool(previous)
+        ledger[k]=dict(artist=artist,fromTitle=item['fromTitle'],toTitle=item['toTitle'],
+                       date=str(date),url=item['url'],supportHosts=item['supportHosts'],
+                       confirmations=previous.get('confirmations',0)+1)
+    return history
+
+def safe_redirect(current,location,original,seen):
+    if not location: raise ValueError('Redirect without Location')
+    target=canonical(u.urljoin(current,location))
+    if not target or u.urlsplit(target).hostname.removeprefix('www.')!=u.urlsplit(original).hostname.removeprefix('www.') or target in seen:
+        raise ValueError('Redirect outside permitted host or loop')
+    return target
 
 class PublicAccess:
     def __init__(self, raw, deadline, clock=time.monotonic, sleep=time.sleep):
@@ -210,7 +280,10 @@ def seeds(names,date,history):
         if not url or url_key(url) in seen: return
         item=dict(url=url,title=title,searchRelevance=rank,discoveryOnly=only,discoveryMethod=method)
         seen[url_key(url)]=item; current.append(item)
-    matching=[x for x in history if key(x.get('artist','')) in {key(n) for n in names}]
+    artist_keys={key(n) for n in names}
+    if 'bumpofchicken' in artist_keys: artist_keys.add('bump')
+    if '乃木坂46' in artist_keys: artist_keys.add('乃木坂')
+    matching=[x for x in history if key(x.get('artist','')) in artist_keys]
     matching.sort(key=lambda x:x.get('date')!=str(date))
     hosts={}; stats={}
     for entry in matching:
@@ -232,7 +305,7 @@ def seeds(names,date,history):
                 if successful or not old.get('fetchStatus'):
                     add(url,old.get('title',''),100 if successful else 65,old.get('discoveryOnly',False),'previous-url')
             elif old.get('successfulUrl') and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
-                add(url,old.get('title',''),24,False,'artist-archive')
+                add(url,old.get('title',''),50 if str(date.year) in norm(old.get('title','')+' '+p.path) else 24,False,'artist-archive')
     defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp']
     wp=['dailysetlist.net','motoryokoblog.com']
     if artist=='BUMP OF CHICKEN':
@@ -257,5 +330,5 @@ def seeds(names,date,history):
         stat=stats.get(h,{'success':0,'attempted':0})
         item['siteHistory']=stat
         if item['searchRelevance']<100:
-            item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)
+            item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)-min(12,max(0,stat['attempted']-stat['success'])*2)
     return current

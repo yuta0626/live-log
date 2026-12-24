@@ -93,3 +93,36 @@ assert sufficient_consensus([dict(variant,url='https://a.example/'),dict(variant
 assert not sufficient_consensus([dict(variant,url='https://a.example/'),dict(variant,url='https://b.example/'),dict(canonical_variant,url='https://c.example/')],'Other Artist')
 assert not discover_links('<a href="/category/bump-live/">BUMP ライブ</a>','text/html','https://cache.example/',names,d,True)
 print('Artist-scoped aliases, missing versus conflicting encore and unrelated category links passed')
+
+from setlist_discovery import one_typing_edit, catalogue_titles, recent_404_urls, safe_redirect
+catalogue=['Opening','Second','Third','Fourth','Fifth','Merry Christmas']
+seq=catalogue[:-1]+['(EN)Merry Christmas']
+a=dict(base,url='https://a.example/',songs=seq)
+b=dict(base,url='https://b.example/',songs=seq)
+c=dict(base,url='https://c.example/',songs=seq[:-1]+['(EN)Merry Chirstmas'])
+evidence=[]
+assert sufficient_consensus([a,b,c],'Test',catalogue,evidence)
+assert evidence[0]['toTitle']=='Merry Christmas'
+assert not sufficient_consensus([a,b,c],'Test',catalogue+['Merry Chirstmas'])
+assert not sufficient_consensus([a,b,c],'Test',catalogue+['Merry Chirstmase'])
+assert not sufficient_consensus([a,dict(b,url=a['url']),c],'Test',catalogue)
+assert not sufficient_consensus([a,b,dict(c,songs=seq[:-2]+['(EN)Fifth','Merry Chirstmas'])],'Test',catalogue)
+assert one_typing_edit('merrychirstmas','merrychristmas') and one_typing_edit('merrychristmass','merrychristmas')
+assert 'Merry Christmas' in catalogue_titles('BUMP')
+now=datetime.datetime.now(datetime.timezone.utc)
+past=[dict(searchedAt=now.isoformat(),sources=[dict(url='https://old.example/x',fetchStatus='HTTP 404')])]*2
+assert url_key('https://old.example/x') in recent_404_urls(past,now)
+assert not recent_404_urls(past,now+datetime.timedelta(days=8))
+assert safe_redirect('https://www.example.com/a','/b','https://example.com/a',{'https://www.example.com/a'})=='https://www.example.com/b'
+for location in ['http://example.com/a','https://else.example/a','', '/a']:
+    try: safe_redirect('https://example.com/a',location,'https://example.com/a',{'https://example.com/a'})
+    except ValueError: pass
+    else: raise AssertionError('unsafe redirect')
+assert cited_setlist_host('<a href="https://a.example/show">セトリ 出典</a><a href="https://b.example/show">セトリ 引用</a>','https://cache.example/show')
+print('Contextual typo, recent 404 cooldown, redirect, multi-source citation passed')
+from setlist_discovery import remember_typos
+ledger={}
+remember_typos(ledger,'Test',d,evidence)
+assert not evidence[0]['previouslyConfirmed']
+remember_typos(ledger,'Test',d,evidence)
+assert evidence[0]['previouslyConfirmed'] and next(iter(ledger['confirmedTypoHistory'].values()))['confirmations']==2
