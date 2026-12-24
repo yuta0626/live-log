@@ -21,16 +21,21 @@ jobs:
           root=pathlib.Path.cwd()
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
-          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+39')
-          import urllib.request, urllib.parse,re
-          from setlist_discovery import PublicAccess
-          exec(code[code.index('import urllib.robotparser'):code.index('discovery_deadline=')])
-          for url,key in [('https://makeitmetal.jp/live/nogizaka46-setlist-20210718/','スカイダイビング'),('https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2021/','スカイダイビング'),('https://www.nogizaka46.com/s/n46/live?dy=2021','/live/L168')]:
-              try:
-                  body,_=read_public(url,3000000)
-                  for m in list(re.finditer(key,body))[:2]:
-                      pos=m.start()
-                      print('CHECK',url,re.sub(r'\s+',' ',body[pos-450:pos+390]))
-                  print('CHECK',url,[re.sub(r'\s+',' ',body[m.start()-90:m.start()+130]) for m in list(re.finditer('アンコール|7月18日',body))[:4]])
-              except Exception as e:print('CHECK',str(e))
+          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+34')
+          for name,date in [('乃木坂','2021-07-18'),('乃木坂','2024-09-02'),('BUMP','2024-09-07'),('乃木坂','2024-09-03'),('BUMP','2024-09-08'),('YOASOBI','2024-11-09')]:
+              with tempfile.TemporaryDirectory() as tmp:
+                  os.chdir(tmp)
+                  pathlib.Path('index.html').symlink_to(root/'index.html')
+                  os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
+                  exec(compile(code,'smoke','exec'),{})
+                  row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
+                  print('METRIC',name,date,[(x.get('rawHits333'),x.get('engineHits')) for x in row['sources'] if x.get('discoveryMethod')=='engine-query'],sum('tiktok.com/' in x['url'] and bool(x.get('fetchStatus')) for x in row['sources']))
+                  print('RESULT',name,date,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
+                  for x in row['sources']:
+                      if x.get('songs'):print('DETAIL',x.get('pageTitle'),x.get('parseMethod'),x.get('eligibleForOrderComparison'),x['songs'][:2],x['songs'][-2:])
+                  print('CHECK',[(x['url'],x.get('fetchStatus'),x.get('parseStatus'),x.get('candidateLengths332'),x.get('fetchDetail')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly') and not x.get('songs')][:15])
+                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
+                  os.chdir(root)
+                  import subprocess
+                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
           PY

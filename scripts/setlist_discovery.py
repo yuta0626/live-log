@@ -67,6 +67,8 @@ def mismatched_date(text,date,sitemap=False):
         if month and int(month[1])!=date.month:
             # Articles can be filed a day later around month boundaries.
             return not (date.day>=27 and int(month[1])==date.month%12+1)
+    compact_dates=re.findall(r'(?<!\d)((?:19|20)\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)',text)
+    if compact_dates and not re.search(rf'{date.year}[年./_-]?0?{date.month}[月./_-]?0?{date.day}(?!\d)',text):return True
     full=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[年./_-]\s*(0?[1-9]|1[0-2])\s*[月./_-]\s*(0?[1-9]|[12]\d|3[01])(?!\d)',text)
     if full and (date.year,date.month,date.day) not in {tuple(map(int,x)) for x in full}:
         return True
@@ -144,7 +146,12 @@ def normalized_rows328(sources,artist='',catalogue=()):
         rows=[]; indices=[]; boundary=None; encore=False
         for i,raw in enumerate(x.get('songs',[])):
             t=norm(raw).strip()
+            if i==0 and compact(t) not in cat and compact(t) in ('overture','se・overture','seoverture'):continue
             if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
+            if compact(t) not in cat:
+                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|[0-9・、~]+期生|[一-龥ぁ-んァ-ヶ]{1,8}(?:・[一-龥ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
+                base=re.sub(r'^『(.+)』$',r'\1',base)
+                if compact(base) in cat:t=base
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
             t,kind=trailing_annotation331(t,cat)
             if kind=='numbered':numbered.setdefault(x['url'],i)
@@ -567,6 +574,7 @@ class Links(HTMLParser):
 def discover_links(body,kind,base,names,date,discovery_page=False):
     """Follow relevant links, not arbitrary web crawls. XML sitemap children are discovery-only."""
     entries=[]
+    parent=' '.join(re.findall(r'<title[^>]*>(.*?)</title>',body,re.I|re.S)) if kind=='text/html' else ''
     if 'xml' in kind or body.lstrip().startswith(('<?xml','<urlset','<sitemapindex','<rss')):
         try: root=ET.fromstring(body)
         except ET.ParseError: return []
@@ -594,6 +602,9 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         strong=bool(re.search(r'セトリ|セットリスト|set[ -]?list|ライブレポ',labelnorm))
         scoped=any(key(n)==key(p.hostname.split('.')[0]) for n in names if key(n))
         if scoped and strong and year:artist=True
+        if p.hostname==u.urlsplit(base).hostname and exact and re.search(r'/(?:live/)?\d+/?$',p.path) and any(key(n) in key(parent) for n in names if key(n)) and not re.search('フェス|出演者|対バン',parent):
+            artist=relevant=True
+            label=parent[:80]+' '+label
         if not xml_index and not exact and not (strong or (relevant and (year or date_label))):continue
         if not xml_index and not year and not date_label and not strong:continue
         # Avoid login, search pagination unrelated to the target, and navigation links.
@@ -780,3 +791,40 @@ def article332(body,date,artist_match):
         if encore:en+=1
         songs.append(('(EN)' if encore else '')+m[3].strip())
     return [songs] if len(songs)>=6 else []
+
+def music_event333(body,date,names):
+    # JSON-LD workPerformed alone does not establish order. Require a single
+    # dated performer, published main/encore totals and corroborating markup.
+    import html
+    events=[]
+    for raw in re.findall(r'<script\b[^>]*application/ld\+json[^>]*>(.*?)</script>',body,re.I|re.S):
+        try:doc=json.loads(raw)
+        except (ValueError,RecursionError):continue
+        for event in doc if isinstance(doc,list) else [doc]:
+            if isinstance(event,dict) and event.get('@type')=='MusicEvent':events.append(event)
+    if len(events)!=1:return []
+    event=events[0]
+    performer=event.get('performer')
+    if not isinstance(performer,dict) or key(performer.get('name','')) not in {key(n) for n in names}:return []
+    if not re.fullmatch(re.escape(str(date))+r'(?:T.*)?',str(event.get('startDate'))):return []
+    works=event.get('workPerformed')
+    if not isinstance(works,list):return []
+    songs=[w['name'].strip() for w in works if isinstance(w,dict) and isinstance(w.get('name'),str) and 0<len(w['name'].strip())<=160]
+    if len(songs)!=len(works) or len(songs)<6:return []
+    limits=set(re.findall(r'本編\s*(\d+)曲\s*[+＋・]\s*アンコール\s*(\d+)曲',body))
+    if len(limits)!=1:return []
+    main,en=map(int,limits.pop())
+    if main+en!=len(songs) or not main or not en:return []
+    visible=re.sub(r'<(script|style|head)\b[^>]*>.*?</\1>','',body,flags=re.I|re.S)
+    text=key(html.unescape(re.sub('<[^>]*>','',visible)))
+    pos=0
+    for i,t in enumerate(songs):
+        if i==main:
+            pos=text.find('アンコール',pos)
+            if pos<0:return []
+        title=key(t)
+        if not title:return []
+        pos=text.find(title,pos)
+        if pos<0:return []
+        pos+=len(title)
+    return [songs[:main]+['(EN)'+t for t in songs[main:]]]

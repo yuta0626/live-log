@@ -52,7 +52,7 @@ jobs:
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           # A completed search remains authoritative; resume only a newer matching checkpoint.
-          from setlist_discovery import in_range333, noise333, Evidence332, tour_se332, resume332, engine_links332, article332
+          from setlist_discovery import music_event333, in_range333, noise333, Evidence332, tour_se332, resume332, engine_links332, article332
           search_history=resume332(history,artist,date)
           sources=Evidence332(seeds(names,date,search_history))
           catalogue=catalogue_titles(artist)
@@ -496,7 +496,7 @@ jobs:
                       m=re.match(r'^(M|EN)(\d{1,3})[.．]\s*(.+)$',line,re.I)
                       if not m: continue
                       phase,num,title=m[1].upper(),int(m[2]),m[3]
-                      if phase=='M' and num==0 and title.strip().upper()=='OVERTURE' and not en:
+                      if phase=='M' and num==0 and title.strip(' 『』').upper()=='OVERTURE' and not en:
                           n=0
                           continue
                       if phase=='M':
@@ -508,7 +508,7 @@ jobs:
                       quoted=re.fullmatch(r'『(.+?)』(?:\s*/\s*.+|\s*[（(]C[:：].+[）)])?',title)
                       if quoted: title=quoted[1]
                       songs.append(('(EN)' if phase=='EN' else '')+title)
-                  if valid and complete and songs and en: result.append(songs)
+                  if valid and (complete or k+1<len(anchors)) and n>=6 and en: result.append(songs)
               return result
           def extract_circled_blocks(body):
               parser=PageText()
@@ -962,6 +962,8 @@ jobs:
                       source['deferred330']='取得済みサイトの汎用候補';deferred_generic+=1;continue
                   visited_hosts[h]+=1;parallel.submit(source)
               if not parallel.pending:
+                  if not unanimous and not review_stop and not deadline_reached:
+                      stop_reason='有効候補の探索完了'+('（直近404候補は保留）' if deferred_404 else '')
                   if unanimous:
                       consensus_at=access.requests;stop_reason='3サイト以上の全曲順一致・アンコール2サイト以上一致（相違なし）'
                   break
@@ -1120,8 +1122,8 @@ jobs:
                       detailed=extract_explicit_m_blocks(body)
                       if detailed:
                           candidates=detailed
-                          source['parseMethod']='explicit-m-blocks'
-                          source['orderStatus']='provisional: explicit end marker and sequence checked'
+                          source['parseMethod']='dated-sequential-m-en'
+                          source['orderStatus']='dated section, main and encore sequence checked'
                       if not candidates:
                           candidates=extract_circled_blocks(body)
                           if candidates:
@@ -1270,6 +1272,11 @@ jobs:
                       heading_text=re.sub(r'<[^>]*>',' ',' '.join(re.findall(r'<(?:title|h1)\b[^>]*>(.*?)</(?:title|h1)>',body,re.I|re.S)))
                       if candidates and host.removeprefix('www.') not in ('livefans.jp','setoli.monster','livevault.jp','idoldays.jp','setlist.fm') and not artist_evidence(heading_text) and not extract_artist_heading(body,date,full_date_pattern,artist_evidence):
                           source['dateScopeUnverified']=True;source['fetchDetail']='公演のアーティストを表題・対象日見出しで確認できず'
+                      if not wrong_title_date and not source.get('dateScopeUnverified') and 'workPerformed' in body:
+                          structured=music_event333(body,date,names)
+                          if structured and (not candidates or len(candidates)!=1 or candidates==structured or len(candidates[0])<6):
+                              candidates=structured
+                              source['parseMethod']='music-event-verified'
                       if len(candidates)!=1 and not wrong_title_date and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setlist.fm','livevault.jp','setoli.monster'):
                           numbered=article332(body,date,artist_evidence)
                           if numbered and (not candidates or numbered[0] in candidates):
