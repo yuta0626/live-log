@@ -38,7 +38,7 @@ jobs:
           if not artist or len(artist)>150:
               raise SystemExit('Invalid input')
           import re, unicodedata
-          aliases={'bump':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'bump of chicken':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'乃木坂':('乃木坂46','乃木坂'),'乃木坂46':('乃木坂46','乃木坂')}
+          aliases={'bump':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'bump of chicken':('BUMP OF CHICKEN','バンプオブチキン','バンプ'),'乃木坂':('乃木坂46','乃木坂','nogizaka46'),'乃木坂46':('乃木坂46','乃木坂','nogizaka46')}
           names=aliases.get(artist.casefold(),(artist,))
           search_name=names[0]
           def compact(s):
@@ -973,11 +973,17 @@ jobs:
                   source['receivedCharacters']=len(body)
                   if source.get('discoveryMethod')=='engine-query':
                       links=engine_links332(body,names,date,target)
-                      source.update(fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
+                      source.update(engineHits=len(links),fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
                       for child in links:enqueue(child)
                       continue
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
                       enqueue(child)
+                      # A dated result often reveals the tour name required by specialist archives.
+                      if source.get('discoveryMethod')=='site-search' and direct_candidate330(child,names,date) and artist_evidence(child.get('title','')):
+                          for term in re.findall(r'[「『]([^」』]{4,65})[」』]',child['title']):
+                              if not re.search(r'live|tour|concert|birthday|ライブ|公演|ツアー',term,re.I):continue
+                              for site in {urllib.parse.urlsplit(z['url']).hostname for z in sources if z.get('discoveryMethod')=='site-search'}:
+                                  enqueue(dict(url='https://'+site+'/?'+urllib.parse.urlencode({'s':term}),title=term,discoveryMethod='tour-query',discoveryOnly=True,searchRelevance=97,discoveredFrom=target))
                   if source.get('discoveryOnly'):
                       if kind=='text/html':
                           for child_url,label in dated_links(body,target):
@@ -1245,13 +1251,15 @@ jobs:
                       heading_text=re.sub(r'<[^>]*>',' ',' '.join(re.findall(r'<(?:title|h1)\b[^>]*>(.*?)</(?:title|h1)>',body,re.I|re.S)))
                       if candidates and host.removeprefix('www.') not in ('livefans.jp','setoli.monster','livevault.jp','idoldays.jp','setlist.fm') and not artist_evidence(heading_text) and not extract_artist_heading(body,date,full_date_pattern,artist_evidence):
                           source['dateScopeUnverified']=True;source['fetchDetail']='公演のアーティストを表題・対象日見出しで確認できず'
-                      if not candidates and not wrong_title_date and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setlist.fm','livevault.jp','setoli.monster'):
-                          candidates=article332(body,date,artist_evidence)
-                          if candidates:source['parseMethod']='single-event-numbered'
+                      if len(candidates)!=1 and not wrong_title_date and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setlist.fm','livevault.jp','setoli.monster'):
+                          numbered=article332(body,date,artist_evidence)
+                          if numbered and (not candidates or numbered[0] in candidates):
+                              candidates=numbered;source['parseMethod']='single-event-numbered'
                       if re.search(r'リハーサル|rehearsal|(?:昼公演|昼の部).*?(?:夜公演|夜の部)',heading_text,re.I):
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='リハーサルまたは複数公演の混在'
                       if wrong_title_date:
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='ページ表題の公演日が対象日と異なる'
+                      source['candidateLengths332']=list(map(len,candidates))
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
                           source['songs']=candidates[0]
@@ -1566,7 +1574,7 @@ jobs:
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),resumed=len(search_history)>len(history.get('searches',[])),engineQueries=sum(x.get('discoveryMethod')=='engine-query' and bool(x.get('fetchStatus')) and not x.get('reusedPriorAttempt') for x in sources),engineHits=sum(x.get('engineHits',0) for x in sources if not x.get('reusedPriorAttempt')),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

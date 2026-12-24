@@ -21,7 +21,7 @@ jobs:
           root=pathlib.Path.cwd()
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
-          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+49')
+          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+42')
           for name,date in [('乃木坂','2020-02-24'),('Coldplay','2017-04-19'),('YOASOBI','2024-11-10')]:
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)
@@ -30,6 +30,6 @@ jobs:
                   exec(compile(code,'smoke','exec'),{})
                   row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
                   print('RESULT',name,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
-                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
+                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
                   os.chdir(root)
           PY

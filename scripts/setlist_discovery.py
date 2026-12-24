@@ -719,6 +719,10 @@ def article332(body,date,artist_match):
     dates=set(re.findall(r'(?<!\d)(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)',headline))
     if {tuple(map(int,d)) for d in dates}!={(date.year,date.month,date.day)}:return []
     body=re.sub(r'<(script|style|nav|aside|footer)\b[^>]*>.*?</\1>','',body,flags=re.I|re.S)
+    articles=re.findall(r'<article\b[^>]*>(.*?)</article>',body,re.I|re.S)
+    if len(articles)==1:body=articles[0]
+    body=re.split(r'<h[2-5]\b[^>]*>\s*(?:関連記事|おすすめ記事|Related Posts)',body,flags=re.I)[0]
+    body=re.sub(r'</td>',' ',body,flags=re.I)
     body=re.sub(r'</?(?:br|p|li|div|h[1-6]|tr)\b[^>]*>','\n',body,flags=re.I)
     lines=unicodedata.normalize('NFKC',html.unescape(re.sub('<[^>]+>','',body))).splitlines()
     songs=[];encore=False;en=0
