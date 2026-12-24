@@ -126,3 +126,26 @@ remember_typos(ledger,'Test',d,evidence)
 assert not evidence[0]['previouslyConfirmed']
 remember_typos(ledger,'Test',d,evidence)
 assert evidence[0]['previouslyConfirmed'] and next(iter(ledger['confirmedTypoHistory'].values()))['confirmations']==2
+
+from setlist_discovery import normalized_rows328, partial_sources328, reuse_same_concert328
+cat328=['A','B','C','D','E','F','G','H','A (Long version)']
+seq328=['A','B','C','D','E','F','(EN)G','(EN)H']
+def s328(h,s): return dict(url='https://'+h+'.example/',songs=s,eligibleForOrderComparison=True)
+source328=[s328('a',['intro',*seq328]),s328('b',['intro(SE)',*seq328]),s328('c',seq328),s328('d',seq328[:6])]
+parsed328=normalized_rows328(source328,'Test',cat328)
+assert partial_sources328(parsed328)=={'https://d.example/'}
+assert sufficient_consensus(source328,'Test',cat328)
+assert not sufficient_consensus([*source328,s328('e',['A','B','C','D','E','H','(EN)G','(EN)H'])],'Test',cat328)
+assert normalized_rows328([s328('x',['A (Long version)','B (Long version).','B (正規副題)','A','A'])],'Test',cat328)[0][1]==['a(longversion)','b','b(正規副題)','a','a']
+if os.getenv('SAVED_REPLAY'):
+    for row in json.loads(pathlib.Path(os.environ['SAVED_REPLAY']).read_text()):
+        catalogue=catalogue_titles(row['artist'])
+        parsed=normalized_rows328(row['sources'],row['artist'],catalogue)
+        if row['date']=='2019-07-13':
+            assert sorted(len(a) for _,a,_,_,_ in parsed)==[10,19,19,19,19]
+            assert len(partial_sources328(parsed))==1
+            assert not sufficient_consensus(row['sources'],row['artist'],catalogue)
+            planned=[dict(url=x['url']) for x in row['sources']]
+            assert reuse_same_concert328(planned,[row],row['artist'],datetime.date.fromisoformat(row['date']),catalogue)==4
+        else: assert sufficient_consensus(row['sources'],row['artist'],catalogue)
+print('Safe annotation/SE, partial and conflict, saved resume passed')

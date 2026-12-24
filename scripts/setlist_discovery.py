@@ -87,31 +87,83 @@ def catalogue_titles(artist,path='index.html'):
         return [x['title'] for x in data.get(name,[])]
     except (OSError,IndexError,KeyError,ValueError): return []
 
+def normalized_rows328(sources,artist='',catalogue=()):
+    """Conservative annotation and SE handling; preserve row order and real repetitions."""
+    def compact(t): return re.sub(r'\s+','',norm(t).strip())
+    cat={compact(t) for t in catalogue}
+    annotation=r'(?:(?:long|short|full|extended|acoustic|band|piano|orchestra)\s*(?:version|ver\.?|mix)|(?:ロング|ショート|アコースティック|バンド|ピアノ)\s*(?:版|バージョン|アレンジ)|恥ずかし島|(?:メイン|センター|サブ|バックステージ|花道|アリーナ|b|c|サテライト)\s*(?:ステージ|stage)|(?:main|center|sub|b|c|satellite)\s*stage)'
+    parsed=[]; explicit={}
+    for x in sources:
+        if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
+        host=u.urlsplit(x.get('resolvedUrl') or x['url']).hostname.removeprefix('www.')
+        rows=[]; indices=[]; boundary=None; encore=False
+        for i,raw in enumerate(x.get('songs',[])):
+            t=norm(raw).strip()
+            if re.match(r'^\(en\)',t): encore=True;t=re.sub(r'^\(en\)\s*','',t)
+            next_encore=bool(re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t))
+            t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
+            m=re.fullmatch(r'(.*?)\s*\(([^()]*)\)[.。…]*',t)
+            if m and compact(t) not in cat:
+                base,note=m[1].strip(),m[2].strip()
+                if re.fullmatch(r's\.?e\.?|入場曲|退場曲|開演se|転換se',note):
+                    explicit.setdefault(compact(base),set()).add(host);encore=encore or next_encore;continue
+                if compact(base) in cat and re.fullmatch(annotation,note): t=base
+            t=re.sub(r'\s*(?:\((?:新曲|初披露|ライブ初披露|この日がライブ初披露|acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic(?: version)?)\s*$','',t,flags=re.I)
+            t=compact(t); t=t if t in cat else song_alias(t,artist)
+            if encore and boundary is None: boundary=len(rows)
+            rows.append(t);indices.append(i);encore=encore or next_encore
+        if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
+        parsed.append((host,rows,boundary,x,indices))
+    anchors=[(h,list(rows)) for h,rows,b,x,ix in parsed if cat and len(rows)>=6 and all(t in cat for t in rows)]
+    corrected=[]
+    for h,rows,b,x,ix in parsed:
+        omit=[]
+        for i,t in enumerate(rows):
+            labels=explicit.get(t,set())-{h}
+            if t in cat or not labels: continue
+            for ah,a in anchors:
+                if ah==h or not labels-{ah}: continue
+                if (i==0 and len(rows)>1 and a[0]==rows[1]) or (i==len(rows)-1 and i>0 and a[-1]==rows[i-1]) or (0<i<len(rows)-1 and any(a[j:j+2]==[rows[i-1],rows[i+1]] for j in range(len(a)-1))):
+                    omit.append(i);break
+        corrected.append((h,[t for i,t in enumerate(rows) if i not in omit],None if b is None else b-sum(i<b for i in omit),x,[v for i,v in enumerate(ix) if i not in omit]))
+    return corrected
+
+def partial_sources328(parsed):
+    partial=set()
+    for h,a,b,x,ix in parsed:
+        if b is not None or len(a)<6: continue
+        groups={}
+        for oh,other,ob,ox,oi in parsed:
+            if oh!=h and len(other)>len(a) and other[:len(a)]==a:
+                groups.setdefault(tuple(other),set()).add(oh)
+        if any(len(v)>=2 for v in groups.values()): partial.add(x['url'])
+    return partial
+
+def reuse_same_concert328(sources,history,artist,date,catalogue,extended=False):
+    """Reuse prior dated rows and attempted URLs for past concerts; explicit extra search revisits partials."""
+    if date>=datetime.date.today()-datetime.timedelta(days=7): return 0
+    entry=next((x for x in reversed(history) if key(x.get('artist',''))==key(artist) and x.get('date')==str(date)),None)
+    if not entry:return 0
+    previous={url_key(x['url']):x for x in entry.get('sources',[]) if x.get('url')}
+    partial=partial_sources328(normalized_rows328(entry.get('sources',[]),artist,catalogue))
+    count=0
+    for item in sources:
+        old=previous.get(url_key(item['url']))
+        if not old or not old.get('songs') or not old.get('eligibleForOrderComparison') or old.get('dateScopeUnverified') or old.get('sourceOriginHost') or old['url'] in partial:continue
+        # Keep source evidence as-is; new URLs are explored rather than refetching every complete old page.
+        item.update(old);item['reusedSavedRows']=True;count+=1
+    return count
+
 def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
     """Early stop only for full order and compatible boundaries; a typo needs catalogue + two original full lists."""
     groups={}; observed=set(); hosts=set(); parsed=[]
     def compact(t): return re.sub(r'\s+','',norm(t).strip())
     cat={compact(t) for t in catalogue}
-    for x in sources:
-        if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
-        songs=x.get('songs',[])
-        if len(songs)<6: continue
-        boundary=None; rows=[]
-        for i,raw in enumerate(songs):
-            t=norm(raw).strip()
-            if re.match(r'^\(en\)',t):
-                if boundary is None: boundary=i
-                t=re.sub(r'^\(en\)\s*','',t)
-            t=re.sub(r'\s*(?:\((?:新曲|初披露|ライブ初披露|この日がライブ初披露|acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic(?: version)?)\s*$','',t,flags=re.I)
-            if re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t):
-                t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
-                if boundary is None and i+1<len(songs): boundary=i+1
-            t=compact(t); rows.append(t if t in cat else song_alias(t,artist))
-        if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
-        host=u.urlsplit(x.get('resolvedUrl') or x['url']).hostname.removeprefix('www.')
-        parsed.append((host,rows,boundary,x))
-    anchors=[(h,list(rows),b) for h,rows,b,_ in parsed if cat and all(t in cat for t in rows)]
-    for host,rows,boundary,x in parsed:
+    parsed=normalized_rows328(sources,artist,catalogue)
+    partial=partial_sources328(parsed)
+    parsed=[(h,rows,b,x,indices) for h,rows,b,x,indices in parsed if len(rows)>=6 and x['url'] not in partial]
+    anchors=[(h,list(rows),b) for h,rows,b,_,_ in parsed if cat and all(t in cat for t in rows)]
+    for host,rows,boundary,x,indices in parsed:
         unknown=[i for i,t in enumerate(rows) if t not in cat] if cat else []
         if len(unknown)==1:
             i=unknown[0];old=rows[i];choices=[t for t in cat if one_typing_edit(old,t)]
@@ -121,7 +173,7 @@ def sufficient_consensus(sources, artist='', catalogue=(), evidence=None):
                 supporting={h for h,a,b in comparable if a[i]==target and (b is None or boundary is None or b==boundary)}
                 if len(supporting)>=2 and not any(a[i]!=target or (b is not None and boundary is not None and b!=boundary) for h,a,b in comparable):
                     rows[i]=target
-                    if evidence is not None: evidence.append(dict(url=x['url'],index=i,fromTitle=x['songs'][i],toTitle=next(t for t in catalogue if compact(t)==target),supportHosts=sorted(supporting)))
+                    if evidence is not None: evidence.append(dict(url=x['url'],index=i,fromTitle=x['songs'][indices[i]],toTitle=next(t for t in catalogue if compact(t)==target),supportHosts=sorted(supporting)))
         seq=tuple(rows);observed.add(seq);hosts.add(host)
         if boundary is not None: groups.setdefault((seq,boundary),set()).add(host)
     return len(observed)==1 and len(hosts)>=3 and len(groups)==1 and len(next(iter(groups.values())))>=2
@@ -265,6 +317,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         elif not ((artist and (year or relevant or exact)) or (same and exact and (relevant or discovery_page)) or (same and date_label and relevant)):
             continue
         if not sitemap and mismatched_date(labelnorm,date): continue
+        if not same and not (artist and (exact or year)): continue
         if re.search(r'/wp-admin|/wp-login|/login|/logout|/register|/biography|/profile|/discography|/privacy|/contact',p.path,re.I): continue
         if not sitemap and not relevant and not exact and not year: continue
         if not sitemap and re.search(r'/(?:tag|author|category|page)/',p.path,re.I) and not (exact or year): continue
@@ -303,7 +356,7 @@ def seeds(names,date,history):
                 # Revalidate useful sources; prioritize never-visited candidates over previous misses.
                 successful=old.get('successfulUrl') or old.get('qualityStatus')=='candidate: completeness unverified'
                 if successful or not old.get('fetchStatus'):
-                    add(url,old.get('title',''),100 if successful else 65,old.get('discoveryOnly',False),'previous-url')
+                    add(url,old.get('title',''),100 if successful else min(95, max(5,old.get('searchRelevance',20))+12),old.get('discoveryOnly',False),'previous-url')
             elif old.get('successfulUrl') and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
                 add(url,old.get('title',''),50 if str(date.year) in norm(old.get('title','')+' '+p.path) else 24,False,'artist-archive')
     defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp']

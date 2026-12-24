@@ -207,6 +207,7 @@ assert.equal(context326().rows[0].setlist.split('\n').length,19);
 console.log('Production title alias, unknowns, old snapshot, 18-song transfer and reload passed');
 // Replay historical public extraction results when available in the repository; no HTTP.
 const records=JSON.parse(require('node:fs').readFileSync('data/setlist-search-candidates.json','utf8')).searches;
+if(process.env.SAVED_REPLAY)for(const r of JSON.parse(require('node:fs').readFileSync(process.env.SAVED_REPLAY,'utf8'))){const i=records.findIndex(x=>x.artist===r.artist&&x.date===r.date);if(i>=0)records[i]=r;else records.push(r);}
 for(const row of records.filter(x=>['2017-09-16','2016-07-16','2023-05-17'].includes(x.date))){
  const artist=/乃木坂/.test(row.artist)?'乃木坂':'BUMP';
  const r=p326.catalogueCompare305(row,artist).recommendation;
@@ -261,3 +262,43 @@ Object.assign(p326,{document:{getElementById:k=>controls[k]},resolveLivelogArtis
 store326.set('liveLogLastSearchResult277',JSON.stringify({...decSnapshot,result:{sources:dec}}));
 vm.runInContext(html.slice(html.indexOf('async function fetchSetoliAndTransfer(additional=false)'),html.indexOf('const workflowOrigin=')),p326);
 p326.fetchSetoliAndTransfer().then(()=>{assert.ok(presented?.cacheReplay);assert.match(controls.setoliStatus.textContent,/新規検索0回/);console.log('Cache-first UI skips dispatch and login; December grouped save passed');}).catch(e=>{console.error(e);process.exitCode=1;});
+// ver.328: replay the actual saved July concert when present.
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
+ const computed=p326.catalogueCompare305(row,'BUMP'),r=computed.recommendation;
+ console.log('July replay:',r?.songs.length,r?.supportCount,r?.encoreStartIndex,r?.extraCandidates);
+ assert.equal(r?.songs.length,19);assert.equal(r.supportCount,2);assert.equal(r.encoreStartIndex,17);
+ assert.equal(r.songs[8],'真っ赤な空を見ただろうか');assert.ok(r.extraCandidates.some(x=>x.title==='ダンデライオン'));
+ assert.ok(computed.sources.some(x=>x.partialExtraction328));
+ assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:row.date,result:row,officialResult:row.officialPerformance},'BUMP',row.date,[])?.cacheReview);
+}
+
+const testArtist='Test328';
+p326.imported.songs[testArtist]=['A','B','C','D','E','F','G','H','A (Long version)','Title (正規副題)'].map(title=>({title}));
+const src328=(host,songs)=>({url:'https://'+host+'.example/',songs,eligibleForOrderComparison:true});
+assert.equal(p326.annotation328('A (Long version)',testArtist).title,'A (Long version)');
+assert.equal(p326.annotation328('Title (正規副題)',testArtist).title,'Title (正規副題)');
+assert.equal(p326.annotation328('B (架空の副題)',testArtist).title,'');
+assert.equal(p326.annotation328('B (Long version).',testArtist).title,'B');
+const seq328=['A','B','C','D','E','F','(EN)G','(EN)H'];
+const duplicate328=p326.catalogueCompare305({sources:['a','b','c'].map(h=>src328(h,['A',...seq328]))},testArtist);
+assert.equal(duplicate328.recommendation.songs.length,9);
+const unsafe328=p326.catalogueCompare305({sources:[src328('a',['unknown',...seq328]),src328('b',seq328),src328('c',seq328)]},testArtist);
+assert.ok(unsafe328.sources[0].registeredSongs.includes('unknown'));
+const supported328=p326.catalogueCompare305({sources:[src328('a',['intro',...seq328]),src328('b',['intro(SE)',...seq328]),src328('c',seq328),src328('d',seq328.slice(0,6))]},testArtist);
+assert.equal(supported328.recommendation.supportCount,3);
+assert.equal(supported328.recommendation.encoreStartIndex,6);
+assert.ok(supported328.sources[3].partialExtraction328);
+assert.equal(supported328.sources[0].registeredSongs.length,8);
+console.log('Annotation safety, registered repeats, inference and partial-list guard passed');
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-07-13')){
+ expenses326[0].date=row.date;expenses326[1].date='2019-07-14';
+ store326.set('liveLogExpenseGroups',JSON.stringify({g:{ids:['base-0','base-1'],shared:{artist:'BUMP',liveName:'',venue:'',prefecture:'',tour:1000,transport:2000,lodging:3000,note:'shared'}}}));
+ const ctx=context326(),result=ctx.catalogueCompare305(row,'BUMP');
+ const snapshot={artist:'BUMP',date:row.date,existingCount:1,targetId:'base-0',result,officialResult:row.officialPerformance};
+ assert.match(ctx.commitSearchTransfer290(snapshot),/19曲/);
+ const reloaded=context326();
+ assert.equal(reloaded.rows[0].setlist,[...result.recommendation.songs.slice(0,17),'ENCORE',...result.recommendation.songs.slice(17)].join('\n'));
+ assert.equal(reloaded.rows[0]._groupId,'g');assert.equal(reloaded.rows[0].ticket,8000);assert.equal(reloaded.rows[1].setlist,'other');
+ assert.ok(!reloaded.rows[0].setlist.includes('aurora arc'));
+ console.log('July grouped transfer and reload passed');
+}

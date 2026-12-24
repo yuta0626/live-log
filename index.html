@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.327</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.328</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1376,7 +1376,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 #globalPhotoCollage img.photo-one-way{content-visibility:auto;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:5px!important;box-shadow:0 2px 5px #0003!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.327</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.328</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -4492,14 +4492,17 @@ function compareWithoutCatalogue(result){
   let host;
   try{const u=new URL(source.url);if(u.protocol!=='https:')return row;host=u.hostname.replace(/^www\./,'');}catch{return row;}
   let encoreStartIndex=null;
-  const songs=[];
+  const songs=[],excluded=[];
   for(const raw of source.songs){
    if(typeof raw!=='string'||/[\r\n]/.test(raw))return row;
    const song=raw.replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();
    if(!song||/^(?:MC|SE|アンコール|encore|休憩|セットリスト|本編)$/i.test(song))return row;
    if(encoreStartIndex===null&&song!==raw.trim())encoreStartIndex=songs.length;
+   if(/\(\s*(?:S\.?E\.?|入場曲|退場曲|開演SE|転換SE)\s*\)[.。…]*$/i.test(song.normalize('NFKC'))){excluded.push(song);continue;}
    songs.push(song);
   }
+  if(songs.length<6)return row;
+  row.excludedSongs=excluded;row.registeredSongs=songs;
   const key=JSON.stringify(songs.map(t=>t.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')));
   if(!groups.has(key))groups.set(key,{songs,hosts:new Map(),boundaries:new Map(),rows:[]});
   const group=groups.get(key);
@@ -4512,7 +4515,7 @@ function compareWithoutCatalogue(result){
   return row;
  });
  const ranked=[...groups.values()].sort((a,b)=>b.hosts.size-a.hosts.size);
- for(const g of ranked)for(const row of g.rows)row.comparisonDetail='全'+g.songs.length+'曲・同じ曲順のサイト数 '+g.hosts.size;
+ for(const g of ranked)for(const row of g.rows)row.comparisonDetail='全'+g.songs.length+'曲・同じ曲順のサイト数 '+g.hosts.size+(row.excludedSongs?.length?' ／ 明示SE除外：'+row.excludedSongs.join('、'):'');
  const best=ranked[0];
  if(!best||best.hosts.size<2||best.hosts.size===ranked[1]?.hosts.size||best.boundaries.size>1)return {sources,recommendation:null};
  const boundary=[...best.boundaries].find(([,hosts])=>hosts.size>=2)?.[0]??null;
@@ -4553,6 +4556,60 @@ function repairRows327(eligible,artist,host){
   row.typoCorrections=[{from,to,index:i,supportHosts:hosts,reason:'台帳一意・1文字編集・別2サイト以上の全曲順一致'}];
  }
 }
+// Only recognized annotations, with the full catalogue title taking precedence.
+function annotation328(raw,artist){
+ const original=String(raw).normalize('NFKC').replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();
+ const exact=registeredComparisonSongTitle(original,artist);
+ if(exact)return {title:exact};
+ const m=original.match(/^(.*?)\s*\(([^()]*)\)[.。…]*$/);
+ if(!m)return {title:''};
+ const note=m[2].trim(),base=m[1].trim();
+ if(/^SE$|^S\.?E\.?$|^入場曲$|^退場曲$|^開演SE$|^転換SE$/i.test(note))return {se:true,base};
+ if(!/^(?:(?:long|short|full|extended|acoustic|band|piano|orchestra)\s*(?:version|ver\.?|mix)|(?:ロング|ショート|アコースティック|バンド|ピアノ)\s*(?:版|バージョン|アレンジ)|恥ずかし島|(?:メイン|センター|サブ|バックステージ|花道|アリーナ|B|C|サテライト)\s*(?:ステージ|stage)|(?:main|center|sub|B|C|satellite)\s*stage)$/i.test(note))return {title:''};
+ const title=registeredComparisonSongTitle(base,artist);
+ return title?{title,note}:{title:''};
+}
+function normalizeSourceRows328(rows,artist,host){
+ // An unlabeled, unregistered entry is SE only when another dated independent
+ // source explicitly labels it and a clean source confirms its adjacent order.
+ const allowed=x=>host(x)&&x.eligibleForOrderComparison===true&&!x.dateScopeUnverified&&!x.sourceOriginHost;
+ const originals=rows.filter(allowed);
+ const explicit=new Map();
+ for(const row of originals)for(const x of row.explicitSE||[]){
+  const k=exactComparisonSongKey(x.base);if(!explicit.has(k))explicit.set(k,new Set());explicit.get(k).add(host(row));
+ }
+ const anchors=originals.filter(x=>!x.unmatchedSongs.length&&x.registeredSongs.length>=6).map(x=>({host:host(x),songs:[...x.registeredSongs]}));
+ for(const row of originals){
+  const a=row.registeredSongs,remove=[];
+  for(let i=0;i<a.length;i++){
+   const t=a[i],k=exactComparisonSongKey(t);
+   if(registeredComparisonSongTitle(t,artist)||!row.unmatchedSongs.includes(t)||![...(explicit.get(k)||[])].some(h=>h!==host(row)))continue;
+   const left=a[i-1],right=a[i+1];
+   if(!left&&!right)continue;
+   if(anchors.some(x=>x.host!==host(row)&&[...(explicit.get(k)||[])].some(h=>h!==host(row)&&h!==x.host)&&(i===0?x.songs[0]===right:i===a.length-1?x.songs.at(-1)===left:x.songs.some((v,j)=>v===left&&x.songs[j+1]===right)))){
+    remove.push(i);row.annotationCorrections.push({from:t,to:'SE（比較対象外）',reason:'別サイトの明示SE＋別資料の隣接曲順'});
+   }
+  }
+  if(remove.length){
+   row.registeredSongs=a.filter((_,i)=>!remove.includes(i));
+   row.excludedSongs.push(...remove.map(i=>a[i]));
+   if(row.encoreStartIndex!=null)row.encoreStartIndex-=remove.filter(i=>i<row.encoreStartIndex).length;
+   row.unmatchedSongs=row.unmatchedSongs.filter(t=>row.registeredSongs.includes(t));
+  }
+ }
+ // A strict prefix without encore is a suspected extraction fragment, not a vote.
+ for(const row of originals){
+  const a=row.registeredSongs;
+  if(row.encoreStartIndex!=null||a.length<6)continue;
+  const groups=new Map();
+  for(const other of originals){
+   const b=other.registeredSongs;
+   if(host(other)===host(row)||b.length<=a.length||!a.every((t,i)=>t===b[i]))continue;
+   const k=JSON.stringify(b);if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(host(other));
+  }
+  if([...groups.values()].some(x=>x.size>=2))row.partialExtraction328=true;
+ }
+}
 function catalogueCompare305(result,artist){
  if(typeof imported!=='undefined'&&!imported.songs?.[artist]?.length)return compareWithoutCatalogue(result);
  const cleanAnnotation=raw=>String(raw).replace(/\s*(?:[（(]\s*(?:※?\s*新曲|即興演奏|band\s*\.?\s*ver\.?|バンド(?:アレンジ|バージョン|版)|acoustic(?:\s+version)?|アコースティック(?:バージョン|版)?)\s*[）)]|\*acoustic)\s*$/i,'').replace(/\s+(?:ダブル|トリプル)?アンコール\s*$/,'').trim();
@@ -4567,19 +4624,20 @@ function catalogueCompare305(result,artist){
    if(numbered.length>=6&&numbered.every(Boolean))raw=numbered;
   }
   raw=raw.map((x,i)=>({...x,title:String(x.title).replace(/\s+(?:ダブル|トリプル)?アンコール\s*$/,''),encore:x.encore||(i>0&&/\s+(?:ダブル|トリプル)?アンコール\s*$/.test(String(raw[i-1].title)))}));
-  const songs=[],excluded=[],unmatched=[];let encore=false,encoreStartIndex=null;
+  const songs=[],excluded=[],unmatched=[],annotationCorrections=[],explicitSE=[];let encore=false,encoreStartIndex=null;
   for(const [rawIndex,x] of raw.entries()){if(x.encore)encore=true;
    // Preserve previous non-song opening policies, but only for an unregistered opening entry.
    const opener=exactComparisonSongKey(x.title);
    if(rawIndex===0&&!title(x.title)&&(source.diagnosticSequence?.openingOverture||/^(?:se[・･]?)?overture$/i.test(opener)||(artist==='BUMP'&&opener==='will'&&exactComparisonSongKey(raw[1]?.title)==='stageoftheground'))){excluded.push(x.title);continue;}
-let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜～]/).map(t=>t.trim()).filter(Boolean);const norm=t=>String(t).normalize('NFKC').replace(/[\s・]/g,'').toLowerCase();if(split.length>=2&&split.length<=5&&(result.sources||[]).some(other=>{if(!hostKey(other)||other.dateScopeUnverified||hostKey(other)===hostKey(source)||other.eligibleForOrderComparison!==true)return false;const seq=rawRows(other).map(r=>norm(r.title));return seq.some((_,i)=>split.every((t,j)=>norm(t)===seq[i+j]));}))parts=split;}for(const part of parts){let t=title(part);if(!t){
+let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜～]/).map(t=>t.trim()).filter(Boolean);const norm=t=>String(t).normalize('NFKC').replace(/[\s・]/g,'').toLowerCase();if(split.length>=2&&split.length<=5&&(result.sources||[]).some(other=>{if(!hostKey(other)||other.dateScopeUnverified||hostKey(other)===hostKey(source)||other.eligibleForOrderComparison!==true)return false;const seq=rawRows(other).map(r=>norm(r.title));return seq.some((_,i)=>split.every((t,j)=>norm(t)===seq[i+j]));}))parts=split;}for(const part of parts){const annotation=annotation328(part,artist);if(annotation.se){excluded.push(part);explicitSE.push({base:annotation.base});annotationCorrections.push({from:part,to:'SE（比較対象外）',reason:'明示SE'});continue;}let t=annotation.title||title(part);if(annotation.note)annotationCorrections.push({from:part,to:t,reason:'台帳一致・演奏付加情報'});if(!t){
     const clean=cleanAnnotation(cleanSetlistPerformanceAnnotation(String(part).replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'')));
     if(!clean||/[\r\n]/.test(clean)||/^(?:MC|SE|アンコール|encore|休憩|セットリスト|本編|ホーム|トップ|公演情報|目次|メニュー)$/i.test(clean)||isSetlistPlaceholder(clean)||omitSetlistSong294(artist,clean)){excluded.push(part);continue;}
     t=clean;unmatched.push(t);
    }if(encore&&encoreStartIndex===null)encoreStartIndex=songs.length;songs.push(t);}}
-  return {...source,registeredSongs:songs,excludedSongs:excluded,unmatchedSongs:unmatched,encoreStartIndex,typoCorrections:[]};
+  return {...source,registeredSongs:songs,excludedSongs:excluded,unmatchedSongs:unmatched,encoreStartIndex,typoCorrections:[],annotationCorrections,explicitSE,partialExtraction328:false};
  });
- const eligible=rows.filter(x=>hostKey(x)&&x.registeredSongs.length>=6&&!x.sourceOriginHost&&!x.dateScopeUnverified&&x.eligibleForOrderComparison===true);
+ normalizeSourceRows328(rows,artist,hostKey);
+ const eligible=rows.filter(x=>!x.partialExtraction328&&hostKey(x)&&x.registeredSongs.length>=6&&!x.sourceOriginHost&&!x.dateScopeUnverified&&x.eligibleForOrderComparison===true);
  const sub=(a,b)=>{let i=0;for(const x of b)if(x===a[i])i++;return i===a.length;};
  const host=hostKey;
  repairRows327(eligible,artist,host);
@@ -4633,7 +4691,7 @@ let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜
  }
  for(const x of rows){const a=x.registeredSongs,b=rec?.songs||[];const notes=[];if(x.dateScopeUnverified){x.comparisonDetail='公演日未確認・比較対象外';continue;}if(x.sourceOriginHost){x.comparisonDetail='セトリの引用元候補：'+x.sourceOriginHost+'（独立票に含めない）';continue;}if(!x.songs?.length)notes.push(x.fetchStatus==='received HTML'?(x.fetchDetail?'':'曲目抽出できず'):(x.fetchStatus||'未調査'),x.fetchDetail||'');else if(!b.length)notes.push('基準候補未確定：登録曲 '+a.length+'曲');else{const aa=occurrences(a),bb=occurrences(b);
    const missing=b.filter((_,i)=>!aa.includes(bb[i])),extra=a.filter((_,i)=>!bb.includes(aa[i]));
-   const order=sub(a.filter((_,i)=>bb.includes(aa[i])),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push(rec?.urls.includes(x.url)?'曲順・アンコール照合済み（補助資料）':'曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.excludedSongs.length)notes.push('比較対象外（演出・見出し等）：'+x.excludedSongs.join('、'));if(x.unmatchedSongs.length)notes.push('台帳未照合（比較には保持）：'+x.unmatchedSongs.join('、'));for(const c of x.typoCorrections||[])notes.push('誤字補正：'+c.from+' → '+c.to+'（'+c.supportHosts.length+'別サイト＋台帳'+(c.previouslyConfirmed?'・過去確認あり':'')+'）');x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
+   const order=sub(a.filter((_,i)=>bb.includes(aa[i])),b);notes.push(!missing.length&&!extra.length&&order?'曲順一致':order?'部分一致':'曲順不一致');if(missing.length)notes.push('不足：'+missing.join('、'));if(extra.length)notes.push('追加：'+extra.join('、'));if(x.eligibleForOrderComparison===false)notes.push(rec?.urls.includes(x.url)?'曲順・アンコール照合済み（補助資料）':'曲順の信頼性未確認');}if(x.registeredSongs.length&&rec)notes.push(x.encoreStartIndex===null?'アンコール境界未取得':'アンコール開始：'+(x.registeredSongs[x.encoreStartIndex]||'不明'));if(x.partialExtraction328)notes.push('部分取得の疑い：複数の完全候補の先頭と一致（独立票に含めない）');for(const c of x.annotationCorrections||[])notes.push(c.from+' → '+c.to+'（'+c.reason+'）');if(x.excludedSongs.length)notes.push('比較対象外（演出・見出し等）：'+x.excludedSongs.join('、'));if(x.unmatchedSongs.length)notes.push('台帳未照合（比較には保持）：'+x.unmatchedSongs.join('、'));for(const c of x.typoCorrections||[])notes.push('誤字補正：'+c.from+' → '+c.to+'（'+c.supportHosts.length+'別サイト＋台帳'+(c.previouslyConfirmed?'・過去確認あり':'')+'）');x.comparisonDetail=notes.filter(Boolean).join(' ／ ');}
  return {recommendation:rec,sources:rows};
 }
 function prepareComparison326(rec,artist){
@@ -4652,13 +4710,15 @@ function cachedSnapshot327(saved,artist,date,current){
  const snap=recompareSaved326(saved),r=snap.result.recommendation;
  const exact=snap.result.sources.filter(x=>x.eligibleForOrderComparison&&!x.dateScopeUnverified&&!x.sourceOriginHost&&x.songs?.length>=6);
  const host=x=>{try{return new URL(x.resolvedUrl||x.url).hostname.replace(/^www\./,'');}catch{return '';}};
- if(!r?.songs?.length||r.supportCount<3||r.encoreStartIndex==null||r.encoreConflict||r.completenessWarning||r.extraCandidates?.length||r.unmatchedSongs?.length||r.withoutCatalogue||
+ const reviewHosts=new Set(exact.filter(x=>JSON.stringify(x.registeredSongs)===JSON.stringify(r?.songs)&&x.encoreStartIndex===r?.encoreStartIndex).map(host));
+ const review=!!(reviewHosts.size>=2&&r?.songs?.length&&r.supportCount>=2&&r.encoreStartIndex!=null&&!r.encoreConflict&&!r.completenessWarning&&!r.unmatchedSongs?.length&&r.extraCandidates?.length&&r.extraCandidates.every(x=>x.siteCount===1)&&snap.result.sources.some(x=>x.annotationCorrections?.length));
+ if(!review&&(!r?.songs?.length||r.supportCount<3||r.encoreStartIndex==null||r.encoreConflict||r.completenessWarning||r.extraCandidates?.length||r.unmatchedSongs?.length||r.withoutCatalogue||
     new Set(exact.map(host).filter(Boolean)).size<3||exact.some(x=>JSON.stringify(x.registeredSongs)!==JSON.stringify(r.songs)||(x.encoreStartIndex!=null&&x.encoreStartIndex!==r.encoreStartIndex))||
-    new Set(exact.filter(x=>x.encoreStartIndex===r.encoreStartIndex).map(host)).size<2)return null;
+    new Set(exact.filter(x=>x.encoreStartIndex===r.encoreStartIndex).map(host)).size<2))return null;
  // Recent or future concerts may still change; normal search revalidates those.
  if(!Number.isFinite(Date.parse(date))||Date.parse(date)>Date.now()-7*86400000)return null;
  if(artist==='BUMP'&&!saved.officialResult?.liveName)return null;
- return {...snap,existingCount:current.length,targetId:current[0]?._id||null,transferFeedback:'転記結果：未実行',cacheReplay:true};
+ return {...snap,existingCount:current.length,targetId:current[0]?._id||null,transferFeedback:'転記結果：未実行',cacheReplay:true,cacheReview:review};
 }
 function showSavedSearchResult(snapshot){
  const {artist,date,result,officialResult}=snapshot;
@@ -4675,6 +4735,7 @@ function showSavedSearchResult(snapshot){
    const d=result.discoveryStats;
    if(d.elapsedSeconds!=null)add(dialog,'p','取得所要時間 '+d.elapsedSeconds+'秒（'+(snapshot.cacheReplay?'保存時':'今回')+'）','color:#b4bbc5');
    add(dialog,'p',(snapshot.cacheReplay?'保存時：':'')+'SerpApi 0回 ／ 公開HTTP取得 '+d.httpRequests+'回 ／ 発見候補 '+d.discovered+'件 ／ キャッシュ再利用 '+(d.cacheHits||0)+'回','color:#b4bbc5');
+   if(d.savedRowsReused)add(dialog,'p','保存済みページ曲目再利用：'+d.savedRowsReused+'件','color:#9bd6ae');
    if(d.stopReason)add(dialog,'p','検索終了：'+d.stopReason+(d.consensusAt!=null?'（比較成立時 '+d.consensusAt+'通信）':'')+' ／ 未調査 '+(d.remaining||0)+'件','color:#b4bbc5');
    if(d.timeLimited)add(dialog,'p','実行時間のため一時終了。再検索で保存済みURLと未調査候補から追加調査できます。','color:#e8c38a');
    add(dialog,'p','別サイト間の一致を確認。転載元の独立性は未確認の場合があります。','color:#b4bbc5');
@@ -4731,6 +4792,7 @@ function showSavedSearchResult(snapshot){
   add(dialog,'h4','転記前の楽曲照合','margin:20px 0 6px');
   add(dialog,'p','楽曲一覧と一致 '+matched+'曲 ／ 未照合 '+(prepared.length-matched)+'曲','margin:4px 0;color:#b4bbc5');
   if(rec?.rawCounts?.length)add(dialog,'div','取得曲数：'+rec.rawCounts.join('・')+'曲 ／ 推奨：'+rec.songs.length+'曲','color:#b4bbc5');
+  if(snapshot.cacheReview)add(dialog,'div','曲目に相違があります。多数支持の候補であり、追加調査または確認を推奨します。','color:#e8c38a');
   if(rec?.extraCandidates?.length)add(dialog,'div','推奨に含まれない候補：'+rec.extraCandidates.map(x=>x.title+'（'+x.siteCount+'サイト）').join('、'),'color:#e8c38a');
   if(rec?.excludedCandidates?.length)add(dialog,'div','比較対象外：'+rec.excludedCandidates.join('、'),'color:#e8c38a');
   if(rec?.unmatchedSongs?.length)add(dialog,'div','台帳未照合曲はセットリストに保持し、楽曲マークは更新しません。','color:#e8c38a');
@@ -4785,9 +4847,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.327\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.328\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.327\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.328\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
@@ -4859,7 +4921,7 @@ async function fetchSetoliAndTransfer(additional=false){
    }
    if(cached){
     try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(cached));}catch{}
-    showSavedSearchResult(cached);status.textContent='保存済み結果で比較成立（公開サイトへの新規検索0回）。追加調査もできます。';return;
+    showSavedSearchResult(cached);status.textContent=cached.cacheReview?'保存済み結果を再比較しました（新規検索0回）。曲目相違を確認し、必要なら追加調査してください。':'保存済み結果で比較成立（公開サイトへの新規検索0回）。追加調査もできます。';return;
    }
   }
   if(host&&!workflowConnected())await startWorkflowLogin();

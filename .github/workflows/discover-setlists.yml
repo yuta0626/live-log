@@ -48,7 +48,7 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos, reuse_same_concert328, normalized_rows328, partial_sources328
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
@@ -331,6 +331,7 @@ jobs:
                       if re.fullmatch(r'[-–—\s]*(?:W\d*\.?\s*|ダブル|トリプル|DOUBLE\s+|TRIPLE\s+)?(?:encore|en|アンコール)[-–—\s:：]*',marker,re.I):
                           if songs: encore=True
                           continue
+                      if songs and re.fullmatch(r'(?:MC|SE\s*[:：]\s*[^\n]{1,100}|(?:メイン|センター|サブ|バックステージ|恥ずかし島|B|C|サテライト)\s*(?:ステージ)?|(?:main|center|sub|B|C|satellite)\s*stage)',marker,re.I): continue
                       if row.startswith('@@HEADING@@'): break
                       em=re.fullmatch(r'(?:en(?:core)?|アンコール)[.\s:-]*(\d{1,3})(?!\d)(?:[.)、:：\s-]+\s*|(?=[^\d\s]))(.{1,200})',row,re.I)
                       if em and songs:
@@ -446,7 +447,7 @@ jobs:
                               encore=True
                               encore_number=0
                               continue
-                          if re.fullmatch(r'MC',line,re.I): continue
+                          if re.fullmatch(r'MC|SE\s*[:：]\s*[^\n]{1,100}|(?:メイン|センター|サブ|バックステージ|恥ずかし島|B|C|サテライト)\s*(?:ステージ)?|(?:main|center|sub|B|C|satellite)\s*stage',line,re.I): continue
                           break
                   if songs and songs not in candidates: candidates.append(songs)
               return candidates
@@ -672,6 +673,8 @@ jobs:
                   irrelevant=h=='instagram.com' or (h=='livefans.jp' and (u.path.startswith('/songs/') or u.path=='/'))
                   return (irrelevant,h not in preferred,-source.get('searchRelevance',0))
               sources.sort(key=fetch_priority)
+          extended_search=os.environ.get('REQUEST_ID','')[14:15]=='8'
+          saved_rows_reused=reuse_same_concert328(sources,history.get('searches',[]),artist,date,catalogue,extended_search)
           queue=[]
           initial_hosts=set()
           sources.sort(key=lambda x:-x.get('searchRelevance',0))
@@ -696,7 +699,7 @@ jobs:
               sources.append(child)
           from collections import Counter
           visited_hosts=Counter()
-          successful_hosts=set()
+          successful_hosts={urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.') for x in sources if x.get('reusedSavedRows')}
           deferred_generic=0
           cursor=0
           while cursor<len(queue):
@@ -706,14 +709,16 @@ jobs:
                   break
               def priority(item):
                   h=urllib.parse.urlsplit(item['url']).hostname.removeprefix('www.')
-                  return item.get('searchRelevance',0)-18*visited_hosts[h]-(45 if h in successful_hosts and not extended_search else 0)
+                  relevance=item.get('searchRelevance',0)
+                  return relevance-12*visited_hosts[h]-(50 if h in successful_hosts and item.get('discoveryOnly') else 0)-(25 if item.get('discoveryOnly') and relevance<30 else 0)
               best=max(range(cursor,len(queue)),key=lambda i:priority(queue[i]))
               queue[cursor],queue[best]=queue[best],queue[cursor]
               source=queue[cursor]
               cursor+=1
               u=urllib.parse.urlsplit(source['url'])
-              visited_hosts[u.hostname.removeprefix('www.')]+=1
               host=u.hostname
+              if source.get('reusedSavedRows'): continue
+              visited_hosts[u.hostname.removeprefix('www.')]+=1
               if not extended_search and url_key(source['url']) in suppressed_404 and source.get('searchRelevance',0)<100:
                   deferred_404+=1
                   source['fetchDetail']='直近の複数回404のため保留（追加調査で再確認可能）'
@@ -1451,7 +1456,7 @@ jobs:
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY
