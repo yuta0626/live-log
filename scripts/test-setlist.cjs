@@ -326,3 +326,18 @@ const clean330=p326.catalogueCompare305({sources:[src328('a',seq328),conflict330
 assert.equal(clean330.recommendation.supportCount,2);
 assert.equal(clean330.recommendation.fullOrderSupportCount,2);
 console.log('330: guarded encore suffix, preview exclusion and contradictory domain abstention passed');
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-09-22')){
+ const r=p326.catalogueCompare305(row,'BUMP'),rec=r.recommendation;
+ const reference=row.sources.find(x=>x.url.includes('fuk-iju.com')&&x.songs?.length).songs;
+ assert.deepEqual(Array.from(rec.songs),reference.map(x=>x.replace(/^\(EN\)/,'')));
+ assert.equal(rec.encoreStartIndex,reference.findIndex(x=>x.startsWith('(EN)')));
+ assert.equal(rec.supportCount,3);
+ assert.equal(rec.encoreSupportCount,3);
+ assert.equal(r.sources.find(x=>x.url.includes('motoryokoblog.com')&&x.songs?.length).partialExtraction328,true);
+ assert.ok(p326.cachedSnapshot327({artist:'BUMP',date:row.date,result:row,officialResult:row.officialPerformance},'BUMP',row.date,[])?.cacheReplay);
+ console.log('September 22 saved replay:',rec.songs.length,rec.encoreStartIndex,rec.supportCount);
+}
+for(const row of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-09-21')){
+ const rec=p326.catalogueCompare305(row,'BUMP').recommendation;
+ assert.equal(rec.songs.length,19);assert.equal(rec.encoreStartIndex,17);assert.equal(rec.supportCount,3);
+}

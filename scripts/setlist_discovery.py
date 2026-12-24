@@ -105,12 +105,22 @@ def encore_suffix330(title,cat):
         return m[1].strip(),True
     return t,False
 
+def trailing_annotation331(title,cat):
+    # A separately labelled section starts AFTER this row; never strip a real title.
+    t=norm(title).strip()
+    compact=lambda v:re.sub(r'\s+','',v)
+    if compact(t) in cat:return t,None
+    for pattern,kind in ((r'(.*?)\s+アンコール\s*[#＃]?\s*([1-9]\d*)[.。…]*','numbered'),(r'(.*?)\s*(?:記事を読む|続きを読む)[.。…]*','article')):
+        m=re.fullmatch(pattern,t)
+        if m and compact(m[1].strip()) in cat:return m[1].strip(),kind
+    return t,None
+
 def normalized_rows328(sources,artist='',catalogue=()):
     """Conservative annotation and SE handling; preserve row order and real repetitions."""
     def compact(t): return re.sub(r'\s+','',norm(t).strip())
     cat={compact(t) for t in catalogue}
     annotation=r'(?:(?:long|short|full|extended|acoustic|band|piano|orchestra)\s*(?:version|ver\.?|mix)|(?:ロング|ショート|アコースティック|バンド|ピアノ)\s*(?:版|バージョン|アレンジ)|恥ずかし島|(?:メイン|センター|サブ|バックステージ|花道|アリーナ|b|c|サテライト)\s*(?:ステージ|stage)|(?:main|center|sub|b|c|satellite)\s*stage)'
-    parsed=[]; explicit={}
+    parsed=[]; explicit={}; numbered={}
     for x in sources:
         if excluded_source330(x) or x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
         host=u.urlsplit(x.get('resolvedUrl') or x['url']).hostname.removeprefix('www.')
@@ -119,6 +129,8 @@ def normalized_rows328(sources,artist='',catalogue=()):
             t=norm(raw).strip()
             if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
+            t,kind=trailing_annotation331(t,cat)
+            if kind=='numbered':numbered.setdefault(x['url'],i)
             next_encore=bool(re.search(r'\s+(?:ダブル|トリプル)?アンコール\s*$',t))
             t=re.sub(r'\s+(?:ダブル|トリプル)?アンコール\s*$','',t)
             m=re.fullmatch(r'(.*?)\s*\(([^()]*)\)[.。…]*',t)
@@ -145,7 +157,17 @@ def normalized_rows328(sources,artist='',catalogue=()):
                 if (i==0 and len(rows)>1 and a[0]==rows[1]) or (i==len(rows)-1 and i>0 and a[-1]==rows[i-1]) or (0<i<len(rows)-1 and any(a[j:j+2]==[rows[i-1],rows[i+1]] for j in range(len(a)-1))):
                     omit.append(i);break
         corrected.append((h,[t for i,t in enumerate(rows) if i not in omit],None if b is None else b-sum(i<b for i in omit),x,[v for i,v in enumerate(ix) if i not in omit]))
-    return corrected
+    result=[]
+    for h,rows,b,x,ix in corrected:
+        if b is None and x['url'] in numbered:
+            candidate=sum(i<=numbered[x['url']] for i in ix)
+            # Unparenthesized numbering is ambiguous; two dated independent full lists
+            # must corroborate the boundary, not just the title.
+            supports={oh for oh,a,ob,ox,oi in corrected if oh!=h and a==rows and ob==candidate}
+            conflicts={oh for oh,a,ob,ox,oi in corrected if oh!=h and a==rows and ob is not None and ob!=candidate}
+            if 0<candidate<len(rows) and len(supports)>=2 and not conflicts:b=candidate
+        result.append((h,rows,b,x,ix))
+    return result
 
 def partial_sources328(parsed):
     partial=set()
@@ -281,11 +303,11 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         if old.get('songs'):
             # A partial extract remains useful even if the one-time refresh fails.
             item['reusedSavedRows']=True;count+=1
-            if old['url'] in partial and old.get('parserRevision330')!=330:
+            if old['url'] in partial and old.get('parserRevision330')!=331:
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
-            retry=direct_candidate330(item,names,date) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=330))
+            retry=direct_candidate330(item,names,date) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=331))
             if retry: item.pop('fetchStatus',None)
             else:
                 item['reusedPriorAttempt']=True;attempts+=1
@@ -423,6 +445,7 @@ class PublicAccess:
         url='https://'+host+'/robots.txt'
         with self.host_lock(url):
             if host in self.robots:return self.robots[host]
+            if host.removeprefix('www.') in self.blocked:raise ValueError('規約確認不能またはアクセス制限（今回の追加通信停止）')
             target=url;seen={url}
             for _ in range(4):
                 try: body,kind=self._request(target,512000);break
@@ -433,7 +456,9 @@ class PublicAccess:
                     if u.urlsplit(target).path!='/robots.txt':raise ValueError('robots redirect not a robots URL')
                     seen.add(target)
             else:raise ValueError('robots redirect limit')
-            if kind=='text/html': raise ValueError('Invalid robots response')
+            if kind=='text/html':
+                self.blocked.add(host.removeprefix('www.'))
+                raise ValueError('robots.txt がHTML応答（規約確認不能・今回の追加通信停止）')
             robot=urllib.robotparser.RobotFileParser();robot.parse(body.splitlines())
             self.robot_bodies[host]=(body,kind);self.robots[host]=robot
             return robot

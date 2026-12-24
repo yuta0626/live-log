@@ -51,7 +51,14 @@ jobs:
           from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host, catalogue_titles, recent_404_urls, safe_redirect, remember_typos, reuse_same_concert328, normalized_rows328, partial_sources328, ParallelFetch329, failure_kind329, extract_setlist_fm329, reuse_discovery329, excluded_source330, reuse_prior330, review_ready330, direct_candidate330, meaningful_candidate330
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
-          sources=seeds(names,date,history.get('searches',[]))
+          # A completed search remains authoritative; resume only a newer matching checkpoint.
+          search_history=list(history.get('searches',[]))
+          checkpoint=next((x for x in history.get('progress331',[]) if x.get('artist')==artist and x.get('date')==str(date)),None)
+          if checkpoint and checkpoint.get('artist')==artist and checkpoint.get('date')==str(date):
+              previous=next((x for x in reversed(search_history) if x.get('artist')==artist and x.get('date')==str(date)),{})
+              if checkpoint.get('searchedAt','')>previous.get('searchedAt',''):
+                  search_history.append(checkpoint)
+          sources=seeds(names,date,search_history)
           catalogue=catalogue_titles(artist)
           suppressed_404=recent_404_urls(history.get('searches',[]))
           typo_evidence=[]
@@ -675,7 +682,7 @@ jobs:
               sources.sort(key=fetch_priority)
           extended_search=os.environ.get('REQUEST_ID','')[14:15]=='8'
           known_hosts={urllib.parse.urlsplit(x['url']).hostname.removeprefix('www.') for x in sources if x.get('discoveryMethod') in ('site-index','artist-archive','verified-link-hint','verified-multi-date-hint')}
-          saved_rows_reused,saved_discovery_reused,saved_attempts_reused=reuse_prior330(sources,history.get('searches',[]),artist,date,catalogue,names)
+          saved_rows_reused,saved_discovery_reused,saved_attempts_reused=reuse_prior330(sources,search_history,artist,date,catalogue,names)
           queue=[]
           initial_hosts=set()
           sources.sort(key=lambda x:-x.get('searchRelevance',0))
@@ -861,6 +868,37 @@ jobs:
           review_seconds=None
           review_start=None
           fresh_pages=0
+          checkpoint_at=time.monotonic()
+          checkpoint_pages=0
+          checkpoints_saved=0
+          def publish_checkpoint331():
+              global checkpoint_at,checkpoint_pages,checkpoints_saved
+              # Persist only after meaningful new work and at most once per minute.
+              # Never dispatch an extra search or write personal data.
+              if os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('REQUEST_ID'):return
+              if fresh_pages==checkpoint_pages or time.monotonic()-checkpoint_at<60:return
+              checkpoint_at=time.monotonic()
+              import subprocess
+              path=history_path
+              old=path.read_bytes() if path.exists() else None
+              try:
+                  state=json.loads(old) if old else {'searches':[]}
+                  state['progress331']=[x for x in state.get('progress331',[]) if (x.get('artist'),x.get('date'))!=(artist,str(date))]+[dict(artist=artist,date=str(date),requestId=os.environ['REQUEST_ID'],searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=sources)]
+                  path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n')
+                  def git(*args):subprocess.run(['git',*args],check=True,timeout=15,stdout=subprocess.DEVNULL)
+                  git('config','user.name','github-actions[bot]')
+                  git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+                  git('add',str(path))
+                  git('commit','-m','Save public setlist search checkpoint')
+                  # Non-forced push. If another update won, final publish handles the rebase.
+                  git('push','origin','HEAD:main')
+                  checkpoint_pages=fresh_pages;checkpoints_saved+=1
+              except (OSError,subprocess.SubprocessError) as exc:
+                  print('Checkpoint publish deferred:',type(exc).__name__)
+                  # Restore only uncommitted data; a locally committed checkpoint is
+                  # allowed to remain for final non-forced publication.
+                  subprocess.run(['git','restore','--staged',str(path)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  subprocess.run(['git','restore','--worktree',str(path)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
           # Stop starting new requests when consensus is reached; finish already in-flight
           # sources and recheck, so a late conflicting result cannot be silently discarded.
           while cursor<len(queue) or parallel.pending:
@@ -885,6 +923,7 @@ jobs:
               # a time-based review window rather than a fixed number of searches.
               unanimous=strict and not extended_search
               review_stop=review and not focused and (not extended_search or (fresh_pages>0 and time.monotonic()-review_start>=25))
+              if not deadline_reached and not unanimous and not review_stop:publish_checkpoint331()
               if review_stop and not deadline_reached and not unanimous:stop_reason='転記候補成立（相違・低優先候補は追加調査へ）'
               while not deadline_reached and not unanimous and not review_stop and len(parallel.pending)<parallel.workers and cursor<len(queue):
                   busy=parallel.active_hosts()
@@ -910,7 +949,7 @@ jobs:
                   break
               source,(target,body,kind,error,fetch_elapsed)=parallel.next()
               source['fetchSeconds']=fetch_elapsed
-              source['parserRevision330']=330
+              source['parserRevision330']=331
               source['priorAttemptAt330']=datetime.datetime.now(datetime.timezone.utc).isoformat()
               fresh_pages+=1
               u=urllib.parse.urlsplit(source['url']);host=u.hostname
@@ -1503,11 +1542,14 @@ jobs:
           path=pathlib.Path('data/setlist-search-candidates.json')
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
+          if 'progress331' in data:
+              data['progress331']=[x for x in data['progress331'] if (x.get('artist'),x.get('date'))!=(artist,str(date))]
+              if not data['progress331']:data.pop('progress331')
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

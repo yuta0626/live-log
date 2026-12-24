@@ -225,3 +225,25 @@ if os.getenv('SAVED_REPLAY'):
     if any('kerorin1010.com' in x['url'] for x in row['sources']):
         assert any(excluded_source330(x) for x in row['sources'] if 'column20190701' in x['url'])
 print('330: explicit encore, prediction exclusion, review readiness, focused discovery and persistent attempt reuse passed')
+
+from setlist_discovery import trailing_annotation331
+assert trailing_annotation331('G アンコール1',{'g'})==('g','numbered')
+assert trailing_annotation331('G アンコール1',{'gアンコール1','g'})==('g アンコール1',None)
+assert trailing_annotation331('G記事を読む',{'g'})==('g','article')
+assert trailing_annotation331('未知記事を読む',{'g'})==('未知記事を読む',None)
+if os.getenv('SAVED_REPLAY'):
+    saved=json.loads(pathlib.Path(os.environ['SAVED_REPLAY']).read_text())
+    for row in saved:
+        if row['date']!='2019-09-22':continue
+        parsed=normalized_rows328(row['sources'],'BUMP',catalogue_titles('BUMP'))
+        full=[(h,a,b) for h,a,b,x,ix in parsed if x['url'] not in partial_sources328(parsed)]
+        assert len(full)==3 and len({tuple(a) for h,a,b in full})==1
+        assert len({b for h,a,b in full})==1 and full[0][2] is not None
+        assert sufficient_consensus(row['sources'],'BUMP',catalogue_titles('BUMP'))
+        print('September 22 saved consensus:',len(full[0][1]),'songs, encore after',full[0][2])
+def invalid_robots(url,limit):return '<html>error</html>','text/html'
+a=PublicAccess(invalid_robots,time.monotonic()+60,sleep=lambda _:None)
+for _ in range(3):
+    try:a.read('https://invalid.example/concert',100);raise AssertionError('invalid robots allowed')
+    except ValueError:pass
+assert a.requests==1
