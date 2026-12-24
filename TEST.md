@@ -9,3 +9,6 @@
 - Node.js 22 以上で `node scripts/test-auth.mjs` を実行し、本人限定、改ざん拒否、更新、検索要求、結果取得を模擬検証。
 - `node scripts/test-concert-date.cjs` で日本語の日時欄へのTab移動・中央クリック・8桁入力・模擬送信を検証。ブラウザ設定は写真管理テストと共通。
 - ver.321では年別Wikiと曲目表の別年・別日・別アーティスト・重複を検証。実ページの再解析ではBUMP 2014-07-15の3サイトで19曲が一致。
+
+
+- `python scripts/test-setlist-discovery.py` で候補の再利用、リンク・サイトマップ、robots、429停止、模擬ワークフローのSerpApi不使用を検証。実ネットワークへは接続しない。
