@@ -67,3 +67,21 @@ with tempfile.TemporaryDirectory() as tmp:
         assert any('other-artist-2016-07-16-setlist' in x['url'] for x in result['sources'])
     finally: os.chdir(original)
 print('Full workflow mocked network passed')
+
+from setlist_discovery import url_key, mismatched_date, sufficient_consensus, cited_setlist_host
+assert url_key('https://www.example.com/path/?replytocom=22')==url_key('https://example.com/path')
+assert mismatched_date('2015-setlist',d)
+assert mismatched_date('sitemap-pt-post-2016-06.xml',d,True)
+assert not mismatched_date('sitemap-pt-post-2016-07.xml',d,True)
+assert not discover_links('<a href="/2005-setlist/">BUMP OF CHICKEN 2005 セトリ</a>','text/html','https://cache.example/',names,d,True)
+assert len(discover_links('<a href="/2016-07-16-setlist/">BUMP OF CHICKEN 2016/7/16 セトリ</a>','text/html','https://cache.example/',names,d,True))==1
+base=dict(eligibleForOrderComparison=True,songs=['A','B','C','D','E','(EN)F'])
+three=[dict(base,url='https://'+h+'.example/') for h in ('a','b','c')]
+assert sufficient_consensus(three)
+assert not sufficient_consensus(three[:2])
+assert not sufficient_consensus(three+[dict(base,url='https://d.example/',songs=['A','B','C','D','G','(EN)F'])])
+assert not sufficient_consensus([*three[:2],dict(three[2],sourceOriginHost='a.example')])
+assert not sufficient_consensus([*three[:2],dict(three[2],songs=['A','B','C','D','E','F'])]) # boundary requires three
+assert cited_setlist_host('<a href="https://other.example/show">セットリスト 出典</a>','https://cache.example/show')=='other.example'
+assert access.read('https://other.example/public',100)[1]=='text/html' and access.cache_hits==1
+print('Priority, deduplication, date exclusion, citation and early stop passed')

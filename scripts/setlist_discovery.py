@@ -7,6 +7,7 @@ import urllib.error
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 import unicodedata
+from collections import OrderedDict
 
 AGENT = 'LiveLogSetlistResearch/1.0'
 
@@ -23,16 +24,71 @@ def canonical(url):
             return None
         if p.path.lower().endswith(('.jpg','.jpeg','.png','.webp','.pdf','.mp3','.mp4','.zip')):
             return None
-        query = u.urlencode([(k,v) for k,v in u.parse_qsl(p.query,keep_blank_values=True) if not k.startswith('utm_') and k not in ('fbclid','gclid')])
-        return u.urlunsplit(('https',p.hostname,p.path or '/',query,''))
+        query = u.urlencode([(k,v) for k,v in u.parse_qsl(p.query,keep_blank_values=True) if not k.startswith('utm_') and k not in ('fbclid','gclid','replytocom','share','amp')])
+        path=re.sub(r'%[0-9a-fA-F]{2}',lambda m:m[0].upper(),p.path or '/')
+        return u.urlunsplit(('https',p.hostname,path,query,''))
     except ValueError:
         return None
+
+def url_key(url):
+    value=canonical(url)
+    if not value: return None
+    p=u.urlsplit(value)
+    return (p.hostname.removeprefix('www.'),p.path.rstrip('/') or '/',tuple(sorted(u.parse_qsl(p.query,keep_blank_values=True))))
+
+def mismatched_date(text,date,sitemap=False):
+    text=norm(text)
+    # A range or multiple years can be a tour archive: do not exclude if the target year is present.
+    years=set(map(int,re.findall(r'(?<!\d)((?:19|20)\d{2})(?!\d)',text)))
+    if years and date.year not in years: return True
+    if sitemap:
+        month=re.search(rf'(?<!\d){date.year}[-_/](0?[1-9]|1[0-2])(?!\d)',text)
+        if month and int(month[1])!=date.month:
+            # Articles can be filed a day later around month boundaries.
+            return not (date.day>=27 and int(month[1])==date.month%12+1)
+    full=re.findall(r'(?<!\d)((?:19|20)\d{2})\s*[年./_-]\s*(0?[1-9]|1[0-2])\s*[月./_-]\s*(0?[1-9]|[12]\d|3[01])(?!\d)',text)
+    if full and (date.year,date.month,date.day) not in {tuple(map(int,x)) for x in full}:
+        return True
+    return False
+
+def cited_setlist_host(body,base):
+    parser=Links();parser.feed(body)
+    hosts=set()
+    for href,label in parser.links:
+        if not (re.search(r'引用|出典|転載|source',label,re.I) and re.search(r'セトリ|セットリスト|set.?list',label,re.I)): continue
+        url=canonical(u.urljoin(base,href))
+        if url:
+            host=u.urlsplit(url).hostname.removeprefix('www.')
+            if host!=u.urlsplit(base).hostname.removeprefix('www.'): hosts.add(host)
+    return next(iter(hosts)) if len(hosts)==1 else None
+
+def sufficient_consensus(sources):
+    """Conservative early stop: 3 distinct, non-attributed domains, complete identical order and encore; no conflict."""
+    groups={}; observed=set()
+    for x in sources:
+        if x.get('dateScopeUnverified') or not x.get('eligibleForOrderComparison') or x.get('sourceOriginHost'): continue
+        songs=x.get('songs',[])
+        if len(songs)<6: continue
+        boundary=None; rows=[]
+        for i,raw in enumerate(songs):
+            t=norm(raw).strip()
+            if re.match(r'^\(en\)',t):
+                if boundary is None: boundary=i
+                t=re.sub(r'^\(en\)\s*','',t)
+            t=re.sub(r'\s*(?:\((?:新曲|初披露|ライブ初披露|この日がライブ初披露|acoustic(?: version)?|アコースティック(?:バージョン)?)\)|\*acoustic(?: version)?)\s*$','',t,flags=re.I)
+            rows.append(re.sub(r'\s+','',t))
+        if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
+        seq=tuple(rows);observed.add(seq)
+        if boundary is None: continue
+        groups.setdefault((seq,boundary),set()).add(u.urlsplit(x['url']).hostname.removeprefix('www.'))
+    return len(observed)==1 and len(groups)==1 and len(next(iter(groups.values())))>=3
 
 class PublicAccess:
     def __init__(self, raw, deadline, clock=time.monotonic, sleep=time.sleep):
         self.raw, self.deadline, self.clock, self.sleep = raw, deadline, clock, sleep
         self.robots, self.robot_bodies, self.last, self.blocked = {}, {}, {}, set()
         self.requests = 0
+        self.cache=OrderedDict();self.cache_hits=0
     def _request(self,url,limit,delay=1):
         host=u.urlsplit(url).hostname
         site=host.removeprefix('www.')
@@ -68,7 +124,17 @@ class PublicAccess:
         delay=max(1,rule.crawl_delay(AGENT) or 0)
         rate=rule.request_rate(AGENT)
         if rate: delay=max(delay,rate.seconds/max(1,rate.requests))
-        return self._request(url,limit,delay)
+        cache_key=canonical(url)
+        if cache_key in self.cache:
+            body,kind=self.cache[cache_key]
+            if len(body.encode('utf-8'))<=limit:
+                self.cache_hits+=1
+                self.cache.move_to_end(cache_key)
+                return body,kind
+        result=self._request(url,limit,delay)
+        self.cache[cache_key]=result
+        if len(self.cache)>24:self.cache.popitem(last=False)
+        return result
 
 class Links(HTMLParser):
     def __init__(self):
@@ -102,7 +168,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
     out={}
     for href,label,xml_index in entries:
         url=canonical(u.urljoin(base,href))
-        if not url or url==canonical(base): continue
+        if not url or url_key(url)==url_key(base): continue
         p=u.urlsplit(url)
         labelnorm=norm(label+' '+p.path)
         artist=any(key(n) and key(n) in key(labelnorm) for n in names)
@@ -114,12 +180,15 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         same=p.hostname==u.urlsplit(base).hostname
         sitemap=xml_index and same and bool(re.search(r'sitemap|\.xml',p.path,re.I))
         if sitemap:
-            if re.search(r'(?:19|20)\d{2}',p.path) and not year: continue
+            if mismatched_date(p.path,date,True): continue
+            if re.search(r'(?:image|video|tax-category|misc|tag)-sitemap|sitemap-(?:misc|tax)',p.path,re.I): continue
         elif not ((artist and (year or relevant or exact)) or (same and exact and (relevant or discovery_page)) or (same and date_label and relevant)):
             continue
-        if re.search(r'/wp-admin|/wp-login|/login|/logout|/register',p.path,re.I): continue
-        score=50*exact+25*artist+10*year+5*relevant+2*date_label
-        out[url]=dict(url=url,title=label[:150],searchRelevance=score,discoveryOnly=sitemap,discoveryMethod='sitemap' if sitemap else 'related-link',discoveredFrom=base)
+        if not sitemap and mismatched_date(labelnorm,date): continue
+        if re.search(r'/wp-admin|/wp-login|/login|/logout|/register|/biography|/profile|/discography|/privacy|/contact',p.path,re.I): continue
+        if not sitemap and not relevant and not exact and not year: continue
+        score=65*exact+25*artist+15*year+5*relevant+2*date_label+(35 if sitemap and re.search(rf'{date.year}[-_/]0?{date.month}(?!\d)',p.path) else 0)
+        out[url_key(url)]=dict(url=url,title=label[:150],searchRelevance=score,discoveryOnly=sitemap,discoveryMethod='sitemap' if sitemap else 'related-link',discoveredFrom=base)
     return sorted(out.values(),key=lambda x:-x['searchRelevance'])
 
 def seeds(names,date,history):
@@ -127,21 +196,30 @@ def seeds(names,date,history):
     current=[]; seen={}
     def add(url,title='',rank=0,only=False,method='site-search'):
         url=canonical(url)
-        if not url or url in seen: return
+        if not url or url_key(url) in seen: return
         item=dict(url=url,title=title,searchRelevance=rank,discoveryOnly=only,discoveryMethod=method)
-        seen[url]=item; current.append(item)
+        seen[url_key(url)]=item; current.append(item)
     matching=[x for x in history if key(x.get('artist','')) in {key(n) for n in names}]
     matching.sort(key=lambda x:x.get('date')!=str(date))
-    hosts={}
+    hosts={}; stats={}
     for entry in matching:
+        counted=set()
         exact=entry.get('date')==str(date)
         for old in entry.get('successfulUrls',[])+entry.get('sources',[]):
             url=canonical(old.get('url',''))
             if not url: continue
             p=u.urlsplit(url)
             if p.hostname not in hosts: hosts[p.hostname]=None
-            if exact and not old.get('dateScopeUnverified'):
-                add(url,old.get('title',''),100 if old.get('successfulUrl') else (65 if not old.get('fetchStatus') else 35),old.get('discoveryOnly',False),'previous-url')
+            h=p.hostname.removeprefix('www.')
+            stat=stats.setdefault(h,{'success':0,'attempted':0})
+            if url_key(url) not in counted and (old.get('fetchStatus') or old.get('successfulUrl')):
+                counted.add(url_key(url));stat['attempted']+=1
+                if old.get('successfulUrl') or old.get('qualityStatus')=='candidate: completeness unverified':stat['success']+=1
+            if exact and not old.get('dateScopeUnverified') and not mismatched_date(old.get('title','')+' '+p.path,date,old.get('discoveryOnly',False)):
+                # Revalidate useful sources; prioritize never-visited candidates over previous misses.
+                successful=old.get('successfulUrl') or old.get('qualityStatus')=='candidate: completeness unverified'
+                if successful or not old.get('fetchStatus'):
+                    add(url,old.get('title',''),100 if successful else 65,old.get('discoveryOnly',False),'previous-url')
             elif old.get('successfulUrl') and (str(date.year) in norm(old.get('title','')+' '+p.path) or re.search(r'setlist|セットリスト',norm(p.path))):
                 add(url,old.get('title',''),24,False,'artist-archive')
     defaults=['www.livefans.jp','setoli.monster','dailysetlist.net','livevault.jp','motoryokoblog.com','idoldays.jp']
@@ -163,4 +241,10 @@ def seeds(names,date,history):
         add('https://'+host+'/sitemap.xml',artist,12,True,'sitemap')
         add('https://'+host+'/',artist,10,True,'site-index')
     # No scraping of general search engines or alternate proxy to bypass a block.
+    for item in current:
+        h=u.urlsplit(item['url']).hostname.removeprefix('www.')
+        stat=stats.get(h,{'success':0,'attempted':0})
+        item['siteHistory']=stat
+        if item['searchRelevance']<100:
+            item['searchRelevance']+=min(15,stat['success']*3)
     return current

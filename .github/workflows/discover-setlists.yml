@@ -48,7 +48,7 @@ jobs:
           full_date_pattern=rf'(?<!\d){date.year}\s*[年./-]\s*0?{date.month}\s*[月./-]\s*0?{date.day}(?!\d)'
           import sys
           sys.path.insert(0,'scripts')
-          from setlist_discovery import PublicAccess, seeds, discover_links, canonical
+          from setlist_discovery import PublicAccess, seeds, discover_links, canonical, url_key, sufficient_consensus, cited_setlist_host
           history_path=pathlib.Path('data/setlist-search-candidates.json')
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           sources=seeds(names,date,history.get('searches',[]))
@@ -677,13 +677,17 @@ jobs:
               queue.append(source)
               initial_hosts.add(host)
           queue.extend(source for source in sources if source not in queue)
-          queued={canonical(x['url']) for x in queue}
+          queued={url_key(x['url']) for x in queue}
+          resolved=set()
+          stop_reason='候補探索完了'
+          consensus_at=None
+          extended_search=os.environ.get('REQUEST_ID','')[14:15]=='8'
           timed_out=False
           def enqueue(child):
               url=canonical(child['url'])
-              if not url or url in queued: return
+              if not url or url_key(url) in queued: return
               child['url']=url
-              queued.add(url)
+              queued.add(url_key(url))
               queue.append(child)
               sources.append(child)
           from collections import Counter
@@ -692,6 +696,7 @@ jobs:
           while cursor<len(queue):
               if time.monotonic()+15>=discovery_deadline:
                   timed_out=True
+                  stop_reason='実行時間制限'
                   break
               def priority(item):
                   h=urllib.parse.urlsplit(item['url']).hostname.removeprefix('www.')
@@ -732,14 +737,18 @@ jobs:
                           if e.code not in (301,302,303,307,308) or hop==3: raise
                           next_url=urllib.parse.urljoin(target,e.headers.get('Location',''))
                           dest=urllib.parse.urlsplit(next_url)
-                          if dest.scheme!='https' or dest.hostname!=host or dest.username or dest.password or dest.port not in (None,443):
+                          if dest.scheme!='https' or not dest.hostname or dest.hostname.removeprefix('www.')!=host.removeprefix('www.') or dest.username or dest.password or dest.port not in (None,443):
                               raise ValueError('Redirect outside permitted host')
-                          if not robot.can_fetch(agent,next_url):
+                          if not access.policy(dest.hostname).can_fetch(agent,next_url):
                               raise ValueError('Redirect robots denied')
                           if next_url==target: raise ValueError('Redirect loop')
                           target=next_url
                   if target!=source['url']:
                       source['resolvedUrl']=target
+                  if url_key(target) in resolved:
+                      source['fetchStatus']='duplicate resolved URL'
+                      continue
+                  resolved.add(url_key(target))
                   source['fetchStatus']='received HTML' if kind=='text/html' else ('received sitemap' if 'xml' in kind else 'unsupported content type')
                   source['receivedCharacters']=len(body)
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
@@ -984,6 +993,8 @@ jobs:
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
                           source['songs']=candidates[0]
+                          origin=cited_setlist_host(body,target)
+                          if origin: source['sourceOriginHost']=origin
                           if source.get('dateScopeUnverified'):
                               source['orderStatus']='unverified concert date scope; diagnostic only'
                               source['eligibleForOrderComparison']=False
@@ -998,6 +1009,10 @@ jobs:
                   source['fetchStatus']=type(e).__name__
                   source['fetchDetail']=str(e)[:200]
               print(host,source.get('fetchStatus'))
+              if not extended_search and sufficient_consensus(sources):
+                  consensus_at=access.requests
+                  stop_reason='3サイト以上の全曲順・アンコール一致（相違なし）'
+                  break
           # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
           def candidate_quality(songs):
               nav={'ホーム','トップ','公演情報','setl!st','セットリスト','エンタメ','アイドル','カテゴリ','カテゴリー','目次','メニュー'}
@@ -1130,6 +1145,7 @@ jobs:
           pairwise=[]
           for i,a in enumerate(eligible):
               for b in eligible[i+1:]:
+                  if a.get('sourceOriginHost') or b.get('sourceOriginHost'): continue
                   if urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.')==urllib.parse.urlsplit(b['url']).hostname.removeprefix('www.'): continue
                   match,method=align_with_spelling(a['songs'],b['songs'])
                   diagnostic=None
@@ -1403,7 +1419,7 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           data=json.loads(path.read_text()) if path.exists() else {'searches':[]}
           data['searches']=[x for x in data['searches'] if (x['artist'],x['date'])!=(artist,str(date))]
-          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

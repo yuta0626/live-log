@@ -110,3 +110,46 @@ const diversify=mix(new Map(['乃木坂46 13th YEAR BIRTHDAY LIVE','乃木坂46 
 const mixed=diversify(['0','1','2','3','4']);
 assert.deepEqual(mixed,['0','3','4','2','1']);
 console.log('Event and theme diversity passed');
+
+
+// ver.325: exercise production storage hydration and grouped transfer, including reload.
+const vm=require('node:vm');
+const hydrate=html.slice(html.indexOf('const savedLiveNames=safeLoad'),html.indexOf('const artistColors='));
+const initial=[{artist:'BUMP',date:'2016-07-16',ticket:8000,setlist:'old',note:'one'},{artist:'BUMP',date:'2016-07-17',ticket:9000,setlist:'other'}];
+const storage=new Map([['liveLogExpenseGroups',JSON.stringify({g:{ids:['base-0','base-1'],shared:{artist:'BUMP',liveName:'',venue:'',prefecture:'',tour:1000,transport:2000,lodging:3000,note:'shared'}}})],['liveLogAddedExpenses','[]'],['liveLogExpenseOverrides','{}'],['liveLogSongMarks',JSON.stringify({'BUMP::Old::2016-07-17':true})]]);
+let redraw=0;
+function groupContext(){
+ const ctx={URL,crypto,imported:{expenses:initial},normalizeDate:x=>x,registeredComparisonSongTitle:t=>t,omitSetlistSong294:()=>false,lastUpdatedElement:null,refreshBackup248:noop,rebuildLiveIndex:()=>redraw++,refreshStats:()=>redraw++,renderLive:()=>redraw++,renderSummaries:()=>redraw++,renderSongs:()=>redraw++,countSetlist294:s=>s.split('\n').filter(x=>x!=='ENCORE').length,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)}};
+ ctx.safeLoad=(k,d)=>JSON.parse(storage.get(k)??JSON.stringify(d));
+ vm.createContext(ctx);vm.runInContext(hydrate+code+'\n globalThis.rows=allExpenses;globalThis.groups=expenseGroups;',ctx);
+ return ctx;
+}
+let groupEnv=groupContext();
+let groupSnap={artist:'BUMP',date:'2016-07-16',existingCount:1,targetId:'base-0',result,officialResult:{liveName:'Tour',venue:'Hall',prefecture:'Tokyo'}};
+assert.match(groupEnv.commitSearchTransfer290(groupSnap),/まとめ設定/);
+assert.equal(redraw,5);
+assert.equal(groupEnv.rows[0].setlist,'A\nB\nC\nD\nE\nF\nENCORE\nA');
+assert.equal(groupEnv.rows[1].setlist,'other');
+assert.equal(groupEnv.rows[0].ticket,8000);
+assert.equal(groupEnv.rows[1].ticket,9000);
+assert.equal(groupEnv.groups.g.shared.tour,1000);
+assert.equal(groupEnv.groups.g.shared.note,'shared');
+assert.equal(groupEnv.groups.g.shared.liveName,'Tour');
+assert.equal(JSON.parse(storage.get('liveLogSongMarks'))['BUMP::Old::2016-07-17'],true);
+groupEnv=groupContext();
+assert.equal(groupEnv.rows[0].setlist,'A\nB\nC\nD\nE\nF\nENCORE\nA');
+assert.equal(groupEnv.rows[1].setlist,'other');
+assert.equal(groupEnv.rows[1].liveName,'Tour');
+assert.equal(groupEnv.rows[0]._groupId,'g');
+assert.match(groupEnv.commitSearchTransfer290({...groupSnap,officialResult:{liveName:'Other name',venue:'Other hall'}}),/既存共通情報と異なる/);
+assert.equal(groupContext().rows[0].liveName,'Tour');
+assert.throws(()=>groupEnv.commitSearchTransfer290({...groupSnap,targetId:'base-1'}),/対象実績が変化/);
+// Added event without an explicit ID uses the same legacy ID as startup.
+storage.set('liveLogAddedExpenses',JSON.stringify([{artist:'BUMP',date:'2016-07-18',ticket:123,setlist:'old added'}]));
+let g=JSON.parse(storage.get('liveLogExpenseGroups'));g.g.ids.push('added-0');storage.set('liveLogExpenseGroups',JSON.stringify(g));
+groupEnv=groupContext();
+groupEnv.commitSearchTransfer290({...groupSnap,date:'2016-07-18',targetId:'added-0'});
+assert.equal(groupContext().rows[2].ticket,123);
+assert.equal(groupContext().rows[2].setlist,'A\nB\nC\nD\nE\nF\nENCORE\nA');
+assert.equal(groupContext().rows[2]._groupId,'g');
+console.log('Grouped base/added transfer, shared fields, redraw, and reload passed');
