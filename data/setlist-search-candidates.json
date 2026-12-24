@@ -162517,15 +162517,44 @@
         "date rows: 0"
       ],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-24T14:56:09.831949+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "BUMP",
       "date": "2023-04-09",
       "requestId": "5fbee362-d075-4b97-86c5-3733a71814d6",
-      "searchedAt": "2026-12-24T14:55:57.888246+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 298,
+        "discovered": 717,
+        "remaining": 448,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 377,
+        "deferredGeneric": 59,
+        "freshPages": 269,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 215.76,
+        "parseSeconds": 13.35,
+        "comparisonSeconds": 0.03,
+        "resumed": false,
+        "engineQueries": 1,
+        "engineHits": 0,
+        "checkpointsSaved": 2,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 133.0,
+        "deferred404": 5,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
@@ -162571,7 +162600,149 @@
             "(EN)embrace",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small world",
+            "魔法の料理 ～君から君へ～",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)embrace",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small world",
+                "title": "Small world",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理 ～君から君へ～",
+                "title": "魔法の料理 ~君から君へ~",
+                "key": "魔法の料理~君から君へ~",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://motoryokoblog.com/?s=BUMP+OF+CHICKEN+2023",
@@ -163011,7 +163182,149 @@
             "embrace",
             "ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small World",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "embrace",
+            "ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small World",
+                "title": "Small World",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": false
+              },
+              {
+                "raw": "ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": false
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": false
+          }
         },
         {
           "url": "https://www.yawarakai.com/47155",
@@ -163081,7 +163394,149 @@
             "(EN)embrace",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small World",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)embrace",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small World",
+                "title": "Small World",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://www.yawarakai.com/48684",
@@ -163407,7 +163862,149 @@
             "(EN)embrace",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)embrace",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "small world",
+                "title": "small world",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理 〜君から君へ〜",
+                "title": "魔法の料理 〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://lsecret-gardenl.com/willpolis-setlist/",
@@ -165824,7 +166421,13 @@
             "attempted": 538,
             "seconds": 475.8490000000004,
             "timed": 537
-          }
+          },
+          "fetchSeconds": 1.171,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:56:02.170673+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=3",
@@ -167737,7 +168340,13 @@
             "attempted": 538,
             "seconds": 475.8490000000004,
             "timed": 537
-          }
+          },
+          "fetchSeconds": 0.24,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:56:00.048625+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=8",
@@ -167750,7 +168359,13 @@
             "attempted": 538,
             "seconds": 475.8490000000004,
             "timed": 537
-          }
+          },
+          "fetchSeconds": 0.93,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:56:00.985476+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11363,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_common.xml",
@@ -168189,7 +168804,13 @@
             "attempted": 538,
             "seconds": 475.8490000000004,
             "timed": 537
-          }
+          },
+          "fetchSeconds": 1.393,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-24T14:56:03.569485+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 59165,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/",
@@ -173825,7 +174446,149 @@
             "(EN)embrace",
             "(EN)ガラスのブルース"
           ],
-          "eligibleForOrderComparison": true
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "Small World",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "SOUVENIR",
+            "Gravity",
+            "窓の中から",
+            "月虹",
+            "HAPPY",
+            "ray",
+            "supernova",
+            "(EN)embrace",
+            "(EN)ガラスのブルース"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "アカシア",
+                "title": "アカシア",
+                "key": "アカシア",
+                "encore": false
+              },
+              {
+                "raw": "ダンデライオン",
+                "title": "ダンデライオン",
+                "key": "ダンデライオン",
+                "encore": false
+              },
+              {
+                "raw": "天体観測",
+                "title": "天体観測",
+                "key": "天体観測",
+                "encore": false
+              },
+              {
+                "raw": "なないろ",
+                "title": "なないろ",
+                "key": "なないろ",
+                "encore": false
+              },
+              {
+                "raw": "透明飛行船",
+                "title": "透明飛行船",
+                "key": "透明飛行船",
+                "encore": false
+              },
+              {
+                "raw": "クロノスタシス",
+                "title": "クロノスタシス",
+                "key": "クロノスタシス",
+                "encore": false
+              },
+              {
+                "raw": "Small World",
+                "title": "Small World",
+                "key": "smallworld",
+                "encore": false
+              },
+              {
+                "raw": "魔法の料理〜君から君へ〜",
+                "title": "魔法の料理〜君から君へ〜",
+                "key": "魔法の料理〜君から君へ〜",
+                "encore": false
+              },
+              {
+                "raw": "プレゼント",
+                "title": "プレゼント",
+                "key": "プレゼント",
+                "encore": false
+              },
+              {
+                "raw": "新世界",
+                "title": "新世界",
+                "key": "新世界",
+                "encore": false
+              },
+              {
+                "raw": "SOUVENIR",
+                "title": "SOUVENIR",
+                "key": "souvenir",
+                "encore": false
+              },
+              {
+                "raw": "Gravity",
+                "title": "Gravity",
+                "key": "gravity",
+                "encore": false
+              },
+              {
+                "raw": "窓の中から",
+                "title": "窓の中から",
+                "key": "窓の中から",
+                "encore": false
+              },
+              {
+                "raw": "月虹",
+                "title": "月虹",
+                "key": "月虹",
+                "encore": false
+              },
+              {
+                "raw": "HAPPY",
+                "title": "HAPPY",
+                "key": "happy",
+                "encore": false
+              },
+              {
+                "raw": "ray",
+                "title": "ray",
+                "key": "ray",
+                "encore": false
+              },
+              {
+                "raw": "supernova",
+                "title": "supernova",
+                "key": "supernova",
+                "encore": false
+              },
+              {
+                "raw": "(EN)embrace",
+                "title": "embrace",
+                "key": "embrace",
+                "encore": true
+              },
+              {
+                "raw": "(EN)ガラスのブルース",
+                "title": "ガラスのブルース",
+                "key": "ガラスのブルース",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
         },
         {
           "url": "https://www.yawarakai.com/51490",
@@ -174028,7 +174791,542 @@
           "candidateLengths332": [],
           "parseStatus": "no dated numbered block"
         }
-      ]
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+          "title": "BUMP OF CHICKEN 2023-04-09 セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=16908",
+          "title": "\n\t\t\t\t\t\tBUMP OF CHICKEN TOUR 2023 be there 全公演セットリストまとめ\t\t\t\t\t",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "title": "\n \n\n   \n                  セットリスト    \n\n   \n     \n      BUMP OF CHICKEN TOUR 2023 be there 全公演セトリまとめ     \n         \n      この記事ではBUMP OF CHICKENの全国ツアー be",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "title": "BUMP OF CHICKEN 2011-2024過去ライブ セットリスト集",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://www.yawarakai.com/49117",
+          "title": "\n\t\t\t\t\t\t\t【BUMP OF CHICKEN 宮城・仙台】ライブ2023 セトリ・感想\t\t\t\t\t\t",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 ~君から君へ~",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)embrace",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "embrace",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "motoryokoblog.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)embrace",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "lsecret-gardenl.com",
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "(en)embrace",
+            "(en)ガラスのブルース"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 ~君から君へ~",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "embrace",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "embrace",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "lsecret-gardenl.com",
+            "motoryokoblog.com",
+            "yawarakai.com"
+          ]
+        },
+        {
+          "songs": [
+            "アカシア",
+            "ダンデライオン",
+            "天体観測",
+            "なないろ",
+            "透明飛行船",
+            "クロノスタシス",
+            "small world",
+            "魔法の料理 〜君から君へ〜",
+            "プレゼント",
+            "新世界",
+            "souvenir",
+            "gravity",
+            "窓の中から",
+            "月虹",
+            "happy",
+            "ray",
+            "supernova",
+            "embrace",
+            "ガラスのブルース"
+          ],
+          "domains": [
+            "fuk-iju.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+            "https://motoryokoblog.com/?p=16908"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+            "https://www.yawarakai.com/49117"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 17,
+                "left": "embrace",
+                "right": "(EN)embrace"
+              },
+              {
+                "index": 18,
+                "left": "ガラスのブルース",
+                "right": "(EN)ガラスのブルース"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 6,
+                "left": "Small World",
+                "right": "small world"
+              },
+              {
+                "index": 7,
+                "left": "魔法の料理〜君から君へ〜",
+                "right": "魔法の料理 〜君から君へ〜"
+              },
+              {
+                "index": 17,
+                "left": "embrace",
+                "right": "(EN)embrace"
+              },
+              {
+                "index": 18,
+                "left": "ガラスのブルース",
+                "right": "(EN)ガラスのブルース"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://motoryokoblog.com/?p=16908",
+            "https://www.yawarakai.com/49117"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "unknown",
+            "differences": [
+              {
+                "index": 17,
+                "left": "embrace",
+                "right": "(EN)embrace"
+              },
+              {
+                "index": 18,
+                "left": "ガラスのブルース",
+                "right": "(EN)ガラスのブルース"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+            "https://fuk-iju.com/music/bumpofchicken-setlist/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 6,
+                "left": "Small World",
+                "right": "small world"
+              },
+              {
+                "index": 7,
+                "left": "魔法の料理〜君から君へ〜",
+                "right": "魔法の料理 〜君から君へ〜"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+            "https://www.yawarakai.com/49117"
+          ],
+          "status": "aligned",
+          "alignment": {
+            "songs": [
+              "アカシア",
+              "ダンデライオン",
+              "天体観測",
+              "なないろ",
+              "透明飛行船",
+              "クロノスタシス",
+              "small world",
+              "魔法の料理〜君から君へ〜",
+              "プレゼント",
+              "新世界",
+              "souvenir",
+              "gravity",
+              "窓の中から",
+              "月虹",
+              "happy",
+              "ray",
+              "supernova",
+              "embrace",
+              "ガラスのブルース"
+            ],
+            "encoreStartIndex": 17,
+            "splits": []
+          },
+          "matchMethod": "strict",
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        },
+        {
+          "urls": [
+            "https://fuk-iju.com/music/bumpofchicken-setlist/",
+            "https://www.yawarakai.com/49117"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": {
+            "status": "song-order-aligned",
+            "count": 19,
+            "openingOverture": [
+              false,
+              false
+            ],
+            "encoreBoundary": "same",
+            "differences": [
+              {
+                "index": 6,
+                "left": "small world",
+                "right": "Small World"
+              },
+              {
+                "index": 7,
+                "left": "魔法の料理 〜君から君へ〜",
+                "right": "魔法の料理〜君から君へ〜"
+              }
+            ]
+          },
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "recommended-for-review",
+        "urls": [
+          "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "https://motoryokoblog.com/?p=16908",
+          "https://www.yawarakai.com/49117"
+        ],
+        "selectedUrl": "https://www.yawarakai.com/49117",
+        "songs": [
+          "アカシア",
+          "ダンデライオン",
+          "天体観測",
+          "なないろ",
+          "透明飛行船",
+          "クロノスタシス",
+          "Small World",
+          "魔法の料理〜君から君へ〜",
+          "プレゼント",
+          "新世界",
+          "SOUVENIR",
+          "Gravity",
+          "窓の中から",
+          "月虹",
+          "HAPPY",
+          "ray",
+          "supernova",
+          "embrace",
+          "ガラスのブルース"
+        ],
+        "encoreStartIndex": 17,
+        "supportCount": 4,
+        "comparedCount": 5,
+        "dissentingUrls": [
+          "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/"
+        ],
+        "automaticTransferAllowed": false,
+        "sourceIndependence": "unverified"
+      },
+      "officialPerformance": null,
+      "officialStatus": "official date or venue not found",
+      "officialTrace": [
+        "official index year candidates: 1",
+        "https://www.bumpofchicken.com/live_information/344",
+        "robots received",
+        "page characters: 238505",
+        "target date context: '18:00\\nジー・アイ・ピー(0570-01-9999)\\n\\n2023/4/9(日) 宮城公演 宮城・セキスイハイムスーパーアリーナ(グランディ・21)\\nOPEN 17:00 / START 18:00\\nジー・アイ・ピー(0570-01-9999)\\n\\n2023/4/20(木) 北海道公演 北海道立総合体育センター 北海きたえーる\\nOPEN 17:30 / START 18:30\\nマウントアライブ'",
+        "schedule text preview: 'SCHEDULE\\n\\n2023/2/11(土) 東京公演 有明アリーナ\\nOPEN 17:00 / START 18:00\\nライブマスターズ(03-6379-4744)\\nディスクガレージ(050-5533-0888)\\n\\n2023/2/12(日) 東京公演 有明アリーナ\\nOPEN 17:00 / START 18:00\\nライブマスターズ(03-6379-4744)\\nディスクガレージ(050-5533-0888)\\n\\n2023/2/18(土) 福岡公演 マリンメッセ福岡A館\\nOPEN 17:00 / START 18:00\\nキョードー西日本(0570-09-2424)\\n\\n2023/2/19(日) 福岡公演 マリンメッセ福岡A館\\nOPEN 17:00 / START 18:00\\nキョードー西日本(057'",
+        "schedule parser revision: 311",
+        "date rows: 0"
+      ],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
