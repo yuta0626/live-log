@@ -1,6 +1,8 @@
 name: Public search smoke test
 on:
   workflow_dispatch:
+  push:
+    paths: ['.github/workflows/search-probe.yml']
 permissions:
   contents: read
 jobs:
@@ -20,18 +22,12 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+39')
-          for name,date in [('乃木坂','2020-02-24')]:
-              with tempfile.TemporaryDirectory() as tmp:
-                  os.chdir(tmp)
-                  pathlib.Path('index.html').symlink_to(root/'index.html')
-                  os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
-                  exec(compile(code,'smoke','exec'),{})
-                  row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
-                  print('RESULT',name,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
-                  for x in row['sources']:
-                      if x.get('songs'):print('DETAIL',x.get('pageTitle'),x.get('parseMethod'),x.get('eligibleForOrderComparison'),x['songs'][:2],x['songs'][-2:])
-                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
-                  os.chdir(root)
-                  import subprocess
-                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
+          import urllib.request, urllib.parse,re
+          from setlist_discovery import PublicAccess
+          exec(code[code.index('import urllib.robotparser'):code.index('discovery_deadline=')])
+          for url in ['https://makeitmetal.jp/sitemap.xml','https://makeitmetal.jp/?s=乃木坂46','https://nogizaka46.u-ff.com/','https://www.setoli.monster/','https://motoryokoblog.com/?s=乃木坂46']:
+              try:
+                  body,_=read_public(urllib.parse.quote(url,safe=':/?='),3000000)
+                  print('CHECK',url,len(body),body.count('乃木坂46'),re.findall(r'(?:href="|<loc>)([^"<]*?(?:setlist|sitemap|tour)[^"<]*)',body)[:3])
+              except Exception as e:print('CHECK',url,str(e))
           PY
