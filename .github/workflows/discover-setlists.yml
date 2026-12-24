@@ -1267,6 +1267,9 @@ jobs:
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='リハーサルまたは複数公演の混在'
                       if host.removeprefix('www.')=='idoldays.jp' and source.get('parseMethod')!='site-scoped-list':
                           candidates=[];source['fetchDetail']='本編とアンコールの区分を確認できず'
+                      billed=re.match(r'^\s*\d{4}年\d{1,2}月\d{1,2}日(?:[（(].{1,3}[）)])?\s*([^「『]{1,80})[「『]',title_text)
+                      if billed and not artist_evidence(billed[1]) and artist_evidence(title_text):
+                          candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='ツアー名にのみ一致・出演者が異なる'
                       if wrong_title_date:
                           candidates=[];source['dateScopeUnverified']=True;source['fetchDetail']='ページ表題の公演日が対象日と異なる'
                       source['candidateLengths332']=list(map(len,candidates))

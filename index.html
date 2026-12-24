@@ -4516,7 +4516,7 @@ function compareWithoutCatalogue(result){
   if(exclusion330(source)||source.sourceOriginHost||source.dateScopeUnverified||source.eligibleForOrderComparison!==true||
      source.qualityStatus!=='candidate: completeness unverified'||!Array.isArray(source.songs)||source.songs.length<6)return row;
   let host;
-  try{const u=new URL(source.url);if(u.protocol!=='https:')return row;host=u.hostname.replace(/^www\./,'');}catch{return row;}
+  try{const u=new URL(source.resolvedUrl||source.url);if(u.protocol!=='https:')return row;host=u.hostname.replace(/^www\./,'');}catch{return row;}
   let encoreStartIndex=null;
   const songs=[],excluded=[];
   for(const raw of source.songs){

@@ -22,7 +22,7 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+39')
-          for name,date in [('乃木坂','2020-02-24'),('Coldplay','2017-04-19'),('Aimer','2023-05-21')]:
+          for name,date in [('乃木坂','2020-02-24')]:
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)
                   pathlib.Path('index.html').symlink_to(root/'index.html')
@@ -34,4 +34,6 @@ jobs:
                       if x.get('songs'):print('DETAIL',x.get('pageTitle'),x.get('parseMethod'),x.get('eligibleForOrderComparison'),x['songs'][:2],x['songs'][-2:])
                   print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
                   os.chdir(root)
+                  import subprocess
+                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
           PY

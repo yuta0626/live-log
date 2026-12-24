@@ -350,3 +350,23 @@ for(const e of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-11-04')){
  assert.equal(r.recommendation.encoreStartIndex,17);
  assert.equal(p326.tourEvidence332({...e,artist:'Other'},records).length,0);
 }
+{
+ const cases=['one','two','three'].map(h=>({...source326(h),pageTitle:'Example DAY2 夜公演',songs:['A','B','C','A','D','(EN)Finale']}));
+ const test=(s,h='')=>p326.catalogueCompare305(p326.scope332({sources:s},h),'New sans catalogue').recommendation;
+ assert.equal(test(cases,'DAY2').supportCount,3);
+ assert.equal(test(cases,'夜公演').encoreStartIndex,5);
+ assert.equal(test(cases,'昼公演'),null);
+ assert.equal(test(cases.map(x=>({...x,pageTitle:'DAY20'})),'DAY2'),null);
+ assert.equal(test(cases.map(x=>({...x,resolvedUrl:cases[0].url}))),null);
+ assert.equal(test([cases[0],{...cases[1],songs:[...cases[1].songs].reverse()}]),null);
+ assert.equal(test([]),null);
+ console.log('332 unknown artist, repeated title, show scope, redirects and no evidence passed');
+}
+if(process.env.SMOKE332){
+ const e=JSON.parse(require('node:fs').readFileSync(process.env.SMOKE332,'utf8')).searches[0];
+ const r=context326().catalogueCompare305(e,e.artist);
+ console.log('RESULT compare',e.artist,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
+ const items=r.sources.filter(x=>x.songs?.length);
+ for(const x of items)console.log('DETAIL compare',x.registeredSongs?.length,x.encoreStartIndex,x.unmatchedSongs?.slice(0,6),x.dateScopeUnverified,x.sourceOriginHost);
+ if(items.length>1) console.log('DETAIL diff',JSON.stringify(items[0].registeredSongs.map((t,i)=>[t,items[1].registeredSongs[i]]).filter(([a,b])=>a!==b).slice(0,8)));
+}

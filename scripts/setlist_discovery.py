@@ -602,7 +602,7 @@ def seeds(names,date,history):
     if '乃木坂46' in artist_keys: artist_keys.add('乃木坂')
     matching=[x for x in history if key(x.get('artist','')) in artist_keys]
     matching.sort(key=lambda x:x.get('date')!=str(date))
-    hosts={}; stats={}
+    hosts={}; stats={}; learned=set()
     for entry in matching:
         counted=set()
         exact=entry.get('date')==str(date)
@@ -612,6 +612,11 @@ def seeds(names,date,history):
             p=u.urlsplit(url)
             if (old.get('successfulUrl') or (old.get('songs') and old.get('eligibleForOrderComparison') and not excluded_source330(old))) and p.hostname not in hosts: hosts[p.hostname]=None
             h=p.hostname.removeprefix('www.')
+            if old.get('eligibleForOrderComparison') and old.get('songs') and not old.get('dateScopeUnverified') and not excluded_source330(old):
+                origin=canonical(old.get('discoveredFrom') or '')
+                if origin and u.urlsplit(origin).hostname==p.hostname:
+                    term=u.parse_qs(u.urlsplit(origin).query).get('s',[''])[0]
+                    if term:learned.add((h,re.sub(r'\d+','#',norm(term))))
             stat=stats.setdefault(h,{'success':0,'attempted':0,'seconds':0,'timed':0})
             if url_key(url) not in counted and (old.get('fetchStatus') or old.get('successfulUrl')):
                 counted.add(url_key(url));stat['attempted']+=1
@@ -660,6 +665,10 @@ def seeds(names,date,history):
         h=u.urlsplit(item['url']).hostname.removeprefix('www.')
         stat=stats.get(h,{'success':0,'attempted':0})
         item['siteHistory']=stat
+        term=u.parse_qs(u.urlsplit(item['url']).query).get('s',[''])[0]
+        if term and (h,re.sub(r'\d+','#',norm(term))) in learned:
+            item['learnedQuery332']=True
+            item['searchRelevance']+=15
         if item['searchRelevance']<100:
             item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)-min(12,max(0,stat['attempted']-stat['success'])*2)
     return current

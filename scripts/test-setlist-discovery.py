@@ -272,3 +272,6 @@ section=body.replace('</title>','</title><h3>セットリスト</h3>')+'<p>ア�
 assert article332(section+'<h3>カレンダー</h3>2025年2月2日',datetime.date(2024,2,1),lambda s:True)[0][-1]=='(EN)Finale'
 assert not article332(section+section,datetime.date(2024,2,1),lambda s:True)
 assert not engine_links332('{"results":[]}', ['Test'],d,'engine')
+from setlist_discovery import seeds
+learned=seeds(['Nova'],datetime.date(2025,2,1),[{'artist':'Nova','date':'2024-03-04','sources':[dict(url='https://dailysetlist.net/archives/1',eligibleForOrderComparison=True,songs=seq328,discoveredFrom='https://dailysetlist.net/?s=Nova+2024')]}])
+assert any(x.get('learnedQuery332') and 'Nova+2025' in x['url'] for x in learned)
