@@ -248097,6 +248097,4442 @@
       "officialStatus": "not attempted",
       "officialTrace": [],
       "fallbackPerformance": null
+    },
+    {
+      "searchedAt": "2026-12-25T04:53:27.076156+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
+      "artist": "乃木坂",
+      "date": "2022-07-31",
+      "requestId": "8f29dcfc-4a5f-4ff3-b4db-218fdc789a80",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 155,
+        "discovered": 213,
+        "remaining": 77,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 40,
+        "deferredGeneric": 34,
+        "freshPages": 136,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 175.65,
+        "parseSeconds": 7.06,
+        "comparisonSeconds": 0.02,
+        "resumed": false,
+        "engineQueries": 0,
+        "engineHits": 0,
+        "checkpointsSaved": 0,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 48.2,
+        "deferred404": 3,
+        "extendedSearch": false
+      },
+      "sources": [
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+          "title": "乃木坂46 2022-07-31 セトリ",
+          "searchRelevance": 130,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "learnedPath333": true,
+          "fetchSeconds": 3.031,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:41.886014+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 171024,
+          "pageTitle": "【セトリ】乃木坂46 2022.07.31 マリンメッセ福岡A館｜真夏の全国ツアー2022 &#8211; OTO SQUARE",
+          "parseMethod": "music-event-verified",
+          "candidateLengths332": [
+            26
+          ],
+          "parseStatus": "single candidate",
+          "songs": [
+            "裸足でSummer",
+            "おいでシャンプー",
+            "夏のFree&Easy",
+            "ガールズルール",
+            "君の名は希望",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶 -アコースティックver.-",
+            "ひと夏の長さより… -アコースティックver.-",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんね Fingers crossed",
+            "深読み",
+            "自由の彼方",
+            "Under's Love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(EN)好きになってみた",
+            "(EN)自惚れビーチ",
+            "(EN)乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "裸足でSummer",
+            "おいでシャンプー",
+            "夏のFree&Easy",
+            "ガールズルール",
+            "君の名は希望",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶 -アコースティックver.-",
+            "ひと夏の長さより… -アコースティックver.-",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんね Fingers crossed",
+            "深読み",
+            "自由の彼方",
+            "Under's Love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(EN)好きになってみた",
+            "(EN)自惚れビーチ",
+            "(EN)乃木坂の詩"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "裸足でSummer",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "おいでシャンプー",
+                "title": "おいでシャンプー",
+                "key": "おいでシャンプー",
+                "encore": false
+              },
+              {
+                "raw": "夏のFree&Easy",
+                "title": "夏のFree&Easy",
+                "key": "夏のfree&easy",
+                "encore": false
+              },
+              {
+                "raw": "ガールズルール",
+                "title": "ガールズルール",
+                "key": "ガールズルール",
+                "encore": false
+              },
+              {
+                "raw": "君の名は希望",
+                "title": "君の名は希望",
+                "key": "君の名は希望",
+                "encore": false
+              },
+              {
+                "raw": "涙がまだ悲しみだった頃",
+                "title": "涙がまだ悲しみだった頃",
+                "key": "涙がまだ悲しみだった頃",
+                "encore": false
+              },
+              {
+                "raw": "設定温度",
+                "title": "設定温度",
+                "key": "設定温度",
+                "encore": false
+              },
+              {
+                "raw": "太陽に口説かれて",
+                "title": "太陽に口説かれて",
+                "key": "太陽に口説かれて",
+                "encore": false
+              },
+              {
+                "raw": "13日の金曜日",
+                "title": "13日の金曜日",
+                "key": "13日の金曜日",
+                "encore": false
+              },
+              {
+                "raw": "マシンガンレイン",
+                "title": "マシンガンレイン",
+                "key": "マシンガンレイン",
+                "encore": false
+              },
+              {
+                "raw": "かき氷の片想い",
+                "title": "かき氷の片想い",
+                "key": "かき氷の片想い",
+                "encore": false
+              },
+              {
+                "raw": "羽根の記憶 -アコースティックver.-",
+                "title": "羽根の記憶 -アコースティックver.-",
+                "key": "羽根の記憶-アコースティックver.-",
+                "encore": false
+              },
+              {
+                "raw": "ひと夏の長さより… -アコースティックver.-",
+                "title": "ひと夏の長さより... -アコースティックver.-",
+                "key": "ひと夏の長さより...-アコースティックver.-",
+                "encore": false
+              },
+              {
+                "raw": "絶望の一秒前",
+                "title": "絶望の一秒前",
+                "key": "絶望の一秒前",
+                "encore": false
+              },
+              {
+                "raw": "バンドエイド剥がすような別れ方",
+                "title": "バンドエイド剥がすような別れ方",
+                "key": "バンドエイド剥がすような別れ方",
+                "encore": false
+              },
+              {
+                "raw": "ごめんね Fingers crossed",
+                "title": "ごめんね Fingers crossed",
+                "key": "ごめんねfingerscrossed",
+                "encore": false
+              },
+              {
+                "raw": "深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "自由の彼方",
+                "title": "自由の彼方",
+                "key": "自由の彼方",
+                "encore": false
+              },
+              {
+                "raw": "Under's Love",
+                "title": "Under's Love",
+                "key": "under'slove",
+                "encore": false
+              },
+              {
+                "raw": "好きというのはロックだぜ!",
+                "title": "好きというのはロックだぜ!",
+                "key": "好きというのはロックだぜ!",
+                "encore": false
+              },
+              {
+                "raw": "太陽ノック",
+                "title": "太陽ノック",
+                "key": "太陽ノック",
+                "encore": false
+              },
+              {
+                "raw": "ジコチューで行こう!",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "君に叱られた",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "(EN)好きになってみた",
+                "title": "好きになってみた",
+                "key": "好きになってみた",
+                "encore": true
+              },
+              {
+                "raw": "(EN)自惚れビーチ",
+                "title": "自惚れビーチ",
+                "key": "自惚れビーチ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist/",
+          "title": "乃木坂46",
+          "searchRelevance": 105,
+          "discoveryOnly": true,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "fetchSeconds": 2.461,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:41.316653+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 668346,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 94,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "fetchSeconds": 1.804,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:43.153107+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 637690,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 91,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "learnedQuery332": true,
+          "fetchSeconds": 4.332,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:43.189490+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154294,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 88,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 2.559,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:45.233392+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 108139,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 88,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022",
+          "title": "真夏の全国ツアー2022",
+          "discoveryOnly": true,
+          "searchRelevance": 88,
+          "discoveryMethod": "tour-query",
+          "fetchSeconds": 3.766,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:42.623346+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 99939,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022",
+          "title": "真夏の全国ツアー2022",
+          "discoveryOnly": true,
+          "searchRelevance": 88,
+          "discoveryMethod": "tour-query",
+          "fetchSeconds": 1.675,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:44.851736+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 634985,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022",
+          "title": "真夏の全国ツアー2022",
+          "discoveryOnly": true,
+          "searchRelevance": 88,
+          "discoveryMethod": "tour-query",
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 86,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "fetchSeconds": 2.298,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:47.172546+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 634925,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 80,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 2.712,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:48.465346+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 108106,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 80,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 77,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "fetchSeconds": 1.699,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:48.893558+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 635277,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 76,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 2.056,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:40.914608+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 67824,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/",
+          "title": "真夏の全国ツアー2022",
+          "searchRelevance": 72,
+          "discoveryOnly": false,
+          "discoveryMethod": "artist-archive",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "learnedPath333": true,
+          "fetchSeconds": 1.635,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:50.550768+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 703560,
+          "pageTitle": "乃木坂46 真夏の全国ツアー2022(2022年7月19日～8月31日) セットリスト | 乃木坂46まとめ",
+          "parseMethod": "dated-sequential-m-en",
+          "orderStatus": "dated section, main and encore sequence checked",
+          "candidateLengths332": [
+            26
+          ],
+          "parseStatus": "single candidate",
+          "songs": [
+            "裸足でSummer",
+            "おいでシャンプー",
+            "夏のFree&Easy",
+            "ガールズルール",
+            "『君の名は希望』(1期生・2期生)",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶",
+            "ひと夏の長さより…",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんねFingers crossed",
+            "深読み",
+            "自由の彼方",
+            "Under’s Love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(EN)好きになってみた",
+            "(EN)自惚れビーチ",
+            "(EN)乃木坂の詩"
+          ],
+          "eligibleForOrderComparison": true,
+          "qualityStatus": "candidate: completeness unverified",
+          "cleanedSongs": [
+            "裸足でSummer",
+            "おいでシャンプー",
+            "夏のFree&Easy",
+            "ガールズルール",
+            "『君の名は希望』(1期生・2期生)",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶",
+            "ひと夏の長さより…",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんねFingers crossed",
+            "深読み",
+            "自由の彼方",
+            "Under’s Love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(EN)好きになってみた",
+            "(EN)自惚れビーチ",
+            "(EN)乃木坂の詩"
+          ],
+          "diagnosticSequence": {
+            "rows": [
+              {
+                "raw": "裸足でSummer",
+                "title": "裸足でSummer",
+                "key": "裸足でsummer",
+                "encore": false
+              },
+              {
+                "raw": "おいでシャンプー",
+                "title": "おいでシャンプー",
+                "key": "おいでシャンプー",
+                "encore": false
+              },
+              {
+                "raw": "夏のFree&Easy",
+                "title": "夏のFree&Easy",
+                "key": "夏のfree&easy",
+                "encore": false
+              },
+              {
+                "raw": "ガールズルール",
+                "title": "ガールズルール",
+                "key": "ガールズルール",
+                "encore": false
+              },
+              {
+                "raw": "『君の名は希望』(1期生・2期生)",
+                "title": "『君の名は希望』(1期生・2期生)",
+                "key": "『君の名は希望』(1期生・2期生)",
+                "encore": false
+              },
+              {
+                "raw": "涙がまだ悲しみだった頃",
+                "title": "涙がまだ悲しみだった頃",
+                "key": "涙がまだ悲しみだった頃",
+                "encore": false
+              },
+              {
+                "raw": "設定温度",
+                "title": "設定温度",
+                "key": "設定温度",
+                "encore": false
+              },
+              {
+                "raw": "太陽に口説かれて",
+                "title": "太陽に口説かれて",
+                "key": "太陽に口説かれて",
+                "encore": false
+              },
+              {
+                "raw": "13日の金曜日",
+                "title": "13日の金曜日",
+                "key": "13日の金曜日",
+                "encore": false
+              },
+              {
+                "raw": "マシンガンレイン",
+                "title": "マシンガンレイン",
+                "key": "マシンガンレイン",
+                "encore": false
+              },
+              {
+                "raw": "かき氷の片想い",
+                "title": "かき氷の片想い",
+                "key": "かき氷の片想い",
+                "encore": false
+              },
+              {
+                "raw": "羽根の記憶",
+                "title": "羽根の記憶",
+                "key": "羽根の記憶",
+                "encore": false
+              },
+              {
+                "raw": "ひと夏の長さより…",
+                "title": "ひと夏の長さより...",
+                "key": "ひと夏の長さより...",
+                "encore": false
+              },
+              {
+                "raw": "絶望の一秒前",
+                "title": "絶望の一秒前",
+                "key": "絶望の一秒前",
+                "encore": false
+              },
+              {
+                "raw": "バンドエイド剥がすような別れ方",
+                "title": "バンドエイド剥がすような別れ方",
+                "key": "バンドエイド剥がすような別れ方",
+                "encore": false
+              },
+              {
+                "raw": "ごめんねFingers crossed",
+                "title": "ごめんねFingers crossed",
+                "key": "ごめんねfingerscrossed",
+                "encore": false
+              },
+              {
+                "raw": "深読み",
+                "title": "深読み",
+                "key": "深読み",
+                "encore": false
+              },
+              {
+                "raw": "自由の彼方",
+                "title": "自由の彼方",
+                "key": "自由の彼方",
+                "encore": false
+              },
+              {
+                "raw": "Under’s Love",
+                "title": "Under’s Love",
+                "key": "under’slove",
+                "encore": false
+              },
+              {
+                "raw": "好きというのはロックだぜ!",
+                "title": "好きというのはロックだぜ!",
+                "key": "好きというのはロックだぜ!",
+                "encore": false
+              },
+              {
+                "raw": "太陽ノック",
+                "title": "太陽ノック",
+                "key": "太陽ノック",
+                "encore": false
+              },
+              {
+                "raw": "ジコチューで行こう!",
+                "title": "ジコチューで行こう!",
+                "key": "ジコチューで行こう!",
+                "encore": false
+              },
+              {
+                "raw": "君に叱られた",
+                "title": "君に叱られた",
+                "key": "君に叱られた",
+                "encore": false
+              },
+              {
+                "raw": "(EN)好きになってみた",
+                "title": "好きになってみた",
+                "key": "好きになってみた",
+                "encore": true
+              },
+              {
+                "raw": "(EN)自惚れビーチ",
+                "title": "自惚れビーチ",
+                "key": "自惚れビーチ",
+                "encore": true
+              },
+              {
+                "raw": "(EN)乃木坂の詩",
+                "title": "乃木坂の詩",
+                "key": "乃木坂の詩",
+                "encore": true
+              }
+            ],
+            "openingOverture": false,
+            "encoreKnown": true
+          }
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 71,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 2.16,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:50.677951+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 108519,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 71,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 68,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.841,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:41.795009+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 7068,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 68,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 3.196,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:46.423139+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154294,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 59,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "learnedQuery332": true,
+          "fetchSeconds": 2.349,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:53.092902+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 96337,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 59,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 1.761,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:43.561134+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 117598,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 59,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 3.61,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:50.069364+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 179486,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 52,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 2.057,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:42.976795+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28338,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "title": "乃木坂46 2022",
+          "searchRelevance": 52,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 2.014,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:40.873130+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57780,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 50,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.272,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:44.257666+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 24217,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/?s=2022%E5%B9%B47%E6%9C%8831%E6%97%A5",
+          "title": "2022年7月31日",
+          "searchRelevance": 44,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.177,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:43.119128+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57776,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 42,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 36,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 2.859,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:57.658586+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 108236,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 36,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 35,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.04,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:45.305085+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 32625,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "title": "乃木坂46",
+          "searchRelevance": 35,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.216,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:44.357530+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57761,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 32,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.733,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:45.111524+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 7196,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 32,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 2.827,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:52.945117+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154412,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://idoldays.jp/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 62,
+            "seconds": 131.41699999999997,
+            "timed": 58
+          },
+          "fetchSeconds": 8.226,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:52.097632+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 885393,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/category-sitemap.xml",
+          "title": "",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/post-sitemap.xml",
+          "title": "",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/post-sitemap2.xml",
+          "title": "",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/wp-sitemap.xml",
+          "title": "Sitemap",
+          "searchRelevance": 27,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 24,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.895,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:53.000530+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 21662,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 24,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 3.422,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.409161+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 154346,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/",
+          "title": "乃木坂46",
+          "searchRelevance": 22,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 65,
+            "seconds": 103.97400000000005,
+            "timed": 61
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://idoldays.jp/",
+          "title": "乃木坂46",
+          "searchRelevance": 22,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 4,
+            "attempted": 62,
+            "seconds": 131.41699999999997,
+            "timed": 58
+          },
+          "fetchSeconds": 4.218,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:05.953772+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 966632,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://motoryokoblog.com/?sitemap=1",
+          "title": "Sitemap",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 0.851,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.563406+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1669,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_tourpage-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-2.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-4.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-post-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-page-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_eventpage-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-2.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-3.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-4.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_report-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-users-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap-odds-1.xml",
+          "title": "",
+          "searchRelevance": 21,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://motoryokoblog.com/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 18,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchDetail": "直近の複数回404のため保留（追加調査で再確認可能）"
+        },
+        {
+          "url": "https://motoryokoblog.com/",
+          "title": "乃木坂46",
+          "searchRelevance": 16,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 42,
+            "seconds": 90.96899999999998,
+            "timed": 39
+          },
+          "fetchSeconds": 1.356,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:00.619889+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 113222,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://makeitmetal.jp/",
+          "title": "乃木坂46",
+          "searchRelevance": 16,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 3,
+            "attempted": 41,
+            "seconds": 71.909,
+            "timed": 38
+          },
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://48pedia.org/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 17,
+            "seconds": 10.894999999999998,
+            "timed": 15
+          },
+          "fetchSeconds": 1.385,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:46.502976+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 257,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 1.572,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:46.886260+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1193,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/0.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.98,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:47.872185+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2503000,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/1.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.642,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:50.761772+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 864336,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/2.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.59,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:51.710279+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/3.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.519,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:54.227736+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/4.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.72,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:55.328986+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/5.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.539,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.948136+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/6.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.659,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.001043+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/7.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.555,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.640179+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1500110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/sitemaps/sitemap/8.xml",
+          "title": "",
+          "searchRelevance": 15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.5,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:01.166633+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1465910,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://livevault.jp/",
+          "title": "乃木坂46",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 58,
+            "seconds": 40.88399999999999,
+            "timed": 56
+          },
+          "fetchSeconds": 0.488,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:02.407985+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 76102,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://48pedia.org/",
+          "title": "乃木坂46",
+          "searchRelevance": 10,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 2,
+            "attempted": 17,
+            "seconds": 10.894999999999998,
+            "timed": 15
+          },
+          "fetchSeconds": 0.222,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:49.847743+00:00",
+          "fetchStatus": "ValueError",
+          "fetchDetail": "Redirect outside permitted host or loop"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.618,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.404540+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1743,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 46,
+            "seconds": 29.31100000000001,
+            "timed": 45
+          },
+          "fetchSeconds": 2.745,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:49.253127+00:00",
+          "resolvedUrl": "https://music.rakuten.co.jp/wp-sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 465,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sakamichi-search/sitemap-lives.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 1.233,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.372884+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 207786,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 1.514,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:57.973113+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10627,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/wp-sitemap-posts-post-1.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 46,
+            "seconds": 29.31100000000001,
+            "timed": 45
+          },
+          "fetchSeconds": 0.236,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:50.115267+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/wp-sitemap-posts-page-1.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 46,
+            "seconds": 29.31100000000001,
+            "timed": 45
+          },
+          "fetchSeconds": 0.491,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:51.110218+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 14256,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/wp-sitemap-users-1.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 46,
+            "seconds": 29.31100000000001,
+            "timed": 45
+          },
+          "fetchSeconds": 0.203,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:52.568866+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 182,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/post-sitemap.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.682,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.249850+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 30581,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/page-sitemap.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.599,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:00.602376+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4962,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sakamichi-search/sitemap-views.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.705,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:02.257368+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 6366,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sakamichi-search/sitemap-songs.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 1.237,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:03.657122+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 75546,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sakamichi-search/sitemap-members.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.764,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:04.461539+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 20071,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/sakamichi-search/sitemap-releases.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.891,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:05.367351+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10924,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/wp-sitemap.xml",
+          "title": "Sitemap",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 0.953,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:06.492587+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 818,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/sitemap-archives.xml",
+          "title": "",
+          "searchRelevance": 9,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 1.617,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.598000+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 12967,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 8,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.326,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:54.597831+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 24383,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022%E5%B9%B47%E6%9C%8831%E6%97%A5+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46 2022年7月31日 セトリ",
+          "searchRelevance": 8,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.113,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:53.686521+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 58030,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/",
+          "title": "乃木坂46",
+          "searchRelevance": 4,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 97,
+            "seconds": 111.88399999999999,
+            "timed": 94
+          },
+          "fetchSeconds": 1.257,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:07.753270+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 158981,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/",
+          "title": "乃木坂46",
+          "searchRelevance": 4,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 46,
+            "seconds": 29.31100000000001,
+            "timed": 45
+          },
+          "fetchSeconds": 0.219,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:54.821810+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 198950,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://dailysetlist.net/",
+          "title": "乃木坂46",
+          "searchRelevance": 4,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 1,
+            "attempted": 38,
+            "seconds": 123.28099999999999,
+            "timed": 37
+          },
+          "fetchSeconds": 3.482,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:03.087287+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 185290,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.livefans.jp/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 2,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 5,
+            "seconds": 11.916,
+            "timed": 5
+          },
+          "fetchDetail": "直近の複数回404のため保留（追加調査で再確認可能）"
+        },
+        {
+          "url": "https://www.setlist.fm/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": 2,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 5,
+            "seconds": 5.485,
+            "timed": 5
+          },
+          "fetchDetail": "直近の複数回404のため保留（追加調査で再確認可能）"
+        },
+        {
+          "url": "https://www.livefans.jp/",
+          "title": "乃木坂46",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 5,
+            "seconds": 11.916,
+            "timed": 5
+          },
+          "fetchSeconds": 2.438,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:51.695583+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 40521,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setlist.fm/",
+          "title": "乃木坂46",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 5,
+            "seconds": 5.485,
+            "timed": 5
+          },
+          "fetchSeconds": 1.154,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:49.621493+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 0,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 0.743,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.455394+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 28414,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022+%E3%82%BB%E3%83%88%E3%83%AA",
+          "title": "乃木坂46",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-search",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.896,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:55.737166+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57904,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 0.711,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.545549+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1600,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-1.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.36,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:53.322798+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 514775,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-2.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.56,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:55.065955+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 519445,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-3.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.383,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.264120+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 520110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-4.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.062,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:01.536059+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 520110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-5.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.192,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:13.647694+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 520110,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-lives-6.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.923,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:11.392047+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 166926,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-tours.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.119,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:07.614590+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 187697,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-live-blogs.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 0.518,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:20.991395+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://setoli.monster/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 3.91,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:20.469378+00:00",
+          "resolvedUrl": "https://www.setoli.monster/sitemap.xml",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1939,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap.xml",
+          "title": "乃木坂46",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.602,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:59.078992+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3524,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_common.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.796,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:00.800118+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 286,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2026&month=11",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.771,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:01.915593+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2026&month=5",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.6,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:02.864850+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2026&month=4",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.195,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:04.063741+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2026&month=3",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.005,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:05.072826+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2026&month=2",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.923,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:05.999855+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=12",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.054,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:07.058248+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=11",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.871,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:07.933153+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 436,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=10",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.773,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:08.710420+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=7",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.002,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:09.716149+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=6",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.137,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:10.857430+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=5",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.02,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:11.880957+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 327,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=4",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.83,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:12.714090+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=3",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.004,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:13.840990+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 327,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=2",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.169,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:15.013357+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 327,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2025&month=1",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.701,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:15.717934+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 436,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=12",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.153,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:16.874608+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 654,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=11",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.829,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:17.707599+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 327,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=10",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.009,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:18.720699+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 218,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=9",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.123,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:19.849536+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 545,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=8",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.85,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:20.703017+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 654,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=7",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.001,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:21.707936+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1417,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=6",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.01,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:22.721847+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3488,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_periodical.xml?year=2024&month=5",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:23.724346+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3488,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_page.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.975,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:24.704433+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 209,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-static.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 0.449,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:02.184698+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 807,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-artists.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.904,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:04.092610+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 90794,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-songs-1.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.6,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:09.291297+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 514778,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-songs-2.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.176,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:06.304893+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 516992,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-songs-3.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 2.561,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:16.405398+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 409974,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-venues.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 1.104,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.347415+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 178116,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.setoli.monster/sitemap-blog-posts.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 0.468,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.877155+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 220,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/sitemap_index.xml",
+          "title": "Sitemap",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 0.999,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:25.706420+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3524,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.607,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:02.214659+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 166984,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap2.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.812,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:07.863631+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 167707,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap3.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.41,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:05.208642+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 167708,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap4.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.441,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:09.463846+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 167706,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap5.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.495,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:03.757405+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 167778,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/post-sitemap6.xml",
+          "title": "",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 0.818,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:10.322942+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3220,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/sitemap-news.xml",
+          "title": "Sitemap",
+          "searchRelevance": -15,
+          "discoveryOnly": true,
+          "discoveryMethod": "learned-sitemap",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 0.795,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:06.048012+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 561,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://setoli.monster/",
+          "title": "乃木坂46",
+          "searchRelevance": -20,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 85,
+            "seconds": 152.35299999999998,
+            "timed": 85
+          },
+          "fetchSeconds": 3.169,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:24.164227+00:00",
+          "resolvedUrl": "https://www.setoli.monster/",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 142240,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://www.yawarakai.com/",
+          "title": "乃木坂46",
+          "searchRelevance": -20,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 71,
+            "seconds": 108.87200000000004,
+            "timed": 71
+          },
+          "fetchSeconds": 1.672,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:11.999200+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 113815,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://n46hako.com/",
+          "title": "乃木坂46",
+          "searchRelevance": -20,
+          "discoveryOnly": true,
+          "discoveryMethod": "site-index",
+          "siteHistory": {
+            "success": 0,
+            "attempted": 166,
+            "seconds": 164.176,
+            "timed": 166
+          },
+          "fetchSeconds": 1.255,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:26.977668+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57617,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-couplingcollection/",
+          "title": "乃⽊坂46 Coupling Collection 2022-2025",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-statanencore/",
+          "title": "乃木坂スター誕生！LIVE アンコール(4・5期生スタ誕＆6期生ライブ)",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-14th-birthdaylive/",
+          "title": "乃木坂46 14th YEAR BIRTHDAY LIVE",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-myrespect/",
+          "title": "乃⽊坂46 5th ALBUM MEMORIAL LIVE 『My respect』",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-711-10th/",
+          "title": "セブン-イレブン Presents 乃木坂46 PREMIUM LIVE",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-nakamurareno-ceremony/",
+          "title": "乃木坂46 中村麗乃 卒業セレモニー",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-13th-birthdaylive/",
+          "title": "乃木坂46 13th YEAR BIRTHDAY LIVE",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-hajimemasite-6thgen/",
+          "title": "乃木坂46 初披露の会 「はじめまして、6期生です」",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-choustatan/",
+          "title": "超・乃木坂スター誕生！LIVE(5期生ライブ)",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-sinzanmono/",
+          "title": "乃木坂46 5期生 新参者 LIVE at THEATER MILANO-Za",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-sinnogizakastartanjoulive/",
+          "title": "新・乃木坂スター誕生! LIVE(5期生)",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-nogizakastartanjoulive/",
+          "title": "乃木坂スター誕生! LIVE(4期生)",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-nofes/",
+          "title": "乃木坂46の「の」presents「の」フェス",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://nogizaka46.u-ff.com/setlist/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/sitemap.html",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/tour/nogizaka46-2022-summer-tour/",
+          "title": "ツアー全体を見る セトリ一覧・比較・変更点",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+          "deferred330": "取得済みサイトの汎用候補"
+        },
+        {
+          "url": "https://makeitmetal.jp/artist/nogizaka46/",
+          "title": "乃木坂46のライブ・セトリ一覧 →",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17052",
+          "title": "\n\t\t\t\t\t\t乃木坂46 真夏の全国ツアー2022 セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022",
+          "fetchSeconds": 1.216,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:54.604613+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 165223,
+          "pageTitle": "乃木坂46 真夏の全国ツアー2022 セットリストまとめ &#045; もとりょこblog 乃木坂46 真夏の全国ツアー2022 セットリストまとめ &#045; もとりょこblog",
+          "siteParserDiagnostic": "dated heading block absent or ambiguous; generic candidate retained for review",
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=74858",
+          "title": "\n\t\t\t\t\t\t【乃木坂 セトリ】乃木坂46 15th YEAR BIRTHDAY LIVE セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/underlive-setlists/",
+          "title": "乃木坂46 アンダーライブ歴代セットリスト・日替わり披露楽曲一覧［28th-40th］",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/nogi-setlist-all/",
+          "title": "【乃木坂46】歴代全ライブセットリスト",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/nogi-setlist-system/",
+          "title": "【乃木坂46】セットリスト検索（Ver.3）",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/nogizaka-setlist-data/",
+          "title": "【セットリスト全データ】乃木坂46がライブパフォーマンスした、のべ13000曲ぐらいをデータベース化してみた（随時更新）",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17047",
+          "title": "\n\t\t\t\t\t\t乃木坂46 10th YEAR BIRTHDAY LIVE セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2022",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://48pedia.org/sitemap/sitemap-akwiki_wiki-0.xml.gz",
+          "title": "",
+          "searchRelevance": 0,
+          "discoveryOnly": true,
+          "discoveryMethod": "sitemap",
+          "discoveredFrom": "https://48pedia.org/sitemap.xml",
+          "fetchSeconds": 0.652,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:52.361640+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 461318,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=71021",
+          "title": "\n\t\t\t\t\t\t乃木坂46 43rdSGアンダーライブ 日本武道館 セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38376",
+          "title": "\n\t\t\t\t\t\t乃木坂46 白石麻衣 卒業コンサート 〜Always beside you〜 セットリストまとめ\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38374",
+          "title": "\n\t\t\t\t\t\t乃木坂46 久保史緒里 卒業コンサート セットリストまとめ（横浜アリーナ）\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38372",
+          "title": "\n\t\t\t\t\t\t乃木坂46 生田絵梨花 卒業コンサート セットリストまとめ（横浜アリーナ）\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38370",
+          "title": "\n\t\t\t\t\t\t乃木坂46 与田祐希 卒業コンサート セットリストまとめ（みずほPayPayドーム福岡）\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38368",
+          "title": "\n\t\t\t\t\t\t乃木坂46 山下美月 卒業コンサート セットリストまとめ（東京ドーム）\t\t\t\t\t",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day2-2022",
+          "title": "",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/sitemap.xml",
+          "fetchSeconds": 0.768,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:53.047524+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 92670,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 16,
+              "ul": 15,
+              "li": 49,
+              "main": 1,
+              "ol": 1,
+              "h2": 16,
+              "h3": 5,
+              "article": 3
+            },
+            "markers": {
+              "a:id:event-detail-setlists": 1,
+              "section:id:setlists": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "乃木坂46の次の受付・公演予定をまとめて確認できます",
+                "items": 6,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "同じ出演グループの今後の予定",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "探す",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "サポート",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "運営・事業者",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": [
+              " 10th YEAR BIRTHDAY LIVE DAY2|2022年5月15日(日) \n \n \n 本文へ移動 \n \n \n IDOL D ",
+              "VE DAY2 \n \n 撮影可否不明 \n \n \n \n 日時 2022年5月15日(日)  開演時刻未確認 \n \n 会場 日産スタジアム \n",
+              "IRTHDAY LIVE DAY2 のセットリスト \n \n 2022年5月15日(日) |DAY2|17:00出演 \n \n 41 曲 |公",
+              "IRTHDAY LIVE DAY2 のセットリスト \n \n 2022年5月15日(日) |DAY2|17:00出演 \n \n 41 曲 |公",
+              " \n \n \n \n 同じ出演グループの今後の予定 \n \n \n 2027年1月16日(土) 開場 16:30 / 開演 18:00 その他 \n",
+              " 料金:  全席指定9,900円(税込)。 \n \n \n \n 2027年1月17日(日) 開場 10:30 / 開演 12:00 その他 \n",
+              " 料金:  全席指定9,900円(税込)。 \n \n \n \n 2027年1月17日(日) 開場 16:30 / 開演 18:00 その他 \n",
+              "zaka46.com (外部サイト)  /  取得日時:  2026年10月3日(土) 16:17 \n \n 情報の修正・削除を依頼する \n",
+              "  紹介・参照について \n この公演の記録について \n \n 2022年5月15日(日)・日産スタジアムの乃木坂46 10th YEAR B"
+            ]
+          },
+          "pageTitle": "乃木坂46 10th YEAR BIRTHDAY LIVE DAY2｜2022年5月15日(日)",
+          "fetchDetail": "ページ表題の公演日が対象日と異なる",
+          "dateScopeUnverified": true,
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day1-2022",
+          "title": "",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/sitemap.xml",
+          "fetchSeconds": 0.947,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.477247+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 92670,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 16,
+              "ul": 15,
+              "li": 49,
+              "main": 1,
+              "ol": 1,
+              "h2": 16,
+              "h3": 5,
+              "article": 3
+            },
+            "markers": {
+              "a:id:event-detail-setlists": 1,
+              "section:id:setlists": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "乃木坂46の次の受付・公演予定をまとめて確認できます",
+                "items": 6,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "同じ出演グループの今後の予定",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "探す",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "サポート",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "運営・事業者",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": [
+              " 10th YEAR BIRTHDAY LIVE DAY1|2022年5月14日(土) \n \n \n 本文へ移動 \n \n \n IDOL D ",
+              "VE DAY1 \n \n 撮影可否不明 \n \n \n \n 日時 2022年5月14日(土)  開演時刻未確認 \n \n 会場 日産スタジアム \n",
+              "IRTHDAY LIVE DAY1 のセットリスト \n \n 2022年5月14日(土) |DAY1|17:00出演 \n \n 40 曲 |公",
+              "IRTHDAY LIVE DAY1 のセットリスト \n \n 2022年5月14日(土) |DAY1|17:00出演 \n \n 40 曲 |公",
+              " \n \n \n \n 同じ出演グループの今後の予定 \n \n \n 2027年1月16日(土) 開場 16:30 / 開演 18:00 その他 \n",
+              " 料金:  全席指定9,900円(税込)。 \n \n \n \n 2027年1月17日(日) 開場 10:30 / 開演 12:00 その他 \n",
+              " 料金:  全席指定9,900円(税込)。 \n \n \n \n 2027年1月17日(日) 開場 16:30 / 開演 18:00 その他 \n",
+              "zaka46.com (外部サイト)  /  取得日時:  2026年10月3日(土) 16:17 \n \n 情報の修正・削除を依頼する \n",
+              "  紹介・参照について \n この公演の記録について \n \n 2022年5月14日(土)・日産スタジアムの乃木坂46 10th YEAR B"
+            ]
+          },
+          "pageTitle": "乃木坂46 10th YEAR BIRTHDAY LIVE DAY1｜2022年5月14日(土)",
+          "fetchDetail": "ページ表題の公演日が対象日と異なる",
+          "dateScopeUnverified": true,
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://idoldays.jp/setlists/4adab3ad-2669-403b-af41-79f76f9354cd/nogizaka46-10th-year-birthday-live-day2-2022",
+          "title": "",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/sitemap.xml",
+          "fetchSeconds": 4.371,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:57.467556+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 143751,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 16,
+              "ul": 10,
+              "li": 83,
+              "main": 1,
+              "ol": 3,
+              "h2": 10,
+              "h3": 4
+            },
+            "markers": {
+              "h2:id:setlist-items-heading": 1,
+              "h2:id:related-setlists": 1,
+              "h2:id:setlist-next-heading": 1,
+              "div:id:setlist-attendance": 1,
+              "h2:id:setlist-status-heading": 1,
+              "h2:id:music-affiliate-heading": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "本編",
+                "items": 38,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "アンコール",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "乃木坂46の他のセットリスト",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "探す",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "サポート",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "運営・事業者",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": [
+              "乃木坂46 セトリ|2022-05-15|10th YEAR BIRTHDAY LIVE DAY2|",
+              "EAR BIRTHDAY LIVE DAY2のセットリスト|2022年5月15日(日) \n \n 乃木坂46の「乃木坂46 10th YEA",
+              "10th YEAR BIRTHDAY LIVE DAY2」(2022年5月15日(日)、日産スタジアム)出演時の41曲のセットリスト(セト",
+              "認状態と出典、公式動画リンク付きで掲載しています。 \n \n 2022年5月15日(日) |日産スタジアム \n \n 出演枠: DAY2 \n ",
+              "IRTHDAY LIVE DAY1 のセットリスト \n \n 2022年5月14日(土) |DAY1|17:00出演 \n \n 40 曲 |公",
+              "IRTHDAY LIVE DAY1 のセットリスト \n \n 2023年2月22日(水) \n \n 37 曲 |公式動画リンクあり 17曲 \n",
+              "/WINTER[乃木坂46出演枠] のセットリスト \n \n 2026年9月26日(土) |ARTIST LIVE(幕張メッセ1~3ホール)",
+              "真夏の全国ツアー2026 東京公演 のセットリスト \n \n 2026年8月23日(日) \n \n 31 曲 |公式動画リンクあり 18曲 \n",
+              "真夏の全国ツアー2026 東京公演 のセットリスト \n \n 2026年8月22日(土) \n \n 31 曲 |公式動画リンクあり 17曲 \n",
+              "。 \n \n 曲順の出典: 公式公開情報 (外部サイト) ( 2026年10月3日(土) 確認) \n \n \n 確認状態の見方 \n \n 未確認"
+            ]
+          },
+          "pageTitle": "乃木坂46 セトリ｜2022-05-15｜10th YEAR BIRTHDAY LIVE DAY2｜IDOL DAYS",
+          "fetchDetail": "ページ表題の公演日が対象日と異なる",
+          "dateScopeUnverified": true,
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://idoldays.jp/setlists/aca85a58-786d-418b-b75b-360e345bf3fe/nogizaka46-10th-year-birthday-live-day1-2022",
+          "title": "",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/sitemap.xml",
+          "fetchSeconds": 1.841,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:00.735154+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 125578,
+          "structureDiagnostics": {
+            "tags": {
+              "script": 16,
+              "ul": 10,
+              "li": 81,
+              "main": 1,
+              "ol": 3,
+              "h2": 10,
+              "h3": 3
+            },
+            "markers": {
+              "h2:id:setlist-items-heading": 1,
+              "h2:id:related-setlists": 1,
+              "h2:id:setlist-next-heading": 1,
+              "div:id:setlist-attendance": 1,
+              "h2:id:setlist-status-heading": 1,
+              "h2:id:music-affiliate-heading": 1
+            }
+          },
+          "listDiagnostics": {
+            "blocks": [
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "本編",
+                "items": 37,
+                "depth": 0
+              },
+              {
+                "tag": "ol",
+                "heading": "アンコール",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "乃木坂46の他のセットリスト",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "探す",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "サポート",
+                "items": 3,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "運営・事業者",
+                "items": 4,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              },
+              {
+                "tag": "ul",
+                "heading": "法務・公式",
+                "items": 5,
+                "depth": 0
+              }
+            ],
+            "artistPresent": true,
+            "dateContexts": [
+              "乃木坂46 セトリ|2022-05-14|10th YEAR BIRTHDAY LIVE DAY1|",
+              "EAR BIRTHDAY LIVE DAY1のセットリスト|2022年5月14日(土) \n \n 乃木坂46の「乃木坂46 10th YEA",
+              "10th YEAR BIRTHDAY LIVE DAY1」(2022年5月14日(土)、日産スタジアム)出演時の40曲のセットリスト(セト",
+              "認状態と出典、公式動画リンク付きで掲載しています。 \n \n 2022年5月14日(土) |日産スタジアム \n \n 出演枠: DAY1 \n ",
+              "IRTHDAY LIVE DAY2 のセットリスト \n \n 2022年5月15日(日) |DAY2|17:00出演 \n \n 41 曲 |公",
+              "DAY2・高山一実 卒業セレモニー のセットリスト \n \n 2021年11月21日(日) \n \n 31 曲 |公式動画リンクあり 15曲 \n",
+              "/WINTER[乃木坂46出演枠] のセットリスト \n \n 2026年9月26日(土) |ARTIST LIVE(幕張メッセ1~3ホール)",
+              "真夏の全国ツアー2026 東京公演 のセットリスト \n \n 2026年8月23日(日) \n \n 31 曲 |公式動画リンクあり 18曲 \n",
+              "真夏の全国ツアー2026 東京公演 のセットリスト \n \n 2026年8月22日(土) \n \n 31 曲 |公式動画リンクあり 17曲 \n",
+              "。 \n \n 曲順の出典: 公式公開情報 (外部サイト) ( 2026年10月3日(土) 確認) \n \n \n 確認状態の見方 \n \n 未確認"
+            ]
+          },
+          "pageTitle": "乃木坂46 セトリ｜2022-05-14｜10th YEAR BIRTHDAY LIVE DAY1｜IDOL DAYS",
+          "fetchDetail": "ページ表題の公演日が対象日と異なる",
+          "dateScopeUnverified": true,
+          "candidateLengths332": [],
+          "parseStatus": "no dated numbered block"
+        },
+        {
+          "url": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day2-2022/calendar.ics",
+          "title": "カレンダーに追加(.ics)",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day2-2022",
+          "fetchSeconds": 0.367,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.888868+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 604
+        },
+        {
+          "url": "https://idoldays.jp/groups/nogizaka46",
+          "title": "ライブ予定・セトリ・推しグループへの追加 乃木坂46 の情報を見る →",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day2-2022",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=11379",
+          "title": "乃木坂46 乃⽊坂46 14th YEAR BIRTHDAY LIVE@東京ドームセットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17057",
+          "title": "乃木坂46 5th ALBUM MEMORIAL LIVE『My respect』全公演セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17050",
+          "title": "乃木坂46 13th YEAR BIRTHDAY LIVE セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17049",
+          "title": "乃木坂46 12th YEAR BIRTHDAY LIVE セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38366",
+          "title": "乃木坂46 齋藤飛鳥 卒業コンサート セットリストまとめ（東京ドーム）",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17048",
+          "title": "乃木坂46 11th YEAR BIRTHDAY LIVE セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17051",
+          "title": "乃木坂46 9th YEAR BIRTHDAY LIVE セットリストまとめ",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38350",
+          "title": "乃木坂46 8th YEAR BIRTHDAY LIVE セットリストまとめ【全4公演】",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38352",
+          "title": "乃木坂46 7th YEAR BIRTHDAY LIVE セットリストまとめ【全4公演】",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38354",
+          "title": "乃木坂46 6th YEAR BIRTHDAY LIVE セットリストまとめ【全3公演】",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38356",
+          "title": "乃木坂46 5th YEAR BIRTHDAY LIVE セットリストまとめ【全3公演】",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38358",
+          "title": "乃木坂46 4th YEAR BIRTHDAY LIVE セットリストまとめ【全3公演】",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38360",
+          "title": "乃木坂46 3rd YEAR BIRTHDAY LIVE セットリストまとめ（西武ドーム）",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://motoryokoblog.com/?p=17052",
+          "deferred330": "対象公演の根拠不足"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/home_00000.gz",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.365,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:56.827684+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 176,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/sitemap_index_artist.gz",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.455,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:52:58.830644+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 2034,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/sitemap_index_album.gz",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.406,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:00.000100+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 7790,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://music.rakuten.co.jp/sitemap_index_playlist.gz",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.335,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:01.140589+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 340,
+          "parseStatus": "discovery only"
+        },
+        {
+          "url": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day1-2022/calendar.ics",
+          "title": "カレンダーに追加(.ics)",
+          "searchRelevance": 45,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://idoldays.jp/events/nogizaka46-10th-year-birthday-live-day1-2022",
+          "fetchSeconds": 0.453,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:53:01.731191+00:00",
+          "fetchStatus": "unsupported content type",
+          "receivedCharacters": 604
+        },
+        {
+          "url": "https://meaning-of-goodbye.com/nogi-setlist-system/?livedate=2026-12-24&starttime=21%3A00%3A00",
+          "title": "乃木坂工事延長中 クリスマスイブだよ！歌って笑って全員集合SP",
+          "searchRelevance": 30,
+          "discoveryOnly": false,
+          "discoveryMethod": "related-link",
+          "discoveredFrom": "https://meaning-of-goodbye.com/",
+          "deferred330": "対象公演の根拠不足"
+        }
+      ],
+      "successfulUrls": [
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+          "title": "乃木坂46 2022-07-31 セトリ",
+          "successfulUrl": true
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/",
+          "title": "真夏の全国ツアー2022",
+          "successfulUrl": true
+        }
+      ],
+      "comparison": [
+        {
+          "songs": [
+            "裸足でsummer",
+            "おいでシャンプー",
+            "夏のfree&easy",
+            "ガールズルール",
+            "君の名は希望",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶 -アコースティックver.-",
+            "ひと夏の長さより... -アコースティックver.-",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんね fingers crossed",
+            "深読み",
+            "自由の彼方",
+            "under's love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(en)好きになってみた",
+            "(en)自惚れビーチ",
+            "(en)乃木坂の詩"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "裸足でsummer",
+            "おいでシャンプー",
+            "夏のfree&easy",
+            "ガールズルール",
+            "『君の名は希望』(1期生・2期生)",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶",
+            "ひと夏の長さより...",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんねfingers crossed",
+            "深読み",
+            "自由の彼方",
+            "under’s love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "(en)好きになってみた",
+            "(en)自惚れビーチ",
+            "(en)乃木坂の詩"
+          ],
+          "domains": [
+            "nogizaka46.u-ff.com"
+          ]
+        }
+      ],
+      "normalizedComparison": [
+        {
+          "songs": [
+            "裸足でsummer",
+            "おいでシャンプー",
+            "夏のfree&easy",
+            "ガールズルール",
+            "君の名は希望",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶 -アコースティックver.-",
+            "ひと夏の長さより... -アコースティックver.-",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんね fingers crossed",
+            "深読み",
+            "自由の彼方",
+            "under's love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "好きになってみた",
+            "自惚れビーチ",
+            "乃木坂の詩"
+          ],
+          "domains": [
+            "makeitmetal.jp"
+          ]
+        },
+        {
+          "songs": [
+            "裸足でsummer",
+            "おいでシャンプー",
+            "夏のfree&easy",
+            "ガールズルール",
+            "『君の名は希望』(1期生・2期生)",
+            "涙がまだ悲しみだった頃",
+            "設定温度",
+            "太陽に口説かれて",
+            "13日の金曜日",
+            "マシンガンレイン",
+            "かき氷の片想い",
+            "羽根の記憶",
+            "ひと夏の長さより...",
+            "絶望の一秒前",
+            "バンドエイド剥がすような別れ方",
+            "ごめんねfingers crossed",
+            "深読み",
+            "自由の彼方",
+            "under’s love",
+            "好きというのはロックだぜ!",
+            "太陽ノック",
+            "ジコチューで行こう!",
+            "君に叱られた",
+            "好きになってみた",
+            "自惚れビーチ",
+            "乃木坂の詩"
+          ],
+          "domains": [
+            "nogizaka46.u-ff.com"
+          ]
+        }
+      ],
+      "pairwiseAlignment": [
+        {
+          "urls": [
+            "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+            "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/"
+          ],
+          "status": "different",
+          "alignment": null,
+          "matchMethod": null,
+          "diagnosticAlignment": null,
+          "provisional": false,
+          "automaticTransferAllowed": false,
+          "sourceIndependence": "unverified"
+        }
+      ],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 2,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "not attempted",
+      "officialTrace": [],
+      "fallbackPerformance": null
     }
   ],
   "confirmedTypoHistory": {}
