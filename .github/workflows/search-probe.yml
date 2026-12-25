@@ -1,8 +1,11 @@
 name: Public search smoke test
 on:
   workflow_dispatch:
+  push:
+    paths: ['.github/workflows/search-probe.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -12,28 +15,16 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          git rev-parse 'HEAD^{tree}'
-          PYTHONPATH=scripts python - <<'PY'
-          import os,json,pathlib,textwrap,tempfile,sys
-          from setlist_discovery import normalized_rows328,catalogue_titles
-          root=pathlib.Path.cwd()
-          workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
-          code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
-          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+34')
-          for name,date in [('BUMP','2024-09-07'),('BUMP','2024-09-08'),('乃木坂','2023-12-17'),('YOASOBI','2024-11-09')]:
-              with tempfile.TemporaryDirectory() as tmp:
-                  os.chdir(tmp)
-                  pathlib.Path('index.html').symlink_to(root/'index.html')
-                  os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
-                  exec(compile(code,'smoke','exec'),{})
-                  row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
-                  print('METRIC',name,date,[(x.get('rawHits333'),x.get('engineHits')) for x in row['sources'] if x.get('discoveryMethod')=='engine-query'],sum('tiktok.com/' in x['url'] and bool(x.get('fetchStatus')) for x in row['sources']))
-                  print('RESULT',name,date,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
-                  for x in row['sources']:
-                      if x.get('songs'):print('DETAIL',x.get('pageTitle'),x.get('parseMethod'),x.get('eligibleForOrderComparison'),x['songs'][:2],x['songs'][-2:])
-                  print('CHECK',[(x['url'],x.get('fetchStatus'),x.get('parseStatus'),x.get('candidateLengths332'),x.get('fetchDetail')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly') and not x.get('songs')][:15])
-                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
-                  os.chdir(root)
-                  import subprocess
-                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
+          gh api 'repos/yuta0626/live-log/actions/workflows/discover-setlists.yml/runs?per_page=12' --jq '.workflow_runs[]|["RUN",.id,.created_at,.run_started_at,.updated_at,.conclusion]|@tsv'
+          python - <<'PY'
+          import json,csv,pathlib
+          p=pathlib.Path('data/setlist-search-candidates.json')
+          d=json.loads(p.read_text())
+          print('SIZE',p.stat().st_size,len(d['searches']),len(d.get('progress331',[])))
+          print('DATES',[(x['artist'],x['date']) for x in d['searches']])
+          for x in d['searches'][-5:]:print('SAVED',x['searchedAt'],bool(x.get('requestId')),x['discoveryStats']['elapsedSeconds'])
+          dates={r['livedate'] for r in csv.DictReader(open('data/sakamichi-nsetlist.csv'))}
+          print('CSV',len(dates),min(dates),max(dates))
           PY
+        env:
+          GH_TOKEN: ${{ github.token }}
