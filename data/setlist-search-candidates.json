@@ -224009,7 +224009,7 @@
       "artist": "BUMP",
       "date": "2021-07-18",
       "requestId": "97fafbde-a67e-409f-9c07-fb21477669f5",
-      "searchedAt": "2026-12-25T02:36:33.242944+00:00",
+      "searchedAt": "2026-12-25T02:37:33.909404+00:00",
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20210718/",
@@ -226629,7 +226629,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.091,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:35.569569+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10520,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2024&month=1",
@@ -226642,7 +226648,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.322,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:35.903187+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 6998,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=12",
@@ -226655,7 +226667,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.367,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:37.278151+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 14046,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=11",
@@ -226668,7 +226686,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.623,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:37.913531+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4998,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=10",
@@ -226681,7 +226705,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.289,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:39.209334+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2988,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=8",
@@ -226694,7 +226724,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.008,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:40.223151+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5338,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=7",
@@ -226707,7 +226743,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.636,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:40.866741+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3362,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=6",
@@ -226720,7 +226762,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.028,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:41.900863+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4143,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=5",
@@ -226733,7 +226781,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.018,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:42.925297+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5757,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=4",
@@ -226746,7 +226800,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.915,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:43.858975+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5986,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=3",
@@ -226759,7 +226819,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.02,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:44.885702+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=2",
@@ -226772,7 +226838,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.052,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:45.943668+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2023&month=1",
@@ -226785,7 +226857,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.927,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:46.877658+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=12",
@@ -226798,7 +226876,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.025,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:47.910699+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 8484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=11",
@@ -226811,7 +226895,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.966,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:48.885151+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 6484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=10",
@@ -226824,7 +226914,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.008,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:49.900266+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 8859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=9",
@@ -226837,7 +226933,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.031,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:50.940912+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=8",
@@ -226850,7 +226952,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.203,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:52.163716+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 16859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=7",
@@ -226863,7 +226971,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.737,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:52.914125+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=6",
@@ -226876,7 +226990,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.006,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:53.930204+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=5",
@@ -226889,7 +227009,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.974,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:54.915169+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 10234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2022&month=4",
@@ -226902,7 +227028,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.942,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:55.867233+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=12",
@@ -226915,7 +227047,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.982,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:56.853998+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=11",
@@ -226928,7 +227066,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.003,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:57.861709+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=10",
@@ -226941,7 +227085,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.358,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:59.224568+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=9",
@@ -226954,7 +227104,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.644,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:59.874917+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=7",
@@ -226967,7 +227123,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.143,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:01.022067+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=6",
@@ -226980,7 +227142,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.89,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:01.918524+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=5",
@@ -226993,7 +227161,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.152,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:03.074620+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=4",
@@ -227006,7 +227180,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.76,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:03.837870+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 359,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=3",
@@ -227019,7 +227199,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.062,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:04.903239+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3736,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=2",
@@ -227032,7 +227218,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.394,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:06.302381+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2021&month=1",
@@ -227045,7 +227237,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.571,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:06.880515+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=12",
@@ -227058,7 +227256,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.985,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:07.869840+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5867,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=11",
@@ -227071,7 +227275,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.016,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:08.901836+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4613,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=10",
@@ -227084,7 +227294,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.057,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:09.965171+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4359,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=9",
@@ -227097,7 +227313,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.071,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:11.042222+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2488,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=8",
@@ -227110,7 +227332,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.884,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:11.931361+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=7",
@@ -227123,7 +227351,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.995,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:12.931450+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1984,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=6",
@@ -227149,7 +227383,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.982,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:13.917744+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 609,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=2",
@@ -227162,7 +227402,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.396,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:15.317501+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 8887,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2020&month=1",
@@ -227175,7 +227421,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.571,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:15.900172+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 5625,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=12",
@@ -227188,7 +227440,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.038,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:16.944359+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11748,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=11",
@@ -227201,7 +227459,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.902,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:17.857058+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=10",
@@ -227214,7 +227478,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.091,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:18.952317+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3490,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=9",
@@ -227227,7 +227497,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.965,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:19.922617+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11873,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=7",
@@ -227240,7 +227516,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.916,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:20.849231+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=6",
@@ -227253,7 +227535,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.025,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:21.878443+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2986,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=5",
@@ -227266,7 +227554,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.961,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:22.844001+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=4",
@@ -227279,7 +227573,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.179,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:24.027284+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=3",
@@ -227292,7 +227592,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.203,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:25.236101+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=2",
@@ -227305,7 +227611,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.616,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:25.857665+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 3484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2019&month=1",
@@ -227318,7 +227630,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.976,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:26.839206+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1484,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=12",
@@ -227331,7 +227649,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.008,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:27.850568+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=11",
@@ -227344,7 +227668,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.984,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:28.839262+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2861,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=10",
@@ -227357,7 +227687,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:29.841335+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2109,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=9",
@@ -227370,7 +227706,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.018,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:30.863684+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=8",
@@ -227383,7 +227725,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 1.314,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:32.181958+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 734,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=7",
@@ -227396,7 +227744,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.665,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:32.850005+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2234,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=6",
@@ -227409,7 +227763,13 @@
             "attempted": 962,
             "seconds": 863.338000000001,
             "timed": 961
-          }
+          },
+          "fetchSeconds": 0.982,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:33.851954+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 2859,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_periodical.xml?year=2018&month=5",
@@ -228177,7 +228537,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.62,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:36.194225+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=7",
@@ -228190,7 +228556,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.043,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:08.883587+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=6",
@@ -228203,7 +228575,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.771,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:36.968626+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=5",
@@ -228216,7 +228594,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.857,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:37.829293+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 493,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=4",
@@ -228229,7 +228613,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.0,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:38.833179+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=2",
@@ -228242,7 +228632,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.328,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:40.164698+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2017&month=1",
@@ -228255,7 +228651,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.666,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:40.834536+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=12",
@@ -228268,7 +228670,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.018,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:41.855902+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 493,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=10",
@@ -228281,7 +228689,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.963,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:42.822660+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=9",
@@ -228294,7 +228708,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.018,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:43.844357+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 621,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=8",
@@ -228307,7 +228727,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.0,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:44.848779+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 493,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=5",
@@ -228320,7 +228746,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.967,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:45.819795+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=4",
@@ -228333,7 +228765,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.063,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:46.885810+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=3",
@@ -228346,7 +228784,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.949,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:09.835702+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=2",
@@ -228359,7 +228803,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.058,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:47.946717+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 621,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2016&month=1",
@@ -228372,7 +228822,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.068,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:10.907568+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=12",
@@ -228385,7 +228841,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.892,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:48.842719+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=11",
@@ -228398,7 +228860,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:49.835021+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=10",
@@ -228411,7 +228879,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:50.835205+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=8",
@@ -228424,7 +228898,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.998,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:51.836612+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=6",
@@ -228437,7 +228917,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.988,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:52.828511+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=4",
@@ -228450,7 +228936,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.008,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:53.840431+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=3",
@@ -228463,7 +228955,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.974,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:54.818527+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=2",
@@ -228476,7 +228974,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.997,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:55.818811+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2015&month=1",
@@ -228489,7 +228993,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.025,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:56.846827+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=12",
@@ -228502,7 +229012,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.321,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:58.171751+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=11",
@@ -228515,7 +229031,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.013,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:11.923488+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=8",
@@ -228528,7 +229050,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.754,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:58.929251+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=6",
@@ -228541,7 +229069,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.898,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:36:59.831190+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2014&month=4",
@@ -228554,7 +229088,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.078,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:00.912291+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 365,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2013&month=4",
@@ -228567,7 +229107,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.9,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:01.815988+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap.xml",
@@ -228612,7 +229158,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.999,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:02.818424+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 11102,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://music-setlist.hatenablog.jp/sitemap_common.xml",
@@ -228703,7 +229255,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.087,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:03.919149+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 324,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2026&month=1",
@@ -228716,7 +229274,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.89,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:12.816428+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2025&month=12",
@@ -228729,7 +229293,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.964,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:04.887930+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2025&month=8",
@@ -228742,7 +229312,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.99,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:05.881128+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2025&month=1",
@@ -228755,7 +229331,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.984,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:06.867973+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://onedayjunctions.hatenablog.com/sitemap_periodical.xml?year=2024&month=12",
@@ -228768,7 +229350,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 0.966,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:07.837220+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 237,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://wisteriany.exblog.jp/sitemap-core.xml",
@@ -229106,7 +229694,13 @@
             "attempted": 666,
             "seconds": 573.203,
             "timed": 662
-          }
+          },
+          "fetchSeconds": 1.872,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T02:37:14.691368+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 110303,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://kerorin1010.com/",
