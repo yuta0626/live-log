@@ -1,4 +1,5 @@
 name: Discover setlist sources
+run-name: LIVE LOG ${{ inputs.request_id }}
 on:
   workflow_dispatch:
     inputs:
@@ -25,6 +26,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Discover public candidate URLs
         env:
           ARTIST: ${{ inputs.artist }}
@@ -55,6 +58,15 @@ jobs:
           from setlist_discovery import music_event333, in_range333, noise333, Evidence332, tour_se332, resume332, engine_links332, article332
           search_history=resume332(history,artist,date)
           sources=Evidence332(seeds(names,date,search_history))
+          from index334 import hints
+          index_path=pathlib.Path('data/live-index334.json')
+          if index_path.exists():
+              lookup=json.loads(index_path.read_text())
+              seen334={url_key(x['url']) for x in sources}
+              for item in hints(artist,date,lookup):
+                  k=url_key(item['url'])
+                  if k not in seen334:
+                      sources.append(item);seen334.add(k)
           catalogue=catalogue_titles(artist)
           suppressed_404=recent_404_urls(history.get('searches',[]))
           typo_evidence=[]
@@ -1614,9 +1626,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/setlist-search-candidates.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update public setlist candidate URLs"
-          git pull --rebase
-          git push
-
+          python scripts/index334.py --event

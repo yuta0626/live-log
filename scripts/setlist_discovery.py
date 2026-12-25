@@ -691,7 +691,7 @@ def seeds(names,date,history):
     if '乃木坂' in artist_keys:
         add('https://nogizaka46.u-ff.com/setlist/',artist,105,True,'artist-archive')
     if '乃木坂' in artist_keys:wp+=['nogizaka46.u-ff.com','meaning-of-goodbye.com','n46hako.com']
-    for q,rank in [(artist+' '+str(date)+' セトリ',48)]:
+    for q,rank in ([] if artist in ('乃木坂46','BUMP OF CHICKEN') else [(artist+' '+str(date)+' セトリ',48)]):
         add('https://api.mwmbl.org/api/v2/search/?'+u.urlencode({'q':q}),q,rank,True,'engine-query')
     if artist=='BUMP OF CHICKEN':
         defaults+=['www.yawarakai.com','lsecret-gardenl.com','fuk-iju.com','lignea.co.jp','seesaawiki.jp']
@@ -727,6 +727,8 @@ def seeds(names,date,history):
         if term and (h,re.sub(r'\d+','#',norm(term))) in learned:
             item['learnedQuery332']=True
             item['searchRelevance']+=15
+        if item.get('discoveryOnly') and stat['attempted']>=10 and not stat['success']:
+            item['searchRelevance']-=18
         if item['searchRelevance']<100:
             item['searchRelevance']+=min(24,stat['success']*6)+(8 if stat['success'] and stat['success']==stat['attempted'] else 0)-min(12,max(0,stat['attempted']-stat['success'])*2)
     return current
