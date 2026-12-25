@@ -242486,15 +242486,44 @@
       "officialStatus": "not attempted",
       "officialTrace": [],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-25T04:49:30.658807+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "乃木坂",
       "date": "2023-04-02",
       "requestId": "7d13317b-7b05-47e0-b111-524a500b0abe",
-      "searchedAt": "2026-12-25T04:49:09.055070+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 220,
+        "discovered": 243,
+        "remaining": 43,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 40,
+        "deferredGeneric": 0,
+        "freshPages": 200,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 295.77,
+        "parseSeconds": 19.35,
+        "comparisonSeconds": 0.08,
+        "resumed": false,
+        "engineQueries": 0,
+        "engineHits": 0,
+        "checkpointsSaved": 1,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 82.5,
+        "deferred404": 3,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20230402/",
@@ -245312,7 +245341,13 @@
             "attempted": 133,
             "seconds": 130.887,
             "timed": 133
-          }
+          },
+          "fetchSeconds": 0.853,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:12.510700+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 57617,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://meaning-of-goodbye.com/nogizaka-summertour-2023/",
@@ -247482,7 +247517,13 @@
           "searchRelevance": 5,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.014,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:18.017193+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 77661,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-post-1.xml",
@@ -247490,7 +247531,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 0.605,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:18.683391+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4138,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-page-1.xml",
@@ -247498,7 +247545,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 0.956,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:19.646206+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1392,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_eventpage-1.xml",
@@ -247506,7 +247559,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.068,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:20.719480+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 9084,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-1.xml",
@@ -247514,7 +247573,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.512,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:22.241336+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 214606,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-2.xml",
@@ -247522,7 +247587,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.449,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:23.834252+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 217369,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-3.xml",
@@ -247530,7 +247601,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.417,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:25.391001+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 212327,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_song-4.xml",
@@ -247538,7 +247615,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.235,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:26.767851+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 111028,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_report-1.xml",
@@ -247546,7 +247629,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 0.576,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:27.418665+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 228,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-users-1.xml",
@@ -247554,7 +247643,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 1.237,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:28.659441+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 166,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-odds-1.xml",
@@ -247562,7 +247657,13 @@
           "searchRelevance": 0,
           "discoveryOnly": true,
           "discoveryMethod": "sitemap",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap.xml",
+          "fetchSeconds": 0.7,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:29.363957+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 240,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://idoldays.jp/events/nogizaka46-11th-year-birthday-live-day1-2023",
@@ -247678,7 +247779,11 @@
           "url": "https://makeitmetal.jp/wp-sitemap.xml",
           "title": "Sitemap",
           "discoveryOnly": true,
-          "discoveryMethod": "robots-sitemap"
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 1.184,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:30.552021+00:00",
+          "fetchStatus": "duplicate resolved URL"
         },
         {
           "url": "https://idoldays.jp/events/nogizaka46-11th-year-birthday-live-day3-2023/calendar.ics",
@@ -247763,7 +247868,20 @@
           "searchRelevance": 85,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml",
+          "fetchSeconds": 2.704,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:16.944517+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 171891,
+          "pageTitle": "【セトリ】ジャニーズWEST 2023.04.02 マリンメッセ福岡A館 2部：夜｜LIVE TOUR 2023 POWER &#8211; OTO SQUARE",
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演のアーティストを表題・対象日見出しで確認できず",
+          "candidateLengths332": [
+            4,
+            3
+          ],
+          "parseStatus": "ambiguous"
         },
         {
           "url": "https://makeitmetal.jp/live/aespa-setlist-20230402/",
@@ -247771,7 +247889,20 @@
           "searchRelevance": 85,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml",
+          "fetchSeconds": 2.478,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:14.189070+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 163325,
+          "pageTitle": "【セトリ／Setlist】aespa 2023.04.02 国立代々木競技場 第一体育館｜SYNK : HYPER LINE &#8211; OTO SQUARE",
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演のアーティストを表題・対象日見出しで確認できず",
+          "candidateLengths332": [
+            4,
+            3
+          ],
+          "parseStatus": "ambiguous"
         },
         {
           "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230402/",
@@ -247821,7 +247952,20 @@
           "searchRelevance": 85,
           "discoveryOnly": false,
           "discoveryMethod": "related-link",
-          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml"
+          "discoveredFrom": "https://makeitmetal.jp/wp-sitemap-posts-sdb_live-3.xml",
+          "fetchSeconds": 2.707,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T04:49:11.652778+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 167471,
+          "pageTitle": "【セトリ】日向坂46 2023.04.02 横浜スタジアム｜4回目のひな誕祭 &#8211; OTO SQUARE",
+          "dateScopeUnverified": true,
+          "fetchDetail": "公演のアーティストを表題・対象日見出しで確認できず",
+          "candidateLengths332": [
+            4,
+            3
+          ],
+          "parseStatus": "ambiguous"
         },
         {
           "url": "https://idoldays.jp/setlists/eb57d3b4-353e-4727-afff-4a20e0e41ec1/hinafes-2023-tsubaki-premium-tsubaki-factory-20230402",
@@ -247936,7 +248080,24 @@
           "candidateLengths332": [],
           "parseStatus": "no dated numbered block"
         }
-      ]
+      ],
+      "successfulUrls": [],
+      "comparison": [],
+      "normalizedComparison": [],
+      "pairwiseAlignment": [],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 0,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "not attempted",
+      "officialTrace": [],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
