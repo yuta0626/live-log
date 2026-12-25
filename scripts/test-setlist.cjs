@@ -365,7 +365,13 @@ for(const e of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-11-04')){
 if(process.env.SMOKE332){
  const e=JSON.parse(require('node:fs').readFileSync(process.env.SMOKE332,'utf8')).searches[0];
  const ctx=context326();
- const r=ctx.catalogueCompare305(e,e.artist);
+ let event=e;
+ if(e.artist==='乃木坂'&&process.env.CSV334){
+  const parse=vm.runInContext('('+html.slice(html.indexOf('function parseSakamichiCsv('),html.indexOf('\n}',html.indexOf('function parseSakamichiCsv('))+2)+')',ctx);
+  event=ctx.attachSchedule333(e,parse(require('node:fs').readFileSync(process.env.CSV334,'utf8')));
+ }
+ const r=ctx.catalogueCompare305(event,e.artist);
+ console.log('CHECK334',e.date,event.sources.length-e.sources.length,r.recommendation?.unmatchedSongs,r.recommendation?.completenessWarning,r.recommendation?.encoreConflict);
  for(const hint of ['昼公演','夜公演'])console.log('SCOPE',e.date,hint,ctx.catalogueCompare305(ctx.scope332(e,hint),e.artist).recommendation?.songs?.length);
  console.log('RESULT compare',e.artist,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
  const items=r.sources.filter(x=>x.songs?.length);

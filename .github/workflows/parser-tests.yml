@@ -125,5 +125,7 @@ jobs:
           Path('/tmp/livelog-saved-replay.json').write_text(json.dumps(rows,ensure_ascii=False))
           PY
           SAVED_REPLAY=/tmp/livelog-saved-replay.json python scripts/test-setlist-discovery.py
+          python scripts/test334.py
+          node scripts/test-receive334.cjs
           SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
 

@@ -146,10 +146,10 @@ def normalized_rows328(sources,artist='',catalogue=()):
         rows=[]; indices=[]; boundary=None; encore=False
         for i,raw in enumerate(x.get('songs',[])):
             t=norm(raw).strip()
-            if i==0 and compact(t) not in cat and compact(t) in ('overture','se・overture','seoverture'):continue
+            if i==0 and compact(t) not in cat and compact(t) in ('overture','se・overture','seoverture','se・overtureoverture','seovertureoverture'):continue
             if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
             if compact(t) not in cat:
-                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥ぁ-んァ-ヶ]{1,8}(?:・[一-龥ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
+                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
                 if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
             if artist=='BUMP' and t=='星の鳥' and t not in cat:continue
