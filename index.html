@@ -4714,6 +4714,36 @@ function songEvidence329(songs,rows,host){
  });
  return {fullOrderHosts:[...fullHosts],slots};
 }
+function attachSchedule333(result,rows,hint=''){
+ const groups=new Map();
+ for(const x of rows){
+  if(x.livedate!==result.date||!x.liveid)continue;
+  if(!groups.has(x.liveid))groups.set(x.liveid,[]);
+  groups.get(x.liveid).push(x);
+ }
+ if(!groups.size)return result;
+ const sources=(result.sources||[]).filter(x=>x.parseMethod!=='schedule-csv');
+ const events=[...groups.values()];
+ const selected=events.filter(g=>!hint||g[0].starttime===hint);
+ if(events.length>1&&(!hint||selected.length!==1)){
+  if(hint)return result;
+  return {...result,sources:sources.map(x=>({...x,dateScopeUnverified:true,comparisonExclusion:'同日複数公演。開演時刻を指定してください（'+events.map(g=>g[0].starttime).join('・')+'）'}))};
+ }
+ if(selected.length!==1)return result;
+ const g=selected[0],first=g[0],songs=[];
+ if(!g.every(x=>x.starttime===first.starttime&&x.stage===first.stage&&x.liveseries===first.liveseries&&x.title?.trim()))return result;
+ let phase=0,count=0,total=0;
+ for(const x of g){
+  const n=Number(x.kyokume),part=Math.floor(n/100);
+  if(part===phase+1&&count===total&&count){phase=part;count=0;}
+  if(!count)total=Number(x.kyokusu);
+  if(part!==phase||n!==phase*100+(++count)||Number(x.kyokusu)!==total||count>total)return result;
+  songs.push((phase?'(EN)':'')+x.title.trim());
+ }
+ if(count!==total||songs.length<6)return result;
+ const title='乃木坂46 '+result.date+' '+first.starttime+' '+first.liveseries+' '+first.stage;
+ return {...result,sources:[...sources,{url:'https://yuta0626.github.io/live-log/data/sakamichi-nsetlist.csv',title,pageTitle:title,songs,parseMethod:'schedule-csv',eligibleForOrderComparison:true,qualityStatus:'candidate: completeness unverified',fetchStatus:'Sakamichi Universe 同期CSV'}]};
+}
 function scope332(result,hint){
  if(!hint)return result;
  const norm=t=>String(t).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
@@ -4915,7 +4945,7 @@ function showSavedSearchResult(snapshot){
    const source=group[0],n=source.songs?.length||0,match=rec?.urls?.includes(source.url);
    const row=add(table,'tr','','background:'+(match?'#253b32':'#20242b'));
    const cell=()=>add(row,'td','','padding:7px 4px;border-bottom:1px solid #414650;vertical-align:top;overflow-wrap:anywhere;white-space:normal');
-   const name=cell();add(name,'div',host);if(source.siteHistory?.attempted)add(name,'small','過去取得 '+source.siteHistory.success+'/'+source.siteHistory.attempted+'件');
+   const name=cell();add(name,'div',source.parseMethod==='schedule-csv'?'Sakamichi Universe（同期CSV）':host);if(source.siteHistory?.attempted)add(name,'small','過去取得 '+source.siteHistory.success+'/'+source.siteHistory.attempted+'件');
    const times=group.filter(x=>Number.isFinite(x.fetchSeconds)&&!x.reusedSavedRows&&!x.reusedDiscoveryLinks&&!x.reusedPriorAttempt);if(times.length)add(name,'small',(snapshot.cacheReplay?'保存時通信 ':'今回通信 ')+times.reduce((n,x)=>n+x.fetchSeconds,0).toFixed(1)+'秒／'+times.length+'件');
    const details=add(name,'details','');add(details,'summary','調査ページ '+group.length+'件');
    for(const [i,x] of group.entries()){try{const u=new URL(x.url);if(u.protocol!=='https:')continue;const link=add(details,'a','ページ '+(i+1)+' '+(x.fetchStatus||'')+' '+(x.parseStatus||''),'display:block;color:#a4c8f5');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';add(details,'div',x.comparisonDetail||x.deferred330||x.fetchStatus||'未調査');}catch{}}
@@ -5125,6 +5155,7 @@ async function fetchSetoliAndTransfer(additional=false){
   const started=Date.now();
   const official={artist,date,liveName:'',venue:'',prefecture:''};
   let officialTimer;
+  const schedulePending=artist==='乃木坂'?fetchSakamichiSnapshot().catch(()=>[]):null;
   const officialPending=artist==='BUMP'?null:Promise.race([
    (async()=>{try{
     const key=setoliOfficialArtistKey(artist);
@@ -5147,6 +5178,7 @@ async function fetchSetoliAndTransfer(additional=false){
    if(progress?.requestId===requestId){progressText='調査途中を保存：'+(progress.sources?.filter(x=>x.songs?.length).length||0)+'資料 ／ '+(progress.sources?.length||0)+'候補（完了待ち）';}
   }
   if(!result)throw new Error('結果待ちがタイムアウトしました。実績は変更していません。');
+  if(schedulePending)result=attachSchedule333(result,await Promise.race([schedulePending,new Promise(resolve=>setTimeout(()=>resolve([]),1500))]),requestedHint);
   result=scope332(result,requestedHint);
   result={...result,...catalogueCompare305(result,artist)};
   if(result.discoveryStats)result.discoveryStats.clientWaitSeconds=Math.round((Date.now()-started)/100)/10;

@@ -400,3 +400,13 @@ if(process.env.SMOKE332){
  sources[0].parseMethod='unknown';
  assert.equal(compare(),null);
 }
+{
+ const r={date:'2025-01-01',sources:[source326('original')]};
+ const make=(liveid,starttime)=>['A','B','C','D','E','F'].map((title,i)=>({liveid,starttime,title,livedate:r.date,kyokume:i<4?i+1:i+97,kyokusu:i<4?4:2}));
+ const day=make('a','12:00'),both=[...day,...make('b','18:30')];
+ assert.equal(p326.attachSchedule333(r,day).sources[1].songs[4],'(EN)E');
+ assert.equal(p326.attachSchedule333(r,day.slice(1)),r);
+ assert.ok(p326.attachSchedule333(r,both).sources[0].dateScopeUnverified);
+ assert.equal(p326.attachSchedule333(r,both,'18:30').sources.length,2);
+ assert.equal(r.sources.length,1);
+}

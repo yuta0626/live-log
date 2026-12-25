@@ -30,3 +30,7 @@
 ## ver.332
 - parser-tests.yml で保存済み検索を使用。scripts/test-setlist-discovery.py、scripts/test-setlist.cjs、node scripts/test-auth.mjs。別ツアー、台帳登録済み曲、異なる日付、空の検索応答、途中保存、見出し混在を確認。
 - Public search smoke test は一時ディレクトリで履歴なしの短時間実検索を行う。検索条件のみ指定し、記事URLと正解は渡さない。取得と比較成立は別々に判定。公開データを変更しない。
+
+## ver.333
+- parser-tests.yml で日付表、混在、期間、数字URL、検索本文、タイムアウト、JSON-LD、曲名注記、SE根拠、台帳なし、同期CSVの昼夜区別、単独・グループ転記を確認する。
+- search-probe.yml は手動実行のみ。隔離ディレクトリ、正解・記事URL・既存履歴なし。検索時間短縮版であり、RESULT compare はNodeによる比較。ブラウザでの同期CSV追加と実績への書込みは含まない。未成立時も終了コードだけで成功と見なさない。
