@@ -127,5 +127,5 @@ jobs:
           SAVED_REPLAY=/tmp/livelog-saved-replay.json python scripts/test-setlist-discovery.py
           python scripts/test334.py
           node scripts/test-receive334.cjs
-          SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
+          INDEX334=data/live-index334.json SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
 

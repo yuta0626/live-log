@@ -416,3 +416,14 @@ if(process.env.SMOKE332){
  assert.equal(p326.attachSchedule333(r,both,'18:30').sources.length,2);
  assert.equal(r.sources.length,1);
 }
+
+if(process.env.INDEX334){
+ const db=JSON.parse(require('fs').readFileSync(process.env.INDEX334,'utf8'));
+ for(const [artist,date,count,en] of [['乃木坂','2020-02-24',50,46],['BUMP','2017-09-16',18,16],['BUMP','2017-12-10',18,16],['BUMP','2019-07-13',19,17],['BUMP','2019-09-21',19,17],['BUMP','2019-09-22',20,17],['BUMP','2019-11-04',21,17]]){
+  const row=db.searches.find(r=>r.artist===artist&&r.date===date);
+  const ctx=context326(),snap=ctx.cachedSnapshot327({artist,date,result:row,officialResult:row.officialPerformance},artist,date,[]);
+  assert.equal(snap?.result?.recommendation?.songs?.length,count,date);
+  assert.equal(snap.result.recommendation.encoreStartIndex,en);
+ }
+ console.log('334 seven compact replays passed');
+}

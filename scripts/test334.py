@@ -14,3 +14,17 @@ index=build(data,csv)
 assert len(index['schedule'][a['date']])==2
 assert hints('乃木坂',a['date'],index) and not hints('BUMP',a['date'],index)
 print('334 isolated merge, stale event and date index passed')
+from pathlib import Path
+from html.parser import HTMLParser
+from textwrap import dedent
+import re,unicodedata
+code=Path('.github/workflows/discover-setlists.yml').read_text()
+for first,last in [('class PageText','def official_schedule_rows'),('def extract_explicit_m_blocks','def extract_circled_blocks')]:
+    exec(dedent(code[code.index('          '+first):code.index('          '+last)]))
+artist='Test'
+date=datetime.date(2024,8,3)
+fragment='<title>Test</title><h2>Day2</h2>日程: 2024年8月3日<br>'+''.join(f'M{i}. song{i}<br>' for i in range(1,8))+'EN1. end<br>アンコール終了<br>WEN1. song1<h2>Other</h2>M1. other'
+meta={}
+assert extract_explicit_m_blocks(fragment,meta)[0][-1]=='(EN)song1' and meta['doubleEncoreRawIndex334']==8
+assert not extract_explicit_m_blocks(fragment.replace('WEN1','WEN2'))
+assert not extract_explicit_m_blocks(fragment.replace('8月3','8月2'))

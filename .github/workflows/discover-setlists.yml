@@ -482,9 +482,9 @@ jobs:
                   if len(numbered)<=1 and len(ordered)<=1 and lists and all(v==lists[0] for v in lists):
                       return [lists[0]]
               return []
-          def extract_explicit_m_blocks(body):
+          def extract_explicit_m_blocks(body,meta=None):
               p=PageText()
-              p.feed(body)
+              p.feed(re.sub(r'<h2\b[^>]*>',r'<br>__SECTION__<br>',body,flags=re.I))
               lines=[x.strip() for x in ''.join(p.parts).splitlines() if x.strip()]
               if artist.casefold() not in unicodedata.normalize('NFKC',' '.join(lines)).casefold(): return []
               anchors=[]
@@ -498,29 +498,35 @@ jobs:
                   if d!=date: continue
                   end=anchors[k+1][0] if k+1<len(anchors) else min(len(lines),start+600)
                   songs=[]
-                  n=en=0
+                  n=en=wen=0
                   complete=False
                   valid=True
                   for line in lines[start+1:end]:
-                      if re.match(r'^アンコール終了',line):
+                      if line=='__SECTION__' or re.match(r'^(?:ダブル)?アンコール終了',line):
                           complete=True
-                          break
-                      m=re.match(r'^(M|EN)(\d{1,3})[.．]\s*(.+)$',line,re.I)
+                          if line=='__SECTION__':break
+                          continue
+                      m=re.match(r'^(M|EN|WEN)(\d{1,3})[.．]\s*(.+)$',line,re.I)
                       if not m: continue
                       phase,num,title=m[1].upper(),int(m[2]),m[3]
-                      if phase=='M' and num==0 and title.strip(' 『』').upper()=='OVERTURE' and not en:
+                      if phase=='M' and num==0 and title.strip(' 『』').upper()=='OVERTURE' and not n and not en:
                           n=0
                           continue
                       if phase=='M':
                           if en or num!=n+1: valid=False; break
                           n=num
+                      elif phase=="WEN":
+                          if not en or num!=wen+1:valid=False;break
+                          wen=num
                       else:
-                          if num!=en+1: valid=False; break
+                          if wen or num!=en+1: valid=False; break
                           en=num
                       quoted=re.fullmatch(r'『(.+?)』(?:\s*/\s*.+|\s*[（(]C[:：].+[）)])?',title)
                       if quoted: title=quoted[1]
-                      songs.append(('(EN)' if phase=='EN' else '')+title)
-                  if valid and (complete or k+1<len(anchors)) and n>=6 and en: result.append(songs)
+                      songs.append(('(EN)' if phase!='M' else '')+title)
+                  if valid and (complete or k+1<len(anchors)) and n>=6 and en:
+                      result.append(songs)
+                      if wen and meta is not None:meta['doubleEncoreRawIndex334']=n+en
               return result
           def extract_circled_blocks(body):
               parser=PageText()
@@ -1131,7 +1137,7 @@ jobs:
                                   source['parseMethod']='dated-numbered-site'
                                   source['siteParserDiagnostic']='unique dated heading; numbered or ordered list'
 
-                      detailed=extract_explicit_m_blocks(body)
+                      detailed=extract_explicit_m_blocks(body,source)
                       if detailed:
                           candidates=detailed
                           source['parseMethod']='dated-sequential-m-en'

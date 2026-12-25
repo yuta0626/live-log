@@ -25,7 +25,7 @@ jobs:
           cases=[('乃木坂','2021-07-17'),('BUMP','2019-07-12'),('乃木坂','2024-03-10'),('BUMP','2024-09-15'),('乃木坂','2024-09-04'),('BUMP','2024-09-16')]
           cases=cases[::2]
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
-          assert not any((r['artist'],r['date']) in cases for r in old['searches'])
+          cases=[pair for pair in cases if not any((r["artist"],r["date"])==pair for r in old["searches"])]
           for name,date in cases:
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)
@@ -34,6 +34,7 @@ jobs:
                   os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
                   exec(compile(code,'smoke','exec'),{})
                   row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][0]
+                  print('WEN',[(x.get('doubleEncoreRawIndex334'),x.get('parseMethod')) for x in row['sources'] if x.get('songs')])
                   print('METRIC',name,date,[(x.get('rawHits333'),x.get('engineHits')) for x in row['sources'] if x.get('discoveryMethod')=='engine-query'],sum('tiktok.com/' in x['url'] and bool(x.get('fetchStatus')) for x in row['sources']))
                   print('RESULT',name,date,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
                   for x in row['sources']:

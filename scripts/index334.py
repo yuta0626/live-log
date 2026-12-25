@@ -22,7 +22,7 @@ def build(data,table):
         row['sources']=[]
         for s in r.get('sources',[]):
             if s.get('songs'):
-                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
+                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','doubleEncoreRawIndex334','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
             url=canonical(s.get('url',''))
             if not url or noise333(url) or s.get('discoveryOnly') or excluded_source330(s):continue
             label=s.get('pageTitle') or s.get('title') or ''
