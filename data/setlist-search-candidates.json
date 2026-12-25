@@ -260872,15 +260872,44 @@
       "officialStatus": "not attempted",
       "officialTrace": [],
       "fallbackPerformance": null
-    }
-  ],
-  "confirmedTypoHistory": {},
-  "progress331": [
+    },
     {
+      "searchedAt": "2026-12-25T05:12:50.620411+00:00",
+      "tourSE332": [],
+      "typoCorrections": [],
       "artist": "乃木坂",
       "date": "2023-05-27",
       "requestId": "136ecc39-5423-4e4c-ad26-0ab8471dd478",
-      "searchedAt": "2026-12-25T05:12:40.451366+00:00",
+      "discoveryStats": {
+        "mode": "quota-free",
+        "serpApiRequests": 0,
+        "httpRequests": 217,
+        "discovered": 240,
+        "remaining": 43,
+        "timeLimited": false,
+        "stopReason": "候補探索完了（直近404候補は保留）",
+        "consensusAt": null,
+        "cacheHits": 0,
+        "savedRowsReused": 0,
+        "savedDiscoveryReused": 0,
+        "savedAttemptsReused": 0,
+        "deferredIrrelevant": 40,
+        "deferredGeneric": 0,
+        "freshPages": 197,
+        "reviewReadySeconds": null,
+        "consensusSeconds": null,
+        "networkSeconds": 256.78,
+        "parseSeconds": 9.92,
+        "comparisonSeconds": 0.04,
+        "resumed": false,
+        "engineQueries": 0,
+        "engineHits": 0,
+        "checkpointsSaved": 1,
+        "parallelWorkers": 6,
+        "elapsedSeconds": 70.8,
+        "deferred404": 3,
+        "extendedSearch": false
+      },
       "sources": [
         {
           "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20230527/",
@@ -261887,7 +261916,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 1.366,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:46.825643+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 77661,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-post-1.xml",
@@ -261900,7 +261935,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 0.561,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:47.416017+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 4138,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-page-1.xml",
@@ -261913,7 +261954,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 0.989,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:48.409325+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 1392,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-posts-sdb_eventpage-1.xml",
@@ -262021,7 +262068,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 0.525,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:43.425950+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 228,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-users-1.xml",
@@ -262034,7 +262087,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 1.013,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:44.442042+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 166,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://makeitmetal.jp/wp-sitemap-odds-1.xml",
@@ -262047,7 +262106,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 1.012,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:45.457068+00:00",
+          "fetchStatus": "received sitemap",
+          "receivedCharacters": 240,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://meaning-of-goodbye.com/?s=%E4%B9%83%E6%9C%A8%E5%9D%8246+2023+%E3%82%BB%E3%83%88%E3%83%AA",
@@ -262136,7 +262201,13 @@
             "attempted": 44,
             "seconds": 71.909,
             "timed": 38
-          }
+          },
+          "fetchSeconds": 1.366,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:49.778243+00:00",
+          "fetchStatus": "received HTML",
+          "receivedCharacters": 169253,
+          "parseStatus": "discovery only"
         },
         {
           "url": "https://motoryokoblog.com/?sitemap=1",
@@ -266309,8 +266380,35 @@
             3
           ],
           "parseStatus": "ambiguous"
+        },
+        {
+          "url": "https://makeitmetal.jp/wp-sitemap.xml",
+          "title": "Sitemap",
+          "discoveryOnly": true,
+          "discoveryMethod": "robots-sitemap",
+          "fetchSeconds": 0.718,
+          "parserRevision330": 333,
+          "priorAttemptAt330": "2026-12-25T05:12:50.528304+00:00",
+          "fetchStatus": "duplicate resolved URL"
         }
-      ]
+      ],
+      "successfulUrls": [],
+      "comparison": [],
+      "normalizedComparison": [],
+      "pairwiseAlignment": [],
+      "recommendation": {
+        "status": "review-required",
+        "reason": "no unique agreeing group",
+        "automaticTransferAllowed": false,
+        "comparedCount": 0,
+        "agreeingGroups": [],
+        "largestSupportCount": 0
+      },
+      "officialPerformance": null,
+      "officialStatus": "not attempted",
+      "officialTrace": [],
+      "fallbackPerformance": null
     }
-  ]
+  ],
+  "confirmedTypoHistory": {}
 }
