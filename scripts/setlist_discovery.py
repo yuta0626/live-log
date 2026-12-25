@@ -152,6 +152,7 @@ def normalized_rows328(sources,artist='',catalogue=()):
                 base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥ぁ-んァ-ヶ]{1,8}(?:・[一-龥ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
                 if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
+            if artist=='BUMP' and t=='星の鳥' and t not in cat:continue
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
             t,kind=trailing_annotation331(t,cat)
             if kind=='numbered':numbered.setdefault(x['url'],i)
@@ -184,6 +185,11 @@ def normalized_rows328(sources,artist='',catalogue=()):
         for i,t in enumerate(rows):
             if (t,tuple(v for v in rows if v!=t)) in learned and (b is None or t not in rows[b:]):
                 omit.append(i);continue
+            theme=re.fullmatch(r'([a-z0-9]{5,})のテーマ',t)
+            if i==0 and theme and t not in cat and b is not None and b>1:
+                alias='themeof'+theme[1]
+                if alias not in cat and any(ah!=h and a==rows[1:] and ab==b-1 and explicit.get(alias,set())-{h,ah} for ah,a,ab,ax,ai in parsed if len(a)>=6 and all(v in cat for v in a)):
+                    omit.append(i);continue
             labels=explicit.get(t,set())-{h}
             if t in cat or not labels: continue
             for ah,a in anchors:

@@ -4523,7 +4523,13 @@ function compareWithoutCatalogue(result){
    if(typeof raw!=='string'||/[\r\n]/.test(raw))return row;
    const song=raw.replace(/^\(EN(?:[.\s-]*\d+)?\)\s*|\s*\(EN(?:[.\s-]*\d+)?\)$/gi,'').trim();
    if(raw===source.songs[0]&&!songs.length&&!excluded.length&&/^(?:se[・･]?)?overture$/i.test(song.normalize('NFKC'))){excluded.push(song);continue;}
-   if(!song||/^(?:MC|SE|アンコール|encore|休憩|セットリスト|本編)$/i.test(song))return row;
+   // A heading-like song needs a numbered peer and a dated MusicComposition at this index.
+   if(/^(?:アンコール|encore)$/i.test(song)){
+    const idx=songs.length+excluded.length;
+    const structured=[source,...result.sources.filter(y=>{try{return new URL(y.resolvedUrl||y.url).hostname.replace(/^www\./,'')!==host&&y.eligibleForOrderComparison&&!y.sourceOriginHost&&!y.dateScopeUnverified&&!exclusion330(y)&&y.songs?.length===source.songs.length&&y.songs[idx]===raw;}catch{return false;}})];
+    if(structured.length<2||!structured.some(y=>y.parseMethod==='music-event-verified'))return row;
+   }
+   if(!song||/^(?:MC|SE|休憩|セットリスト|本編)$/i.test(song))return row;
    if(encoreStartIndex===null&&song!==raw.trim())encoreStartIndex=songs.length;
    if(/\(\s*(?:S\.?E\.?|入場曲|退場曲|開演SE|転換SE)\s*\)[.。…]*$/i.test(song.normalize('NFKC'))){excluded.push(song);continue;}
    songs.push(song);
@@ -4643,6 +4649,13 @@ function normalizeSourceRows328(rows,artist,host,result={}){
   const a=row.registeredSongs,remove=[];
   for(let i=0;i<a.length;i++){
    const t=a[i],k=exactComparisonSongKey(t);
+   const theme=i===0&&k.match(/^([a-z0-9]{5,})のテーマ$/);
+   if(theme&&row.encoreStartIndex>1&&!registeredComparisonSongTitle(t,artist)&&row.unmatchedSongs.includes(t)){
+    const labels=explicit.get('themeof'+theme[1]);
+    if(labels&&originals.some(y=>host(y)!==host(row)&&!y.unmatchedSongs.length&&y.registeredSongs.length>=6&&y.encoreStartIndex===row.encoreStartIndex-1&&JSON.stringify(a.slice(1))===JSON.stringify(y.registeredSongs)&&[...labels].some(h=>h!==host(row)&&h!==host(y)))){
+     remove.push(i);row.annotationCorrections.push({from:t,to:'SE候補（比較対象外）',reason:'別サイトの英語表記で明示SE・第三サイトと除外後の全曲順とアンコール一致'});continue;
+    }
+   }
    if(registeredComparisonSongTitle(t,artist)||!row.unmatchedSongs.includes(t)||![...(explicit.get(k)||[])].some(h=>h!==host(row)))continue;
    const left=a[i-1],right=a[i+1];
    if(!left&&!right)continue;

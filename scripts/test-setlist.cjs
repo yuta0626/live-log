@@ -364,7 +364,9 @@ for(const e of records.filter(x=>x.artist==='BUMP'&&x.date==='2019-11-04')){
 }
 if(process.env.SMOKE332){
  const e=JSON.parse(require('node:fs').readFileSync(process.env.SMOKE332,'utf8')).searches[0];
- const r=context326().catalogueCompare305(e,e.artist);
+ const ctx=context326();
+ const r=ctx.catalogueCompare305(e,e.artist);
+ for(const hint of ['昼公演','夜公演'])console.log('SCOPE',e.date,hint,ctx.catalogueCompare305(ctx.scope332(e,hint),e.artist).recommendation?.songs?.length);
  console.log('RESULT compare',e.artist,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
  const items=r.sources.filter(x=>x.songs?.length);
  for(const x of items)console.log('DETAIL compare',x.excludedSongs,x.qualityStatus,x.registeredSongs?.length,x.encoreStartIndex,x.unmatchedSongs?.slice(0,6),x.dateScopeUnverified,x.sourceOriginHost);
@@ -381,4 +383,20 @@ if(process.env.SMOKE332){
  a.songs[0]='GO (別の曲)';
  assert.equal(p326.catalogueCompare305({sources:[a,b]},'BUMP').recommendation,null);
  console.log('333 metadata normalization, raw preservation and unknown suffix passed');
+}
+{
+ const a=source326('theme-a',official), b=source326('theme-b',official), c=source326('theme-c',official);
+ a.songs.unshift('Example Tourのテーマ');
+ b.songs.splice(3,0,'Theme of Example Tour (SE)');
+ const test=()=>p326.catalogueCompare305({sources:[a,b,c]},'BUMP').sources[0].registeredSongs;
+ assert.equal(test().length,target.length);
+ c.songs[2]='別の曲';
+ assert.equal(test().length,target.length+1);
+}
+{
+ const sources=['verified','numbered'].map((h,i)=>({...source326(h),parseMethod:i?'dated-song-table':'music-event-verified',songs:['A','B','C','D','アンコール','(EN)F']}));
+ const compare=()=>p326.catalogueCompare305({sources},'No catalogue').recommendation;
+ assert.equal(compare().encoreStartIndex,5);
+ sources[0].parseMethod='unknown';
+ assert.equal(compare(),null);
 }
