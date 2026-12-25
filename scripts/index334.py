@@ -22,7 +22,7 @@ def build(data,table):
         row['sources']=[]
         for s in r.get('sources',[]):
             if s.get('songs'):
-                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','doubleEncoreRawIndex334','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
+                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','doubleEncoreRawIndex334','sequenceGap335','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
             url=canonical(s.get('url',''))
             if not url or noise333(url) or s.get('discoveryOnly') or excluded_source330(s):continue
             label=s.get('pageTitle') or s.get('title') or ''
@@ -53,7 +53,7 @@ def hints(artist,date,index):
 
 def merge(data,event):
     match=lambda r:(r['artist'],r['date'])==(event['artist'],event['date'])
-    if any(match(r) and r['searchedAt']>event['searchedAt'] for r in data['searches']):raise ValueError('Newer result exists')
+    if any(match(r) and (r.get('searchedAt') or '')>event['searchedAt'] for r in data['searches']):raise ValueError('Newer result exists')
     data['searches']=[r for r in data['searches'] if not match(r)]+[event]
     data['progress331']=[r for r in data.get('progress331',[]) if not match(r) or r.get('searchedAt','')>event['searchedAt']]
     if not data['progress331']:del data['progress331']

@@ -28,3 +28,15 @@ meta={}
 assert extract_explicit_m_blocks(fragment,meta)[0][-1]=='(EN)song1' and meta['doubleEncoreRawIndex334']==8
 assert not extract_explicit_m_blocks(fragment.replace('WEN1','WEN2'))
 assert not extract_explicit_m_blocks(fragment.replace('8月3','8月2'))
+legacy=r('乃木坂')
+del legacy['searchedAt']
+updated=r('乃木坂')
+assert merge(dict(searches=[legacy,b]),updated)['searches']==[updated]
+gap={}
+assert extract_explicit_m_blocks(fragment.replace('EN1. end','EN2. end'),gap)
+assert gap['sequenceGap335']==[(1,2)]
+from setlist_discovery import schedule335,defer335
+assert not schedule335(Path('data/sakamichi-nsetlist.csv'),'BUMP OF CHICKEN',date)
+weak=dict(url='https://site.example/category/music',discoveryOnly=True)
+assert defer335(weak,['Test'],date,dict(attempted=20,success=0),False)
+assert not defer335(weak,['Test'],date,dict(attempted=20,success=0),True)
