@@ -3631,6 +3631,11 @@ function registeredComparisonSongTitle(value,artistOverride=''){
  const unique=(key,fn)=>{if(!key)return [];return [...new Set(catalogue.filter(song=>fn(song.title)===key).map(song=>String(song.title||'')))];};
  const exact=unique(exactComparisonSongKey(value),exactComparisonSongKey);
  if(exact.length)return exact.length===1?exact[0]:'';
+ if(/[剥剝]/.test(value)){
+  const fold=x=>exactComparisonSongKey(x).replace(/剝/g,'剥');
+  const variants=unique(fold(value),fold);
+  if(variants.length)return variants.length===1?variants[0]:'';
+ }
  const alias=comparisonAlias326(value,artist);
  const named=unique(exactComparisonSongKey(alias),exactComparisonSongKey);
  if(named.length)return named.length===1?named[0]:'';
@@ -4772,7 +4777,7 @@ function catalogueCompare305(result,artist){
   const songs=[],excluded=[],unmatched=[],annotationCorrections=[],explicitSE=[];let encore=false,encoreStartIndex=null;const numberedMarkers=[];
   for(const [rawIndex,x] of raw.entries()){if(x.encore)encore=true;
    if(!title(x.title)){
-    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
+    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
     const peer=base!==x.title&&/\((?:c|センター|歌唱|出演)\s*:/i.test(String(x.title).normalize('NFKC'))&&(result.sources||[]).some(y=>hostKey(y)&&hostKey(y)!==hostKey(source)&&y.eligibleForOrderComparison&&!y.dateScopeUnverified&&!y.sourceOriginHost&&!exclusion330(y)&&y.songs?.length===raw.length&&exactComparisonSongKey(y.songs[rawIndex])===exactComparisonSongKey(base));
     const known=base!==x.title&&(title(base)||(peer&&base));
     if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}

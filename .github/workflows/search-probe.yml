@@ -23,7 +23,7 @@ jobs:
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+41')
           cases=[('乃木坂','2021-07-17'),('BUMP','2019-07-12'),('乃木坂','2024-03-10'),('BUMP','2024-09-15'),('乃木坂','2024-09-04'),('BUMP','2024-09-16')]
-          cases=cases[::2]
+          cases=cases[2::2]
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
           cases=[pair for pair in cases if not any((r["artist"],r["date"])==pair for r in old["searches"])]
           for name,date in cases:
