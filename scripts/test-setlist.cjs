@@ -424,6 +424,25 @@ if(process.env.INDEX334){
   const ctx=context326(),snap=ctx.cachedSnapshot327({artist,date,result:row,officialResult:row.officialPerformance},artist,date,[]);
   assert.equal(snap?.result?.recommendation?.songs?.length,count,date);
   assert.equal(snap.result.recommendation.encoreStartIndex,en);
+  if(artist==='乃木坂'){
+   const original=store326.get('liveLogExpenseGroups');
+   assert.match(ctx.commitSearchTransfer290(snap),/転記完了：50曲/);
+   const stored=context326().rows.find(x=>x.artist===artist&&x.date===date);
+   const titles=snap.result.recommendation.songs;
+   assert.equal(stored.setlist,[...titles.slice(0,en),'ENCORE',...titles.slice(en)].join('\n'));
+   assert.equal(store326.get('liveLogExpenseGroups'),original);
+  }
  }
  console.log('334 seven compact replays passed');
+}
+{
+ const ctx=context326();
+ assert.equal(ctx.registeredComparisonSongTitle('バンドエイド剥がすような別れ方','乃木坂'),'バンドエイド剝がすような別れ方');
+ const a=source326('annotation'),b=source326('plain');
+ a.songs[0]='GO (C:歌手A + 歌手B) ※特別編成';
+ const row=ctx.catalogueCompare305({sources:[a,b]},'BUMP').sources[0];
+ assert.equal(row.registeredSongs[0],'GO');
+ assert.ok(row.songs[0].includes('※'));
+ a.songs[0]='GO ※別名';
+ assert.notEqual(ctx.catalogueCompare305({sources:[a,b]},'BUMP').sources[0].registeredSongs[0],'GO');
 }
