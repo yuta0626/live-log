@@ -150,9 +150,11 @@ def normalized_rows328(sources,artist='',catalogue=()):
             if i==0 and compact(t) not in cat and compact(t) in ('overture','se・overture','seoverture','se・overtureoverture','seovertureoverture'):continue
             if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
             if compact(t) not in cat:
+                acoustic=re.sub(r'\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$','',t).strip()
+                if compact(acoustic) in cat:t=acoustic
                 t=variants.get(compact(t),t)
                 note_free=re.sub(r'(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$',r'\1',t)
-                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',note_free.replace('\u200b','')).strip()
+                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',note_free.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
                 if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
             if artist=='BUMP' and t=='星の鳥' and t not in cat:continue
@@ -346,11 +348,11 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         if old.get('songs'):
             # A partial extract remains useful even if the one-time refresh fails.
             item['reusedSavedRows']=True;count+=1
-            if old['url'] in partial and old.get('parserRevision330')!=333:
+            if old['url'] in partial and old.get('parserRevision330')!=335:
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
-            retry=(direct_candidate330(item,names,date) or 'Timeout' in status or (old.get('parserRevision330')!=333 and (item.get('discoveryMethod') in ('site-search','artist-archive') or (status=='received HTML' and not item.get('discoveryOnly') and item.get('searchRelevance',0)>=35)))) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=333))
+            retry=(direct_candidate330(item,names,date) or 'Timeout' in status or (old.get('parserRevision330')!=335 and (item.get('discoveryMethod') in ('site-search','artist-archive') or (status=='received HTML' and not item.get('discoveryOnly') and item.get('searchRelevance',0)>=35)))) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=335))
             if retry:
                 for field in ('fetchStatus','retry333','fetchDetail','dateScopeUnverified','parseStatus','siteParserDiagnostic','fetchSeconds','rawHits333','engineHits'):
                     item.pop(field,None)
@@ -847,3 +849,31 @@ def music_event333(body,date,names):
         if pos<0:return []
         pos+=len(title)
     return [songs[:main]+['(EN)'+t for t in songs[main:]]]
+
+
+def schedule335(path,artist,date):
+    import csv
+    if artist!='乃木坂46' or not path.exists():return None
+    with path.open(encoding='utf-8-sig') as stream:
+        rows=[r for r in csv.DictReader(stream) if r.get('livedate')==str(date)]
+    if not rows or len({(r['liveid'],r['stage'],r['starttime'],r['liveseries']) for r in rows})!=1:return None
+    songs=[];phase=count=total=0
+    try:
+        for r in rows:
+            n=int(r['kyokume'])
+            if n//100==phase+1 and count and count==total:phase+=1;count=0
+            if not count:total=int(r['kyokusu'])
+            count+=1
+            if not r['liveid'] or not r['title'].strip() or n!=phase*100+count or int(r['kyokusu'])!=total or count>total:return None
+            songs.append(('(EN)' if phase else '')+r['title'].strip())
+    except (ValueError,KeyError):return None
+    if count==total and len(songs)>=6:
+        return dict(url='https://yuta0626.github.io/live-log/data/sakamichi-nsetlist.csv',songs=songs,eligibleForOrderComparison=True,parseMethod='schedule-csv',qualityStatus='candidate: completeness unverified')
+
+def defer335(item,names,date,hist,extended):
+    if extended or item.get('refreshPartial330') or direct_candidate330(item,names,date):return False
+    if item.get('discoveryMethod') in ('tour-query','disputed-song-search','year-tour-link','site-search','verified-tour-hint'):return False
+    p=u.urlsplit(item['url'])
+    if str(date.year) in p.path or item.get('learnedPath333') or item.get('searchRelevance',0)>=80:return False
+    if p.path in ('','/') and item.get('discoveryMethod')=='site-index':return False
+    return hist.get('attempted',0)>=15 and not hist.get('success') and (item.get('discoveryOnly') or item.get('searchRelevance',0)<50)

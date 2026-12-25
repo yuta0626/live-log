@@ -1,8 +1,11 @@
 name: Public search smoke test
 on:
   workflow_dispatch:
+  push:
+    paths: ['.github/workflows/search-probe.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -11,6 +14,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Inspect recent workflow outcomes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/{owner}/{repo}/actions/workflows/discover-setlists.yml/runs?per_page=12' --jq '.workflow_runs[]|["RUN335",.id,.created_at,.updated_at,.conclusion]|@tsv'
       - run: |
           git rev-parse 'HEAD^{tree}'
           PYTHONPATH=scripts python - <<'PY'
@@ -20,12 +28,15 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+41')
-          cases=[('乃木坂','2021-07-17'),('BUMP','2019-07-12'),('乃木坂','2024-03-10'),('BUMP','2024-09-15'),('乃木坂','2024-09-04'),('BUMP','2024-09-16')]
+          cases=[('乃木坂','2025-07-05'),('BUMP','2024-09-21'),('乃木坂','2025-07-06'),('BUMP','2024-09-22')]
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
           cases=[pair for pair in cases if not any((r["artist"],r["date"])==pair for r in old["searches"])]
+          cases.extend([('乃木坂',x) for x in ('2022-08-31','2023-04-02','2023-05-27')])
           for name,date in cases:
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)
+                  pathlib.Path('data').mkdir()
+                  pathlib.Path('data/sakamichi-nsetlist.csv').symlink_to(root/'data/sakamichi-nsetlist.csv')
                   pathlib.Path('index.html').symlink_to(root/'index.html')
                   sys.path.insert(0,str(root/'scripts'))
                   os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
