@@ -149,9 +149,9 @@ def normalized_rows328(sources,artist='',catalogue=()):
             if i==0 and compact(t) not in cat and compact(t) in ('overture','se・overture','seoverture'):continue
             if re.match(r'^\(en(?:[.\s-]*\d+)?\)',t): encore=True;t=re.sub(r'^\(en(?:[.\s-]*\d+)?\)\s*','',t)
             if compact(t) not in cat:
-                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|[0-9・、~]+期生|[一-龥ぁ-んァ-ヶ]{1,8}(?:・[一-龥ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
+                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥ぁ-んァ-ヶ]{1,8}(?:・[一-龥ぁ-んァ-ヶ]{1,8})+)\)$','',t.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
-                if compact(base) in cat:t=base
+                if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
             t,kind=trailing_annotation331(t,cat)
             if kind=='numbered':numbered.setdefault(x['url'],i)
@@ -342,7 +342,9 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
             retry=(direct_candidate330(item,names,date) or 'Timeout' in status or (old.get('parserRevision330')!=333 and (item.get('discoveryMethod') in ('site-search','artist-archive') or (status=='received HTML' and not item.get('discoveryOnly') and item.get('searchRelevance',0)>=35)))) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=333))
-            if retry: item.pop('fetchStatus',None)
+            if retry:
+                for field in ('fetchStatus','retry333','fetchDetail','dateScopeUnverified','parseStatus','siteParserDiagnostic','fetchSeconds','rawHits333','engineHits'):
+                    item.pop(field,None)
             else:
                 item['reusedPriorAttempt']=True;attempts+=1
                 if old.get('discoveryOnly') and status in ('received HTML','received sitemap'):
@@ -640,7 +642,10 @@ def seeds(names,date,history):
     if '乃木坂46' in artist_keys: artist_keys.add('乃木坂')
     matching=[x for x in history if key(x.get('artist','')) in artist_keys]
     matching.sort(key=lambda x:x.get('date')!=str(date))
-    hosts={}; stats={}; learned=set()
+    hosts={}; stats={}; learned=set(); paths=set()
+    def route(url):
+        p=u.urlsplit(url)
+        return (p.hostname.removeprefix('www.'),re.sub(r'\d+','#',p.path),tuple(sorted(u.parse_qs(p.query))))
     for entry in matching:
         counted=set()
         exact=entry.get('date')==str(date)
@@ -651,6 +656,7 @@ def seeds(names,date,history):
             if (old.get('successfulUrl') or (old.get('songs') and old.get('eligibleForOrderComparison') and not excluded_source330(old))) and p.hostname not in hosts: hosts[p.hostname]=None
             h=p.hostname.removeprefix('www.')
             if old.get('eligibleForOrderComparison') and old.get('songs') and not old.get('dateScopeUnverified') and not excluded_source330(old):
+                paths.add(route(url))
                 origin=canonical(old.get('discoveredFrom') or '')
                 if origin and u.urlsplit(origin).hostname==p.hostname:
                     term=u.parse_qs(u.urlsplit(origin).query).get('s',[''])[0]
@@ -709,6 +715,8 @@ def seeds(names,date,history):
         h=u.urlsplit(item['url']).hostname.removeprefix('www.')
         stat=stats.get(h,{'success':0,'attempted':0})
         item['siteHistory']=stat
+        if not item.get('discoveryOnly') and route(item['url']) in paths:
+            item['learnedPath333']=True;item['searchRelevance']+=10
         term=u.parse_qs(u.urlsplit(item['url']).query).get('s',[''])[0]
         if term and (h,re.sub(r'\d+','#',norm(term))) in learned:
             item['learnedQuery332']=True

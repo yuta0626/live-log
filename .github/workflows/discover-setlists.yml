@@ -1332,9 +1332,10 @@ jobs:
           if deferred_generic and stop_reason=='候補探索完了':
               stop_reason='候補探索完了（取得済みサイトの汎用候補は保留）'
           # Keep raw candidates for diagnosis, but exclude navigation and short fragments.
-          def candidate_quality(songs):
+          def candidate_quality(songs,method=None):
               nav={'ホーム','トップ','公演情報','setl!st','セットリスト','エンタメ','アイドル','カテゴリ','カテゴリー','目次','メニュー'}
               titles=[unicodedata.normalize('NFKC',s).casefold().strip().lstrip('/').strip() for s in songs]
+              if method in ('music-event-verified','dated-song-table','dated-sequential-m-en','dated-numbered-site'):nav.discard('アイドル')
               if any(t in nav for t in titles): return 'navigation detected'
               if len(songs)<6: return 'short fragment: completeness unverified'
               return 'candidate: completeness unverified'
@@ -1344,7 +1345,7 @@ jobs:
               if not source.get('songs'): continue
               bad=excluded_source330(source)
               if bad:source['comparisonExclusion']=bad;source['eligibleForOrderComparison']=False
-              source['qualityStatus']=candidate_quality(source['songs'])
+              source['qualityStatus']=candidate_quality(source['songs'],source.get('parseMethod'))
               if source['qualityStatus']!='candidate: completeness unverified':
                   source['eligibleForOrderComparison']=False
           groups={}

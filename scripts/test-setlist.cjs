@@ -367,6 +367,18 @@ if(process.env.SMOKE332){
  const r=context326().catalogueCompare305(e,e.artist);
  console.log('RESULT compare',e.artist,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
  const items=r.sources.filter(x=>x.songs?.length);
- for(const x of items)console.log('DETAIL compare',x.registeredSongs?.length,x.encoreStartIndex,x.unmatchedSongs?.slice(0,6),x.dateScopeUnverified,x.sourceOriginHost);
- if(items.length>1) console.log('DETAIL diff',JSON.stringify(items[0].registeredSongs.map((t,i)=>[t,items[1].registeredSongs[i]]).filter(([a,b])=>a!==b).slice(0,8)));
+ for(const x of items)console.log('DETAIL compare',x.excludedSongs,x.qualityStatus,x.registeredSongs?.length,x.encoreStartIndex,x.unmatchedSongs?.slice(0,6),x.dateScopeUnverified,x.sourceOriginHost);
+ if(items.length>1&&items[0].registeredSongs&&items[1].registeredSongs) console.log('DETAIL diff',JSON.stringify(items[0].registeredSongs.map((t,i)=>[t,items[1].registeredSongs[i]]).filter(([a,b])=>a!==b).slice(0,8)));
+}
+{
+ const a=source326('nova'), b=source326('star');
+ a.songs[0]='『GO』(C:歌手)';
+ b.songs[0]='GO';
+ const r=p326.catalogueCompare305({sources:[a,b]},'BUMP');
+ assert.equal(r.recommendation.songs.length,18);
+ assert.equal(r.recommendation.songs[0],'GO');
+ assert.equal(a.songs[0],'『GO』(C:歌手)');
+ a.songs[0]='GO (別の曲)';
+ assert.equal(p326.catalogueCompare305({sources:[a,b]},'BUMP').recommendation,null);
+ console.log('333 metadata normalization, raw preservation and unknown suffix passed');
 }

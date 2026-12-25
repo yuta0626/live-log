@@ -22,7 +22,7 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+34')
-          for name,date in [('乃木坂','2021-07-18'),('乃木坂','2024-09-02'),('BUMP','2024-09-07'),('乃木坂','2024-09-03'),('BUMP','2024-09-08'),('YOASOBI','2024-11-09')]:
+          for name,date in [('乃木坂','2024-09-02'),('BUMP','2024-09-07'),('乃木坂','2024-09-03'),('YOASOBI','2024-11-09')]:
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)
                   pathlib.Path('index.html').symlink_to(root/'index.html')

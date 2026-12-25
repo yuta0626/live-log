@@ -48,6 +48,12 @@ jobs:
               assert not parse(table,day+datetime.timedelta(days=1),check)
               assert not parse(table,day,lambda h:False)
               assert not parse(table+table,day,check)
+              dated=table.replace(artist+' ','')
+              parent='<title>'+artist+' TOUR</title>'
+              other=dated.replace(day.isoformat(),(day+datetime.timedelta(days=1)).isoformat()).replace('終曲','別日')
+              assert parse(parent+other+dated,day,check)[0][-1]=='(EN)終曲'
+              assert not parse(parent+dated+dated,day,check)
+              assert not parse('<title>'+artist+' フェス</title>'+dated,day,check)
               archive=f'<title>LIVE {day.year} - {artist}</title><h4>{day.month}月{day.day}日 会場</h4>1.A<br>2.B<br>3.C<br>4.D<br>5.E<br>6.F<br>【アンコール2】<br>7.G'
               env['artist_evidence']=check
               assert env['annual_wiki'](archive,day)[0][-1]=='(EN)G'

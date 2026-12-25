@@ -279,3 +279,35 @@ assert not engine_links332('{"results":[]}', ['Test'],d,'engine')
 from setlist_discovery import seeds
 learned=seeds(['Nova'],datetime.date(2025,2,1),[{'artist':'Nova','date':'2024-03-04','sources':[dict(url='https://dailysetlist.net/archives/1',eligibleForOrderComparison=True,songs=seq328,discoveredFrom='https://dailysetlist.net/?s=Nova+2024')]}])
 assert any(x.get('learnedQuery332') and 'Nova+2025' in x['url'] for x in learned)
+
+from setlist_discovery import in_range333,noise333,mismatched_date
+day333=datetime.date(2025,7,18)
+for label in ['2025年7月14日～11月21日','7/17〜19','2025年6月30日–7月19日']:
+    assert in_range333(label,day333) and not mismatched_date(label,day333)
+assert not in_range333('2025年7月17日・7月19日',day333)
+assert in_range333('2024年12月30日～1月3日',datetime.date(2025,1,1))
+assert mismatched_date('2025年7月17日',day333)
+assert not noise333('https://tiktok.com.example.org/')
+assert not meaningful_candidate330(dict(url='https://m.tiktok.com/aaa',title='Nova 2025-07-18 セトリ'),['Nova'],day333,set())
+assert engine_links332(json.dumps({'results':[dict(url='https://example.com/123',content='Nova 2025年7月18日 セトリ')]}),['Nova'],day333,'test')
+assert not discover_links('<a href="/abc">Nova 2025</a>','text/html','https://example.org/',['Nova'],day333)
+class Retry333:
+    calls=0
+    def read(self,url,limit):
+        self.calls+=1
+        if self.calls==1:raise TimeoutError()
+        return 'ok','text/html'
+fake=Retry333()
+assert fetch_source329(fake,dict(url='https://example.org/1',searchRelevance=90))[1]=='ok' and fake.calls==2
+print('333 ranges, API content, social filtering and timeout recovery passed')
+from setlist_discovery import music_event333
+titles333=['A','B','C','D','E','A','F']
+event333=dict(performer=dict(name='Nova'),startDate=str(day333),workPerformed=[dict(name=x) for x in titles333])
+event333['@type']='MusicEvent'
+html333='<script type="application/ld+json">'+json.dumps(event333)+'</script>本編5曲＋アンコール2曲 ABCDE アンコール AF'
+assert music_event333(html333,day333,['Nova'])==[['A','B','C','D','E','(EN)A','(EN)F']]
+assert not music_event333(html333,day333,['Other'])
+assert not music_event333(html333,day333+datetime.timedelta(days=1),['Nova'])
+assert not music_event333(html333.replace('ABCDE','ABDCE'),day333,['Nova'])
+assert not music_event333(html333+html333,day333,['Nova'])
+assert discover_links('<title>Nova</title><a href="/live/12345">2025年7月18日</a>','text/html','https://example.org/',['Nova'],day333)
