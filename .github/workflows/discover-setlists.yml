@@ -56,7 +56,7 @@ jobs:
           history=json.loads(history_path.read_text()) if history_path.exists() else {'searches':[]}
           # A completed search remains authoritative; resume only a newer matching checkpoint.
           from setlist_discovery import music_event333, in_range333, noise333, Evidence332, tour_se332, resume332, engine_links332, article332
-          from setlist_discovery import schedule335,defer335
+          from setlist_discovery import schedule335,defer335,year_links336,dated_list336
           csv335=schedule335(pathlib.Path('data/sakamichi-nsetlist.csv'),search_name,date)
           search_history=resume332(history,artist,date)
           sources=Evidence332(seeds(names,date,search_history))
@@ -407,6 +407,10 @@ jobs:
                       if i==0:
                           if len(cells)<2 or not re.fullmatch(r'曲名|楽曲名|タイトル|Song(?: Title)?|Title',cells[1],re.I): return []
                           continue
+                      if len(cells)==2 and cells[0] in ('-','―','—',''):
+                          if re.fullmatch(r'(?:ダブル|トリプル)?アンコール|Encore\s*\d*',cells[1],re.I) and songs:
+                              encore=True;continue
+                          if re.match(r'^(?:MC|VTR|映像|スピーチ|メンバー紹介)(?:\d|\s|[(:：/]|$)',cells[1],re.I):continue
                       if len(cells)==1 and re.fullmatch(r'(?:ダブル|トリプル)?アンコール|Encore\s*\d*',cells[0],re.I) and songs:
                           encore=True
                           continue
@@ -1002,7 +1006,7 @@ jobs:
                   break
               source,(target,body,kind,error,fetch_elapsed)=parallel.next()
               source['fetchSeconds']=fetch_elapsed
-              source['parserRevision330']=335
+              source['parserRevision330']=336
               source['priorAttemptAt330']=datetime.datetime.now(datetime.timezone.utc).isoformat()
               fresh_pages+=1
               u=urllib.parse.urlsplit(source['url']);host=u.hostname
@@ -1022,6 +1026,7 @@ jobs:
                       source.update(rawHits333=len(json.loads(body).get('results',[])),engineHits=len(links),fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
                       for child in links:enqueue(child)
                       continue
+                  for child in year_links336(body,target,date,names):enqueue(child)
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
                       enqueue(child)
                       # A dated result often reveals the tour name required by specialist archives.
@@ -1220,13 +1225,14 @@ jobs:
                               source['siteParserDiagnostic']='LiveFans event date or scoped song list not verified'
                           if specialized:
                               source['parseMethod']='livefans-detail'
-                              if candidates and candidates!=specialized:
-                                  candidates=candidates+specialized
-                              else:
-                                  candidates=specialized
+                              candidates=specialized
                       if not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster','livevault.jp'):
                           tables=dated_song_table(body,date,artist_evidence)
-                          if tables and (not candidates or candidates==tables):
+                          summary=dated_list336(body,date,artist_evidence,catalogue)
+                          if summary and not tables:
+                              candidates=summary
+                              source['parseMethod']='dated-inline-encore'
+                          if tables and (not candidates or candidates==tables or len(candidates)==1 and len(candidates[0])<6):
                               candidates=tables
                               source['parseMethod']='dated-song-table'
                       if not candidates and not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster'):
@@ -1326,12 +1332,14 @@ jobs:
                       source['candidateLengths332']=list(map(len,candidates))
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
+                          for flag in ('comparisonExclusion','diagnosticSequence','qualityStatus','reusedSavedRows','refreshPartial330'):
+                              source.pop(flag,None)
                           source['songs']=candidates[0]
                           exclusion=excluded_source330(source)
                           if exclusion:source['comparisonExclusion']=exclusion
                           origin=cited_setlist_host(body,target)
                           if origin: source['sourceOriginHost']=origin
-                          if source.get('sequenceGap335'):
+                          if source.get('sequenceGap335') and source.get('parseMethod')=='dated-sequential-m-en':
                               source['comparisonExclusion']='アンコール番号に欠番・補助資料'
                           if source.get('comparisonExclusion'):
                               source['orderStatus']='non-performance or unresolved alternate setlist';source['eligibleForOrderComparison']=False

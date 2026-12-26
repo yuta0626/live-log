@@ -2,13 +2,13 @@ name: Public search smoke test
 on:
   workflow_dispatch:
   push:
-    paths: [".github/workflows/search-probe.yml"]
+    paths: ['.github/workflows/search-probe.yml']
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 26
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,23 +21,33 @@ jobs:
           root=pathlib.Path.cwd()
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
-          import re,ast
-          os.environ.update(ARTIST='乃木坂',CONCERT_DATE='2022-08-31')
-          exec(code.split('class PageText')[0])
-          exec(compile(ast.Module(body=[x for x in ast.parse(code).body if getattr(x,'name','') in ['PageText','dated_song_table','extract_explicit_m_blocks','extract_livefans']],type_ignores=[]),'test','exec'))
-          event=next(x for x in history['searches'] if x['date']==str(date))
-          for url in ['https://www.livefans.jp/search/artist/6567?year=2022','https://www.livefans.jp/search/artist/202?year=2024','https://motoryokoblog.com/?p=74858','https://www.nogizaka46.com/s/n46/live/L179','https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/']:
-              try:
-                  body=read_public(url,4000000)[0]
-                  if 'livefans' in url:
-                      i=body.find('/events/')
-                      print('TEST',url,re.findall('<title>(.*?)</title>',body),re.findall('href="([^"]+page[^"]*)"',body)[:4],re.sub(r'\s+',' ',body[i-330:i+440]))
-                  if 'motoryoko' in url:
-                      i=body.index('東京Day3（千秋楽）</strong>')
-                      print('TEST',body[i:i+1450].split('君に叱られた')[-1][:470])
-                  if 'u-ff' in url:
-                      p=PageText();p.feed(body)
-                      print('TEST',[x[:63] for x in ''.join(p.parts).splitlines() if re.match('^(W?EN|アンコール)',x)][-12:])
-                  if 'nogizaka46.com' in url:print('TEST',re.findall(r'(?:https?:)?//[^ <>"\']+?\.(?:jpg|png|webp)',body)[:8],re.findall(r'href="([^"]*(?:live|2022|2023)[^"]*)"',body)[:10])
-              except Exception as e:print('ERR',url,str(e)[:100])
+          code=code.replace('discovery_deadline=start+350','discovery_deadline=start+41')
+          cases=[('乃木坂','2022-08-31','retry'),('乃木坂','2024-08-24','normal'),('BUMP','2023-05-28','normal')]
+          old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
+          idx=json.loads(pathlib.Path('data/live-index334.json').read_text())
+          for name,date,mode in cases:
+              if mode!='retry' and any(r['artist'].startswith(name) and r['date']==date for r in old['searches']):raise ValueError(date)
+              print('MODE336',name,date,mode,date in idx['schedule'],name+'|'+date in idx['paths'],flush=True)
+              with tempfile.TemporaryDirectory() as tmp:
+                  os.chdir(tmp)
+                  pathlib.Path('data').mkdir()
+                  if mode=='retry':pathlib.Path('data/setlist-search-candidates.json').write_text(json.dumps(old,ensure_ascii=False))
+                  if mode!='cold':pathlib.Path('data/sakamichi-nsetlist.csv').symlink_to(root/'data/sakamichi-nsetlist.csv')
+                  pathlib.Path('index.html').symlink_to(root/'index.html')
+                  sys.path.insert(0,str(root/'scripts'))
+                  os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
+                  exec(compile(code,'smoke','exec'),{})
+                  row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][-1]
+                  pathlib.Path('data/setlist-search-candidates.json').write_text(json.dumps(dict(searches=[row]),ensure_ascii=False))
+                  print('TRACE',date,[(x['url'][:74],x.get('fetchStatus'),x.get('fetchDetail'),x.get('deferred330')) for x in row['sources'] if 'livefans.jp/search' in x['url'] or '17052' in x['url'] or 'livefans.jp/events' in x['url']][:7])
+                  print('WEN',[(x.get('doubleEncoreRawIndex334'),x.get('parseMethod')) for x in row['sources'] if x.get('songs')])
+                  print('METRIC',name,date,[(x.get('rawHits333'),x.get('engineHits')) for x in row['sources'] if x.get('discoveryMethod')=='engine-query'],sum('tiktok.com/' in x['url'] and bool(x.get('fetchStatus')) for x in row['sources']))
+                  print('RESULT',name,date,row['discoveryStats']['httpRequests'],row['discoveryStats']['elapsedSeconds'],[(x['url'],len(x['songs'])) for x in row['sources'] if x.get('songs')])
+                  for x in row['sources']:
+                      if x.get('songs'):print('DETAIL',x.get('pageTitle'),x.get('parseMethod'),x.get('eligibleForOrderComparison'),x['songs'][:2],x['songs'][-2:])
+                  print('CHECK',[(x['url'],x.get('fetchStatus'),x.get('parseStatus'),x.get('candidateLengths332'),x.get('fetchDetail')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly') and not x.get('songs')][:15])
+                  print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
+                  os.chdir(root)
+                  import subprocess
+                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,RUN336="1",CSV334="" if mode=="cold" else str(root/'data/sakamichi-nsetlist.csv'),SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
           PY

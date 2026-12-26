@@ -316,7 +316,8 @@ def direct_candidate330(source,names,date):
     artist=any(key(n) in key(text) for n in names if key(n))
     exact=bool(re.search(rf'(?<!\d){date.year}\s*[年./_-]\s*0?{date.month}\s*[月./_-]\s*0?{date.day}(?!\d)',text))
     relevant=bool(re.search(r'セトリ|セットリスト|set[ -]?list|/events/|/concerts/',text))
-    return artist and exact and relevant and not excluded_source330(source)
+    tour=str(date.year) in text and re.search('ツアー|tour|全公演|birthday|卒業',text) and not mismatched_date(text,date)
+    return bool(artist and (exact or tour) and relevant and not excluded_source330(source))
 
 def reuse_prior330(sources,history,artist,date,catalogue,names):
     """Keep every old candidate and its result; refetch only unresolved direct pages once per parser revision."""
@@ -348,7 +349,7 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
         if old.get('songs'):
             # A partial extract remains useful even if the one-time refresh fails.
             item['reusedSavedRows']=True;count+=1
-            if old['url'] in partial and old.get('parserRevision330')!=335:
+            if old.get('parserRevision330')!=336 and (old['url'] in partial or len(old['songs'])<6 or (not old.get('parseMethod') and not any('(EN)' in t for t in old['songs']))):
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
@@ -388,6 +389,12 @@ def conflict_terms329(sources,artist,catalogue):
                 diff=[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]
                 if len(diff)==1:
                     i=diff[0];terms.update(t for t in (cat.get(a[i]),cat.get(b[i])) if t)
+    for size,group in groups.items():
+        for h,a in group:
+            for oh,b in groups.get(size+1,[]):
+                if h==oh:continue
+                i=next((i for i in range(size) if a[i]!=b[i]),size)
+                if a[i:]==b[i+1:] and b[i] in cat:terms.add(cat[b[i]])
     return sorted(terms)
 
 def extract_setlist_fm329(body,artist,date,artist_evidence):
@@ -637,6 +644,7 @@ def discover_links(body,kind,base,names,date,discovery_page=False):
         if not sitemap and not relevant and not exact and not year: continue
         if not sitemap and re.search(r'/(?:tag|author|category|page)/',p.path,re.I) and not (exact or year): continue
         score=65*exact+25*artist+15*year+5*relevant+2*date_label+(35 if sitemap and re.search(rf'{date.year}[-_/]0?{date.month}(?!\d)',p.path) else 0)
+        if artist and year and strong and re.search('ツアー|tour|全公演|birthday|卒業',labelnorm) and not sitemap:score+=75
         out[url_key(url)]=dict(url=url,title=label[:150],searchRelevance=score,discoveryOnly=sitemap,discoveryMethod='sitemap' if sitemap else 'related-link',discoveredFrom=base)
     return sorted(out.values(),key=lambda x:-x['searchRelevance'])
 
@@ -706,6 +714,8 @@ def seeds(names,date,history):
     elif artist=='乃木坂46':
         defaults+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com','48pedia.org']
         wp+=['n46hako.com','meaning-of-goodbye.com','nogizaka46.u-ff.com']
+    livefans={'乃木坂46':6567,'BUMP OF CHICKEN':202}.get(artist)
+    if livefans:add(f'https://www.livefans.jp/search/artist/{livefans}?year={date.year}',artist,112,True,'artist-archive')
     for host in defaults: hosts.setdefault(host,None)
     query=f'{artist} {date.year}年{date.month}月{date.day}日 セトリ'
     same=next((x for x in matching if x.get('date')==str(date)),None)
@@ -877,3 +887,48 @@ def defer335(item,names,date,hist,extended):
     if str(date.year) in p.path or item.get('learnedPath333') or item.get('searchRelevance',0)>=80:return False
     if p.path in ('','/') and item.get('discoveryMethod')=='site-index':return False
     return hist.get('attempted',0)>=15 and not hist.get('success') and (item.get('discoveryOnly') or item.get('searchRelevance',0)<50)
+
+def year_links336(body,base,date,names):
+    """Follow only matching artist-year pagination and exact-date event cards."""
+    import html
+    p=u.urlsplit(base)
+    if p.hostname!='www.livefans.jp' or not re.fullmatch(r'/search/artist/\d+(?:/page:\d+)?',p.path):return
+    title=' '.join(re.findall('<title[^>]*>(.*?)</title>',body,re.S|re.I))
+    if not any(key(n) in key(title) for n in names):return
+    dates=[]
+    for href,label,y,m,d in re.findall(r'<h3[^>]*class="artistName"[^>]*>\s*<a href="(/events/\d+)"[^>]*>([^<]+)</a>\s*</h3>\s*<p class="date">\s*(\d{4})/(\d{1,2})/(\d{1,2})',body,re.I):
+        try: day=datetime.date(int(y),int(m),int(d))
+        except ValueError:continue
+        dates.append(day)
+        if day==date:
+            yield dict(url=u.urljoin(base,href),title=html.unescape(label)+' '+str(date),searchRelevance=155,discoveredFrom=base,discoveryMethod='dated-list-row')
+    if dates and date<=max(dates):return
+    for href in re.findall(r'<a href="([^"]+)"[^>]*rel="next"',body):
+        url=canonical(u.urljoin(base,html.unescape(href)))
+        if not url:continue
+        t=u.urlsplit(url)
+        if t.hostname==p.hostname and t.path.startswith(p.path.split('/page:')[0]+'/page:') and u.parse_qs(t.query).get('year')==[str(date.year)]:
+            yield dict(url=url,title=title,discoveryOnly=True,searchRelevance=112,discoveryMethod='artist-archive',discoveredFrom=base)
+
+def dated_list336(body,date,artist_evidence,catalogue):
+    # Keep each li intact. Split an inline encore only if its complete tokenization is unique.
+    import html
+    def clean(s):return html.unescape(re.sub('<[^>]*>','',s)).strip()
+    title=clean(' '.join(re.findall(r'<title[^>]*>(.*?)</title>',body,re.I|re.S)))
+    if not artist_evidence(title) or re.search(r'フェス|対バン|予想|出演者|festival',title,re.I):return []
+    result=[]
+    for m in re.finditer(r'<p[^>]*>\s*<strong>([^<]{1,140})</strong>\s*</p>\s*<ol\b[^>]*>(.*?)</ol>\s*<p[^>]*>\s*アンコール[：:]([^<]{1,280})</p>',body,re.I|re.S):
+        if re.findall(r'(\d{4})年(\d{1,2})月(\d{1,2})日',m[1])!=[(str(date.year),str(date.month),str(date.day))] or re.search('予想|昼公演|夜公演|リハーサル',m[1]):continue
+        songs=[clean(x) for x in re.findall(r'<li\b[^>]*>(.*?)</li>',m[2],re.S|re.I)]
+        if len(songs)<6 or not all(0<len(x)<=160 for x in songs) or m[2].count('<li')!=len(songs):continue
+        parts=re.sub(r'[（(]EN[）)]\s*$','',clean(m[3]),flags=re.I).split('、')
+        cat={re.sub(r'\s','',norm(x)) for x in catalogue}
+        paths={0:[[]]}
+        for i in range(len(parts)):
+            if i not in paths:continue
+            for j in range(i+1,len(parts)+1):
+                song='、'.join(parts[i:j]).strip()
+                if re.sub(r'\s','',norm(song)) in cat:
+                    paths[j]=(paths.get(j,[])+[x+['(EN)'+song] for x in paths[i]])[:2]
+        if len(paths.get(len(parts),[]))==1:result.append(songs+paths[len(parts)][0])
+    return result if len(result)==1 else []

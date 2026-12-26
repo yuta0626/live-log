@@ -371,6 +371,20 @@ if(process.env.SMOKE332){
   event=ctx.attachSchedule333(e,parse(require('node:fs').readFileSync(process.env.CSV334,'utf8')));
  }
  const r=ctx.catalogueCompare305(event,e.artist);
+ if(process.env.RUN336){
+  const rec=r.recommendation,en=rec?.encoreStartIndex;
+  let saved=false;
+  if(rec&&en!=null&&!rec.completenessWarning&&!rec.encoreConflict&&!rec.unmatchedSongs.length){
+   const sample={artist:e.artist,date:e.date,result:r,officialResult:e.officialPerformance,existingCount:0};
+   const feedback=ctx.commitSearchTransfer290(sample);
+   const record=context326().rows.find(x=>x.artist===e.artist&&x.date===e.date);
+   assert.equal(record.setlist,[...rec.songs.slice(0,en),'ENCORE',...rec.songs.slice(en)].join('\n'));
+   saved=/転記完了/.test(feedback);
+  }
+  console.log('CHECK336',e.artist,e.date,rec?.songs.length,rec?.supportCount,en,saved,JSON.stringify(rec?.unmatchedSongs),!!e.officialPerformance?.liveName,!!e.officialPerformance?.officialLogoUrl);
+  for(const x of r.sources.filter(x=>x.songs?.length))console.log('SRC336',e.date,x.url,x.parseMethod,x.registeredSongs.length,x.encoreStartIndex,x.eligibleForOrderComparison,JSON.stringify(x.unmatchedSongs.slice(0,4)),x.comparisonExclusion||'');
+  if(rec)console.log('ORDER336',e.date,JSON.stringify(rec.songs));
+ }
  console.log('CHECK334',e.date,event.sources.length-e.sources.length,r.recommendation?.unmatchedSongs,r.recommendation?.completenessWarning,r.recommendation?.encoreConflict);
  for(const hint of ['昼公演','夜公演'])console.log('SCOPE',e.date,hint,ctx.catalogueCompare305(ctx.scope332(e,hint),e.artist).recommendation?.songs?.length);
  console.log('RESULT compare',e.artist,r.recommendation?.songs.length,r.recommendation?.supportCount,r.recommendation?.encoreStartIndex);
