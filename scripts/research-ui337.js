@@ -100,6 +100,7 @@ async function lookupResearch337(){
   const grouped=new Map();
   for(const c of [...shared,...local]){
    const old=grouped.get(c.id);
+   if(old?.status==='hold'&&old.unresolved.length&&!c.userReview){continue;}
    if(!old||LLResearch337.rank(c)>LLResearch337.rank(old))grouped.set(c.id,c);
    else if(LLResearch337.rank(c)===LLResearch337.rank(old)&&JSON.stringify(c.songs)!==JSON.stringify(old.songs))grouped.set(c.id,{...c,status:'hold',unresolved:[...c.unresolved,'公開DBと端末DBの曲順が競合']});
   }
