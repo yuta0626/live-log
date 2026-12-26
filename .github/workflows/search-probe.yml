@@ -29,11 +29,11 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+37')
-          cases=[('乃木坂','2022-08-31','retry'),('BUMP','2024-12-08','cold'),('乃木坂','2025-07-05','cold'),('BUMP','2023-03-18','cold')]
+          cases=[('BUMP','2024-03-07','normal'),('BUMP','2024-04-06','normal')]
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
           idx=json.loads(pathlib.Path('data/live-index334.json').read_text())
           for name,date,mode in cases:
-              if mode!='retry' and any(r['artist'].startswith(name) and r['date']==date for r in old['searches']):raise ValueError(date)
+              if mode!='retry' and any(r['artist'].startswith(name) and r['date']==date for r in old['searches']):print('既に検索済み・省略',date);continue
               print('MODE336',name,date,mode,date in idx['schedule'],name+'|'+date in idx['paths'],flush=True)
               with tempfile.TemporaryDirectory() as tmp:
                   os.chdir(tmp)

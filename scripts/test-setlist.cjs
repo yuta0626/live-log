@@ -509,3 +509,14 @@ if(process.env.REPLAY335){
  assert.equal(result.sources[1].registeredSongs[2],'ごめんね、スムージー');
  assert.equal(p326.catalogueCompare305({sources:pages.slice(1)},'乃木坂').sources[0].registeredSongs.length,8);
 }
+if(process.env.SAVE_RECHECK336){
+ for(const entry of JSON.parse(require('fs').readFileSync(process.env.SAVE_RECHECK336,'utf8'))){
+  const ctx=context326(),songs=entry.songs,artist=entry.a,date=entry.d;
+  // Only exercise persistence of a previously compared result, not voting or discovery.
+  const rec={songs,encoreStartIndex:entry.b,supportCount:entry.s};
+  const message=ctx.commitSearchTransfer290({artist,date,result:{recommendation:rec},existingCount:0});
+  const stored=context326().rows.find(x=>x.artist===artist&&x.date===date);
+  assert.equal(stored.setlist,[...songs.slice(0,entry.b),'ENCORE',...songs.slice(entry.b)].join('\n'));
+  console.log('SAVED336',date,message);
+ }
+}
