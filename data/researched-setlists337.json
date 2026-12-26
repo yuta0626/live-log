@@ -1915,6 +1915,637 @@
       "reviewedAt": "2026-12-26",
       "logoUrl": "https://www.nogizaka46.com/images/46/a76/ce289e5ace45d9ce533cfc9868bc3.png",
       "logoSourceUrl": "https://www.nogizaka46.com/s/n46/page/saito_graduation"
+    },
+    {
+      "artist": "乃木坂",
+      "date": "2023-07-15",
+      "showId": "single",
+      "liveName": "乃木坂46 真夏の全国ツアー2023",
+      "venue": "広島グリーンアリーナ",
+      "prefecture": "広島",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "夏のFree&Easy",
+          "section": "main",
+          "articleNumber": "M01-1",
+          "medley": "M01"
+        },
+        {
+          "order": 2,
+          "title": "太陽ノック",
+          "section": "main",
+          "articleNumber": "M01-2",
+          "medley": "M01"
+        },
+        {
+          "order": 3,
+          "title": "走れ！Bicycle",
+          "section": "main",
+          "articleNumber": "M01-3",
+          "medley": "M01"
+        },
+        {
+          "order": 4,
+          "title": "ガールズルール",
+          "section": "main",
+          "articleNumber": "M01-4",
+          "medley": "M01"
+        },
+        {
+          "order": 5,
+          "title": "裸足でSummer",
+          "section": "main",
+          "articleNumber": "M01-5",
+          "medley": "M01"
+        },
+        {
+          "order": 6,
+          "title": "ジコチューで行こう!",
+          "section": "main",
+          "articleNumber": "M02"
+        },
+        {
+          "order": 7,
+          "title": "好きというのはロックだぜ！",
+          "section": "main",
+          "articleNumber": "M03"
+        },
+        {
+          "order": 8,
+          "title": "私、起きる。",
+          "section": "main",
+          "articleNumber": "M04"
+        },
+        {
+          "order": 9,
+          "title": "ハウス！",
+          "section": "main",
+          "articleNumber": "M05"
+        },
+        {
+          "order": 10,
+          "title": "オフショアガール",
+          "section": "main",
+          "articleNumber": "M06"
+        },
+        {
+          "order": 11,
+          "title": "空扉",
+          "section": "main",
+          "articleNumber": "M07"
+        },
+        {
+          "order": 12,
+          "title": "君に叱られた",
+          "section": "main",
+          "articleNumber": "M08"
+        },
+        {
+          "order": 13,
+          "title": "僕は僕を好きになる",
+          "section": "main",
+          "articleNumber": "M09"
+        },
+        {
+          "order": 14,
+          "title": "夜明けまで強がらなくてもいい",
+          "section": "main",
+          "articleNumber": "M10"
+        },
+        {
+          "order": 15,
+          "title": "錆びたコンパス",
+          "section": "main",
+          "articleNumber": "M11"
+        },
+        {
+          "order": 16,
+          "title": "Hard to say",
+          "section": "main",
+          "articleNumber": "M12"
+        },
+        {
+          "order": 17,
+          "title": "17分間",
+          "section": "main",
+          "articleNumber": "M13"
+        },
+        {
+          "order": 18,
+          "title": "猫舌カモミールティー",
+          "section": "main",
+          "articleNumber": "M14"
+        },
+        {
+          "order": 19,
+          "title": "僕の衝動",
+          "section": "main",
+          "articleNumber": "M15"
+        },
+        {
+          "order": 20,
+          "title": "シンクロニシティ",
+          "section": "main",
+          "articleNumber": "M16",
+          "version": "ピアノ"
+        },
+        {
+          "order": 21,
+          "title": "ごめんねFingers crossed",
+          "section": "main",
+          "articleNumber": "M17"
+        },
+        {
+          "order": 22,
+          "title": "Actually…",
+          "section": "main",
+          "articleNumber": "M18"
+        },
+        {
+          "order": 23,
+          "title": "逃げ水",
+          "section": "main",
+          "articleNumber": "M19"
+        },
+        {
+          "order": 24,
+          "title": "バンドエイド剥がすような別れ方",
+          "section": "main",
+          "articleNumber": "M20"
+        },
+        {
+          "order": 25,
+          "title": "I see…",
+          "section": "main",
+          "articleNumber": "M21"
+        },
+        {
+          "order": 26,
+          "title": "僕が手を叩く方へ",
+          "section": "main",
+          "articleNumber": "M22"
+        },
+        {
+          "order": 27,
+          "title": "人は夢を二度見る",
+          "section": "main",
+          "articleNumber": "M23"
+        },
+        {
+          "order": 28,
+          "title": "ガールズルール",
+          "section": "encore",
+          "articleNumber": "EN1"
+        },
+        {
+          "order": 29,
+          "title": "ロマンティックいか焼き",
+          "section": "encore",
+          "articleNumber": "EN2"
+        },
+        {
+          "order": 30,
+          "title": "おいでシャンプー",
+          "section": "encore",
+          "articleNumber": "EN3"
+        },
+        {
+          "order": 31,
+          "title": "乃木坂の詩",
+          "section": "encore",
+          "articleNumber": "EN4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/nogi46zentsu/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "指定日の全曲とアンコールを確認、メドレー展開・表記補正"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20230715/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "指定日の全曲とアンコールを確認、メドレー展開・表記補正"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2023/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "指定日の全曲とアンコールを確認、メドレー展開"
+        }
+      ],
+      "differences": [
+        "記事上M01は5曲のメドレー。実演順と記事番号を分離。OVERTUREを除外。",
+        "アンコールに冒頭メドレーの楽曲の再演を確認。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186",
+      "logoUrl": "https://www.nogizaka46.com/images/46/3ee/989f9f3e1f410977bc799ca1e9ea0.png",
+      "logoSourceUrl": "https://www.nogizaka46.com/s/n46/page/33rd_single"
+    },
+    {
+      "artist": "乃木坂",
+      "date": "2023-07-16",
+      "showId": "single",
+      "liveName": "乃木坂46 真夏の全国ツアー2023",
+      "venue": "広島グリーンアリーナ",
+      "prefecture": "広島",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "夏のFree&Easy",
+          "section": "main",
+          "articleNumber": "M01-1",
+          "medley": "M01"
+        },
+        {
+          "order": 2,
+          "title": "太陽ノック",
+          "section": "main",
+          "articleNumber": "M01-2",
+          "medley": "M01"
+        },
+        {
+          "order": 3,
+          "title": "走れ！Bicycle",
+          "section": "main",
+          "articleNumber": "M01-3",
+          "medley": "M01"
+        },
+        {
+          "order": 4,
+          "title": "ガールズルール",
+          "section": "main",
+          "articleNumber": "M01-4",
+          "medley": "M01"
+        },
+        {
+          "order": 5,
+          "title": "裸足でSummer",
+          "section": "main",
+          "articleNumber": "M01-5",
+          "medley": "M01"
+        },
+        {
+          "order": 6,
+          "title": "ジコチューで行こう!",
+          "section": "main",
+          "articleNumber": "M02"
+        },
+        {
+          "order": 7,
+          "title": "好きというのはロックだぜ！",
+          "section": "main",
+          "articleNumber": "M03"
+        },
+        {
+          "order": 8,
+          "title": "パッションフルーツの食べ方",
+          "section": "main",
+          "articleNumber": "M04"
+        },
+        {
+          "order": 9,
+          "title": "でこぴん",
+          "section": "main",
+          "articleNumber": "M05"
+        },
+        {
+          "order": 10,
+          "title": "光合成希望",
+          "section": "main",
+          "articleNumber": "M06"
+        },
+        {
+          "order": 11,
+          "title": "空扉",
+          "section": "main",
+          "articleNumber": "M07"
+        },
+        {
+          "order": 12,
+          "title": "君に叱られた",
+          "section": "main",
+          "articleNumber": "M08"
+        },
+        {
+          "order": 13,
+          "title": "僕は僕を好きになる",
+          "section": "main",
+          "articleNumber": "M09"
+        },
+        {
+          "order": 14,
+          "title": "夜明けまで強がらなくてもいい",
+          "section": "main",
+          "articleNumber": "M10"
+        },
+        {
+          "order": 15,
+          "title": "錆びたコンパス",
+          "section": "main",
+          "articleNumber": "M11"
+        },
+        {
+          "order": 16,
+          "title": "Hard to say",
+          "section": "main",
+          "articleNumber": "M12"
+        },
+        {
+          "order": 17,
+          "title": "絶望の一秒前",
+          "section": "main",
+          "articleNumber": "M13"
+        },
+        {
+          "order": 18,
+          "title": "4番目の光",
+          "section": "main",
+          "articleNumber": "M14"
+        },
+        {
+          "order": 19,
+          "title": "三番目の風",
+          "section": "main",
+          "articleNumber": "M15"
+        },
+        {
+          "order": 20,
+          "title": "シンクロニシティ",
+          "section": "main",
+          "articleNumber": "M16",
+          "version": "ピアノ"
+        },
+        {
+          "order": 21,
+          "title": "ごめんねFingers crossed",
+          "section": "main",
+          "articleNumber": "M17"
+        },
+        {
+          "order": 22,
+          "title": "Actually…",
+          "section": "main",
+          "articleNumber": "M18"
+        },
+        {
+          "order": 23,
+          "title": "逃げ水",
+          "section": "main",
+          "articleNumber": "M19"
+        },
+        {
+          "order": 24,
+          "title": "バンドエイド剥がすような別れ方",
+          "section": "main",
+          "articleNumber": "M20"
+        },
+        {
+          "order": 25,
+          "title": "I see…",
+          "section": "main",
+          "articleNumber": "M21"
+        },
+        {
+          "order": 26,
+          "title": "僕が手を叩く方へ",
+          "section": "main",
+          "articleNumber": "M22"
+        },
+        {
+          "order": 27,
+          "title": "人は夢を二度見る",
+          "section": "main",
+          "articleNumber": "M23"
+        },
+        {
+          "order": 28,
+          "title": "太陽ノック",
+          "section": "encore",
+          "articleNumber": "EN1"
+        },
+        {
+          "order": 29,
+          "title": "ロマンスのスタート",
+          "section": "encore",
+          "articleNumber": "EN2"
+        },
+        {
+          "order": 30,
+          "title": "おいでシャンプー",
+          "section": "encore",
+          "articleNumber": "EN3"
+        },
+        {
+          "order": 31,
+          "title": "乃木坂の詩",
+          "section": "encore",
+          "articleNumber": "EN4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/nogi46zentsu/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "指定日の全曲とアンコールを確認、メドレー展開・表記補正"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20230716/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "指定日の全曲とアンコールを確認、メドレー展開・表記補正"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2023/",
+          "result": "different",
+          "count": 31,
+          "detail": "当日欄のM13〜M15は前日と同じ記載。OTOの当日差分とLyfe8が一致するため不採用。"
+        }
+      ],
+      "differences": [
+        "記事上M01は5曲のメドレー。実演順と記事番号を分離。OVERTUREを除外。",
+        "アンコールに冒頭メドレーの楽曲の再演を確認。",
+        "u-ffの実演順17〜19は前日の3曲を記載。OTOの明示的な日別変更とLyfe8の当日全曲で照合。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186",
+      "logoUrl": "https://www.nogizaka46.com/images/46/3ee/989f9f3e1f410977bc799ca1e9ea0.png",
+      "logoSourceUrl": "https://www.nogizaka46.com/s/n46/page/33rd_single"
+    },
+    {
+      "artist": "小田和正",
+      "date": "2022-10-20",
+      "showId": "single",
+      "liveName": "明治安田生命 Presents Kazumasa Oda Tour 2022「こんど、君と」",
+      "venue": "さいたまスーパーアリーナ",
+      "prefecture": "埼玉",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "風を待って",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "会いに行く",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "愛を止めないで",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "秋の気配",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "やさしい風が吹いたら",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "水曜日の午後",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "言葉にできない",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "たしかなこと",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "キラキラ",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "so far so good",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "やさしい雨",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Yes-No",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "ラブ・ストーリーは突然に",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "明日",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "ナカマ",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "生まれ来る子供たちのために",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "今日も どこかで",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "こんど、君と",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "君住む街へ",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "またたく星に願いを",
+          "section": "encore"
+        },
+        {
+          "order": 21,
+          "title": "YES-YES-YES",
+          "section": "encore"
+        },
+        {
+          "order": 22,
+          "title": "hello hello",
+          "section": "encore2"
+        },
+        {
+          "order": 23,
+          "title": "やさしい夜",
+          "section": "encore2"
+        },
+        {
+          "order": 24,
+          "title": "また会える日まで",
+          "section": "encore2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://plaza.rakuten.co.jp/cyclepug/diary/202210230000/",
+          "result": "normalized",
+          "count": 24,
+          "detail": "10月20日参加者レポートの全曲順、2回のアンコールを確認"
+        },
+        {
+          "url": "https://laulealife.com/odakazumasa%E2%80%90live2022/",
+          "result": "normalized",
+          "count": 24,
+          "detail": "10月20日の日別全曲順と2回のアンコールを確認、表記補正"
+        },
+        {
+          "url": "https://lyfe8.com/oda22all/",
+          "result": "different",
+          "count": 24,
+          "detail": "2日間まとめ欄の6曲目が相違、当日と明確な上記2資料を優先"
+        },
+        {
+          "url": "https://www.livefans.jp/events/1389374",
+          "result": "found",
+          "count": 0,
+          "detail": "公演ページ発見、全実演順・区分未確認"
+        }
+      ],
+      "differences": [
+        "6曲目は当日を明記した2資料で水曜日の午後。複数日まとめの異説は対象日特定不足。",
+        "公式の当日ページと公演ロゴは未確認。公演名・会場は公演情報と当日資料から確認。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26"
     }
   ]
 }
