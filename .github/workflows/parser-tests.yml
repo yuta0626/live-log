@@ -11,6 +11,11 @@ on:
       - 'scripts/test334.py'
       - 'scripts/test-receive334.cjs'
       - 'index.html'
+      - 'scripts/research337.js'
+      - 'scripts/research-ui337.js'
+      - 'scripts/test-research337.cjs'
+      - 'scripts/test-browser337.cjs'
+      - 'data/researched-setlists337.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -132,3 +137,12 @@ jobs:
           node scripts/test-receive334.cjs
           REPLAY335=verify INDEX334=data/live-index334.json SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
 
+
+      - name: Research import schema and safety tests
+        run: node scripts/test-research337.cjs
+
+      - name: Research import browser regression (desktop and mobile)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ll337" --ignore-scripts --no-fund --no-audit playwright-core@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/ll337/node_modules" CHROME_PATH="$(which google-chrome)"
+          node scripts/test-browser337.cjs

@@ -1,0 +1,1164 @@
+{
+  "schemaVersion": 1,
+  "concerts": [
+    {
+      "artist": "BUMP",
+      "date": "2023-02-18",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "マリンメッセ福岡A館",
+      "prefecture": "福岡",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "グングニル",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "才悩人応援歌",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "Flare",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "66号線",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "ベル",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "スノースマイル",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "サザンクロス",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "fire sign",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "embrace",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "虹を待つ人",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "full",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "full",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "BUMP",
+      "date": "2023-02-19",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "マリンメッセ福岡A館",
+      "prefecture": "福岡",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "透明飛行船",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "small world",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "魔法の料理 ～君から君へ～",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "プレゼント",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "スノースマイル",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "月虹",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "HAPPY",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ランプ",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "ガラスのブルース",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "normalized",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [
+        "演奏形式・大小文字・記号を台帳表記に統一"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "BUMP",
+      "date": "2023-04-02",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "ビッグハット",
+      "prefecture": "長野",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "透明飛行船",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "small world",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "魔法の料理 ～君から君へ～",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "プレゼント",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "窓の中から",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "月虹",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "HAPPY",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ランプ",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "ガラスのブルース",
+          "section": "encore"
+        },
+        {
+          "order": 20,
+          "title": "くだらない唄",
+          "section": "encore2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "normalized",
+          "count": 20,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "normalized",
+          "count": 20,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [
+        "演奏形式・大小文字・記号を台帳表記に統一"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "BUMP",
+      "date": "2023-04-08",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "セキスイハイムスーパーアリーナ",
+      "prefecture": "宮城",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "グングニル",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "才悩人応援歌",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "Flare",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "66号線",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "ベル",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "窓の中から",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "サザンクロス",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "fire sign",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ファイター",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "虹を待つ人",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "full",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "full",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "BUMP",
+      "date": "2023-04-09",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "セキスイハイムスーパーアリーナ",
+      "prefecture": "宮城",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "透明飛行船",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "small world",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "魔法の料理 ～君から君へ～",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "プレゼント",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "窓の中から",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "月虹",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "HAPPY",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "embrace",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "ガラスのブルース",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "normalized",
+          "count": 19,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [
+        "演奏形式・大小文字・記号を台帳表記に統一"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "BUMP",
+      "date": "2023-05-27",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+      "venue": "さいたまスーパーアリーナ",
+      "prefecture": "埼玉",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/344",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "アカシア",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "グングニル",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "なないろ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "才悩人応援歌",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "クロノスタシス",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "Flare",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "66号線",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "ベル",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "SOUVENIR",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Gravity",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "窓の中から",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "サザンクロス",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "fire sign",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ホリデイ",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "虹を待つ人",
+          "section": "encore"
+        },
+        {
+          "order": 20,
+          "title": "スノースマイル",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lyfe8.com/bump23bethere/",
+          "result": "full",
+          "count": 20,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://www.yawarakai.com/102200",
+          "result": "full",
+          "count": 20,
+          "detail": "該当日本文・全曲順とアンコール区分確認"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
+    },
+    {
+      "artist": "乃木坂",
+      "date": "2023-05-17",
+      "showId": "single",
+      "liveName": "乃木坂46 齋藤飛鳥 卒業コンサート",
+      "venue": "東京ドーム",
+      "prefecture": "東京",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/news/detail/66286?ima=3421",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "ここにはないもの",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ありがちな恋愛",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "制服のマネキン",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "ハウス！",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ダンケシェーン",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "私、起きる。",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "のような存在",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "僕のこと、知ってる？",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "扇風機",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "あの日 僕は咄嗟に嘘をついた",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "Hard to say",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "Another Ghost",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "Threefold choice",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "サヨナラ Stay with me",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "路面電車の街",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "他の星から",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "空扉",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "全部　夢のまま",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "Wilderness world",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "インフルエンサー",
+          "section": "main"
+        },
+        {
+          "order": 21,
+          "title": "深読み",
+          "section": "main"
+        },
+        {
+          "order": 22,
+          "title": "いつかできるから今日できる",
+          "section": "main"
+        },
+        {
+          "order": 23,
+          "title": "あらかじめ語られるロマンス",
+          "section": "main"
+        },
+        {
+          "order": 24,
+          "title": "ジコチューで行こう!",
+          "section": "main"
+        },
+        {
+          "order": 25,
+          "title": "君に叱られた",
+          "section": "main"
+        },
+        {
+          "order": 26,
+          "title": "裸足でSummer",
+          "section": "main"
+        },
+        {
+          "order": 27,
+          "title": "Sing Out!",
+          "section": "main"
+        },
+        {
+          "order": 28,
+          "title": "キャラバンは眠らない",
+          "section": "encore"
+        },
+        {
+          "order": 29,
+          "title": "他人のそら似",
+          "section": "encore"
+        },
+        {
+          "order": 30,
+          "title": "これから",
+          "section": "encore"
+        },
+        {
+          "order": 31,
+          "title": "乃木坂の詩",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.joysound.com/article/525073",
+          "result": "normalized",
+          "count": 31,
+          "detail": "両日別の全曲順、OVERTUREを演奏曲から除外"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38366",
+          "result": "normalized",
+          "count": 31,
+          "detail": "該当日の曲順とアンコール確認、歌唱注記・数字・記号補正"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20230517/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "MC・VTR・OVERTUREと歌唱注記を分離"
+        }
+      ],
+      "differences": [
+        "OVERTURE・MC・VTRを除外、歌唱注記・記号を補正。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "artist": "乃木坂",
+      "date": "2023-05-18",
+      "showId": "single",
+      "liveName": "乃木坂46 齋藤飛鳥 卒業コンサート",
+      "venue": "東京ドーム",
+      "prefecture": "東京",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/news/detail/66286?ima=3421",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "ジコチューで行こう!",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "インフルエンサー",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "シンクロニシティ",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "ハウス！",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ダンケシェーン",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "絶望の一秒前",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "I see…",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "トキトキメキメキ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "扇風機",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "Against",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "ファンタスティック3色パン",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "なぞの落書き",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "他の星から",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "制服を脱いでサヨナラを…",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "あらかじめ語られるロマンス",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "ロマンティックいか焼き",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "ガールズルール",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "Route 246",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "ありがちな恋愛",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "地球が丸いなら",
+          "section": "main"
+        },
+        {
+          "order": 21,
+          "title": "人は夢を二度見る",
+          "section": "main"
+        },
+        {
+          "order": 22,
+          "title": "帰り道は遠回りしたくなる",
+          "section": "main"
+        },
+        {
+          "order": 23,
+          "title": "サヨナラの意味",
+          "section": "main"
+        },
+        {
+          "order": 24,
+          "title": "裸足でSummer",
+          "section": "main"
+        },
+        {
+          "order": 25,
+          "title": "Sing Out!",
+          "section": "main"
+        },
+        {
+          "order": 26,
+          "title": "ここにはないもの",
+          "section": "main"
+        },
+        {
+          "order": 27,
+          "title": "硬い殻のように抱きしめたい",
+          "section": "encore"
+        },
+        {
+          "order": 28,
+          "title": "僕だけの光",
+          "section": "encore"
+        },
+        {
+          "order": 29,
+          "title": "ロマンスのスタート",
+          "section": "encore"
+        },
+        {
+          "order": 30,
+          "title": "おいでシャンプー",
+          "section": "encore"
+        },
+        {
+          "order": 31,
+          "title": "ジコチューで行こう!",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.joysound.com/article/525073",
+          "result": "normalized",
+          "count": 31,
+          "detail": "両日別の全曲順、OVERTUREを演奏曲から除外"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38366",
+          "result": "normalized",
+          "count": 31,
+          "detail": "該当日の曲順とアンコール確認、歌唱注記・数字・記号補正"
+        }
+      ],
+      "differences": [
+        "OVERTUREを除外・歌唱注記と曲名表記を補正",
+        "5/18の冒頭曲はアンコールでも演奏されており、重複削除しない"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26"
+    }
+  ]
+}

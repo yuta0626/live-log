@@ -1,8 +1,6 @@
 name: Refresh public concert index
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 19 * * 2'
   push:
     branches: [main]
     paths: ['scripts/index334.py','.github/workflows/live-index.yml']
