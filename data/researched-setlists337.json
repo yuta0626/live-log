@@ -780,6 +780,553 @@
       "logoSourceUrl": "https://www.bumpofchicken.com/live_information/344"
     },
     {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2019-07-13",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2019 aurora ark",
+      "venue": "メットライフドーム",
+      "prefecture": "埼玉",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/340",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Aurora",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "シリウス",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "記念撮影",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "話がしたいよ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "真っ赤な空を見ただろうか",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "リボン",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "望遠のマーチ",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "Spica",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "流れ星の正体",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ランプ",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "メーデー",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/2019-setlist",
+          "result": "normalized",
+          "count": 19,
+          "detail": "当日欄の全曲順を確認。演奏形式・ステージ注記とSEを除外。アンコール区分一致"
+        },
+        {
+          "url": "https://www.yawarakai.com/102206",
+          "result": "normalized",
+          "count": 19,
+          "detail": "当日欄の全曲順を確認。aurora arcは演出SEとして除外。アンコール区分一致"
+        }
+      ],
+      "differences": [
+        "aurora arcは同ツアーの明示SEと曲順確認により演奏曲から除外。",
+        "演奏形式とステージ注記は楽曲名から分離。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/e34bab44-6115-49ea-5f3c-3177bb3a1700/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/340"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2019-09-21",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2019 aurora ark",
+      "venue": "ナゴヤドーム",
+      "prefecture": "愛知",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/340",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Aurora",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "月虹",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "プラネタリウム",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "記念撮影",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "話がしたいよ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "ダイヤモンド",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "リボン",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "望遠のマーチ",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "アリア",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "Spica",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "流れ星の正体",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "ランプ",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "カルマ",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/2019-setlist",
+          "result": "normalized",
+          "count": 19,
+          "detail": "当日欄の全曲順を確認。演奏形式・ステージ注記とSEを除外。アンコール区分一致"
+        },
+        {
+          "url": "https://www.yawarakai.com/102206",
+          "result": "normalized",
+          "count": 19,
+          "detail": "当日欄の全曲順を確認。aurora arcは演出SEとして除外。アンコール区分一致"
+        }
+      ],
+      "differences": [
+        "aurora arcは同ツアーの明示SEと曲順確認により演奏曲から除外。",
+        "演奏形式とステージ注記は楽曲名から分離。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/e34bab44-6115-49ea-5f3c-3177bb3a1700/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/340"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2019-09-22",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2019 aurora ark",
+      "venue": "ナゴヤドーム",
+      "prefecture": "愛知",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/340",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Aurora",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "シリウス",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "記念撮影",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "話がしたいよ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "真っ赤な空を見ただろうか",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "リボン",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "望遠のマーチ",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "Spica",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "流れ星の正体",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "同じドアをくぐれたら",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "ガラスのブルース",
+          "section": "encore"
+        },
+        {
+          "order": 20,
+          "title": "バイバイサンキュー",
+          "section": "encore2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/2019-setlist",
+          "result": "order",
+          "count": 20,
+          "detail": "当日欄の全曲順を確認。演奏形式・ステージ注記とSEを除外。2回目のアンコール境界が明示されない"
+        },
+        {
+          "url": "https://www.yawarakai.com/102206",
+          "result": "normalized",
+          "count": 20,
+          "detail": "当日欄の全曲順を確認。aurora arcは演出SEとして除外。アンコール区分一致"
+        },
+        {
+          "url": "https://www.setlist.fm/setlist/bump-of-chicken/2019/nagoya-dome-nagoya-japan-4b8cbbfe.html",
+          "result": "normalized",
+          "count": 20,
+          "detail": "対象日全曲とEncore 2を確認、ローマ字表記を正規化、aurora arc 2件はSE"
+        }
+      ],
+      "differences": [
+        "aurora arcは同ツアーの明示SEと曲順確認により演奏曲から除外。",
+        "演奏形式とステージ注記は楽曲名から分離。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/e34bab44-6115-49ea-5f3c-3177bb3a1700/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/340"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2019-11-04",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN TOUR 2019 aurora ark",
+      "venue": "東京ドーム",
+      "prefecture": "東京",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/340",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Aurora",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "シリウス",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "記念撮影",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "話がしたいよ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "真っ赤な空を見ただろうか",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "リボン",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "望遠のマーチ",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "Spica",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "新世界",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "流れ星の正体",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "バイバイサンキュー",
+          "section": "encore"
+        },
+        {
+          "order": 19,
+          "title": "ガラスのブルース",
+          "section": "encore"
+        },
+        {
+          "order": 20,
+          "title": "スノースマイル",
+          "section": "encore2"
+        },
+        {
+          "order": 21,
+          "title": "花の名",
+          "section": "encore2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/2019-setlist",
+          "result": "normalized",
+          "count": 21,
+          "detail": "当日欄の全曲順を確認。演奏形式・ステージ注記とSEを除外。アンコール区分一致"
+        },
+        {
+          "url": "https://www.yawarakai.com/102206",
+          "result": "order",
+          "count": 21,
+          "detail": "当日欄の全曲順を確認。aurora arcは演出SEとして除外。2回目のアンコール境界が明示されない"
+        },
+        {
+          "url": "https://phyocc.hatenablog.com/entry/20191104/p1",
+          "result": "normalized",
+          "count": 21,
+          "detail": "当日参加レポートの全曲順と2回目アンコールを照合"
+        }
+      ],
+      "differences": [
+        "aurora arcは同ツアーの明示SEと曲順確認により演奏曲から除外。",
+        "演奏形式とステージ注記は楽曲名から分離。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/e34bab44-6115-49ea-5f3c-3177bb3a1700/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/340"
+    },
+    {
       "artist": "乃木坂",
       "date": "2022-07-30",
       "showId": "single",
@@ -2872,6 +3419,651 @@
       "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186",
       "logoUrl": "https://www.nogizaka46.com/images/46/3ee/989f9f3e1f410977bc799ca1e9ea0.png",
       "logoSourceUrl": "https://www.nogizaka46.com/s/n46/page/33rd_single"
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2020-02-24",
+      "showId": "single",
+      "liveName": "乃木坂46 8th YEAR BIRTHDAY LIVE",
+      "venue": "ナゴヤドーム",
+      "prefecture": "愛知",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/news/detail/54322?ima=0730",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "シンクロニシティ",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ロマンスのスタート",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "ロマンティックいか焼き",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "白い雲にのって",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ライブ神",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "三番目の風",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "キスの手裏剣",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "ないものねだり",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "自分のこと",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "もし君がいなければ",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "強がる蕾",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "ワタボコリ",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "まあいいか？",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "頬杖をついては眠れない",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "地球が丸いなら",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "欲望のリインカーネーション",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "誰かは味方",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "遥かなるブータン",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "のような存在",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "渋谷ブルース",
+          "section": "main"
+        },
+        {
+          "order": 21,
+          "title": "失恋したら、顔を洗え！",
+          "section": "main"
+        },
+        {
+          "order": 22,
+          "title": "滑走路",
+          "section": "main"
+        },
+        {
+          "order": 23,
+          "title": "君が扇いでくれた",
+          "section": "main"
+        },
+        {
+          "order": 24,
+          "title": "スカイダイビング",
+          "section": "main"
+        },
+        {
+          "order": 25,
+          "title": "吐息のメソッド",
+          "section": "main"
+        },
+        {
+          "order": 26,
+          "title": "僕がいる場所",
+          "section": "main"
+        },
+        {
+          "order": 27,
+          "title": "羽根の記憶",
+          "section": "main"
+        },
+        {
+          "order": 28,
+          "title": "いつかできるから今日できる",
+          "section": "main"
+        },
+        {
+          "order": 29,
+          "title": "革命の馬",
+          "section": "main"
+        },
+        {
+          "order": 30,
+          "title": "別れ際、もっと好きになる",
+          "section": "main"
+        },
+        {
+          "order": 31,
+          "title": "魚たちのLOVE SONG",
+          "section": "main"
+        },
+        {
+          "order": 32,
+          "title": "せっかちなかたつむり",
+          "section": "main"
+        },
+        {
+          "order": 33,
+          "title": "海流の島よ",
+          "section": "main"
+        },
+        {
+          "order": 34,
+          "title": "平行線",
+          "section": "main"
+        },
+        {
+          "order": 35,
+          "title": "未来の答え",
+          "section": "main"
+        },
+        {
+          "order": 36,
+          "title": "でこぴん",
+          "section": "main"
+        },
+        {
+          "order": 37,
+          "title": "あらかじめ語られるロマンス",
+          "section": "main"
+        },
+        {
+          "order": 38,
+          "title": "心のモノローグ",
+          "section": "main"
+        },
+        {
+          "order": 39,
+          "title": "制服のマネキン",
+          "section": "main"
+        },
+        {
+          "order": 40,
+          "title": "自由の彼方",
+          "section": "main"
+        },
+        {
+          "order": 41,
+          "title": "ここにいる理由",
+          "section": "main"
+        },
+        {
+          "order": 42,
+          "title": "扇風機",
+          "section": "main"
+        },
+        {
+          "order": 43,
+          "title": "ガールズルール",
+          "section": "main"
+        },
+        {
+          "order": 44,
+          "title": "空扉",
+          "section": "main"
+        },
+        {
+          "order": 45,
+          "title": "きっかけ",
+          "section": "main"
+        },
+        {
+          "order": 46,
+          "title": "Sing Out!",
+          "section": "main"
+        },
+        {
+          "order": 47,
+          "title": "孤独な青空",
+          "section": "encore"
+        },
+        {
+          "order": 48,
+          "title": "僕だけの光",
+          "section": "encore"
+        },
+        {
+          "order": 49,
+          "title": "乃木坂の詩",
+          "section": "encore"
+        },
+        {
+          "order": 50,
+          "title": "しあわせの保護色",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.setoli.monster/live/9969",
+          "result": "normalized",
+          "count": 50,
+          "detail": "当日全曲順、アンコールを確認、Overture除外"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20200224/",
+          "result": "normalized",
+          "count": 50,
+          "detail": "当日全曲順とアンコール、Overture・MC・演出・影ナレ除外"
+        },
+        {
+          "url": "https://www.nogizaka46.com/s/n46/news/detail/58829?ima=1547&pri1=202011",
+          "result": "order",
+          "count": 50,
+          "detail": "公式収録曲順を照合。アンコール区分明示なし"
+        }
+      ],
+      "differences": [
+        "公式グッズ特設ページの8th YEAR BIRTHDAY LIVEロゴを目視確認。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://cdn.nogizaka46shop.com/8th-birthday/common/img/main2.png",
+      "logoSourceUrl": "https://www.nogizaka46shop.com/lp/8th-birthday"
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2021-07-18",
+      "showId": "single",
+      "liveName": "乃木坂46 真夏の全国ツアー2021",
+      "venue": "セキスイハイムスーパーアリーナ",
+      "prefecture": "宮城",
+      "officialUrl": "https://www.nogizaka46.com/s/n46/media/detail/61918?ima=0309&pri1=202107&wd00=2021&wd01=07&wd02=18",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "スカイダイビング",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ロマンスのスタート",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "サヨナラ Stay with me",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "自惚れビーチ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "Sing Out!",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "ざぶんざざぶん",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "Threefold choice",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "日常",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "滑走路",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "扇風機",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "ひと夏の長さより…",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "アナスターシャ",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "トキトキメキメキ",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "Against",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "I see…",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "空扉",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "言霊砲",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "せっかちなかたつむり",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "錆びたコンパス",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "ありがちな恋愛",
+          "section": "main"
+        },
+        {
+          "order": 21,
+          "title": "全部　夢のまま",
+          "section": "main"
+        },
+        {
+          "order": 22,
+          "title": "サヨナラの意味",
+          "section": "main"
+        },
+        {
+          "order": 23,
+          "title": "ジコチューで行こう!",
+          "section": "main"
+        },
+        {
+          "order": 24,
+          "title": "ごめんねFingers crossed",
+          "section": "main"
+        },
+        {
+          "order": 25,
+          "title": "裸足でSummer",
+          "section": "encore"
+        },
+        {
+          "order": 26,
+          "title": "ダンケシェーン",
+          "section": "encore"
+        },
+        {
+          "order": 27,
+          "title": "Route 246",
+          "section": "encore"
+        },
+        {
+          "order": 28,
+          "title": "乃木坂の詩",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20210718/",
+          "result": "normalized",
+          "count": 28,
+          "detail": "対象日の本編24曲とEN4曲を確認"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2021/",
+          "result": "normalized",
+          "count": 28,
+          "detail": "宮城7月18日欄を確認。歌唱注記補正、全曲順とアンコール一致"
+        }
+      ],
+      "differences": [
+        "旧診断で同期CSVの扇風機位置に差。今回は当日明記の2資料の10曲目を採用。同期CSVは今回再取得していない。",
+        "ツアー公式ロゴの画像を取得できず未登録。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2021-11-20",
+      "showId": "single",
+      "liveName": "乃木坂46 真夏の全国ツアー2021 FINAL!",
+      "venue": "東京ドーム",
+      "prefecture": "東京",
+      "officialUrl": "https://www.nogizaka46.com/files/46/tour2021_final/",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "ごめんねFingers crossed",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "ジコチューで行こう!",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "太陽ノック",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "おいでシャンプー",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "シンクロニシティ",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "ざぶんざざぶん",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "ファンタスティック3色パン",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "自惚れビーチ",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "ひと夏の長さより…",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "何度目の青空か？",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "日常",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "裸足でSummer",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "空扉",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ぐるぐるカーテン",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "ゆっくりと咲く花",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "毎日がBrand new day",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "I see…",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "Route 246",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "僕は僕を好きになる",
+          "section": "main"
+        },
+        {
+          "order": 20,
+          "title": "インフルエンサー",
+          "section": "main"
+        },
+        {
+          "order": 21,
+          "title": "きっかけ",
+          "section": "main"
+        },
+        {
+          "order": 22,
+          "title": "Sing Out!",
+          "section": "main"
+        },
+        {
+          "order": 23,
+          "title": "夏のFree&Easy",
+          "section": "main"
+        },
+        {
+          "order": 24,
+          "title": "ガールズルール",
+          "section": "main"
+        },
+        {
+          "order": 25,
+          "title": "君に叱られた",
+          "section": "main"
+        },
+        {
+          "order": 26,
+          "title": "他人のそら似",
+          "section": "main"
+        },
+        {
+          "order": 27,
+          "title": "最後のTight Hug",
+          "section": "encore"
+        },
+        {
+          "order": 28,
+          "title": "僕だけの光",
+          "section": "encore"
+        },
+        {
+          "order": 29,
+          "title": "ダンケシェーン",
+          "section": "encore"
+        },
+        {
+          "order": 30,
+          "title": "乃木坂の詩",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://makeitmetal.jp/live/nogizaka46-setlist-20211120/",
+          "result": "normalized",
+          "count": 30,
+          "detail": "11月20日の全曲順とEN4曲を照合"
+        },
+        {
+          "url": "https://nogizaka46.net/setlist/zentsu-final2021.html",
+          "result": "normalized",
+          "count": 30,
+          "detail": "初日欄の全曲順とアンコール一致、演出・注記除外"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-26",
+      "logoUrl": "https://www.nogizaka46.com/files/46/tour2021_final/assets/images/main_logo.png",
+      "logoSourceUrl": "https://www.nogizaka46.com/files/46/tour2021_final/"
     },
     {
       "artist": "小田和正",
