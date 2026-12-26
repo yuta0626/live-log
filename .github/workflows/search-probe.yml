@@ -21,15 +21,8 @@ jobs:
           os.environ.update(ARTIST='乃木坂',CONCERT_DATE='2022-08-31')
           code=dedent(Path('.github/workflows/discover-setlists.yml').read_text().split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           exec(code.split('discovery_deadline=')[0])
-          for url in ('https://nogi-db.com/ja/lives','https://nogi-db.com/ja/lives/2022-08-31-1','https://motoryokoblog.com/?p=74858'):
-              try:
-                  text,kind=access.read(url,3000000)
-                  print('CHECK',url,len(text),re.findall('<title[^>]*>(.*?)</title>',text)[:1])
-                  for term in ('href="/ja/lives/20','2022-08-31-1','ごめんね','好きになってみた','アンコール','利用規約','Sakamichi Universe'):
-                      pos=text.find(term)
-                      if pos>=0:print('MARK',term,text[pos-105:pos+150].replace('\n',' '))
-                  if '74858' in url:
-                      pos=text.find('2022年8月31日(水)')
-                      print('MARK',re.findall(r'<li[^>]*>(.*?)</li>',text[pos:pos+1900])[18:22])
-              except Exception as e:print('ERROR',str(e)[:100])
+          import html
+          text,kind=access.read('https://nogi-db.com/ja/legal',1800000)
+          x=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',text,flags=re.S)))
+          print('TERMS',' '.join(x.split())[:3100])
           PY
