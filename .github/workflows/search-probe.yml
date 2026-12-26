@@ -26,17 +26,18 @@ jobs:
           exec(code.split('class PageText')[0])
           exec(compile(ast.Module(body=[x for x in ast.parse(code).body if getattr(x,'name','') in ['PageText','dated_song_table','extract_explicit_m_blocks','extract_livefans']],type_ignores=[]),'test','exec'))
           event=next(x for x in history['searches'] if x['date']==str(date))
-          for x in event['sources']:
-              if re.search('livefans.jp|17052|74858|manatunozenkokutour2022',x['url']):print('TRACE',x['url'][:130],x.get('fetchStatus'),x.get('parseStatus'))
-          for url in ['https://motoryokoblog.com/?p=17052','https://motoryokoblog.com/?p=74858','https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/','https://www.livefans.jp/events/1427751','https://www.nogizaka46.com/s/n46/live/L179']:
+          for url in ['https://www.livefans.jp/search/artist/6567?year=2022','https://www.livefans.jp/search/artist/202?year=2024','https://motoryokoblog.com/?p=74858','https://www.nogizaka46.com/s/n46/live/L179','https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/']:
               try:
                   body=read_public(url,4000000)[0]
-                  meta={}
-                  print('TEST',url,len(body),[len(z) for z in dated_song_table(body,date,artist_evidence)],[len(z) for z in extract_explicit_m_blocks(body,meta)],meta,[len(z) for z in extract_livefans(body)])
+                  if 'livefans' in url:
+                      i=body.find('/events/')
+                      print('TEST',url,re.findall('<title>(.*?)</title>',body),re.findall('href="([^"]+page[^"]*)"',body)[:4],re.sub(r'\s+',' ',body[i-330:i+440]))
                   if 'motoryoko' in url:
-                      pos=body.rfind('ごめんね、スムージー')
-                      print('HTML',re.sub(r'\s+',' ',body[pos-130:pos+140]))
-                      print('HEAD',[(re.sub('<[^>]+>','',h)[:80],re.sub(r'\s+',' ',b[:410])) for h,b in re.findall(r'<h[1-6][^>]*>(.*?)</h[1-6]>(.*?)(?=<h[1-6])',body,re.S) if re.search('8[月./]31',h)][:2])
-                  if 'nogizaka46.com' in url:print('IMAGES',re.findall(r'<img[^>]+>|<meta[^>]+og:image[^>]+>',body)[:10],re.findall(r'href="([^"]*(?:special|tour)[^"]*)"',body)[:4])
+                      i=body.index('東京Day3（千秋楽）</strong>')
+                      print('TEST',body[i:i+1450].split('君に叱られた')[-1][:470])
+                  if 'u-ff' in url:
+                      p=PageText();p.feed(body)
+                      print('TEST',[x[:63] for x in ''.join(p.parts).splitlines() if re.match('^(W?EN|アンコール)',x)][-12:])
+                  if 'nogizaka46.com' in url:print('TEST',re.findall(r'(?:https?:)?//[^ <>"\']+?\.(?:jpg|png|webp)',body)[:8],re.findall(r'href="([^"]*(?:live|2022|2023)[^"]*)"',body)[:10])
               except Exception as e:print('ERR',url,str(e)[:100])
           PY
