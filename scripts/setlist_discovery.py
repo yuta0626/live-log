@@ -154,8 +154,9 @@ def normalized_rows328(sources,artist='',catalogue=()):
                 if compact(acoustic) in cat:t=acoustic
                 t=variants.get(compact(t),t)
                 note_free=re.sub(r'(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$',r'\1',t)
-                base=re.sub(r'\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',note_free.replace('\u200b','')).strip()
+                base=re.sub(r'\s*\((?:(?:(?:\d+(?:・\d+)*期生|浴衣ver\.?|アコースティックver\.?)[、,]\s*)?(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',note_free.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
+                if compact(base) not in cat:base=re.sub(r'\s*\((?:acoustic|アコースティック)\s*(?:ver\.?|version|バージョン)\)$','',base).strip()
                 if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
             if artist=='BUMP' and t=='星の鳥' and t not in cat:continue
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
@@ -306,7 +307,7 @@ def review_ready330(sources,artist='',catalogue=()):
     base=Counter(seq);extras={}
     for other,(hs,_) in rank[1:]:
         for song in Counter(other)-base:extras.setdefault(song,set()).update(hs)
-    return all(len(hs)<2 for hs in extras.values())
+    return all(song not in base and len(hs)<2 for song,hs in extras.items())
 
 def direct_candidate330(source,names,date):
     method=source.get('discoveryMethod','')
@@ -351,9 +352,12 @@ def reuse_prior330(sources,history,artist,date,catalogue,names):
             item['reusedSavedRows']=True;count+=1
             if old.get('parserRevision330')!=336 and (old['url'] in partial or len(old['songs'])<6 or (not old.get('parseMethod') and not any('(EN)' in t for t in old['songs']))):
                 item['refreshPartial330']=True;item.pop('reusedSavedRows',None)
+                item['eligibleForOrderComparison']=False
+                count-=1
         elif status:
             # Exact event, partial extraction or newly supported parser only; do not repeat 404s broadly.
             retry=(direct_candidate330(item,names,date) or 'Timeout' in status or (old.get('parserRevision330')!=335 and (item.get('discoveryMethod') in ('site-search','artist-archive') or (status=='received HTML' and not item.get('discoveryOnly') and item.get('searchRelevance',0)>=35)))) and status!='received sitemap' and (stale or (status not in ('HTTP 401','HTTP 403','HTTP 429','HTTP 503') and old.get('parserRevision330')!=335))
+            if status=='received HTML' and old.get('parserRevision330')!=336 and direct_candidate330(item,names,date):retry=True
             if retry:
                 for field in ('fetchStatus','retry333','fetchDetail','dateScopeUnverified','parseStatus','siteParserDiagnostic','fetchSeconds','rawHits333','engineHits'):
                     item.pop(field,None)
@@ -902,7 +906,7 @@ def year_links336(body,base,date,names):
         dates.append(day)
         if day==date:
             yield dict(url=u.urljoin(base,href),title=html.unescape(label)+' '+str(date),searchRelevance=155,discoveredFrom=base,discoveryMethod='dated-list-row')
-    if dates and date<=max(dates):return
+    if date in dates or (len(dates)>1 and dates==sorted(dates) and date<min(dates)):return
     for href in re.findall(r'<a href="([^"]+)"[^>]*rel="next"',body):
         url=canonical(u.urljoin(base,html.unescape(href)))
         if not url:continue
@@ -918,7 +922,7 @@ def dated_list336(body,date,artist_evidence,catalogue):
     if not artist_evidence(title) or re.search(r'フェス|対バン|予想|出演者|festival',title,re.I):return []
     result=[]
     for m in re.finditer(r'<p[^>]*>\s*<strong>([^<]{1,140})</strong>\s*</p>\s*<ol\b[^>]*>(.*?)</ol>\s*<p[^>]*>\s*アンコール[：:]([^<]{1,280})</p>',body,re.I|re.S):
-        if re.findall(r'(\d{4})年(\d{1,2})月(\d{1,2})日',m[1])!=[(str(date.year),str(date.month),str(date.day))] or re.search('予想|昼公演|夜公演|リハーサル',m[1]):continue
+        if [tuple(map(int,x)) for x in re.findall(r'(\d{4})年(\d{1,2})月(\d{1,2})日',m[1])]!=[(date.year,date.month,date.day)] or re.search('予想|昼公演|夜公演|リハーサル',m[1]):continue
         songs=[clean(x) for x in re.findall(r'<li\b[^>]*>(.*?)</li>',m[2],re.S|re.I)]
         if len(songs)<6 or not all(0<len(x)<=160 for x in songs) or m[2].count('<li')!=len(songs):continue
         parts=re.sub(r'[（(]EN[）)]\s*$','',clean(m[3]),flags=re.I).split('、')
@@ -930,5 +934,6 @@ def dated_list336(body,date,artist_evidence,catalogue):
                 song='、'.join(parts[i:j]).strip()
                 if re.sub(r'\s','',norm(song)) in cat:
                     paths[j]=(paths.get(j,[])+[x+['(EN)'+song] for x in paths[i]])[:2]
-        if len(paths.get(len(parts),[]))==1:result.append(songs+paths[len(parts)][0])
+        if len(paths.get(len(parts),[]))!=1:return []
+        result.append(songs+paths[len(parts)][0])
     return result if len(result)==1 else []

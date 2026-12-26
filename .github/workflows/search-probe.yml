@@ -13,7 +13,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - name: Test offline transfer with desktop and mobile viewports
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ll336" --ignore-scripts --no-fund --no-audit playwright-core@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/ll336/node_modules" CHROME_PATH="$(which google-chrome)"
+          node scripts/test-concert-date.cjs
+          node scripts/test-browser336.cjs
+      - if: always()
+        run: |
           git rev-parse 'HEAD^{tree}'
           PYTHONPATH=scripts python - <<'PY'
           import os,json,pathlib,textwrap,tempfile,sys
@@ -22,8 +29,9 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+37')
-          cases=[(artist,d,'normal') for pair in zip('2020-02-21 2020-02-22 2021-11-21 2022-05-14 2022-05-15 2023-05-18 2024-08-25 2025-07-16 2025-07-17 2026-08-21'.split(),'2019-07-14 2019-11-03 2022-07-02 2022-07-03 2023-02-11 2023-02-12 2024-02-12 2024-04-17 2024-12-07 2026-10-03'.split()) for artist,d in zip(('乃木坂','BUMP'),pair)]
-          cases += [('乃木坂','2022-08-29','cold'),('BUMP','2024-12-08','cold'),('乃木坂','2024-09-03','cold'),('BUMP','2023-03-12','cold')]
+          cases=[('乃木坂','2022-08-31','retry'),('BUMP','2023-03-19','cold'),('乃木坂','2025-07-12','cold'),('BUMP','2024-09-08','cold')]
+          code=code.replace("summary=dated_list336(body,date,artist_evidence,catalogue)", "summary=dated_list336(body,date,artist_evidence,catalogue)\n                if 'アンコール：' in body:print('INLINE336',target,len(summary),len(catalogue),len(candidates))")
+          code=code.replace("                if 'アンコール：'",' '*(len(code.split('summary=dated_list336')[0].splitlines()[-1]))+"if 'アンコール：'")
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
           idx=json.loads(pathlib.Path('data/live-index334.json').read_text())
           for name,date,mode in cases:
@@ -41,6 +49,8 @@ jobs:
                   exec(compile(code,'smoke','exec'),{})
                   row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][-1]
                   pathlib.Path('data/setlist-search-candidates.json').write_text(json.dumps(dict(searches=[row]),ensure_ascii=False))
+                  print('REFRESH336',[(x['url'][:72],x.get('parserRevision330'),x.get('fetchStatus'),x.get('fetchDetail'),x.get('refreshPartial330'),x.get('parseStatus')) for x in row['sources'] if 'motoryokoblog.com/?p=' in x['url'] and x.get('songs')])
+                  print('OFF336',date,row['officialStatus'],[x[:130] for x in row['officialTrace'] if 'date context' in x or 'date rows' in x or 'candidates:' in x])
                   print('TRACE',date,[(x['url'][:74],x.get('fetchStatus'),x.get('fetchDetail'),x.get('deferred330')) for x in row['sources'] if 'livefans.jp/search' in x['url'] or '17052' in x['url'] or 'livefans.jp/events' in x['url']][:7])
                   print('WEN',[(x.get('doubleEncoreRawIndex334'),x.get('parseMethod')) for x in row['sources'] if x.get('songs')])
                   print('METRIC',name,date,[(x.get('rawHits333'),x.get('engineHits')) for x in row['sources'] if x.get('discoveryMethod')=='engine-query'],sum('tiktok.com/' in x['url'] and bool(x.get('fetchStatus')) for x in row['sources']))
@@ -51,5 +61,5 @@ jobs:
                   print('DIRECT',[(x['url'],x.get('fetchDetail'),x.get('parseStatus'),x.get('candidateLengths332')) for x in row['sources'] if x.get('fetchStatus') and not x.get('discoveryOnly')][:10])
                   os.chdir(root)
                   import subprocess
-                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,RUN336="1",CSV334="" if mode=="cold" else str(root/'data/sakamichi-nsetlist.csv'),SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=False)
+                  subprocess.run(['node','scripts/test-setlist.cjs'],env=dict(os.environ,RUN336="1",CSV334="" if mode=="cold" else str(root/'data/sakamichi-nsetlist.csv'),SMOKE332=tmp+'/data/setlist-search-candidates.json'),check=True)
           PY

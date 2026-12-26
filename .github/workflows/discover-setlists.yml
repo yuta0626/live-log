@@ -62,6 +62,7 @@ jobs:
           sources=Evidence332(seeds(names,date,search_history))
           from index334 import hints
           index_path=pathlib.Path('data/live-index334.json')
+          lookup={}
           if index_path.exists():
               lookup=json.loads(index_path.read_text())
               seen334={url_key(x['url']) for x in sources}
@@ -490,6 +491,8 @@ jobs:
               return []
           def extract_explicit_m_blocks(body,meta=None):
               p=PageText()
+              # A stage corner can be an h2 inside a show. Keep actual show boundaries.
+              body=re.sub(r'<h2\b[^>]*>\s*(?:第?\d+期生(?:コーナー)?|コーナー|MC|VTR|スピーチ|映像|メンバー紹介|(?:ダブル)?アンコール)\s*(?:[①-⑳0-9]+)?\s*</h2>', '<br>',body,flags=re.I)
               p.feed(re.sub(r'<h2\b[^>]*>',r'<br>__SECTION__<br>',body,flags=re.I))
               lines=[x.strip() for x in ''.join(p.parts).splitlines() if x.strip()]
               if artist.casefold() not in unicodedata.normalize('NFKC',' '.join(lines)).casefold(): return []
@@ -499,10 +502,11 @@ jobs:
                   if m:
                       try: anchors.append((i,datetime.date(*map(int,m.groups()))))
                       except ValueError: pass
+              if sum(d==date for _,d in anchors)!=1:return []
               result=[]
               for k,(start,d) in enumerate(anchors):
                   if d!=date: continue
-                  end=anchors[k+1][0] if k+1<len(anchors) else min(len(lines),start+600)
+                  end=anchors[k+1][0] if k+1<len(anchors) else len(lines)
                   songs=[]
                   n=en=wen=0
                   gaps=[]
@@ -932,6 +936,8 @@ jobs:
                   subprocess.run(['git','restore','--worktree',str(path)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
           # Stop starting new requests when consensus is reached; finish already in-flight
           # sources and recheck, so a late conflicting result cannot be silently discarded.
+          from setlist_discovery import conflict_terms329
+          compared336=()
           while cursor<len(queue) or parallel.pending:
               deadline_reached=time.monotonic()+15>=discovery_deadline
               if deadline_reached:
@@ -955,6 +961,14 @@ jobs:
               review=review_ready330(sources,artist,catalogue)
               if csv335 and not review and not extended_search:
                   review=review_ready330([*sources,csv335],artist,catalogue)
+              current336=tuple((z['url'],len(z['songs'])) for z in sources if z.get('songs') and z.get('eligibleForOrderComparison'))
+              if not deadline_reached and not strict and not review and current336!=compared336:
+                  compared336=current336
+                  terms=conflict_terms329([*sources,csv335] if csv335 else sources,artist,catalogue)
+                  for term in terms:
+                      for site in sorted({urllib.parse.urlsplit(z['url']).hostname for z in sources if z.get('discoveryMethod')=='site-search'}):
+                          focus=f'{search_name} {date.year}年{date.month}月{date.day}日 セトリ {term}'
+                          enqueue(dict(url='https://'+site+'/?'+urllib.parse.urlencode({'s':focus}),title=focus,discoveryOnly=True,discoveryMethod='disputed-song-search',searchRelevance=108))
               if review and review_seconds is None:
                   review_seconds=round(time.monotonic()-start,2)
                   review_start=time.monotonic()
@@ -1035,7 +1049,7 @@ jobs:
                               if not re.search(r'live|tour|concert|birthday|ライブ|公演|ツアー',term,re.I):continue
                               for site in {urllib.parse.urlsplit(z['url']).hostname for z in sources if z.get('discoveryMethod')=='site-search'}:
                                   enqueue(dict(url='https://'+site+'/?'+urllib.parse.urlencode({'s':term}),title=term,discoveryMethod='tour-query',discoveryOnly=True,searchRelevance=97,discoveredFrom=target))
-                  if source.get('discoveryOnly'):
+                  if source.get('discoveryOnly') and not source.get('refreshPartial330'):
                       if kind=='text/html':
                           for child_url,label in dated_links(body,target):
                               enqueue(dict(url=child_url,title=label,searchRelevance=95,discoveredFrom=source['url'],discoveryMethod='dated-list-row'))
@@ -1049,6 +1063,9 @@ jobs:
                       continue
 
                   if kind=='text/html':
+                      if source.get('refreshPartial330'):
+                          for key336 in ('parseMethod','sequenceGap335','doubleEncoreRawIndex334','siteParserDiagnostic','fetchDetail'):
+                              source.pop(key336,None)
                       # Structural diagnostics only: do not publish page text or change candidate selection.
                       if host.removeprefix('www.') in ('idoldays.jp','48pedia.org','livevault.jp'):
                           class StructureProbe(HTMLParser):
@@ -1229,6 +1246,8 @@ jobs:
                       if not source.get('dateScopeUnverified') and host.removeprefix('www.') not in ('livefans.jp','setoli.monster','livevault.jp'):
                           tables=dated_song_table(body,date,artist_evidence)
                           summary=dated_list336(body,date,artist_evidence,catalogue)
+                          if not summary and not tables and '<ol' in body and 'アンコール' in body and not source.get('parseMethod') and candidates:
+                              source['siteParserDiagnostic']='曲目一覧とアンコールの連続性を要確認'
                           if summary and not tables:
                               candidates=summary
                               source['parseMethod']='dated-inline-encore'
@@ -1332,9 +1351,20 @@ jobs:
                       source['candidateLengths332']=list(map(len,candidates))
                       source['parseStatus']='single candidate' if len(candidates)==1 else ('ambiguous' if candidates else 'no dated numbered block')
                       if len(candidates)==1:
-                          for flag in ('comparisonExclusion','diagnosticSequence','qualityStatus','reusedSavedRows','refreshPartial330'):
-                              source.pop(flag,None)
+                          if source.get('refreshPartial330'):
+                              for flag in ('diagnosticSequence','qualityStatus','reusedSavedRows','refreshPartial330'):
+                                  source.pop(flag,None)
+                              if source.get('comparisonExclusion')=='アンコール番号に欠番・補助資料':source.pop('comparisonExclusion')
                           source['songs']=candidates[0]
+                          if source.get('parseMethod') in ('dated-song-table','dated-sequential-m-en','dated-inline-encore','dated-numbered-site','yawarakai-dated-list') and not source.get('dateScopeUnverified'):
+                              # Store only a route. A second concert must pass the full page parser independently.
+                              dates336=set()
+                              for label in re.findall(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]>|<strong\b[^>]*>(.*?)</strong>|(日程\s*[：:][^<\n]{1,80})',body,re.I|re.S):
+                                  found=re.findall(r'(?<!\d)(20\d\d)[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)',re.sub('<[^>]+>','',''.join(label)))
+                                  if len(found)!=1:continue
+                                  try:dates336.add(datetime.date(*map(int,found[0])).isoformat())
+                                  except ValueError:pass
+                              if str(date) in dates336 and len(dates336)>1:source['articleDates336']=sorted(dates336)
                           exclusion=excluded_source330(source)
                           if exclusion:source['comparisonExclusion']=exclusion
                           origin=cited_setlist_host(body,target)
@@ -1358,6 +1388,9 @@ jobs:
                   source['fetchStatus']=type(e).__name__
                   source['fetchDetail']=failure_kind329(e)
               finally:
+                  if source.get('refreshPartial330'):
+                      source['eligibleForOrderComparison']=False
+                      source['siteParserDiagnostic']='再抽出未成立・以前の断片を参考表示'
                   parse_seconds+=time.monotonic()-parse_start
               print(host,source.get('fetchStatus'))
               if source.get('eligibleForOrderComparison') and not source.get('comparisonExclusion') and not source.get('dateScopeUnverified') and not source.get('sourceOriginHost') and len(source.get('songs',[]))>=6:
@@ -1649,7 +1682,7 @@ jobs:
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(searchStarted335=datetime.datetime.fromtimestamp(time.time()-(time.monotonic()-start),datetime.timezone.utc).isoformat(),csvChecked335=bool(csv335),mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),resumed=len(search_history)>len(history.get('searches',[])),engineQueries=sum(x.get('discoveryMethod')=='engine-query' and bool(x.get('fetchStatus')) and not x.get('reusedPriorAttempt') for x in sources),engineHits=sum(x.get('engineHits',0) for x in sources if not x.get('reusedPriorAttempt')),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(indexLink336=bool(lookup.get('paths',{}).get(artist+'|'+str(date))),prior336=any(x.get('artist')==artist and x.get('date')==str(date) for x in search_history),searchStarted335=datetime.datetime.fromtimestamp(time.time()-(time.monotonic()-start),datetime.timezone.utc).isoformat(),csvChecked335=bool(csv335),mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),resumed=len(search_history)>len(history.get('searches',[])),engineQueries=sum(x.get('discoveryMethod')=='engine-query' and bool(x.get('fetchStatus')) and not x.get('reusedPriorAttempt') for x in sources),engineHits=sum(x.get('engineHits',0) for x in sources if not x.get('reusedPriorAttempt')),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

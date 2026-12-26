@@ -484,3 +484,20 @@ if(process.env.REPLAY335){
   }
  }
 }
+
+{
+ const repeated=p326.catalogueCompare305({sources:[source326('a'),source326('b'),source326('c',official,16,[target[0]])]},'BUMP');
+ assert.ok(repeated.recommendation?.completenessWarning);
+ const prefix={sources:[],recommendation:{songs:['A','B','C'],encoreStartIndex:2}};
+ assert.match(env.compareStatus336([...prefix.sources,{partialExtraction328:true,registeredSongs:['A','B']}],prefix.recommendation),/部分資料も取得範囲で一致/);
+ assert.match(env.compareStatus336([...prefix.sources,{partialExtraction328:true,registeredSongs:['A','Z']}],prefix.recommendation),/部分資料に相違/);
+ const picture=vm.runInNewContext('('+html.slice(html.indexOf('function officialPicture336'),html.indexOf('async function officialMedia336'))+')',{URL});
+ const page='https://www.nogizaka46.com/s/n46/live/L123';
+ const title='乃木坂46 星の旅2026';
+ const find=(alt,url)=>picture({images:[[alt,url]]},page,title);
+ assert.equal(find(title,'/tour/logo.png').officialLogoUrl,'https://www.nogizaka46.com/tour/logo.png');
+ assert.ok(find(title+' キービジュアル','/tour/visual.webp').visual336);
+ for(const src of ['/common/logo.png','/OGP.jpg','https://notnogizaka46.com/logo.png','http://www.nogizaka46.com/logo.png'])assert.ok(!find(title+'ロゴ',src).officialLogoUrl);
+ assert.ok(!find('乃木坂46','/tour/logo.png').officialLogoUrl);
+ console.log('336 repeat hold, partial agreement and event-specific logo passed');
+}

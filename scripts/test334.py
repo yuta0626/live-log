@@ -40,3 +40,37 @@ assert not schedule335(Path('data/sakamichi-nsetlist.csv'),'BUMP OF CHICKEN',dat
 weak=dict(url='https://site.example/category/music',discoveryOnly=True)
 assert defer335(weak,['Test'],date,dict(attempted=20,success=0),False)
 assert not defer335(weak,['Test'],date,dict(attempted=20,success=0),True)
+
+from setlist_discovery import dated_list336,year_links336,normalized_rows328,review_ready330,conflict_terms329
+exec(dedent(code[code.index('          def dated_song_table'):code.index('          def annual_wiki')]))
+scope=lambda title:'Test' in title
+rows=['<tr><th>No</th><th>曲名</th></tr>']
+for n in range(1,9):
+    if n==4:rows.append('<tr><td>-</td><td>MC①</td></tr>')
+    if n==7:rows.append('<tr><td>—</td><td>アンコール</td></tr>')
+    rows.append(f'<tr><td>{n}</td><td><strong>曲、{n}</strong></td></tr>')
+page='<title>Test</title><h2>2024年8月3日(土)</h2><table>'+''.join(rows)+'</table><h2>2024年8月4日</h2>'
+assert dated_song_table(page,date,scope)[0][-2:]==['(EN)曲、7','(EN)曲、8']
+assert not dated_song_table(page.replace('<td>3</td>','<td>8</td>'),date,scope)
+assert not dated_song_table(page.replace('Test','Test フェス'),date,scope)
+mid=fragment.replace('M3.','<h2>5期生コーナー</h2>MC<br>スピーチ<br>M3.')
+assert extract_explicit_m_blocks(mid)[0][2]=='song3'
+assert not extract_explicit_m_blocks(mid+mid)
+ol='<title>Test</title><p><strong>2024年08月03日(土)</strong></p><ol>'+''.join(f'<li>曲、{n}</li>' for n in range(6))+'</ol><p>アンコール：a、b、c（EN）</p>'
+assert dated_list336(ol,date,scope,['a、b','c'])[0][-3:]==['曲、5','(EN)a、b','(EN)c']
+assert not dated_list336(ol,date,scope,['a、b','c','a','b'])
+base='https://www.livefans.jp/search/artist/123?year=2024'
+cards='<title>Test</title>'+''.join(f'<h3 class="artistName"><a href="/events/{n}">公演</a></h3><p class="date">2024/08/0{n}</p>' for n in (2,3,4))
+assert [x['url'] for x in year_links336(cards,base,date,['Test'])]==['https://www.livefans.jp/events/3']
+assert not list(year_links336(cards,base,date,['Other']))
+items=[dict(url='https://'+h+'.example/',eligibleForOrderComparison=True,songs=['a','b','c','d','e','(EN)f']) for h in 'abc']
+items[2]['songs'].append('(EN)a')
+assert not review_ready330(items,'Test',list('abcdef'))
+assert conflict_terms329(items,'Test',list('abcdef'))==['a']
+items[2]['songs']=['a（1・2期生、センター：真夏）','b（浴衣ver.、センター：遠藤）','c','d','e','(EN)f']
+assert normalized_rows328(items,'Test',list('abcdef'))[2][1][:2]==['a','b']
+print('336 day boundaries, corner continuation, inline punctuation, year cards, repeat and credit safety passed')
+group=r('Test',str(date))
+group['sources']=[dict(url='https://archive.example/?p=17',eligibleForOrderComparison=True,songs=['test'],articleDates336=[str(date),'2024-08-04'])]
+next_day=hints('Test','2024-08-04',build(dict(searches=[group]),''))
+assert len(next_day)==1 and 'songs' not in next_day[0]

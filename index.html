@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.335</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.336</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1376,7 +1376,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 #globalPhotoCollage img.photo-one-way{content-visibility:auto;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:5px!important;box-shadow:0 2px 5px #0003!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.335</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.336</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -2149,7 +2149,7 @@ async function fetchOfficialBumpPerformance(date){
   }
   return null;
 }
-async function readOfficialNogizakaPage(url,quiet=false){
+async function readOfficialNogizakaPage(url,quiet=false,media=null){
   // Jina ReaderのMarkdownは英語へ変換される場合があるため、日本語HTMLを優先して解析する。
   const log=(stage,message)=>{if(!quiet)setoliDiag(stage,message);};
   try{
@@ -2176,6 +2176,11 @@ async function readOfficialNogizakaPage(url,quiet=false){
     const text=body?(body.innerText||body.textContent||''):'';
     const heading=(doc.querySelector('h1')?.textContent||doc.querySelector('meta[property="og:title"]')?.content||doc.title||'').replace(/\s+/g,' ').trim();
     if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(heading+' '+text))throw new Error('日本語本文が含まれていません');
+    if(media){
+      media.images=[...doc.querySelectorAll('img')].map(i=>[i.alt||i.title||'',i.getAttribute('data-src')||i.getAttribute('src')]);
+      media.links=[...doc.querySelectorAll('a[href]')].map(a=>[a.textContent,a.getAttribute('href')]);
+      media.title=heading;
+    }
     log('乃木坂公式ページ取得','日本語HTML本文を取得しました（'+text.length+'文字）。');
     return (heading?'# '+heading+'\n':'')+text;
   }catch(error){
@@ -2277,7 +2282,8 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
   for(let offset=0;offset<candidates.length;offset+=2){
     const batch=candidates.slice(offset,offset+2);
     batch.forEach(item=>setoliDiag('乃木坂公式URL確認','公式LIVE詳細ページURL：'+item.url));
-    const pages=await Promise.all(batch.map(item=>readOfficialNogizakaPage(item.url,true)));
+    const media=batch.map(()=>({}));
+    const pages=await Promise.all(batch.map((item,i)=>readOfficialNogizakaPage(item.url,true,media[i])));
     for(let i=0;i<batch.length;i++){
       const item=batch[i],page=pages[i];
       const schedule=setoliOfficialDateVenue(page,date);
@@ -2287,7 +2293,7 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
       heading=heading.split(/\s+(?:Dates\s+and\s+Venue|Schedule|公演日程)\b/i)[0].trim();
       heading=heading.replace(/\s+(?:19|20)\d{2}[./年-].*$/,'').trim();
       setoliDiag('乃木坂公式LIVE詳細照合','対象日を確認：'+item.url+'／公演名「'+(heading||'')+'」／会場「'+schedule.venue+'」／都道府県「'+schedule.prefecture+'」');
-      return {liveName:heading,venue:schedule.venue,prefecture:schedule.prefecture,url:item.url,source:'乃木坂46公式LIVE詳細'};
+      return {...await officialMedia336(media[i],item.url,heading),liveName:heading,venue:schedule.venue,prefecture:schedule.prefecture,url:item.url,source:'乃木坂46公式LIVE詳細'};
     }
   }
   // LIVE一覧に詳細ページがない場合は、対象月だけでなく開催告知が掲載される前月以前の公式ニュースも確認する。
@@ -2373,7 +2379,7 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
     for(const item of scan){
       setoliDiag('乃木坂公式URL確認','公演情報の照合対象となる公式ニュース記事URL：'+item.url);
       let page='';
-      try{page=await readOfficialNogizakaPage(item.url,true);}
+      const media={};try{page=await readOfficialNogizakaPage(item.url,true,media);}
       catch(error){
         setoliDiag('乃木坂公式ニュース記事取得失敗',item.url+'：'+String(error?.message||error));
         continue;
@@ -2418,7 +2424,7 @@ async function fetchOfficialNogizakaPerformance(date, expectedPerformance={}){
       const prefectureMatch=flat.match(/(北海道|東京都|(?:京都|大阪)府|.{2,3}県)(?:内|の会場|公演|会場)/);
       const prefecture=prefectureMatch?prefectureMatch[1]:inferNogizakaVenuePrefecture(venue);
       setoliDiag('乃木坂公式ニュース照合','開催日 '+date+' と公演名・会場の一致を公式記事本文で確認しました。公演名「'+eventTitle+'」／会場「'+venue+'」／都道府県「'+prefecture+'」／URL='+item.url);
-      return {liveName:eventTitle.trim(),venue,prefecture,url:item.url,source:'乃木坂46公式ニュース'};
+      return {...await officialMedia336(media,item.url,eventTitle.trim()),liveName:eventTitle.trim(),venue,prefecture,url:item.url,source:'乃木坂46公式ニュース'};
     }
   }catch(newsError){
     setoliDiag('乃木坂公式ニュース照合','公式ニュース記事での補完に失敗しました：'+String(newsError?.message||newsError));
@@ -2463,11 +2469,43 @@ async function fetchOfficialOdaPerformance(date){
   }
   return null;
 }
+function officialPicture336(media,page,name){
+ const key=t=>String(t||'').normalize('NFKC').replace(/[\s「」『』]/g,'').toLowerCase();
+ const title=key(name);
+ if(title.replace(/^乃木坂46/,'').length<4)return {};
+ const logos=new Set(),visuals=new Set();
+ for(const [alt,src] of media.images||[]){
+  if(!src)continue;
+  try{
+   const u=new URL(src,page);
+   if(u.protocol!=='https:'||u.username||u.password||u.port||!/(^|\.)nogizaka46\.com$/i.test(u.hostname)||!/\.(png|webp|jpe?g|gif)$/i.test(u.pathname)||/ogp|\/common\/|profile|avatar/i.test(u.pathname))continue;
+   const label=key(alt);
+   if(label.replace(/(?:公演)?(?:ロゴ|logo|キービジュアル|メインビジュアル)$/,'')!==title)continue;
+   if(/ロゴ$|logo$/.test(label)||/(?:^|[/_-])logo[_.-]/i.test(u.pathname))logos.add(u.href);
+   else if(/ビジュアル$/.test(label))visuals.add(u.href);
+  }catch{}
+ }
+ if(logos.size===1)return {officialLogoUrl:[...logos][0],logoSource336:page};
+ return visuals.size===1?{visual336:[...visuals][0],logoSource336:page}:{};
+}
+async function officialMedia336(media,page,name){
+ const first=officialPicture336(media,page,name);
+ if(first.officialLogoUrl||!name)return first;
+ const links=new Set();
+ for(const [label,path] of media.links||[]){
+  if(!path||!String(label).includes(name)||!/特設|公式サイト/.test(label))continue;
+  try{const u=new URL(path,page);if(u.origin==='https://www.nogizaka46.com'&&!u.username&&!u.password&&/^\/s\/n46\/page\/[\w-]+\/?$/.test(u.pathname))links.add(u.origin+u.pathname);}catch{}
+ }
+ if(links.size!==1)return first;
+ const target=[...links][0],more={};
+ try{
+  await Promise.race([readOfficialNogizakaPage(target,true,more),new Promise(r=>setTimeout(r,1800))]);
+  if(more.title?.includes(name))return {...first,...officialPicture336(more,target,name)};
+ }catch{}
+ return first;
+}
 async function fetchOfficialConcertLogo(data,performance){
- if(String(data?.artist||'')!=='乃木坂')return '';
- const page=(data.date==='2024-05-11'||data.date==='2024-05-12')?'https://www.nogizaka46.com/s/n46/page/yamashita_graduation':String(performance?.url||'');
- if(!page||!/^https:\/\/www\.nogizaka46\.com\//.test(page))return '';
- try{const html=await readViaJinaHtml(page);const vals=[...html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]).concat([...html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/gi)].map(m=>m[1]),[...html.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]));const candidates=vals.map(x=>{try{return new URL(x,page).href}catch(_){return ''}}).filter(x=>/^https:\/\//.test(x)&&/nogizaka46\.com/.test(new URL(x).hostname));const logo=candidates.find(x=>/logo|yamashita|graduation|live|concert/i.test(x))||candidates[0]||'';setoliDiag('公式公演ロゴ',logo?'公式ページから画像URLを取得：'+logo:'公式ページからロゴを特定できませんでした。参照：'+page);return logo;}catch(e){setoliDiag('公式公演ロゴ取得失敗',String(e?.message||e));return '';}
+ return data.artist==='乃木坂'?performance?.officialLogoUrl||'':'';
 }
 async function enrichSetoliWithOfficialSite(data){
   const artist=String(data.artist||'').trim(),date=String(data.date||'').trim();
@@ -4792,10 +4830,11 @@ function catalogueCompare305(result,artist){
   const songs=[],excluded=[],unmatched=[],annotationCorrections=[],explicitSE=[];let encore=false,encoreStartIndex=null;const numberedMarkers=[];
   for(const [rawIndex,x] of raw.entries()){if(x.encore)encore=true;
    if(!title(x.title)){
-    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
+    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:(?:\d+(?:・\d+)*期生|浴衣ver\.?|アコースティックver\.?)[、,]\s*)?(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
     const peer=base!==x.title&&/\((?:c|センター|歌唱|出演)\s*:/i.test(String(x.title).normalize('NFKC'))&&(result.sources||[]).some(y=>hostKey(y)&&hostKey(y)!==hostKey(source)&&y.eligibleForOrderComparison&&!y.dateScopeUnverified&&!y.sourceOriginHost&&!exclusion330(y)&&y.songs?.length===raw.length&&exactComparisonSongKey(y.songs[rawIndex])===exactComparisonSongKey(base));
-    const known=base!==x.title&&(title(base)||(peer&&base));
-    if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}
+    const plain336=base.replace(/\s*\((?:acoustic|アコースティック)\s*(?:ver\.?|version|バージョン)\)$/i,'').trim();
+    const known=title(base)||title(plain336)||(peer&&base);
+    if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)||title(plain336)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}
    }
    if(!title(x.title)){
     const clean=String(x.title).normalize('NFKC').replace(/\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$/i,'').trim();
@@ -4877,7 +4916,8 @@ let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜
   rec.unmatchedSongs=rec.songs.filter(t=>!registeredComparisonSongTitle(t,artist));
   rec.rawCounts=[...new Set(eligible.map(x=>x.songs?.length||x.registeredSongs.length))].sort((a,b)=>a-b);
   rec.excludedCandidates=[...new Set(eligible.flatMap(x=>x.excludedSongs))];
-  rec.completenessWarning=rec.extraCandidates.some(x=>x.siteCount>=2);
+  rec.repeatConflict336=rec.extraCandidates.some(x=>rec.songs.includes(x.title));
+  rec.completenessWarning=rec.repeatConflict336||rec.extraCandidates.some(x=>x.siteCount>=2);
   rec.encoreConflict=ranked.length>1;
   rec.songEvidence=songEvidence329(rec.songs,rows,host);
   rec.fullOrderSupportCount=rec.songEvidence.fullOrderHosts.length;
@@ -4916,6 +4956,16 @@ function cachedSnapshot327(saved,artist,date,current){
  if(artist==='BUMP'&&!saved.officialResult?.liveName)return null;
  return {...snap,existingCount:current.length,targetId:current[0]?._id||null,transferFeedback:'転記結果：未実行',cacheReplay:true,cacheReview:review&&(r.supportCount<3||!!r.extraCandidates?.length)};
 }
+function compareStatus336(sources,rec){
+ if(!rec)return '比較根拠不足';
+ const partial=sources.filter(x=>x.partialExtraction328&&!x.dateScopeUnverified&&!x.sourceOriginHost);
+ if(rec.repeatConflict336)return '再演の有無が未確定・追加調査が必要';
+ if(rec.encoreConflict)return 'アンコール境界に相違あり';
+ if(sources.some(x=>x.eligibleForOrderComparison&&!x.partialExtraction328&&!x.sourceOriginHost&&!x.dateScopeUnverified&&!x.comparisonExclusion&&x.registeredSongs?.length>=6&&JSON.stringify(x.registeredSongs)!==JSON.stringify(rec.songs)))return '全曲順の比較資料に相違あり・追加調査を推奨';
+ if(partial.some(x=>!rec.songs.some((_,i)=>x.registeredSongs.every((t,j)=>rec.songs[i+j]===t))))return '部分資料に相違あり・対象範囲を要確認';
+ if(rec.encoreStartIndex==null)return 'アンコール境界の根拠不足';
+ return partial.length?'全曲順・アンコール一致 ／ 部分資料も取得範囲で一致':'全曲順・アンコール一致';
+}
 function showSavedSearchResult(snapshot){
  const {artist,date,result,officialResult}=snapshot;
   const rec=result.recommendation;
@@ -4933,7 +4983,12 @@ function showSavedSearchResult(snapshot){
    const a=rec?.songs||result.sources.find(y=>y.eligibleForOrderComparison&&!y.partialExtraction328&&!y.dateScopeUnverified&&y.registeredSongs?.length)?.registeredSongs;
    if(!a)continue;
    let i=0;while(i<a.length&&a[i]===b[i])i++;
-   if(i<a.length||b.length>a.length)add(dialog,'div',String(x.url||'').split('/')[2]+' ／ '+(rec?'推奨':'先頭の比較資料')+'との最初の相違 '+(i+1)+'曲目「'+(a[i]||'終了')+'」／「'+(b[i]||'終了')+'」');
+   if(i<a.length||b.length>a.length){
+    const [long,short]=a.length>b.length?[a,b]:[b,a];
+    const single=long.length===short.length+1&&short.slice(i).every((t,j)=>t===long[i+j+1]);
+    const why=single?(short.includes(long[i])?'再演回数の差':'1曲の過不足'):a.length===b.length&&JSON.stringify([...a].sort())===JSON.stringify([...b].sort())?'曲順違い':'曲名・曲順を要確認';
+    add(dialog,'div',(x.parseMethod==='schedule-csv'?'同期CSV':String(x.url||'').split('/')[2])+' ／ '+why+' ／ '+(rec?'推奨':'先頭の比較資料')+'との最初の相違 '+(i+1)+'曲目「'+(a[i]||'終了')+'」／「'+(b[i]||'終了')+'」');
+   }
   }
   add(dialog,'div','全曲順の比較対象 '+hostCount(x=>x.eligibleForOrderComparison&&!x.comparisonExclusion&&!x.dateScopeUnverified&&!x.sourceOriginHost&&!x.partialExtraction328&&x.registeredSongs?.length>=6)+'サイト（完全性は照合結果を参照）');
   if(result.csvStatus335)add(dialog,'div',result.csvStatus335);
@@ -4973,6 +5028,13 @@ function showSavedSearchResult(snapshot){
   const diag=add(dialog,'details','');
   add(diag,'summary','取得・除外の詳細（保存された検索単位）');
   for(const x of sources.filter(x=>x.discoveryMethod==='engine-query'))add(diag,'div','Mwmbl 応答 '+(x.rawHits333??'未記録')+'件 ／ 関連URL '+(x.engineHits??'未記録')+'件');
+  add(diag,'div',(snapshot.cacheReplay?'保存資料の再比較':'検索結果')+' ／ '+(result.csvStatus335||'同期CSV照合記録なし'));
+  const scan336=result.discoveryStats;
+  if(scan336?.prior336!=null)add(diag,'div','検索時の履歴 '+(scan336.prior336?'あり':'なし')+' ／ 日付別URL索引 '+(scan336.indexLink336?'あり':'なし'));
+  for(const x of visibleSources){
+   const why=x.comparisonExclusion||x.siteParserDiagnostic||x.fetchDetail||(x.dateScopeUnverified?'対象日・出演者未確定':x.partialExtraction328?'部分取得':x.songs?.length?(x.eligibleForOrderComparison?(x.encoreStartIndex==null?'境界未確認':'曲順比較候補'):'補助資料'):x.discoveryOnly?'探索用ページ':x.parseStatus||'曲目抽出なし');
+   add(diag,'div',[x.resolvedUrl||x.url,x.discoveryMethod,x.reusedSavedRows?'保存曲目':x.fetchStatus,x.parseMethod,why,x.sequenceGap335?.length?'欠番（期待・実際）'+JSON.stringify(x.sequenceGap335):'',x.discoveredFrom?'発見元 '+x.discoveredFrom:''].filter(Boolean).join(' ／ '),'overflow-wrap:anywhere');
+  }
   const reasons=new Map();
   for(const x of sources){const why=x.deferred330||x.comparisonExclusion||x.fetchDetail;if(why)reasons.set(why,1+(reasons.get(why)||0));}
   add(diag,'div','取得HTML '+sources.filter(x=>x.fetchStatus==='received HTML').length+'件 ／ 抽出 '+sources.filter(x=>x.songs?.length).length+'件 ／ タイムアウト再試行 '+sources.filter(x=>x.retry333).length+'件');
@@ -5048,7 +5110,8 @@ function showSavedSearchResult(snapshot){
     if(slot.abstained.length)add(line,'div','同一サイト内で相違・棄権：'+slot.abstained.join('、'));
    }
   }
-  if(snapshot.cacheReview||rec?.songEvidence?.slots.some(x=>x.alternatives.length>1))add(dialog,'div','曲目に相違があります。多数支持の候補であり、追加調査または確認を推奨します。','color:#e8c38a');
+  if(rec)add(dialog,'div',compareStatus336(sources,rec),rec.completenessWarning?'color:#e8c38a':'');
+
   if(rec?.extraCandidates?.length)add(dialog,'div','推奨に含まれない候補：'+rec.extraCandidates.map(x=>x.title+'（'+x.siteCount+'サイト）').join('、'),'color:#e8c38a');
   if(rec?.excludedCandidates?.length)add(dialog,'div','比較対象外：'+rec.excludedCandidates.join('、'),'color:#e8c38a');
   if(rec?.unmatchedSongs?.length)add(dialog,'div','台帳未照合曲はセットリストに保持し、楽曲マークは更新しません。','color:#e8c38a');
@@ -5093,9 +5156,10 @@ function showSavedSearchResult(snapshot){
   const logoInput=add(dialog,'input','','width:100%;box-sizing:border-box;padding:8px');logoInput.type='url';logoInput.placeholder='https://…（公演ロゴ画像URL）';
   dialog.insertBefore(logoHeading,footer);dialog.insertBefore(logoHelp,footer);dialog.insertBefore(logoInput,footer);
   const autoLogo=snapshot.officialResult?.officialLogoUrl||'';
+  if(artist==='乃木坂')add(diag,'div',autoLogo?'公演名・ロゴ表示を確認 '+officialResult.logoSource336:officialResult?.visual336?'キービジュアルのみ（自動登録なし） '+officialResult.visual336:'対象公演名と一致する公式ロゴ未確認');
   if(autoLogo.startsWith('https://')){
    logoInput.value=autoLogo;
-   const preview=add(dialog,'img','','max-width:240px;max-height:150px;object-fit:contain;display:block;margin:8px auto');preview.src=autoLogo;preview.alt='公式公演画像候補';dialog.insertBefore(preview,footer);
+   const preview=add(dialog,'img','','max-width:240px;max-height:150px;object-fit:contain;display:block;margin:8px auto');preview.onerror=()=>{preview.remove();if(logoInput.value===autoLogo)logoInput.value='';add(diag,'div','公式画像の表示失敗・自動入力を解除');};preview.src=autoLogo;preview.alt='公式公演画像候補';dialog.insertBefore(preview,footer);
   }
   const outcome=add(dialog,'div',snapshot.transferFeedback||'転記結果：未実行','white-space:pre-wrap;margin:12px 0;color:#e8c38a');dialog.insertBefore(outcome,footer);
   const copy=add(footer,'button','結果をコピー','padding:8px 12px;margin-right:8px;cursor:pointer');
@@ -5103,9 +5167,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.335\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.336\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.335\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.336\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
@@ -5113,7 +5177,7 @@ function showSavedSearchResult(snapshot){
   const metadataOnly=()=>{try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim(),true);document.getElementById('setoliStatus').textContent=message;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('公式情報更新エラー：'+String(e.message||e));}};
   const apply=add(footer,'button',rec?.songs?.length&&rec.supportCount>=2?'転記する':'公演情報のみ更新','padding:8px 12px;margin-right:8px;cursor:pointer');
   if(rec?.completenessWarning||(!rec?.songs?.length&&!officialResult?.liveName&&!snapshot.fallbackPerformance?.liveName))apply.disabled=true;
-  apply.onclick=()=>{if(!rec?.songs?.length||rec.supportCount<2){metadataOnly();return;}if((rec.extraCandidates?.length||rec.unmatchedSongs?.length||rec.encoreConflict)&&!confirm('未照合曲・追加曲候補またはアンコール境界の相違があります。表示された推奨セットリストで転記しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;snapshot.existingCount=1;snapshot.targetId=allExpenses.find(x=>x.artist===artist&&normalizeDate(x.date)===date)?._id||null;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('転記処理エラー：'+String(e.message||e));apply.disabled=false;}};
+  apply.onclick=()=>{if(!rec?.songs?.length||rec.supportCount<2){metadataOnly();return;}if((rec.extraCandidates?.length||rec.unmatchedSongs?.length||rec.encoreConflict||rec.encoreBoundaryUnverified)&&!confirm('境界未確認・未照合曲・追加曲候補またはアンコール境界の相違があります。表示された推奨セットリストで転記しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;snapshot.existingCount=1;snapshot.targetId=allExpenses.find(x=>x.artist===artist&&normalizeDate(x.date)===date)?._id||null;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('転記処理エラー：'+String(e.message||e));apply.disabled=false;}};
   const more=add(footer,'button','追加調査','padding:8px 12px;margin-right:8px;cursor:pointer');
   more.onclick=async()=>{if(document.getElementById('setoliTransferBtn').disabled)return;document.getElementById('setoliArtist').value=artist;document.getElementById('setoliDate').value=date;more.disabled=true;more.textContent='追加調査中…';await fetchSetoliAndTransfer(true);more.disabled=false;more.textContent='追加調査';if([...document.querySelectorAll('dialog[open]')].some(d=>d!==dialog))dialog.close();};
   const close=add(footer,'button','閉じる','padding:8px 24px;border:1px solid #515966;border-radius:6px;background:#303640;color:#e2e5e9;cursor:pointer');close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});document.body.append(dialog);dialog.showModal();
@@ -5211,7 +5275,7 @@ async function fetchSetoliAndTransfer(additional=false){
      }catch{cached.officialStatus='公式照合の通信・解析失敗';}finally{clearTimeout(timer);}
     }
     try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(cached));}catch{}
-    showSavedSearchResult(cached);status.textContent=cached.cacheReview?'保存済み結果を再比較しました（新規検索0回）。曲目相違を確認し、必要なら追加調査してください。':'保存済み結果で比較成立（公開サイトへの新規検索0回）。追加調査もできます。';return;
+    showSavedSearchResult(cached);status.textContent=cached.cacheReview?'保存済み結果を再比較しました（新規検索0回）。比較根拠を確認し、必要なら追加調査してください。':'保存済み結果で比較成立（公開サイトへの新規検索0回）。追加調査もできます。';return;
    }
   }
   if(host&&!workflowConnected()){if(resumeId335)return;await startWorkflowLogin();}
@@ -5244,7 +5308,7 @@ async function fetchSetoliAndTransfer(additional=false){
     const key=setoliOfficialArtistKey(artist);
     const p=key==='乃木坂'?await fetchOfficialNogizakaPerformance(date,official):key==='BUMP'?await fetchOfficialBumpPerformance(date):key==='小田和正'?await fetchOfficialOdaPerformance(date):null;
     if(!p)return null;
-    return {liveName:key==='乃木坂'&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(p.liveName||'')?'':p.liveName||'',venue:p.venue||'',prefecture:p.prefecture||'',url:p.url||''};
+    return {officialLogoUrl:p.officialLogoUrl||'',logoSource336:p.logoSource336,visual336:p.visual336,liveName:key==='乃木坂'&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(p.liveName||'')?'':p.liveName||'',venue:p.venue||'',prefecture:p.prefecture||'',url:p.url||''};
    }catch(e){officialInfo335='公式照合の通信・解析失敗';return null;}})(),
    new Promise(resolve=>{officialTimer=setTimeout(()=>{officialInfo335='公式照合の時間超過';resolve(null);},45000);})
   ]);
