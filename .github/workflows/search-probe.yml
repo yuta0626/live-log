@@ -1,8 +1,6 @@
 name: Public search smoke test
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/search-probe.yml']
 permissions:
   contents: read
 jobs:
