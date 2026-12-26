@@ -178,6 +178,16 @@ def normalized_rows328(sources,artist='',catalogue=()):
             rows.append(t);indices.append(i);encore=encore or next_encore
         if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
         parsed.append((host,rows,boundary,x,indices))
+    # The publisher may have split a title into adjacent list items at a Japanese comma.
+    before336=[(h,list(a),b) for h,a,b,x,ix in parsed]
+    for k,(h,a,b,x,ix) in enumerate(parsed):
+        for i,(left,right) in enumerate(zip(a,a[1:])):
+            joined=left+'、'+right
+            if joined not in cat or left in cat or right in cat or b==i+1:continue
+            fixed=a[:i]+[joined]+a[i+2:]
+            boundary=b-(i<b) if b is not None else None
+            if any(oh!=h and row==fixed and (None in (boundary,ob) or boundary==ob) for oh,row,ob in before336):
+                parsed[k]=(h,fixed,boundary,x,ix[:i+1]+ix[i+2:]);break
     # Expand only when a different dated source contains exactly those adjacent entries.
     # Keep the raw index for each entry; one medley label may map to two positions.
     original=[(h,list(a),b) for h,a,b,_,_ in parsed]
@@ -336,7 +346,7 @@ def review_ready330(sources,artist='',catalogue=()):
 
 def direct_candidate330(source,names,date):
     method=source.get('discoveryMethod','')
-    if method in ('verified-link-hint','verified-multi-date-hint','dated-list-row','livevault-tour-date','annual-wiki'):return True
+    if method in ('verified-tour-hint','verified-link-hint','verified-multi-date-hint','dated-list-row','livevault-tour-date','annual-wiki'):return True
     if source.get('discoveryOnly'):return False
     text=norm(source.get('title','')+' '+u.urlsplit(source['url']).path)
     artist=any(key(n) in key(text) for n in names if key(n))
@@ -962,3 +972,33 @@ def dated_list336(body,date,artist_evidence,catalogue):
         if len(paths.get(len(parts),[]))!=1:return []
         result.append(songs+paths[len(parts)][0])
     return result if len(result)==1 else []
+
+def check_archive336(body,date,reference):
+    """Check the dated archive in memory; do not persist its song list or add a vote."""
+    import html
+    expected=f'https://nogi-db.com/ja/lives/{date}-1'
+    if not reference or not re.search(r'<link\b[^>]*rel="canonical"[^>]*href="'+re.escape(expected)+r'"',body):return '公演URL未確認'
+    if not re.search(r'<title>[^<]+乃木坂アーカイブ</title>',body):return '掲載元未確認'
+    sizes=set(map(int,re.findall(r'セットリスト（全(\d+)曲）',body)))
+    rows=list(re.finditer(r'<span\b[^>]*>\s*(\d{1,3})</span>\s*<span title="([^"]+)"[^>]*>',body))
+    if not rows or sizes!={len(rows)} or any(int(m[1])!=i for i,m in enumerate(rows,1)):return '曲番号・総数未確認'
+    boundary=next((i for i in range(1,len(rows)) if '>アンコール</span>' in body[rows[i-1].end():rows[i].start()]),None)
+    titles=[html.unescape(m[2]) for m in rows]
+    def plain(t):return re.sub(r'\s+','',norm(t)).replace('剝','剥')
+    ref=reference['songs']
+    match=[plain(t) for t in titles]==[plain(t.removeprefix('(EN)')) for t in ref]
+    en=next((i for i,t in enumerate(ref) if t.startswith('(EN)')),None)
+    return f'{len(rows)}曲・同期CSVと'+('全曲順一致' if match else '曲順または表記に差')+('・境界一致' if boundary is not None and boundary==en else '・境界要確認')+'（独立票外）'
+
+def tour_links336(body,base,tour,names,date):
+    if not tour or not any(key(name) in key(tour) for name in names):return
+    title=key(re.sub(r'20\d\d|tour|live|ツアー|ライブ','',norm(tour)))
+    for name in names:title=title.replace(key(name),'')
+    if len(title)<4:return
+    p=Links();p.feed(body)
+    for href,label in p.links:
+        url=canonical(u.urljoin(base,href))
+        if not url or noise333(url) or u.urlsplit(url).hostname!=u.urlsplit(base).hostname or url_key(url)==url_key(base):continue
+        if title not in key(label) or not re.search('セトリ|セットリスト|set.?list',label,re.I):continue
+        if mismatched_date(label,date) or excluded_source330({'title':label}):continue
+        yield dict(url=url,title=label[:160],searchRelevance=132,discoveryMethod='verified-tour-hint',discoveredFrom=base)

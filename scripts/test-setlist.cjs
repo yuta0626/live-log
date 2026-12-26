@@ -501,3 +501,11 @@ if(process.env.REPLAY335){
  assert.ok(!find('乃木坂46','/tour/logo.png').officialLogoUrl);
  console.log('336 repeat hold, partial agreement and event-specific logo passed');
 }
+{
+ const s=['裸足でSummer','日常','ごめんね、スムージー','羽根の記憶','空扉','制服のマネキン','(EN)ハウス！'];
+ const pages=[s,[...s.slice(0,2),'ごめんね','スムージー',...s.slice(3)]].map((songs,i)=>({songs,eligibleForOrderComparison:true,url:'https://site'+i+'.example/'}));
+ const result=p326.catalogueCompare305({sources:pages},'乃木坂');
+ assert.equal(result.recommendation?.encoreStartIndex,6);
+ assert.equal(result.sources[1].registeredSongs[2],'ごめんね、スムージー');
+ assert.equal(p326.catalogueCompare305({sources:pages.slice(1)},'乃木坂').sources[0].registeredSongs.length,8);
+}

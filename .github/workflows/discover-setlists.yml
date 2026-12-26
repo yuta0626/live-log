@@ -936,8 +936,10 @@ jobs:
                   subprocess.run(['git','restore','--worktree',str(path)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
           # Stop starting new requests when consensus is reached; finish already in-flight
           # sources and recheck, so a late conflicting result cannot be silently discarded.
-          from setlist_discovery import conflict_terms329
+          from setlist_discovery import conflict_terms329,tour_links336,check_archive336
           compared336=()
+          archive_check336=''
+          tour=''
           while cursor<len(queue) or parallel.pending:
               deadline_reached=time.monotonic()+15>=discovery_deadline
               if deadline_reached:
@@ -964,6 +966,9 @@ jobs:
               current336=tuple((z['url'],len(z['songs'])) for z in sources if z.get('songs') and z.get('eligibleForOrderComparison'))
               if not deadline_reached and not strict and not review and current336!=compared336:
                   compared336=current336
+                  if csv335 and not archive_check336 and any(n>=6 and n!=len(csv335['songs']) for url,n in current336):
+                      archive_check336='照合待ち'
+                      enqueue(dict(url=f'https://nogi-db.com/ja/lives/{date}-1',title=f'{search_name} {date} セットリスト',discoveryOnly=True,discoveryMethod='dated-list-row',searchRelevance=150))
                   terms=conflict_terms329([*sources,csv335] if csv335 else sources,artist,catalogue)
                   for term in terms:
                       for site in sorted({urllib.parse.urlsplit(z['url']).hostname for z in sources if z.get('discoveryMethod')=='site-search'}):
@@ -1040,6 +1045,12 @@ jobs:
                       source.update(rawHits333=len(json.loads(body).get('results',[])),engineHits=len(links),fetchStatus='検索API応答',fetchDetail=f'関連リンク {len(links)}件')
                       for child in links:enqueue(child)
                       continue
+                  if host=='nogi-db.com':
+                      archive_check336=check_archive336(body,date,csv335)
+                      source['fetchDetail']=archive_check336
+                      continue
+                  if tour and source.get('discoveryOnly') and kind=='text/html':
+                      for child in tour_links336(body,target,tour,names,date):enqueue(child)
                   for child in year_links336(body,target,date,names):enqueue(child)
                   for child in discover_links(body,kind,target,names,date,source.get('discoveryOnly',False)):
                       enqueue(child)
@@ -1388,6 +1399,7 @@ jobs:
                   source['fetchStatus']=type(e).__name__
                   source['fetchDetail']=failure_kind329(e)
               finally:
+                  if host=='nogi-db.com' and archive_check336=='照合待ち':archive_check336=source.get('fetchStatus','取得失敗')
                   if source.get('refreshPartial330'):
                       source['eligibleForOrderComparison']=False
                       source['siteParserDiagnostic']='再抽出未成立・以前の断片を参考表示'
@@ -1682,7 +1694,7 @@ jobs:
           typo_evidence=[]
           sufficient_consensus(sources,artist,catalogue,typo_evidence)
           remember_typos(data,artist,date,typo_evidence)
-          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(indexLink336=bool(lookup.get('paths',{}).get(artist+'|'+str(date))),prior336=any(x.get('artist')==artist and x.get('date')==str(date) for x in search_history),searchStarted335=datetime.datetime.fromtimestamp(time.time()-(time.monotonic()-start),datetime.timezone.utc).isoformat(),csvChecked335=bool(csv335),mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),resumed=len(search_history)>len(history.get('searches',[])),engineQueries=sum(x.get('discoveryMethod')=='engine-query' and bool(x.get('fetchStatus')) and not x.get('reusedPriorAttempt') for x in sources),engineHits=sum(x.get('engineHits',0) for x in sources if not x.get('reusedPriorAttempt')),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
+          data['searches'].append(dict(searchedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),tourSE332=tour_se332(search_history,artist,date,official_performance),typoCorrections=typo_evidence,artist=artist,date=str(date),requestId=os.environ.get('REQUEST_ID',''),discoveryStats=dict(archiveCheck336=archive_check336,indexLink336=bool(lookup.get('paths',{}).get(artist+'|'+str(date))),prior336=any(x.get('artist')==artist and x.get('date')==str(date) for x in search_history),searchStarted335=datetime.datetime.fromtimestamp(time.time()-(time.monotonic()-start),datetime.timezone.utc).isoformat(),csvChecked335=bool(csv335),mode='quota-free',serpApiRequests=0,httpRequests=access.requests,discovered=len(sources),remaining=sum(not x.get('fetchStatus') for x in sources),timeLimited=timed_out,stopReason=stop_reason,consensusAt=consensus_at,cacheHits=access.cache_hits,savedRowsReused=saved_rows_reused,savedDiscoveryReused=saved_discovery_reused,savedAttemptsReused=saved_attempts_reused,deferredIrrelevant=deferred_irrelevant,deferredGeneric=deferred_generic,freshPages=fresh_pages,reviewReadySeconds=review_seconds,consensusSeconds=ready_seconds,networkSeconds=round(access.network_seconds,2),parseSeconds=round(parse_seconds,2),comparisonSeconds=round(comparison_seconds,2),resumed=len(search_history)>len(history.get('searches',[])),engineQueries=sum(x.get('discoveryMethod')=='engine-query' and bool(x.get('fetchStatus')) and not x.get('reusedPriorAttempt') for x in sources),engineHits=sum(x.get('engineHits',0) for x in sources if not x.get('reusedPriorAttempt')),checkpointsSaved=checkpoints_saved,parallelWorkers=6,elapsedSeconds=round(time.monotonic()-start,1),deferred404=deferred_404,extendedSearch=extended_search),sources=sources,successfulUrls=(cached+[dict(url=x['url'],title=x.get('title',''),successfulUrl=True) for x in sources if not x.get('dateScopeUnverified') and x.get('qualityStatus')=='candidate: completeness unverified' and not any(y['url']==x['url'] for y in cached)]),comparison=comparison,normalizedComparison=normalized_comparison,pairwiseAlignment=pairwise,recommendation=recommendation,officialPerformance=official_performance,officialStatus=official_status,officialTrace=official_trace,fallbackPerformance=fallback))
           path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           print('Candidate URLs:',len(sources))
           PY

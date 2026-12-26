@@ -4864,6 +4864,17 @@ let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜
  for(const {row,seq,en} of rawPeers336){
   if(!row.unmatchedSongs.length)continue;
   const peers=rawPeers336.filter(x=>hostKey(x.row)!==hostKey(row));
+  for(let i=0;i+1<seq.length;i++){
+   const left=seq[i],right=seq[i+1];
+   if(title(left)||title(right)||en===i+1)continue;
+   const joined=title(left+'、'+right);
+   if(!joined||key336(joined)!==key336(left+'、'+right))continue;
+   const fixed=[...seq.slice(0,i),joined,...seq.slice(i+2)],boundary=en==null?null:en-Number(i<en);
+   if(!peers.some(p=>JSON.stringify(p.seq)===JSON.stringify(fixed)&&(boundary==null||p.en==null||p.en===boundary)))continue;
+   row.annotationCorrections.push({from:left+' ／ '+right,to:joined,reason:'台帳の読点・別サイト全曲順一致'});
+   row.registeredSongs=fixed;row.encoreStartIndex=boundary;row.unmatchedSongs=fixed.filter(t=>!title(t));break;
+  }
+  if(row.registeredSongs.length!==seq.length)continue;
   const patched=[];
   let expanded=false;
   for(const [i,t] of seq.entries()){
@@ -5070,6 +5081,7 @@ function showSavedSearchResult(snapshot){
   for(const x of sources.filter(x=>x.discoveryMethod==='engine-query'))add(diag,'div','Mwmbl 応答 '+(x.rawHits333??'未記録')+'件 ／ 関連URL '+(x.engineHits??'未記録')+'件');
   add(diag,'div',(snapshot.cacheReplay?'保存資料の再比較':'検索結果')+' ／ '+(result.csvStatus335||'同期CSV照合記録なし'));
   const scan336=result.discoveryStats;
+  if(scan336?.archiveCheck336)add(diag,'div','乃木坂アーカイブ照合 '+scan336.archiveCheck336);
   if(scan336?.prior336!=null)add(diag,'div','検索時の履歴 '+(scan336.prior336?'あり':'なし')+' ／ 日付別URL索引 '+(scan336.indexLink336?'あり':'なし'));
   for(const x of visibleSources){
    const why=x.comparisonExclusion||x.siteParserDiagnostic||x.fetchDetail||(x.dateScopeUnverified?'対象日・出演者未確定':x.partialExtraction328?'部分取得':x.songs?.length?(x.eligibleForOrderComparison?(x.encoreStartIndex==null?'境界未確認':'曲順比較候補'):'補助資料'):x.discoveryOnly?'探索用ページ':x.parseStatus||'曲目抽出なし');

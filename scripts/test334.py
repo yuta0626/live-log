@@ -77,3 +77,10 @@ assert len(next_day)==1 and 'songs' not in next_day[0]
 assert dated_list336('<title>Test</title><p><strong>2024年08月02日</strong></p><ol><li>前日</li></ol>'+ol,date,scope,['a、b','c'])
 tour_pattern=eval(next(line.split('=',1)[1] for line in code.splitlines() if line.strip().startswith('tour_pattern=')))
 assert re.search(tour_pattern,'2024/8/3(土) 愛知公演 テストホール\nOPEN 17:00').group('venue')=='テストホール'
+from setlist_discovery import check_archive336,tour_links336
+split336=[dict(url='https://one.example/',eligibleForOrderComparison=True,songs=['a','b','c','d','e','(EN)f']),dict(url='https://two.example/',eligibleForOrderComparison=True,songs=['a','b、c','d','e','(EN)f'])]
+assert normalized_rows328(split336,'Test',['b、c'])[0][1]==['a','b、c','d','e','f']
+assert normalized_rows328(split336,'Test',['b、c','b'])[0][1][1]=='b'
+assert normalized_rows328(split336[:1],'Test',['b、c'])[0][1][1]=='b'
+assert list(tour_links336('<a href="/abc">Blue Horizon 全公演セトリ</a>','https://site.example/','Test TOUR 2024 Blue Horizon',['Test'],date))
+assert not list(tour_links336('<a href="/abc">別のツアー セトリ</a>','https://site.example/','Test TOUR 2024 Blue Horizon',['Test'],date))
