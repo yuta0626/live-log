@@ -7,6 +7,9 @@ on:
       - 'scripts/setlist_discovery.py'
       - 'scripts/test-setlist-discovery.py'
       - 'scripts/test-setlist.cjs'
+      - 'scripts/index334.py'
+      - 'scripts/test334.py'
+      - 'scripts/test-receive334.cjs'
       - 'index.html'
   workflow_dispatch:
 permissions:
@@ -127,5 +130,5 @@ jobs:
           SAVED_REPLAY=/tmp/livelog-saved-replay.json python scripts/test-setlist-discovery.py
           python scripts/test334.py
           node scripts/test-receive334.cjs
-          INDEX334=data/live-index334.json SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
+          REPLAY335=verify INDEX334=data/live-index334.json SAVED_REPLAY=/tmp/livelog-saved-replay.json node scripts/test-setlist.cjs
 

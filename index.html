@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.334</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.335</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1376,7 +1376,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 #globalPhotoCollage img.photo-one-way{content-visibility:auto;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:5px!important;box-shadow:0 2px 5px #0003!important}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.334</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.335</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -3429,7 +3429,7 @@ async function fetchSakamichiSnapshot(){
   sakamichiSnapshotPromise=(async()=>{
    const url='./data/sakamichi-nsetlist.csv?v='+Date.now();
    setoliDiag('Sakamichi Universe同期データ取得','GitHub Actionsが取得した公開CSVをLIVE LOGと同じサイト内から読み込みます。');
-   const response=await fetch(url,{cache:'no-store'});
+   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
    setoliDiag('Sakamichi Universe同期データ取得','GitHub保存CSV HTTP '+response.status);
    if(!response.ok)throw new Error('GitHubに保存したSakamichi Universe CSVを取得できません（HTTP '+response.status+'）。同期処理とPages公開状態を確認してください。');
    const csv=await response.text();
@@ -4688,6 +4688,12 @@ function normalizeSourceRows328(rows,artist,host,result={}){
   row.registeredSongs=keep;row.excludedSongs.push(...removable);row.unmatchedSongs=row.unmatchedSongs.filter(t=>!removable.includes(t));
   for(const t of removable)row.annotationCorrections.push({from:t,to:'SE（比較対象外）',reason:'明示SE＋別2サイトの全曲集合一致・曲順は未確認'});
  }
+ for(const row of rows){
+  const a=row.registeredSongs;
+  if(!a.length||a.length>=6||row.encoreStartIndex!=null)continue;
+  const support=new Set(originals.filter(x=>host(x)!==host(row)&&x.registeredSongs.length>=6&&a.every((t,i)=>x.registeredSongs[i]===t)).map(host));
+  if(support.size>=2)row.partialExtraction328=true;
+ }
  // A strict prefix without encore is a suspected extraction fragment, not a vote.
  for(const row of originals){
   const a=row.registeredSongs;
@@ -4768,6 +4774,15 @@ function catalogueCompare305(result,artist){
  const hostKey=source=>{try{return new URL(source.resolvedUrl||source.url).hostname.replace(/^www\./,'');}catch{return '';}};
  const rows=(result.sources||[]).map(source=>{
   let raw=rawRows(source);
+  if(hostKey(source)==='idoldays.jp'&&source.parseMethod==='site-scoped-list'&&!source.diagnosticSequence&&raw.length>=6){
+   const numbered=raw.map((x,i)=>{
+    const t=String(x.title).replace(/^\(EN\)\s*/i,''),n=String(i+1);
+    if(!t.startsWith(n))return null;
+    const song=t.slice(n.length).replace(/YouTube\s*↗\s*\(外部サイト\)$/,'').trim();
+    return song?{...x,title:song}:null;
+   });
+   if(numbered.every(Boolean))raw=numbered;
+  }
   if(hostKey(source)==='livevault.jp'){
    let main=0,en=0;
    const numbered=raw.map(x=>{const m=String(x.title).normalize('NFKC').replace(/^\(EN\)\s*/i,'').match(/^(E)?(\d{1,2})[.\s、:：-]*(.+)$/i);if(!m)return null;const expected=m[1]?++en:++main;return Number(m[2])===expected?{...x,title:m[3].trim(),encore:!!m[1]||x.encore}:null;});
@@ -4777,10 +4792,15 @@ function catalogueCompare305(result,artist){
   const songs=[],excluded=[],unmatched=[],annotationCorrections=[],explicitSE=[];let encore=false,encoreStartIndex=null;const numberedMarkers=[];
   for(const [rawIndex,x] of raw.entries()){if(x.encore)encore=true;
    if(!title(x.title)){
-    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|[0-9・、~]+期生|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
+    const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
     const peer=base!==x.title&&/\((?:c|センター|歌唱|出演)\s*:/i.test(String(x.title).normalize('NFKC'))&&(result.sources||[]).some(y=>hostKey(y)&&hostKey(y)!==hostKey(source)&&y.eligibleForOrderComparison&&!y.dateScopeUnverified&&!y.sourceOriginHost&&!exclusion330(y)&&y.songs?.length===raw.length&&exactComparisonSongKey(y.songs[rawIndex])===exactComparisonSongKey(base));
     const known=base!==x.title&&(title(base)||(peer&&base));
     if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}
+   }
+   if(!title(x.title)){
+    const clean=String(x.title).normalize('NFKC').replace(/\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$/i,'').trim();
+    const matched=clean!==x.title&&title(clean);
+    if(matched){annotationCorrections.push({from:x.title,to:matched,reason:'台帳一致・演奏形式'});x.title=matched;}
    }
    const enAnnotation=encoreAnnotation330(x.title,artist);
    if(enAnnotation){encore=true;annotationCorrections.push({from:x.title,to:enAnnotation.title,reason:'台帳一致・明示アンコール'});x.title=enAnnotation.title;}
@@ -4907,11 +4927,26 @@ function showSavedSearchResult(snapshot){
   add(dialog,'p',artist+' ／ '+date+(result.showHint332?' ／ 表題条件 '+result.showHint332:''),'margin:0 0 8px');
   add(dialog,'p',rec?.songs?.length?'推奨 '+rec.songs.length+'曲 ／ 比較支持 '+rec.supportCount+'サイト':'推奨セトリを選定できませんでした。','font-weight:bold;font-size:17px;margin:0 0 16px');
   add(dialog,'div','曲目取得 '+hostCount(x=>x.songs?.length)+'サイト ／ 部分取得の疑い '+hostCount(x=>x.partialExtraction328)+'サイト');
+  for(const x of result.sources||[]){
+   const b=x.registeredSongs;
+   if(!b?.length||x.partialExtraction328||!x.eligibleForOrderComparison||x.dateScopeUnverified)continue;
+   const a=rec?.songs||result.sources.find(y=>y.eligibleForOrderComparison&&!y.partialExtraction328&&!y.dateScopeUnverified&&y.registeredSongs?.length)?.registeredSongs;
+   if(!a)continue;
+   let i=0;while(i<a.length&&a[i]===b[i])i++;
+   if(i<a.length||b.length>a.length)add(dialog,'div',String(x.url||'').split('/')[2]+' ／ '+(rec?'推奨':'先頭の比較資料')+'との最初の相違 '+(i+1)+'曲目「'+(a[i]||'終了')+'」／「'+(b[i]||'終了')+'」');
+  }
+  add(dialog,'div','全曲順の比較対象 '+hostCount(x=>x.eligibleForOrderComparison&&!x.comparisonExclusion&&!x.dateScopeUnverified&&!x.sourceOriginHost&&!x.partialExtraction328&&x.registeredSongs?.length>=6)+'サイト（完全性は照合結果を参照）');
+  if(result.csvStatus335)add(dialog,'div',result.csvStatus335);
   if(!rec)add(dialog,'p',hostCount(x=>x.songs?.length)?'全曲順の支持が不足、または複数候補が競合しています。':'対象公演の曲目を取得できませんでした。サイト別の取得状況を確認してください。','color:#e8c38a');
   if(snapshot.recompared)add(dialog,'p','保存済み曲目から再比較しました（外部再検索なし'+(snapshot.recompareMs331!=null?'・'+snapshot.recompareMs331+'ms':'')+'）。','color:#9bd6ae');
-  if(snapshot.cacheReplay)add(dialog,'p','今回の公開HTTP取得 0回 ／ 保存済み公演を再利用（追加調査で再検索可能）','color:#9bd6ae');
+  if(snapshot.cacheReplay)add(dialog,'p','セトリの新規探索 0回 ／ 保存済み公演を再利用（索引・同期CSV・公式照合を除く）（追加調査で再検索可能）','color:#9bd6ae');
   if(result.discoveryStats){
    const d=result.discoveryStats;
+   if(d.timing335){
+    const timing=add(dialog,'details','');add(timing,'summary','受信・処理時間の内訳'+(snapshot.cacheReplay?'（保存時）':''));
+    for(const [label,value] of Object.entries(d.timing335))if(Number.isFinite(value))add(timing,'div',label+' '+value.toFixed(1)+'秒');
+    if(d.runId334)add(timing,'div','Actions #'+d.runId334);
+   }
    if(d.engineQueries!=null)add(dialog,'div',(snapshot.cacheReplay?'保存時の':'')+'検索API '+d.engineQueries+'回 ／ 関連リンク '+d.engineHits+'件 ／ 途中保存からの再開 '+(d.resumed?'あり':'なし'));
    if(d.displaySeconds333!=null)add(dialog,'div',(snapshot.cacheReplay?'保存時の':'')+'公式照合完了まで '+d.displaySeconds333+'秒（起動受付後）');
    if(d.elapsedSeconds!=null)add(dialog,'p','取得所要時間 '+d.elapsedSeconds+'秒（'+(snapshot.cacheReplay?'保存時':'今回')+'）','color:#b4bbc5');
@@ -5068,16 +5103,16 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.334\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.335\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.334\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.335\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
   const saveFeedback=message=>{outcome.textContent=message;snapshot.transferFeedback=message;try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(snapshot));}catch(e){outcome.textContent+='\n結果ログの再表示用保存に失敗しました。';}};
   const metadataOnly=()=>{try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim(),true);document.getElementById('setoliStatus').textContent=message;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('公式情報更新エラー：'+String(e.message||e));}};
-  const apply=add(footer,'button','転記する','padding:8px 12px;margin-right:8px;cursor:pointer');
-  if(rec?.completenessWarning)apply.disabled=true;
+  const apply=add(footer,'button',rec?.songs?.length&&rec.supportCount>=2?'転記する':'公演情報のみ更新','padding:8px 12px;margin-right:8px;cursor:pointer');
+  if(rec?.completenessWarning||(!rec?.songs?.length&&!officialResult?.liveName&&!snapshot.fallbackPerformance?.liveName))apply.disabled=true;
   apply.onclick=()=>{if(!rec?.songs?.length||rec.supportCount<2){metadataOnly();return;}if((rec.extraCandidates?.length||rec.unmatchedSongs?.length||rec.encoreConflict)&&!confirm('未照合曲・追加曲候補またはアンコール境界の相違があります。表示された推奨セットリストで転記しますか？'))return;apply.disabled=true;try{const message=commitSearchTransfer290(snapshot,logoInput.value.trim());document.getElementById('setoliStatus').textContent=message;snapshot.existingCount=1;snapshot.targetId=allExpenses.find(x=>x.artist===artist&&normalizeDate(x.date)===date)?._id||null;saveFeedback('転記結果：'+message);}catch(e){saveFeedback('転記処理エラー：'+String(e.message||e));apply.disabled=false;}};
   const more=add(footer,'button','追加調査','padding:8px 12px;margin-right:8px;cursor:pointer');
   more.onclick=async()=>{if(document.getElementById('setoliTransferBtn').disabled)return;document.getElementById('setoliArtist').value=artist;document.getElementById('setoliDate').value=date;more.disabled=true;more.textContent='追加調査中…';await fetchSetoliAndTransfer(true);more.disabled=false;more.textContent='追加調査';if([...document.querySelectorAll('dialog[open]')].some(d=>d!==dialog))dialog.close();};
@@ -5112,7 +5147,8 @@ async function reopenHistorical326(){
   if(saved)saved.tourSE332=tourEvidence332(saved,data.searches);
   if(!saved)throw Error('保存済みの曲目がありません。必要に応じて転記から検索してください。');
   const current=allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date);
-  const snapshot=recompareSaved326({artist,date,result:scope332(saved,hint),officialResult:saved.officialPerformance,officialStatus:saved.officialStatus,officialTrace:saved.officialTrace,fallbackPerformance:saved.fallbackPerformance,existingCount:current.length,targetId:current[0]?._id||null});
+  const event=artist==='乃木坂'?attachSchedule333(saved,await fetchSakamichiSnapshot().catch(()=>[]),hint):saved;
+  const snapshot=recompareSaved326({artist,date,result:scope332(event,hint),officialResult:saved.officialPerformance,officialStatus:saved.officialStatus,officialTrace:saved.officialTrace,fallbackPerformance:saved.fallbackPerformance,existingCount:current.length,targetId:current[0]?._id||null});
   showSavedSearchResult({...snapshot,cacheReplay:true});status.textContent='保存済み結果を再比較しました。外部検索は行っていません。';
  }catch(e){status.textContent=String(e.message||e);}
  finally{button.disabled=false;}
@@ -5130,6 +5166,8 @@ async function fetchSetoliAndTransfer(additional=false){
  const key='liveLogPending334:'+artist+'|'+date;
  const pending=()=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}};
  let job=pending(),started334;
+ const resumeId335=arguments[1];
+ if(resumeId335&&job?.id!==resumeId335){button.disabled=false;return;}
  const clearJob=()=>{if(job&&pending()?.id===job.id)localStorage.removeItem(key);};
  const requestedHint=document.getElementById('showHint332')?.value.trim()||'';
  try{
@@ -5150,27 +5188,38 @@ async function fetchSetoliAndTransfer(additional=false){
      if(saved&&(!data.schedule?.[date]?.length||artist!=='乃木坂'))cached=cachedSnapshot327({artist,date,result:scope332(saved,hint),officialResult:saved.officialPerformance,officialStatus:saved.officialStatus,officialTrace:saved.officialTrace,fallbackPerformance:saved.fallbackPerformance},artist,date,current);
     }
    }
+   if(!cached&&index?.searches?.some(x=>x.date===date&&resolveLivelogArtist(x.artist)!==artist&&x.sources?.some(y=>y.songs?.length))&&!index.searches.some(x=>x.date===date&&resolveLivelogArtist(x.artist)===artist&&x.sources?.some(y=>y.songs?.length))){
+    const others=[...new Set(index.searches.filter(x=>x.date===date&&resolveLivelogArtist(x.artist)!==artist&&x.sources?.some(y=>y.songs?.length)).map(x=>x.artist))];
+    if(!confirm('同日に'+others.join('・')+'の曲目があります。入力した「'+artist+'」で検索を続けますか？')){status.textContent='アーティストと公演日をご確認ください。実績は未変更です。';return;}
+   }
    if(!cached&&artist==='乃木坂'&&!hint&&index?.schedule?.[date]?.length){
     const rows=await fetchSakamichiSnapshot().catch(()=>[]);
-    const saved=index?.searches?.find(x=>x.artist===artist&&x.date===date);
+    const saved=[...(index.searches||[])].reverse().find(x=>resolveLivelogArtist(x.artist)===artist&&x.date===date&&x.sources?.some(y=>y.songs?.length));
     if(saved&&rows.some(x=>x.livedate===date)){
      const result=attachSchedule333(saved,rows,hint);
+     result.csvStatus335=result.sources.some(x=>x.parseMethod==='schedule-csv')?'同期CSV照合済み':'同期CSVは公演区分・連番を要確認';
      cached=cachedSnapshot327({artist,date,result,officialResult:saved.officialPerformance,fallbackPerformance:saved.fallbackPerformance},artist,date,current);
     }
    }
    if(cached){
     if(artist==='乃木坂'&&!cached.officialResult?.liveName){
-     try{cached.officialResult=await fetchOfficialNogizakaPerformance(date,{artist,date,liveName:'',venue:'',prefecture:''})||cached.officialResult;}catch{}
+     let timer;
+     try{
+      cached.officialStatus='公式一覧・詳細から対象公演を特定できず';
+      cached.officialResult=await Promise.race([fetchOfficialNogizakaPerformance(date,{artist,date,liveName:'',venue:'',prefecture:''}),
+       new Promise(resolve=>{timer=setTimeout(()=>{cached.officialStatus='公式照合の時間超過';resolve(null);},12000)})])||cached.officialResult;
+     }catch{cached.officialStatus='公式照合の通信・解析失敗';}finally{clearTimeout(timer);}
     }
     try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(cached));}catch{}
     showSavedSearchResult(cached);status.textContent=cached.cacheReview?'保存済み結果を再比較しました（新規検索0回）。曲目相違を確認し、必要なら追加調査してください。':'保存済み結果で比較成立（公開サイトへの新規検索0回）。追加調査もできます。';return;
    }
   }
-  if(host&&!workflowConnected())await startWorkflowLogin();
+  if(host&&!workflowConnected()){if(resumeId335)return;await startWorkflowLogin();}
   const started=Date.now();
   const submit=async()=>{
    job=pending();
    if(job)return;
+   if(resumeId335)throw Error('受信済み');
    const uuid=crypto.randomUUID();
    const requestId=additional===true?uuid.slice(0,14)+'8'+uuid.slice(15):uuid;
    started334=started;
@@ -5183,21 +5232,24 @@ async function fetchSetoliAndTransfer(additional=false){
   if(!job)await (globalThis.navigator?.locks?navigator.locks.request(key,submit):submit());
   if(job.hint!==requestedHint)throw Error('別の公演区分を検索中です。');
   job.confirmed=true;
+  const accepted335=Date.now();
   const requestId=job.id;
   additional=job.extra;
   const official={artist,date,liveName:'',venue:'',prefecture:''};
   let officialTimer;
-  const schedulePending=artist==='乃木坂'?fetchSakamichiSnapshot().catch(()=>[]):null;
+  let officialInfo335='公式一覧・詳細から対象公演を特定できず',csvError335=false;
+  const schedulePending=artist==='乃木坂'?fetchSakamichiSnapshot().catch(()=>{csvError335=true;return [];}):null;
   const officialPending=artist==='BUMP'?null:Promise.race([
    (async()=>{try{
     const key=setoliOfficialArtistKey(artist);
     const p=key==='乃木坂'?await fetchOfficialNogizakaPerformance(date,official):key==='BUMP'?await fetchOfficialBumpPerformance(date):key==='小田和正'?await fetchOfficialOdaPerformance(date):null;
     if(!p)return null;
     return {liveName:key==='乃木坂'&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(p.liveName||'')?'':p.liveName||'',venue:p.venue||'',prefecture:p.prefecture||'',url:p.url||''};
-   }catch(e){return null;}})(),
-   new Promise(resolve=>{officialTimer=setTimeout(()=>resolve(null),45000);})
+   }catch(e){officialInfo335='公式照合の通信・解析失敗';return null;}})(),
+   new Promise(resolve=>{officialTimer=setTimeout(()=>{officialInfo335='公式照合の時間超過';resolve(null);},45000);})
   ]);
   let result=null,progressText='';
+  let failures335=0,fetchMs335=0,completed335=0;
   let pollAt=0,readAt=0,run=null,delay=job.started<started?0:4000;
   while(Date.now()-started<12*60*1000){
    status.textContent=(progressText||'検索開始待ち・結果確認中')+' '+Math.floor((Date.now()-job.started)/1000)+'秒';
@@ -5211,7 +5263,8 @@ async function fetchSetoliAndTransfer(additional=false){
      else {run=null;pollAt=Date.now()+90000;}
     }catch{run=null;}
    }
-   if(run?.status==='completed'&&run.conclusion!=='success'){
+   if(run?.status==='completed'&&!completed335){completed335=Date.now();readAt=0;}
+   if(run?.status==='completed'&&run.conclusion&&run.conclusion!=='success'){
     clearJob();throw Error('GitHub Actions '+run.conclusion+'（実行 '+run.id+'）。実績は変更していません。');
    }
    if(run&&run.status!=='completed'){
@@ -5220,24 +5273,43 @@ async function fetchSetoliAndTransfer(additional=false){
    }
    progressText='検索結果の受信待ち';
    if(Date.now()<readAt)continue;
-   readAt=Date.now()+(run?15000:30000);
-   const res=host?await workflowRequest(host,'/result'):await fetch(api+'/contents/data/setlist-search-candidates.json?ref=main&t='+Date.now(),{headers:{...headers,Accept:'application/vnd.github.raw+json'},cache:'no-store'});
+   readAt=Date.now()+(run?10000:18000);
+   const readStart335=Date.now();
+   try{
+   const res=host?await workflowRequest(host,'/result'):await fetch(api+'/contents/data/setlist-search-candidates.json?ref=main&t='+Date.now(),{headers:{...headers,Accept:'application/vnd.github.raw+json'},cache:'no-store',signal:AbortSignal.timeout(45000)});
+   if(res.status>=500)throw new TypeError('結果配信サーバー応答 '+res.status);
    if(!res.ok){if(res.status===404)continue;const detail=await res.json().catch(()=>({}));const remaining=res.headers.get('x-ratelimit-remaining');throw new Error('結果取得失敗 HTTP '+res.status+(detail.message?'：'+detail.message:'')+(remaining==='0'?'（API利用回数上限）':''));}
    const data=await res.json();
+   failures335=0;
    result=data.searches?.find(x=>x.requestId===requestId&&x.artist===artist&&x.date===date);
    if(result){result.tourSE332=tourEvidence332(result,data.searches);break;}
    const progress=data.progress331?.find(x=>x.requestId===requestId);
    if(progress?.requestId===requestId){progressText='調査途中を保存：'+(progress.sources?.filter(x=>x.songs?.length).length||0)+'資料 ／ '+(progress.sources?.length||0)+'候補（完了待ち）';}
+   }catch(e){
+    if(!(e.name==='TypeError'||e.name==='TimeoutError'||e.httpStatus>=500))throw e;
+    failures335++;progressText='通信を再確認中（依頼を維持）';readAt=Date.now()+Math.min(60000,4000*2**Math.min(failures335,4));
+   }finally{fetchMs335+=Date.now()-readStart335;}
   }
   if(!result)throw Error('受信待ちを中断しました。'+(run?.status==='completed'?'処理完了・該当IDの結果未取得。':'検索が継続中の可能性があります。'));
   if(result.discoveryStats&&run)result.discoveryStats.runId334=run.id;
-  if(schedulePending)result=attachSchedule333(result,await Promise.race([schedulePending,new Promise(resolve=>setTimeout(()=>resolve([]),1500))]),requestedHint);
+  const received335=Date.now();
+  if(schedulePending){
+   const rows=await Promise.race([schedulePending,new Promise(resolve=>setTimeout(()=>resolve(null),4000))]);
+   if(rows)result=attachSchedule333(result,rows,requestedHint);
+   result.csvStatus335='同期CSV ／ '+(!rows?'待機時間超過':csvError335?'取得・解析失敗':!rows.some(x=>x.livedate===date)?'対象日の収録なし':result.sources.some(x=>x.parseMethod==='schedule-csv')?'照合済み':'公演区分または曲順の確認が必要');
+  }
   result=scope332(result,requestedHint);
   result={...result,...catalogueCompare305(result,artist)};
   if(result.discoveryStats)result.discoveryStats.clientWaitSeconds=Math.round((Date.now()-started)/100)/10;
   const rec=result.recommendation;
   status.textContent='公式公演情報を確認しています…';
   const officialResult=result.officialPerformance||await officialPending;
+  if(artist==='乃木坂'&&!officialResult)result.officialStatus=officialInfo335;
+  if(result.discoveryStats){
+   const d=result.discoveryStats;
+   const delta=(a,b)=>{const n=(new Date(a)-new Date(b))/1000;return n>=0?n:null;};
+   d.timing335={'起動要求':job.started===started?(accepted335-started)/1000:null,'Actions受付から検索開始（準備含む）':run?.created_at&&d.searchStarted335?delta(d.searchStarted335,run.created_at):null,'検索終了からActions完了（保存含む）':run?.updated_at&&result.searchedAt?delta(run.updated_at,result.searchedAt):null,'結果取得・読込累計':fetchMs335/1000,'結果受信から照合終了':(Date.now()-received335)/1000,'最初の依頼から照合終了（中断含む）':(Date.now()-job.started)/1000};
+  }
   if(result.discoveryStats)result.discoveryStats.displaySeconds333=Math.round((Date.now()-started)/100)/10;
   clearTimeout(officialTimer);
   const prepared=prepareComparison326(rec,artist);
@@ -5249,10 +5321,10 @@ async function fetchSetoliAndTransfer(additional=false){
     }
    }catch{}
   }
-  const snapshot={artist,date,result:{artist,date,showHint332:requestedHint,officialPerformance:result.officialPerformance,tourSE332:result.tourSE332||[],recommendation:rec,discoveryStats:result.discoveryStats,typoCorrections:result.typoCorrections,pairwiseAlignment:result.pairwiseAlignment,sources:(result.sources||[]).map(s=>({parseStatus:s.parseStatus,partialExtraction328:s.partialExtraction328,rawHits333:s.rawHits333,engineHits:s.engineHits,discoveryMethod:s.discoveryMethod,retry333:s.retry333,url:s.url,title:s.title,pageTitle:s.pageTitle,comparisonExclusion:s.comparisonExclusion,resolvedUrl:s.resolvedUrl,songs:s.songs,typoCorrections:s.typoCorrections,diagnosticSequence:s.diagnosticSequence,parseMethod:s.parseMethod,sourceOriginHost:s.sourceOriginHost,siteHistory:s.siteHistory,dateScopeUnverified:s.dateScopeUnverified,eligibleForOrderComparison:s.eligibleForOrderComparison,qualityStatus:s.qualityStatus,fetchStatus:s.fetchStatus,fetchDetail:s.fetchDetail,comparisonDetail:s.comparisonDetail,registeredSongs:s.registeredSongs,fetchSeconds:s.fetchSeconds,reusedSavedRows:s.reusedSavedRows,reusedDiscoveryLinks:s.reusedDiscoveryLinks,reusedPriorAttempt:s.reusedPriorAttempt,deferred330:s.deferred330}))},officialResult,officialStatus:result.officialStatus,officialTrace:result.officialTrace,fallbackPerformance:result.fallbackPerformance,prepared,targetId:allExpenses.find(x=>x.artist===artist&&normalizeDate(x.date)===date)?._id||null,existingCount:allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date).length};
-  try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(snapshot));}catch(e){status.textContent='検索結果の保存に失敗しました。';}
+  const snapshot={artist,date,result:{artist,date,csvStatus335:result.csvStatus335,showHint332:requestedHint,officialPerformance:result.officialPerformance,tourSE332:result.tourSE332||[],recommendation:rec,discoveryStats:result.discoveryStats,typoCorrections:result.typoCorrections,pairwiseAlignment:result.pairwiseAlignment,sources:(result.sources||[]).map(s=>({doubleEncoreRawIndex334:s.doubleEncoreRawIndex334,parseStatus:s.parseStatus,partialExtraction328:s.partialExtraction328,rawHits333:s.rawHits333,engineHits:s.engineHits,discoveryMethod:s.discoveryMethod,retry333:s.retry333,url:s.url,title:s.title,pageTitle:s.pageTitle,comparisonExclusion:s.comparisonExclusion,resolvedUrl:s.resolvedUrl,songs:s.songs,typoCorrections:s.typoCorrections,diagnosticSequence:s.diagnosticSequence,parseMethod:s.parseMethod,sourceOriginHost:s.sourceOriginHost,siteHistory:s.siteHistory,dateScopeUnverified:s.dateScopeUnverified,eligibleForOrderComparison:s.eligibleForOrderComparison,qualityStatus:s.qualityStatus,fetchStatus:s.fetchStatus,fetchDetail:s.fetchDetail,comparisonDetail:s.comparisonDetail,registeredSongs:s.registeredSongs,fetchSeconds:s.fetchSeconds,reusedSavedRows:s.reusedSavedRows,reusedDiscoveryLinks:s.reusedDiscoveryLinks,reusedPriorAttempt:s.reusedPriorAttempt,deferred330:s.deferred330}))},officialResult,officialStatus:result.officialStatus,officialTrace:result.officialTrace,fallbackPerformance:result.fallbackPerformance,prepared,targetId:allExpenses.find(x=>x.artist===artist&&normalizeDate(x.date)===date)?._id||null,existingCount:allExpenses.filter(x=>x.artist===artist&&normalizeDate(x.date)===date).length};
+  let saved335=true;try{localStorage.setItem('liveLogLastSearchResult277',JSON.stringify(snapshot));}catch(e){saved335=false;}
   showSavedSearchResult(snapshot);clearJob();
-  status.textContent='検索結果を受信しました。今回は確認のみで実績は変更していません。';
+  status.textContent=saved335?'検索結果を受信しました。今回は確認のみで実績は変更していません。':'結果受信済み。端末に結果ログを保存できませんでした。実績は変更していません。';
   }catch(e){
   status.textContent=String(e.message||e);
   if(!job?.confirmed&&e.httpStatus>=400&&e.httpStatus<500&&job?.started===started334)clearJob();
@@ -5268,7 +5340,7 @@ async function fetchSetoliAndTransfer(additional=false){
 const workflowOrigin='https://live-log-setlist.yutaitahashi26-f80.workers.dev';
 const workflowHostKey='liveLogWorker319',workflowSessionKey='liveLogSession319';
 async function workflowCall(host,path,params){
- const res=await fetch(host+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'error'});
+ const res=await fetch(host+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'error',signal:AbortSignal.timeout(45000)});
  if(res.status===401){
   if(params.session===localStorage.getItem(workflowSessionKey)){localStorage.removeItem(workflowSessionKey);updateWorkflowButton();}
   throw Error(path==='/login'?'本人確認に失敗しました。GitHubのアカウントを確認してください。':'連携が失効しました。もう一度「転記」を押してください。');
@@ -5436,6 +5508,22 @@ concertDateField.addEventListener('mousedown',event=>{
 ['setoliArtist','setoliDate'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rememberSetoliArtist(document.getElementById('setoliArtist').value);fetchSetoliAndTransfer();}}));
 refreshSetoliArtistOptions();
 document.getElementById('setoliTransferBtn').addEventListener('click',fetchSetoliAndTransfer);
+// Resume a matching request only. Never start a new job from a page lifecycle event.
+function reconnect335(){
+ try{
+  const a=document.getElementById('setoliArtist'),d=document.getElementById('setoliDate'),h=document.getElementById('showHint332');
+  const keys=Object.keys(localStorage).filter(k=>k.startsWith('liveLogPending334:'));
+  if(!a.value&&!d.value&&keys.length===1){
+   const [name,date]=keys[0].slice('liveLogPending334:'.length).split('|');
+   if(!name||!/^\d{4}-\d\d-\d\d$/.test(date))return;
+   a.value=name;d.value=date;if(h)h.value=JSON.parse(localStorage.getItem(keys[0])).hint||'';
+  }
+  const pending=JSON.parse(localStorage.getItem('liveLogPending334:'+resolveLivelogArtist(a.value)+'|'+d.value)||'null');
+  if(pending?.id&&pending.hint===(h?.value.trim()||'')&&(workflowConnected()||sessionStorage.getItem('liveLogWorkflowToken269'))&&!document.querySelector('dialog[open]'))fetchSetoliAndTransfer(false,pending.id);
+ }catch{}
+}
+window.addEventListener('pageshow',reconnect335);
+window.addEventListener('online',reconnect335);
 document.getElementById('sakamichiTestBtn')?.addEventListener('click',testSakamichiCsvAccess);
 document.getElementById('sakadbTestBtn')?.addEventListener('click',testSakadbPortal);
 document.getElementById('uffTestBtn')?.addEventListener('click',testUffNogizakaSetlist);

@@ -446,3 +446,27 @@ if(process.env.INDEX334){
  a.songs[0]='GO ※別名';
  assert.notEqual(ctx.catalogueCompare305({sources:[a,b]},'BUMP').sources[0].registeredSongs[0],'GO');
 }
+if(process.env.REPLAY335){
+ const ctx=context326(),parse=vm.runInContext('('+html.slice(html.indexOf('function parseSakamichiCsv('),html.indexOf('\n}',html.indexOf('function parseSakamichiCsv('))+2)+')',ctx);
+ const csv=parse(require('fs').readFileSync('data/sakamichi-nsetlist.csv','utf8'));
+ const expected={'2021-07-18':[28,24],'2021-11-20':[30,26],'2022-07-30':[26,23],'2022-07-31':[26,23],'2022-08-30':[33,30],'2022-08-31':[],'2023-04-02':[],'2023-05-27':[]};
+ for(const [date,[count,boundary]] of Object.entries(expected)){
+  const row=JSON.parse(require('fs').readFileSync('data/live-index334.json')).searches.find(x=>x.artist==='乃木坂'&&x.date===date);
+  if(!row)continue;
+  const e=ctx.attachSchedule333(row,csv),r=ctx.catalogueCompare305(e,row.artist),rec=r.recommendation;
+  console.log('REPLAY335',date,rec?.songs.length,rec?.supportCount,rec?.encoreStartIndex,r.sources.filter(x=>x.partialExtraction328).length,r.sources.map(x=>x.unmatchedSongs?.slice(0,2)));
+  if(process.env.REPLAY335==='verify'){
+   assert.equal(rec?.songs.length,count,date);assert.equal(rec?.encoreStartIndex,boundary,date);
+   if(count){assert.equal(rec.unmatchedSongs.length,0);assert.ok(!rec.completenessWarning&&!rec.encoreConflict)}
+   if(count&&date.startsWith('2022')){
+    const saved=ctx.cachedSnapshot327({artist:row.artist,date,result:e},row.artist,date,[]);
+    const groups=store326.get('liveLogExpenseGroups');
+    assert.ok(saved);assert.match(ctx.commitSearchTransfer290(saved),/転記完了/);
+    const restored=context326().rows.find(x=>x.artist===row.artist&&x.date===date);
+    assert.equal(restored.setlist,[...rec.songs.slice(0,boundary),'ENCORE',...rec.songs.slice(boundary)].join('\n'));
+    assert.equal(store326.get('liveLogExpenseGroups'),groups);
+   }
+   if(date.startsWith('2022-08')&&row.sources.some(x=>x.songs.length===5))assert.ok(r.sources.some(x=>x.partialExtraction328));
+  }
+ }
+}

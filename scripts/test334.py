@@ -31,7 +31,7 @@ assert not extract_explicit_m_blocks(fragment.replace('8月3','8月2'))
 legacy=r('乃木坂')
 del legacy['searchedAt']
 updated=r('乃木坂')
-assert merge(dict(searches=[legacy,b]),updated)['searches']==[updated]
+assert merge(dict(searches=[legacy,a]),updated)['searches']==[a,updated]
 gap={}
 assert extract_explicit_m_blocks(fragment.replace('EN1. end','EN2. end'),gap)
 assert gap['sequenceGap335']==[(1,2)]
