@@ -22,10 +22,14 @@ def build(data,table):
         row['sources']=[]
         for s in r.get('sources',[]):
             if s.get('songs'):
-                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','doubleEncoreRawIndex334','sequenceGap335','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
+                row['sources'].append({k:s[k] for k in ('url','resolvedUrl','title','pageTitle','songs','parseMethod','siteParserDiagnostic','discoveryMethod','discoveredFrom','fetchDetail','reusedSavedRows','parserRevision330','doubleEncoreRawIndex334','sequenceGap335','sourceOriginHost','qualityStatus','eligibleForOrderComparison','dateScopeUnverified','comparisonExclusion','fetchStatus','orderStatus') if k in s})
             url=canonical(s.get('url',''))
             if not url or noise333(url) or s.get('discoveryOnly') or excluded_source330(s):continue
             label=s.get('pageTitle') or s.get('title') or ''
+            if s.get('songs') and s.get('eligibleForOrderComparison') and not s.get('dateScopeUnverified') and not s.get('sourceOriginHost'):
+                for day in s.get('articleDates336',[]):
+                    if re.fullmatch(r'20\d\d-\d\d-\d\d',day):
+                        paths.setdefault(artist+'|'+day,{})[url]=label[:140]
             if not re.search(r'セトリ|セットリスト|set.?list',label+' '+url,re.I):continue
             dates=set(re.findall(r'(?<!\d)(20\d\d)[年./_-]?(0?[1-9]|1[012])[月./_-]?(0?[1-9]|[12]\d|3[01])(?!\d)',label+' '+url))
             if len(dates)==1:
