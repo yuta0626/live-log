@@ -4833,8 +4833,9 @@ function catalogueCompare305(result,artist){
     const base=String(x.title).normalize('NFKC').replace(/\u200b/g,'').replace(/(\((?:c|センター|歌唱|出演)\s*:[^()]{1,120}\))\s*※[^()※]{1,60}$/i,'$1').replace(/\s*\((?:(?:(?:\d+(?:・\d+)*期生|浴衣ver\.?|アコースティックver\.?)[、,]\s*)?(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$/i,'').trim().replace(/^『(.+)』$/,'$1');
     const peer=base!==x.title&&/\((?:c|センター|歌唱|出演)\s*:/i.test(String(x.title).normalize('NFKC'))&&(result.sources||[]).some(y=>hostKey(y)&&hostKey(y)!==hostKey(source)&&y.eligibleForOrderComparison&&!y.dateScopeUnverified&&!y.sourceOriginHost&&!exclusion330(y)&&y.songs?.length===raw.length&&exactComparisonSongKey(y.songs[rawIndex])===exactComparisonSongKey(base));
     const plain336=base.replace(/\s*\((?:acoustic|アコースティック)\s*(?:ver\.?|version|バージョン)\)$/i,'').trim();
-    const known=title(base)||title(plain336)||(peer&&base);
-    if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)||title(plain336)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}
+    const acoustic336=plain336.replace(/\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$/i,'').trim();
+    const known=title(base)||title(plain336)||title(acoustic336)||(peer&&base);
+    if(known){annotationCorrections.push({from:x.title,to:known,reason:title(base)||title(plain336)||title(acoustic336)?'台帳一致・歌唱注記または装飾文字':'他サイト同一位置の曲名と一致・歌唱注記（台帳未登録）'});x.title=known;}
    }
    if(!title(x.title)){
     const clean=String(x.title).normalize('NFKC').replace(/\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$/i,'').trim();
@@ -4856,6 +4857,45 @@ let parts=[x.title];if(!title(x.title)){const split=String(x.title).split(/[~〜
   const comparisonExclusion=exclusion330(source)||(source.eligibleForOrderComparison===false&&songs.length>0&&songs.length<6&&unmatched.length===songs.length?'短い未照合断片（対象公演の根拠不足）':'');
   return {...source,comparisonExclusion,eligibleForOrderComparison:comparisonExclusion?false:source.eligibleForOrderComparison,registeredSongs:songs,excludedSongs:excluded,unmatchedSongs:unmatched,encoreStartIndex,typoCorrections:[],annotationCorrections,explicitSE,numberedMarkers,partialExtraction328:false};
  });
+ // Never use inferred corrections as evidence for another correction.
+ const rawPeers336=rows.filter(x=>hostKey(x)&&x.eligibleForOrderComparison&&!x.comparisonExclusion&&!x.dateScopeUnverified&&!x.sourceOriginHost&&x.registeredSongs.length>=6)
+  .map(x=>({row:x,seq:[...x.registeredSongs],en:x.encoreStartIndex}));
+ const key336=t=>String(t).normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+ for(const {row,seq,en} of rawPeers336){
+  if(!row.unmatchedSongs.length)continue;
+  const peers=rawPeers336.filter(x=>hostKey(x.row)!==hostKey(row));
+  const patched=[];
+  let expanded=false;
+  for(const [i,t] of seq.entries()){
+   if(!row.unmatchedSongs.includes(t)){patched.push(t);continue;}
+   const reprise=t.normalize('NFKC').replace(/\s*[~〜]\s*reprise\s*[~〜]$/i,' reprise');
+   if(reprise!==t&&peers.some(p=>p.seq[i]===reprise)){
+    patched.push(reprise);row.annotationCorrections.push({from:t,to:reprise,reason:'別サイトの同位置に同じreprise表記'});continue;
+   }
+   const short=key336(t).replace(/\([一-龥々ぁ-んァ-ヶ]{2,9}\)$/,'');
+   const choices=(typeof imported!=='undefined'?imported.songs?.[artist]||[]:[]).map(x=>x.title).filter(v=>key336(v)===short||key336(v).startsWith(key336(t)+'ミュージカル')||key336(v).startsWith(key336(t)+'〜ミュージカル'));
+   if(choices.length===1&&(short===key336(t)||rawPeers336.some(p=>hostKey(p.row)===hostKey(row)&&p.row.parseMethod==='music-event-verified'&&p.seq.length===seq.length&&p.seq[i]===choices[0]))&&peers.some(p=>p.seq.length===seq.length&&p.seq[i]===choices[0]&&(en==null||p.en==null||en===p.en))){
+    patched.push(choices[0]);row.annotationCorrections.push({from:t,to:choices[0],reason:'台帳一意・別サイト同じ位置に正式名'});continue;
+   }
+   const parts=key336(t).split(/[,/+]/);
+   const peer=!expanded&&parts.length===2&&parts.every(Boolean)&&parts.some(title)&&peers.find(p=>p.seq.length===seq.length+1&&parts.every((v,j)=>key336(p.seq[i+j])===v)&&(en==null||p.en==null||p.en===en+Number(i<en)));
+   if(peer){
+    const pair=peer.seq.slice(i,i+2);patched.push(...pair);expanded=true;
+    if(en!=null&&i<en)row.encoreStartIndex++;
+    row.annotationCorrections.push({from:t,to:pair.join(' → '),reason:'別サイト同位置の連続2曲・結合表記'});continue;
+   }
+   patched.push(t);
+  }
+  if(row.annotationCorrections.length){row.registeredSongs=patched;row.unmatchedSongs=patched.filter(t=>!title(t));}
+ }
+ // A generic medley heading must not veto the same publisher's dated track listing.
+ for(const row of rows){
+  if(row.parseMethod||!row.unmatchedSongs.includes('メドレー')||row.registeredSongs.filter(t=>t==='メドレー').length!==1)continue;
+  const without=row.registeredSongs.filter(t=>t!=='メドレー');
+  if(rawPeers336.some(p=>p.row.parseMethod==='music-event-verified'&&hostKey(p.row)===hostKey(row)&&JSON.stringify(p.seq)===JSON.stringify(without))){
+   row.comparisonExclusion='同一サイトの曲順にメドレー見出しを含む補助資料';row.eligibleForOrderComparison=false;
+  }
+ }
  normalizeSourceRows328(rows,artist,hostKey,result);
  // Confirm ambiguous inline numbered section markers only using two other dated full lists.
  for(const row of rows){
@@ -5562,6 +5602,24 @@ document.getElementById('setoliArtist').addEventListener('change',e=>rememberSet
 document.getElementById('setoliTransferBtn').addEventListener('click',()=>rememberSetoliArtist(document.getElementById('setoliArtist').value));
 // Start a blank date at the first segment, leaving the calendar and partial edits native.
 const concertDateField=document.getElementById('setoliDate');
+// Chrome may present MM/DD/YYYY even in a Japanese tab. Accept continuous
+// YYYYMMDD only on an initially blank control. Leave segment edits and the picker native.
+let typedDate336=null;
+concertDateField.addEventListener('focus',()=>{typedDate336=concertDateField.value||concertDateField.validity.badInput?null:'';});
+concertDateField.addEventListener('blur',()=>{typedDate336=null;});
+concertDateField.addEventListener('keydown',event=>{
+ if(typedDate336===null)return;
+ if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing||!/^\d$/.test(event.key)){typedDate336=null;return;}
+ typedDate336+=event.key;
+ if(typedDate336.length!==8)return;
+ const digits=typedDate336;typedDate336=null;
+ if(!/^(?:19|20)/.test(digits))return;
+ const value=digits.slice(0,4)+'-'+digits.slice(4,6)+'-'+digits.slice(6);
+ const test=new Date(value+'T00:00:00Z');
+ event.preventDefault();
+ concertDateField.value=Number.isFinite(+test)&&test.toISOString().startsWith(value)?value:'';
+ for(const name of ['input','change'])concertDateField.dispatchEvent(new Event(name,{bubbles:true}));
+});
 concertDateField.addEventListener('mousedown',event=>{
  const field=event.currentTarget;
  if(event.button!==0||field.value||field.validity.badInput||document.activeElement===field)return;

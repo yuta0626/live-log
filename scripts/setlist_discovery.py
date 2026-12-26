@@ -157,6 +157,8 @@ def normalized_rows328(sources,artist='',catalogue=()):
                 base=re.sub(r'\s*\((?:(?:(?:\d+(?:・\d+)*期生|浴衣ver\.?|アコースティックver\.?)[、,]\s*)?(?:c|センター|歌唱|出演)\s*[:：][^()]{1,120}|全員|(?:[0-9]+期生[・、])*(?:[0-9・、~]+期生)|[一-龥々ぁ-んァ-ヶ]{1,8}(?:・[一-龥々ぁ-んァ-ヶ]{1,8})+)\)$','',note_free.replace('\u200b','')).strip()
                 base=re.sub(r'^『(.+)』$',r'\1',base)
                 if compact(base) not in cat:base=re.sub(r'\s*\((?:acoustic|アコースティック)\s*(?:ver\.?|version|バージョン)\)$','',base).strip()
+                base2=re.sub(r'\s+[-−–—]\s*(?:アコースティック|acoustic)\s*(?:ver\.?|version|バージョン)\s*[-−–—]$','',base).strip()
+                if compact(base2) in cat:base=base2
                 if compact(base) in cat or (re.search(r'\((?:c|センター|歌唱|出演)\s*:',t) and any(other.get('eligibleForOrderComparison') and not other.get('dateScopeUnverified') and not other.get('sourceOriginHost') and not excluded_source330(other) and u.urlsplit(other.get('resolvedUrl') or other['url']).hostname.removeprefix('www.')!=host and len(other.get('songs',[]))==len(x['songs']) and compact(other['songs'][i])==compact(base) for other in sources)):t=base
             if artist=='BUMP' and t=='星の鳥' and t not in cat:continue
             t,labelled=encore_suffix330(t,cat);encore=encore or labelled
@@ -176,6 +178,29 @@ def normalized_rows328(sources,artist='',catalogue=()):
             rows.append(t);indices.append(i);encore=encore or next_encore
         if any(not t or t in ('ホーム','トップ','セットリスト','メニュー','公演情報','目次') for t in rows): continue
         parsed.append((host,rows,boundary,x,indices))
+    # Expand only when a different dated source contains exactly those adjacent entries.
+    # Keep the raw index for each entry; one medley label may map to two positions.
+    original=[(h,list(a),b) for h,a,b,_,_ in parsed]
+    for k,(h,a,b,x,ix) in enumerate(parsed):
+        for i,t in enumerate(a):
+            if t in cat:continue
+            reprise=re.sub(r'[~〜]reprise[~〜]$','reprise',t)
+            if t!=reprise and any(oh!=h and i<len(row) and row[i]==reprise for oh,row,ob in original):
+                a[i]=reprise;continue
+            short=re.sub(r'\([一-龥々ぁ-んァ-ヶ]{2,9}\)$','',t)
+            opts={v for v in cat if v==short or v.startswith(t+'ミュージカル') or v.startswith(t+'〜ミュージカル')}
+            if len(opts)==1 and (short==t or any(same==h and src.get("parseMethod")=="music-event-verified" and len(raw)==len(a) and raw[i] in opts for same,raw,_,src,_ in parsed)) and any(oh!=h and len(row)==len(a) and row[i] in opts and (b==ob or None in (b,ob)) for oh,row,ob in original):
+                a[i]=next(iter(opts))
+        for i,t in enumerate(a):
+            parts=re.split(r'[,/+]',t)
+            if t in cat or len(parts)!=2 or not all(parts) or not any(v in cat for v in parts):continue
+            if any(oh!=h and len(row)==len(a)+1 and row[i:i+2]==parts and (b is None or ob is None or ob==b+(i<b)) for oh,row,ob in original):
+                a[i:i+1]=parts;ix.insert(i,ix[i])
+                parsed[k]=(h,a,b+(i<b) if b is not None else None,x,ix)
+                break
+    if 'メドレー' not in cat:
+        structured={(h,tuple(a)) for h,a,b,x,ix in parsed if x.get('parseMethod')=='music-event-verified'}
+        parsed=[r for r in parsed if r[3].get('parseMethod') or r[1].count('メドレー')!=1 or (r[0],tuple(t for t in r[1] if t!='メドレー')) not in structured]
     anchors=[(h,list(rows)) for h,rows,b,x,ix in parsed if cat and len(rows)>=6 and all(t in cat for t in rows)]
     # Require an unmodified complete list and two distinct hosts with different SE counts.
     learned=set()
@@ -921,7 +946,7 @@ def dated_list336(body,date,artist_evidence,catalogue):
     title=clean(' '.join(re.findall(r'<title[^>]*>(.*?)</title>',body,re.I|re.S)))
     if not artist_evidence(title) or re.search(r'フェス|対バン|予想|出演者|festival',title,re.I):return []
     result=[]
-    for m in re.finditer(r'<p[^>]*>\s*<strong>([^<]{1,140})</strong>\s*</p>\s*<ol\b[^>]*>(.*?)</ol>\s*<p[^>]*>\s*アンコール[：:]([^<]{1,280})</p>',body,re.I|re.S):
+    for m in re.finditer(r'<p[^>]*>\s*<strong>([^<]{1,140})</strong>\s*</p>\s*<ol\b[^>]*>((?:(?!</ol>).)*)</ol>\s*<p[^>]*>\s*アンコール[：:]([^<]{1,280})</p>',body,re.I|re.S):
         if [tuple(map(int,x)) for x in re.findall(r'(\d{4})年(\d{1,2})月(\d{1,2})日',m[1])]!=[(date.year,date.month,date.day)] or re.search('予想|昼公演|夜公演|リハーサル',m[1]):continue
         songs=[clean(x) for x in re.findall(r'<li\b[^>]*>(.*?)</li>',m[2],re.S|re.I)]
         if len(songs)<6 or not all(0<len(x)<=160 for x in songs) or m[2].count('<li')!=len(songs):continue

@@ -74,3 +74,6 @@ group=r('Test',str(date))
 group['sources']=[dict(url='https://archive.example/?p=17',eligibleForOrderComparison=True,songs=['test'],articleDates336=[str(date),'2024-08-04'])]
 next_day=hints('Test','2024-08-04',build(dict(searches=[group]),''))
 assert len(next_day)==1 and 'songs' not in next_day[0]
+assert dated_list336('<title>Test</title><p><strong>2024年08月02日</strong></p><ol><li>前日</li></ol>'+ol,date,scope,['a、b','c'])
+tour_pattern=eval(next(line.split('=',1)[1] for line in code.splitlines() if line.strip().startswith('tour_pattern=')))
+assert re.search(tour_pattern,'2024/8/3(土) 愛知公演 テストホール\nOPEN 17:00').group('venue')=='テストホール'

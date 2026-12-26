@@ -29,9 +29,7 @@ jobs:
           workflow=pathlib.Path('.github/workflows/discover-setlists.yml').read_text()
           code=textwrap.dedent(workflow.split("python - <<'PY'\n",1)[1].split('\n          PY\n',1)[0])
           code=code.replace('discovery_deadline=start+350','discovery_deadline=start+37')
-          cases=[('乃木坂','2022-08-31','retry'),('BUMP','2023-03-19','cold'),('乃木坂','2025-07-12','cold'),('BUMP','2024-09-08','cold')]
-          code=code.replace("summary=dated_list336(body,date,artist_evidence,catalogue)", "summary=dated_list336(body,date,artist_evidence,catalogue)\n                if 'アンコール：' in body:print('INLINE336',target,len(summary),len(catalogue),len(candidates))")
-          code=code.replace("                if 'アンコール：'",' '*(len(code.split('summary=dated_list336')[0].splitlines()[-1]))+"if 'アンコール：'")
+          cases=[('乃木坂','2022-08-31','retry'),('BUMP','2024-03-06','cold'),('乃木坂','2020-02-22','normal'),('BUMP','2026-10-04','cold'),('乃木坂','2020-02-21','normal'),('BUMP','2019-07-12','normal'),('乃木坂','2025-07-13','cold')]
           old=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())
           idx=json.loads(pathlib.Path('data/live-index334.json').read_text())
           for name,date,mode in cases:
@@ -46,7 +44,20 @@ jobs:
                   pathlib.Path('index.html').symlink_to(root/'index.html')
                   sys.path.insert(0,str(root/'scripts'))
                   os.environ.update(ARTIST=name,CONCERT_DATE=date,REQUEST_ID='')
-                  exec(compile(code,'smoke','exec'),{})
+                  ns={}
+                  exec(compile(code,'smoke','exec'),ns)
+                  if mode=='retry':
+                      import re
+                      try:
+                          text,kind=ns['access'].read('https://nogi-db.com/ja/lives',2000000)
+                          print('ARCHIVE336',kind,len(text),len(re.findall(r'/ja/lives/20\d\d-',text)))
+                      except Exception as exc:print('ARCHIVE336',type(exc).__name__,str(exc)[:60])
+                      for x in ns['sources']:
+                          if x.get('siteParserDiagnostic','').startswith('曲目一覧と'):
+                              text,kind=ns['access'].read(x['url'],3000000)
+                              for m in re.finditer(r'<strong>([^<]{1,125})</strong>\s*</p>\s*<ol[^>]*>(.*?)</ol>',text,re.S):
+                                  if re.search(ns['full_date_pattern'],m[1]):print('LIST336',x['url'],m[1],m[2].count('<li'),re.findall('<li[^>]*>(.*?)</li>',m[2])[18:21],repr(text[m.end():m.end()+88]))
+
                   row=json.loads(pathlib.Path('data/setlist-search-candidates.json').read_text())['searches'][-1]
                   pathlib.Path('data/setlist-search-candidates.json').write_text(json.dumps(dict(searches=[row]),ensure_ascii=False))
                   print('REFRESH336',[(x['url'][:72],x.get('parserRevision330'),x.get('fetchStatus'),x.get('fetchDetail'),x.get('refreshPartial330'),x.get('parseStatus')) for x in row['sources'] if 'motoryokoblog.com/?p=' in x['url'] and x.get('songs')])
