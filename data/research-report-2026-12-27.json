@@ -1,0 +1,2534 @@
+{
+  "format": "research-report-metadata-v1",
+  "asOf": "2026-12-27",
+  "description": "過去の調査報告に記載された公開公演の一致サイト数・サイト名。原文/曲目全文を裏付ける公開DBとは分離。reportedCompleteMatches は報告値であり再検証済みの票ではない。実績への自動転記・確定判定に使用しない。DBに存在する曲目と根拠は researched-setlists337.json を参照。 2023-12-17は昼夜各3サイトとの報告があるが、従前の106件集計に合わせて1日1件に集約。",
+  "reportedCount": 106,
+  "verifiedInDatabase": 18,
+  "records": [
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2012-07-04",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "やわろっく",
+        "The Chickens",
+        "セトリモンスター"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 21,
+      "databaseSourceUrls": [
+        "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+        "https://fuk-iju.com/music/bumpofchicken-setlist/",
+        "https://www.yawarakai.com/103324"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012",
+        "venue": "国立代々木競技場第一体育館",
+        "prefecture": "東京",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/215"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2013-09-26",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "やわろっく",
+        "The Chickens",
+        "fuk-iju"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 18,
+      "databaseSourceUrls": [
+        "https://lsecret-gardenl.com/willpolis-setlist/",
+        "https://fuk-iju.com/music/bumpofchicken-setlist/",
+        "https://motoryokoblog.com/?p=38414"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/216"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-05-08",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "やわろっく",
+        "The Chickens",
+        "fuk-iju",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 17,
+      "databaseSourceUrls": [
+        "https://lsecret-gardenl.com/bfly-setlist/",
+        "https://fuk-iju.com/music/bumpofchicken-setlist/",
+        "https://www.yawarakai.com/103315"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+        "venue": "ナゴヤドーム",
+        "prefecture": "愛知",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/338"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-07-16",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "やわろっく",
+        "The Chickens",
+        "fuk-iju",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 18,
+      "databaseSourceUrls": [
+        "https://fuk-iju.com/music/bumpofchicken-setlist/?replytocom=22",
+        "https://lsecret-gardenl.com/bfly-setlist/",
+        "https://motoryokoblog.com/?p=38406",
+        "https://www.yawarakai.com/103315"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+        "venue": "日産スタジアム",
+        "prefecture": "神奈川",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/338"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-07-17",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "やわろっく",
+        "The Chickens",
+        "fuk-iju",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 18,
+      "databaseSourceUrls": [
+        "https://fuk-iju.com/music/bumpofchicken-setlist/?replytocom=22",
+        "https://lsecret-gardenl.com/bfly-setlist/",
+        "https://motoryokoblog.com/?p=17006",
+        "https://www.yawarakai.com/103315"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+        "venue": "日産スタジアム",
+        "prefecture": "神奈川",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/338"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2022-07-30",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2022［福岡①］",
+        "venue": "マリンメッセ福岡",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 26,
+      "databaseSourceUrls": [
+        "https://motoryokoblog.com/?p=17052",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20220730/",
+        "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2022",
+        "venue": "マリンメッセ福岡A館",
+        "prefecture": "福岡",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L179"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2022-07-31",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2022［福岡②］",
+        "venue": "マリンメッセ福岡",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 26,
+      "databaseSourceUrls": [
+        "https://motoryokoblog.com/?p=17052",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20220731/",
+        "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2022",
+        "venue": "マリンメッセ福岡A館",
+        "prefecture": "福岡",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L179"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2022-08-30",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "セトリモンスター"
+      ],
+      "databaseCompleteMatches": 2,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2022［東京②］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 33,
+      "databaseSourceUrls": [
+        "https://motoryokoblog.com/?p=17052",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20220830/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2022",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L179"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2022-08-31",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "Real Sound"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2022［東京③］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 33,
+      "databaseSourceUrls": [
+        "https://motoryokoblog.com/?p=17052",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20220831/",
+        "https://realsound.jp/2022/09/post-1118832_2.html"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2022",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L179"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-02-18",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Lyfe8",
+        "The Chickens",
+        "UtaTen",
+        "やわろっく"
+      ],
+      "reportedSongCount": 19,
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 19,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200",
+        "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230218/",
+        "https://fuk-iju.com/music/bumpofchicken-setlist/"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "マリンメッセ福岡A館",
+        "prefecture": "福岡",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-02-19",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Lyfe8",
+        "The Chickens",
+        "UtaTen",
+        "やわろっく"
+      ],
+      "reportedSongCount": 19,
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 19,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200",
+        "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230219/"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "マリンメッセ福岡A館",
+        "prefecture": "福岡",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-04-02",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "The Chickens",
+        "やわろっく",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 20,
+      "databaseCompleteMatches": 2,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": false,
+      "databaseSongCount": 20,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "ビッグハット",
+        "prefecture": "長野",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-04-08",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Lyfe8",
+        "The Chickens",
+        "UtaTen",
+        "やわろっく"
+      ],
+      "reportedSongCount": 19,
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 19,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200",
+        "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230408/",
+        "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-04-09",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Lyfe8",
+        "The Chickens",
+        "UtaTen",
+        "やわろっく"
+      ],
+      "reportedSongCount": 19,
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 19,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200",
+        "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-05-17",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "JOYSOUND",
+        "もとりょこblog",
+        "OTO SQUARE"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "齋藤飛鳥卒業コンサート［DAY1］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 31,
+      "databaseSourceUrls": [
+        "https://news.joysound.com/article/525073",
+        "https://motoryokoblog.com/?p=38366",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20230517/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 齋藤飛鳥 卒業コンサート",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/page/saito_graduation"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-05-18",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "東京デートナビ"
+      ],
+      "countIsLowerBound": true,
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "齋藤飛鳥卒業コンサート［DAY2］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 31,
+      "databaseSourceUrls": [
+        "https://news.joysound.com/article/525073",
+        "https://motoryokoblog.com/?p=38366",
+        "https://makeitmetal.jp/tour/nogizaka46-2023-saito-asuka-graduation/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 齋藤飛鳥 卒業コンサート",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/page/saito_graduation"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2023-05-27",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "ももinfo",
+        "Guestpectacular"
+      ],
+      "reportedSongCount": 20,
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "databaseSongCount": 20,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/bump23bethere/",
+        "https://www.yawarakai.com/102200",
+        "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+        "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230527/"
+      ],
+      "databaseInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2023 be there",
+        "venue": "さいたまスーパーアリーナ",
+        "prefecture": "埼玉",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/344"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-07-15",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "Lyfe8"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2023［広島①］",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 31,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/nogi46zentsu/",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20230715/",
+        "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2023/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2023",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-07-16",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "楽天ブログ",
+        "アメーバブログ"
+      ],
+      "databaseCompleteMatches": 4,
+      "databaseStatus": "hold",
+      "transferReady3Plus": false,
+      "note": "既存DBの保留を維持。過去の報告だけで確定に変更しない。",
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2023［広島②］",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 31,
+      "databaseSourceUrls": [
+        "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2023/",
+        "https://www.setoli.monster/live/9853",
+        "https://plaza.rakuten.co.jp/ruzerukabu/diary/202307170000/",
+        "https://ameblo.jp/osakalove50/entry-12812322233.html"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2023",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-07-22",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "Lyfe8",
+        "セトリモンスター",
+        "乃木坂46関連ブログ"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2023［沖縄①］",
+        "venue": "沖縄アリーナ",
+        "prefecture": "沖縄",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 31,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/nogi46zentsu/",
+        "https://www.setoli.monster/live/9854",
+        "https://nogizaka46-3kisei.club/summer-national-tour2023-setlist-okinawa"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2023",
+        "venue": "沖縄アリーナ",
+        "prefecture": "沖縄",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-08-05",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "Lyfe8",
+        "セトリモンスター",
+        "OTO SQUARE"
+      ],
+      "databaseCompleteMatches": 3,
+      "databaseStatus": "confirmed",
+      "transferReady3Plus": true,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2023［愛知①］",
+        "venue": "日本ガイシホール",
+        "prefecture": "愛知",
+        "source": "data/live-index334.json schedule"
+      },
+      "databaseSongCount": 32,
+      "databaseSourceUrls": [
+        "https://lyfe8.com/nogi46zentsu/",
+        "https://www.setoli.monster/live/9856",
+        "https://makeitmetal.jp/live/nogizaka46-setlist-20230805/"
+      ],
+      "databaseInfo": {
+        "liveName": "乃木坂46 真夏の全国ツアー2023",
+        "venue": "日本ガイシホール",
+        "prefecture": "愛知",
+        "officialUrl": "https://www.nogizaka46.com/s/n46/live/L186"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-08-14",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "Lyfe8"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2023［宮城①］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-08-15",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2023［宮城②］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-08-26",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "Nogizaka46.net"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2023［東京②］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-08-27",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "Nogizaka46.net"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2023［東京③］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-11-23",
+      "showId": "day",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "セトリモンスター",
+        "参加者のアメーバブログ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "13:00",
+        "liveName": "新参者 LIVE at THEATER MILANO-Za〈5期生〉［2公演目］",
+        "venue": "THEATER MILANO-Za",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-12-16",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "参加者のアメーバブログ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "超・乃木坂スター誕生！LIVE（2023）〈5期生〉［1公演目］",
+        "venue": "国立代々木競技場第一体育館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2023-12-17",
+      "showId": "unresolved",
+      "reportedCompleteMatches": 3,
+      "showOptions": [
+        {
+          "showId": "day",
+          "reportedCompleteMatches": 3,
+          "reportedSites": [
+            "OTO SQUARE",
+            "乃木坂46まとめ（u-ff）",
+            "あかたくのブログ"
+          ],
+          "reportedSongCount": 25,
+          "publicSchedule": {
+            "startTime": "12:00",
+            "liveName": "超・乃木坂スター誕生！LIVE（2023）〈5期生〉［2公演目］",
+            "venue": "国立代々木競技場第一体育館",
+            "prefecture": "東京",
+            "source": "data/live-index334.json schedule"
+          }
+        },
+        {
+          "showId": "night",
+          "reportedCompleteMatches": 3,
+          "reportedSites": [
+            "OTO SQUARE",
+            "乃木坂46まとめ（u-ff）",
+            "参加者のアメーバブログ"
+          ],
+          "reportedSongCount": 23,
+          "publicSchedule": {
+            "startTime": "18:30",
+            "liveName": "超・乃木坂スター誕生！LIVE（2023）〈5期生〉［3公演目］",
+            "venue": "国立代々木競技場第一体育館",
+            "prefecture": "東京",
+            "source": "data/live-index334.json schedule"
+          }
+        }
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "note": "過去報告の暫定集計では同日を1件としてカウント。昼夜それぞれの報告があり、対象区分・母数の最終突合が必要。"
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-01-25",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "48pedia",
+        "コンサルタントのはみだしレビュー",
+        "Nogizaka46.net"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "34thSGアンダーライブ［DAY1］",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-01-26",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "48pedia",
+        "セトリモンスター",
+        "Bloom Info."
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "34thSGアンダーライブ［DAY2］",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-02-11",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-03-10",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "ENCOUNT",
+        "乃木坂46まとめ（u-ff）",
+        "ライブ-セットリスト"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:00",
+        "liveName": "12th YEAR BIRTHDAY LIVE［DAY4］",
+        "venue": "さいたまスーパーアリーナ",
+        "prefecture": "埼玉",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-03-30",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "RK-3",
+        "九州リンガーの日記帳"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "12:00",
+        "liveName": "風とロック さいしょでさいごの スーパーアリーナ\"FURUSATO\"〈3・4期生〉",
+        "venue": "さいたまスーパーアリーナ",
+        "prefecture": "埼玉",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-04-16",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-05-11",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "48pedia"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "山下美月卒業コンサート［DAY1］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-05-12",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "48pedia",
+        "ぴあ音楽"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "山下美月卒業コンサート［DAY2］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-06-07",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "Bloom Info."
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "35thSGアンダーライブ［DAY1］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-06-08",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "Bloom Info."
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "35thSGアンダーライブ［DAY2］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-07-20",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2024［大阪①］",
+        "venue": "京セラドーム大阪",
+        "prefecture": "大阪",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-07-21",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:00",
+        "liveName": "真夏の全国ツアー2024［大阪②］",
+        "venue": "京セラドーム大阪",
+        "prefecture": "大阪",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-08-24",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2024［愛知①］",
+        "venue": "バンテリンドーム ナゴヤ（ナゴヤドーム）",
+        "prefecture": "愛知",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-08-25",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "もとりょこblog"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:00",
+        "liveName": "真夏の全国ツアー2024［愛知②］",
+        "venue": "バンテリンドーム ナゴヤ（ナゴヤドーム）",
+        "prefecture": "愛知",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-08-31",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "RK-3",
+        "なるーむぶろぐ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "14:30",
+        "liveName": "Song for 能登！24時間テレビチャリティーライブ",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-09-02",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "48pedia",
+        "乃木坂46 3期生サイト",
+        "attsのブログ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2024［東京①］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-09-03",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "48pedia"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2024［東京②］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-09-04",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "もとりょこblog",
+        "48pedia",
+        "BUBKA Web"
+      ],
+      "reportedSongCount": 35,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2024［東京③］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-09-07",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-09-08",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-10-14",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "ライブ-セットリスト"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "19:00",
+        "liveName": "36thSGアンダーライブ［愛知①］",
+        "venue": "Zepp Nagoya",
+        "prefecture": "愛知",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-10-29",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "セトリモンスター",
+        "Nogizaka46.net"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "36thSGアンダーライブ［北海道②］",
+        "venue": "Zepp Sapporo",
+        "prefecture": "北海道",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-11-02",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "坂道雑文帳",
+        "乃木坂紹介中"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "超・乃木坂スター誕生！LIVE（2024）〈5期生〉［1公演目］",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2024-11-03",
+      "showId": "day",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "坂道雑文帳",
+        "乃木坂紹介中"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "12:00",
+        "liveName": "超・乃木坂スター誕生！LIVE（2024）〈5期生〉［2公演目］",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-11-05",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-12-07",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "やわろっく",
+        "新時代レポ"
+      ],
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2024-12-08",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "My Live History on phyocc",
+        "note（参加レポート）"
+      ],
+      "reportedSongCount": 20,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-02-22",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Nogizaka46.net",
+        "48pedia",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "与田祐希卒業コンサート 卒業前夜祭 ～全部 与田のまま～",
+        "venue": "みずほPayPayドーム福岡（福岡ヤフオク!ドーム）",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-02-23",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Nogizaka46.net",
+        "48pedia",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:00",
+        "liveName": "与田祐希卒業コンサート",
+        "venue": "みずほPayPayドーム福岡（福岡ヤフオク!ドーム）",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-05-18",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "48pedia",
+        "ORICON NEWS"
+      ],
+      "reportedSongCount": 53,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "13th YEAR BIRTHDAY LIVE［DAY2］",
+        "venue": "味の素スタジアム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-07-12",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "ONTALK",
+        "idea-noto"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2025［静岡①］",
+        "venue": "エコパアリーナ",
+        "prefecture": "静岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-07-13",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "ONTALK",
+        "idea-noto"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2025［静岡②］",
+        "venue": "エコパアリーナ",
+        "prefecture": "静岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-08-02",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "idea-noto",
+        "乃木坂46-3kisei"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2025［宮城①］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-08-03",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "MU-HOLIC",
+        "乃木坂46-3kisei"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2025［宮城②］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-08-16",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2025［香川①］",
+        "venue": "あなぶきアリーナ香川",
+        "prefecture": "香川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-08-17",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "ONTALK",
+        "idea-noto"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2025［香川②］",
+        "venue": "あなぶきアリーナ香川",
+        "prefecture": "香川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-09-04",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2025［東京①］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-09-05",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "ONTALK",
+        "idea-noto"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2025［東京②］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-09-06",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "idea-noto"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2025［東京③］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-09-07",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "idea-noto"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2025［東京④］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-10-07",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "OTO SQUARE",
+        "乃木坂紹介中",
+        "48pedia"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "39thSGアンダーライブ［DAY1］",
+        "venue": "横浜BUNTAI",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-10-08",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "OTO SQUARE",
+        "乃木坂紹介中",
+        "48pedia"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "39thSGアンダーライブ［DAY2］",
+        "venue": "横浜BUNTAI",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-11-27",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "セトリモンスター",
+        "乃木坂46まとめ（u-ff）",
+        "48marron"
+      ],
+      "reportedSongCount": 33,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "久保史緒里卒業コンサート［DAY2］",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-11-30",
+      "showId": "night",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "まいにち日向坂",
+        "乃木坂紹介中",
+        "BUBKA Web"
+      ],
+      "reportedSongCount": 26,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "新参者 二〇二五 LIVE at THEATER MILANO-Za〈6期生〉［10公演目］",
+        "venue": "THEATER MILANO-Za",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-12-19",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "40thSGアンダーライブ［DAY1］",
+        "venue": "日本武道館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-12-20",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "OTO SQUARE",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "40thSGアンダーライブ［DAY2］",
+        "venue": "日本武道館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2025-12-21",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "ライブ-セットリスト",
+        "まいにち日向坂"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "40thSGアンダーライブ［DAY3］",
+        "venue": "日本武道館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-01-17",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "乃木坂スター誕生！SIX LIVE（2026）〈6期生〉［DAY1］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-01-18",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:00",
+        "liveName": "乃木坂スター誕生！SIX LIVE（2026）〈6期生〉［DAY2］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-02-20",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "まいにち日向坂",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "Coupling Collection 2022-2025［DAY1］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-02-21",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "まいにち日向坂",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "Coupling Collection 2022-2025［DAY2］",
+        "venue": "有明アリーナ",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-03-17",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "乃木坂紹介中"
+      ],
+      "reportedSongCount": 25,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "41stSGアンダーライブ［DAY1］",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-03-18",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "乃木坂紹介中"
+      ],
+      "reportedSongCount": 25,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "41stSGアンダーライブ［DAY2］",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-03-19",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "乃木坂紹介中"
+      ],
+      "reportedSongCount": 25,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "41stSGアンダーライブ［DAY3］",
+        "venue": "ぴあアリーナMM",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-05-19",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "SAKAMICHI PORTAL",
+        "MUSIC-POP",
+        "坂道情報通"
+      ],
+      "reportedSongCount": 34,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "14th YEAR BIRTHDAY LIVE［DAY1］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-05-21",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "OTO SQUARE",
+        "Billboard JAPAN",
+        "ライブ-セットリスト"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "14th YEAR BIRTHDAY LIVE［DAY3：梅澤美波卒業コンサート］",
+        "venue": "東京ドーム",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-06-13",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［福井①］",
+        "venue": "サンドーム福井",
+        "prefecture": "福井",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-06-14",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［福井②］",
+        "venue": "サンドーム福井",
+        "prefecture": "福井",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-06-24",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "真夏の全国ツアー2026［神奈川①］",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-06-25",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "真夏の全国ツアー2026［神奈川②］",
+        "venue": "横浜アリーナ",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-04",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2026［北海道①］",
+        "venue": "真駒内セキスイハイムアイスアリーナ",
+        "prefecture": "北海道",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-05",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［北海道②］",
+        "venue": "真駒内セキスイハイムアイスアリーナ",
+        "prefecture": "北海道",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-11",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2026［広島①］",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-12",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "idea-noto",
+        "セトリモンスター",
+        "深海草藍"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［広島②］",
+        "venue": "広島グリーンアリーナ",
+        "prefecture": "広島",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-25",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2026［宮城①］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-07-26",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［宮城②］",
+        "venue": "セキスイハイムスーパーアリーナ",
+        "prefecture": "宮城",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-08",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 29,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "17:30",
+        "liveName": "真夏の全国ツアー2026［福岡①］",
+        "venue": "マリンメッセ福岡",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-09",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "idea-noto",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 28,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "16:30",
+        "liveName": "真夏の全国ツアー2026［福岡②］",
+        "venue": "マリンメッセ福岡",
+        "prefecture": "福岡",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-20",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2026［東京①］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-21",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "セトリモンスター",
+        "ライブ-セットリスト",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2026［東京②］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-22",
+      "showId": "single",
+      "reportedCompleteMatches": 6,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "セトリモンスター",
+        "ライブ-セットリスト",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:35",
+        "liveName": "真夏の全国ツアー2026［東京③］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-08-23",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MU-HOLIC",
+        "まいにち日向坂",
+        "もとりょこblog",
+        "深海草藍"
+      ],
+      "reportedSongCount": 31,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:00",
+        "liveName": "真夏の全国ツアー2026［東京④］",
+        "venue": "明治神宮野球場",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-09-29",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "坂道46days"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "42ndSGアンダーライブ［DAY1］",
+        "venue": "東京体育館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-09-30",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "セトリモンスター",
+        "坂道46days"
+      ],
+      "reportedSongCount": 30,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "42ndSGアンダーライブ［DAY2］",
+        "venue": "東京体育館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-10-26",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "AdoreHack",
+        "セトリモンスター"
+      ],
+      "reportedSongCount": 24,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "19:00",
+        "liveName": "6期生全国ツアー2026［神奈川①］",
+        "venue": "KT Zepp Yokohama",
+        "prefecture": "神奈川",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2026-11-08",
+      "showId": "single",
+      "reportedCompleteMatches": 5,
+      "reportedSites": [
+        "OTO SQUARE",
+        "MUSIC-POP",
+        "新時代レポ"
+      ],
+      "reportedSitesIncomplete": true,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "savedOfficialInfo": {
+        "liveName": "BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis",
+        "venue": "GLION ARENA KOBE",
+        "prefecture": "兵庫",
+        "officialUrl": "https://www.bumpofchicken.com/live_information/2799"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-12-16",
+      "showId": "single",
+      "reportedCompleteMatches": 4,
+      "reportedSites": [
+        "OTO SQUARE",
+        "乃木坂46まとめ（u-ff）",
+        "AdoreHack",
+        "WEBザテレビジョン"
+      ],
+      "reportedSongCount": 27,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "6期生全国ツアー2026 FINAL!",
+        "venue": "日本武道館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    },
+    {
+      "artist": "乃木坂46",
+      "date": "2026-12-17",
+      "showId": "single",
+      "reportedCompleteMatches": 3,
+      "reportedSites": [
+        "乃木坂46まとめ（u-ff）",
+        "坂道DB",
+        "オシカツ部"
+      ],
+      "reportedSongCount": 25,
+      "databaseCompleteMatches": 0,
+      "databaseStatus": "not_registered",
+      "transferReady3Plus": false,
+      "publicSchedule": {
+        "startTime": "18:30",
+        "liveName": "43rdSGアンダーライブ［DAY1］",
+        "venue": "日本武道館",
+        "prefecture": "東京",
+        "source": "data/live-index334.json schedule"
+      }
+    }
+  ]
+}

@@ -120,6 +120,18 @@
           "result": "full",
           "count": 19,
           "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230218/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
         }
       ],
       "differences": [],
@@ -247,6 +259,12 @@
           "result": "normalized",
           "count": 19,
           "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230219/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
         }
       ],
       "differences": [
@@ -510,6 +528,18 @@
           "result": "full",
           "count": 19,
           "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230408/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
         }
       ],
       "differences": [],
@@ -637,6 +667,12 @@
           "result": "normalized",
           "count": 19,
           "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230409/",
+          "result": "normalized",
+          "count": 19,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
         }
       ],
       "differences": [
@@ -771,6 +807,18 @@
           "result": "full",
           "count": 20,
           "detail": "該当日本文・全曲順とアンコール区分確認"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/be-there%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88",
+          "result": "normalized",
+          "count": 20,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
+        },
+        {
+          "url": "https://makeitmetal.jp/live/bump-of-chicken-setlist-20230527/",
+          "result": "normalized",
+          "count": 20,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記補正後の全曲順・明示アンコール区分一致。"
         }
       ],
       "differences": [],
@@ -1731,6 +1779,12 @@
           "result": "normalized",
           "count": 26,
           "detail": "対象日の本編・アンコール全行確認。MC、VTR、OVERTUREを除外し歌唱注記等を補正。"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/",
+          "result": "normalized",
+          "count": 26,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。出演者・演奏形式注記、表記差を補正し全曲順と明示アンコール区分一致。"
         }
       ],
       "differences": [],
@@ -1896,6 +1950,12 @@
           "result": "normalized",
           "count": 26,
           "detail": "対象日の本編・アンコール全行確認。MC、VTR、OVERTUREを除外し歌唱注記等を補正。"
+        },
+        {
+          "url": "https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2022/",
+          "result": "normalized",
+          "count": 26,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。出演者・演奏形式注記、表記差を補正し全曲順と明示アンコール区分一致。"
         }
       ],
       "differences": [],
@@ -2698,6 +2758,12 @@
           "result": "normalized",
           "count": 31,
           "detail": "該当日の曲順とアンコール確認、歌唱注記・数字・記号補正"
+        },
+        {
+          "url": "https://makeitmetal.jp/tour/nogizaka46-2023-saito-asuka-graduation/",
+          "result": "normalized",
+          "count": 31,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。出演者・演奏形式注記、表記差を補正し全曲順と明示アンコール区分一致。"
         }
       ],
       "differences": [
@@ -4474,6 +4540,672 @@
       ],
       "unresolved": [],
       "reviewedAt": "2026-12-26"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2012-07-04",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN GOLD GLIDER TOUR 2012",
+      "venue": "国立代々木競技場第一体育館",
+      "prefecture": "東京",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/215",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/152d4857-5619-47ad-7196-a76317756500/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/215",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "三ツ星カルテット",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "宇宙飛行士への手紙",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "分別奮闘記",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "ゼロ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ギルド",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "66号線",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "Smile",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "グッドラック",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "R.I.P.",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "ホリデイ",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "fire sign",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "星の鳥",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "メーデー",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "angel fall",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "beautiful glider",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "カルマ",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 19,
+          "title": "スノースマイル",
+          "section": "encore"
+        },
+        {
+          "order": 20,
+          "title": "ダイヤモンド",
+          "section": "encore"
+        },
+        {
+          "order": 21,
+          "title": "真っ赤な空を見ただろうか",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/gold-glider-tour-%E3%82%BB%E3%83%83%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88/",
+          "result": "normalized",
+          "count": 21,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "result": "normalized",
+          "count": 21,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://www.yawarakai.com/103324",
+          "result": "normalized",
+          "count": 21,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        }
+      ],
+      "differences": [
+        "もとりょこblogの結合表記「星の鳥~メーデー」は一致票に含めない。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2013-09-26",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」",
+      "venue": "横浜アリーナ",
+      "prefecture": "神奈川",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/216",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/216",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Stage of the ground",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "firefly",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "オンリーロンリーグローリー",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ゼロ",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "ギルド",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "花の名",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "ダイヤモンド",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "グッドラック",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "スノースマイル",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "星の鳥",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "メーデー",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "K",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "天体観測",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "ラフ・メイカー",
+          "section": "encore"
+        },
+        {
+          "order": 18,
+          "title": "R.I.P.",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/willpolis-setlist/",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38414",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        }
+      ],
+      "differences": [
+        "星の鳥とメーデーの一括表記資料は一致票に含めない。"
+      ],
+      "unresolved": [],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-05-08",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+      "venue": "ナゴヤドーム",
+      "prefecture": "愛知",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/338",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/094d4e53-f386-482d-db89-d1c6d5701200/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/338",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Hello, World!",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "パレード",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "K",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "カルマ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ファイター",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "宝石になった日",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "流星群",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "大我慢大会",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "孤独の合唱",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "天体観測",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lsecret-gardenl.com/bfly-setlist/",
+          "result": "normalized",
+          "count": 17,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/",
+          "result": "normalized",
+          "count": 17,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "result": "normalized",
+          "count": 17,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-07-16",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+      "venue": "日産スタジアム",
+      "prefecture": "神奈川",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/338",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/094d4e53-f386-482d-db89-d1c6d5701200/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/338",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Hello, World!",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "パレード",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "K",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "カルマ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ファイター",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "宝石になった日",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "アリア",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "流星群",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "大我慢大会",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "孤独の合唱",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "天体観測",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/?replytocom=22",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/bfly-setlist/",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=38406",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "artist": "BUMP OF CHICKEN",
+      "date": "2016-07-17",
+      "showId": "single",
+      "liveName": "BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"",
+      "venue": "日産スタジアム",
+      "prefecture": "神奈川",
+      "officialUrl": "https://www.bumpofchicken.com/live_information/338",
+      "logoUrl": "https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/094d4e53-f386-482d-db89-d1c6d5701200/public",
+      "logoSourceUrl": "https://www.bumpofchicken.com/live_information/338",
+      "confidence": "high",
+      "status": "confirmed",
+      "songs": [
+        {
+          "order": 1,
+          "title": "Hello, World!",
+          "section": "main"
+        },
+        {
+          "order": 2,
+          "title": "パレード",
+          "section": "main"
+        },
+        {
+          "order": 3,
+          "title": "K",
+          "section": "main"
+        },
+        {
+          "order": 4,
+          "title": "カルマ",
+          "section": "main"
+        },
+        {
+          "order": 5,
+          "title": "ファイター",
+          "section": "main"
+        },
+        {
+          "order": 6,
+          "title": "宝石になった日",
+          "section": "main"
+        },
+        {
+          "order": 7,
+          "title": "アリア",
+          "section": "main"
+        },
+        {
+          "order": 8,
+          "title": "流星群",
+          "section": "main"
+        },
+        {
+          "order": 9,
+          "title": "大我慢大会",
+          "section": "main"
+        },
+        {
+          "order": 10,
+          "title": "孤独の合唱",
+          "section": "main"
+        },
+        {
+          "order": 11,
+          "title": "ダンデライオン",
+          "section": "main"
+        },
+        {
+          "order": 12,
+          "title": "GO",
+          "section": "main"
+        },
+        {
+          "order": 13,
+          "title": "車輪の唄",
+          "section": "main"
+        },
+        {
+          "order": 14,
+          "title": "supernova",
+          "section": "main"
+        },
+        {
+          "order": 15,
+          "title": "ray",
+          "section": "main"
+        },
+        {
+          "order": 16,
+          "title": "虹を待つ人",
+          "section": "main"
+        },
+        {
+          "order": 17,
+          "title": "Butterfly",
+          "section": "main"
+        },
+        {
+          "order": 18,
+          "title": "天体観測",
+          "section": "encore"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fuk-iju.com/music/bumpofchicken-setlist/?replytocom=22",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://lsecret-gardenl.com/bfly-setlist/",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://motoryokoblog.com/?p=17006",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        },
+        {
+          "url": "https://www.yawarakai.com/103315",
+          "result": "normalized",
+          "count": 18,
+          "detail": "既存live-index334の対象日保存済み曲目を再照合。表記・演奏注記補正後の全曲順、明示アンコール境界一致。"
+        }
+      ],
+      "differences": [],
+      "unresolved": [],
+      "reviewedAt": "2026-12-27"
     }
   ]
 }
