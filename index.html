@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.340</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.341</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1382,9 +1382,32 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
  /* ver.339: keep the verified logo within the setlist and preserve text readability. */
 #setlistModal .setlist-content.has-official-logo::before{opacity:.25!important;filter:none!important;mix-blend-mode:normal!important;background-size:min(88%,470px) auto!important}
 #setlistModal .setlist-content.official-bump-logo339::before{background-size:min(100%,570px) auto!important;opacity:.25!important}
+
+/* ver.341: compact shared chart origin, full value detail and safe logo viewports. */
+.full-summary-card .vchart{padding-left:0!important;gap:3px!important;--venue-step341:53px}
+.full-summary-card .vchart-col{width:50px!important;min-width:50px!important;flex-basis:50px!important;max-width:50px!important}
+.full-summary-card .vchart-value{width:100%!important;min-width:0!important;max-width:100%!important;font-size:9px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important;justify-self:stretch!important}
+.full-summary-card .vchart-stack{overflow:hidden!important}
+.venue-stack-chart{padding-top:0!important}
+.full-summary-card .venue-stack-chart .vchart-col{grid-template-rows:30px 130px var(--venue-label-height,60px)!important}
+.full-summary-card .vchart-segment{overflow:hidden!important}
+.full-summary-card .vchart-segment span{max-width:100%!important;font-size:8px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+.venue-chart-scroll{padding-top:0!important}
+.venue-chart-scroll .venue-stack-chart{padding-left:0!important;padding-right:0!important}
+.venue-stack-chart .venue-vlabel-slot{width:50px!important;overflow:hidden!important}
+.venue-stack-chart .venue-vlabel{position:static!important;transform:none!important;width:100%!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.2!important;text-align:center!important;top:auto!important;right:auto!important}
+.venue-prefecture-band{position:relative!important;top:auto!important;left:auto!important;padding-left:0!important;padding-right:0!important;margin:0 0 3px!important}
+.venue-prefecture-group{width:calc(53px * var(--venue-count341))!important}
+#chartDetail341{font-size:11px;line-height:1.4;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#songs .matrixwrap,#songs .song-vchart-wrap{overflow-anchor:none}
+#setlistModal .setlist-content.has-cropped-logo341::before{display:none!important}
+#setlistModal .official-logo-crop341{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,470px,calc(55vh * var(--logo-ratio341)));aspect-ratio:var(--logo-ratio341);overflow:hidden;pointer-events:none;opacity:.25}
+#setlistModal .official-bump-logo339 .official-logo-crop341{width:min(94%,570px,calc(55vh * var(--logo-ratio341)))}
+#setlistModal .official-logo-crop341 img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important}
+
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.340</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.341</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1782,6 +1805,88 @@ for(const title of odaTitles340){
 })();
 
 
+const CONCERT_METADATA341={"BUMP-2012-07-04-single":{"artist":"BUMP","date":"2012-07-04","show":"","time":"19:00","liveName":"BUMP OF CHICKEN GOLD GLIDER TOUR 2012","venue":"国立代々木競技場第一体育館","venueId":"yoyogi","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/215"},"BUMP-2013-08-09-single":{"artist":"BUMP","date":"2013-08-09","show":"","time":"18:30","liveName":"Live at QVC Marine Field","venue":"QVCマリンフィールド","venueId":"marine","prefecture":"千葉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/3976"},"BUMP-2013-09-26-single":{"artist":"BUMP","date":"2013-09-26","show":"","time":"18:30","liveName":"BUMP OF CHICKEN 2013 TOUR「WILLPOLIS」","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.bumpofchicken.com/live_information/216"},"BUMP-2014-04-06-single":{"artist":"BUMP","date":"2014-04-06","show":"","time":"17:00","liveName":"BUMP OF CHICKEN WILLPOLIS 2014","venue":"幕張メッセ国際展示場9・10・11ホール","venueId":"makuhari","prefecture":"千葉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/332"},"BUMP-2014-06-14-single":{"artist":"BUMP","date":"2014-06-14","show":"","time":"18:00","liveName":"BUMP OF CHICKEN WILLPOLIS 2014","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.bumpofchicken.com/live_information/332"},"BUMP-2014-07-15-single":{"artist":"BUMP","date":"2014-07-15","show":"","time":"19:00","liveName":"BUMP OF CHICKEN Live at STUDIO COAST","venue":"新木場STUDIO COAST","venueId":"studio","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/334"},"BUMP-2014-07-31-single":{"artist":"BUMP","date":"2014-07-31","show":"","time":"18:30","liveName":"BUMP OF CHICKEN TOUR WILLPOLIS 2014 FINAL","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/335"},"BUMP-2015-08-04-single":{"artist":"BUMP","date":"2015-08-04","show":"","time":"19:00","liveName":"「Hello,world!/コロニー」購入者限定ライブ BUMP OF CHICKEN Special Live 2015","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.bumpofchicken.com/live_information/336"},"BUMP-2016-05-08-single":{"artist":"BUMP","date":"2016-05-08","show":"","time":"17:00","liveName":"BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"","venue":"ナゴヤドーム","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.bumpofchicken.com/live_information/338"},"BUMP-2016-07-16-single":{"artist":"BUMP","date":"2016-07-16","show":"","time":"17:30","liveName":"BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"","venue":"日産スタジアム","venueId":"nissan","prefecture":"神奈川","officialInfoUrl":"https://www.bumpofchicken.com/live_information/338"},"BUMP-2016-07-17-single":{"artist":"BUMP","date":"2016-07-17","show":"","time":"17:30","liveName":"BUMP OF CHICKEN STADIUM TOUR 2016 \"BFLY\"","venue":"日産スタジアム","venueId":"nissan","prefecture":"神奈川","officialInfoUrl":"https://www.bumpofchicken.com/live_information/338"},"BUMP-2017-09-16-single":{"artist":"BUMP","date":"2017-09-16","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2017-2018 PATHFINDER","venue":"幕張メッセ 国際展示場1〜3ホール","venueId":"makuhari","prefecture":"千葉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/339"},"BUMP-2017-12-10-single":{"artist":"BUMP","date":"2017-12-10","show":"","time":"17:00","liveName":"BUMP OF CHICKEN TOUR 2017-2018 PATHFINDER","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.bumpofchicken.com/live_information/339"},"BUMP-2019-07-13-single":{"artist":"BUMP","date":"2019-07-13","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2019 aurora ark","venue":"メットライフドーム","venueId":"seibu","prefecture":"埼玉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/340"},"BUMP-2019-09-21-single":{"artist":"BUMP","date":"2019-09-21","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2019 aurora ark","venue":"ナゴヤドーム","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.bumpofchicken.com/live_information/340"},"BUMP-2019-09-22-single":{"artist":"BUMP","date":"2019-09-22","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2019 aurora ark","venue":"ナゴヤドーム","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.bumpofchicken.com/live_information/340"},"BUMP-2019-11-04-single":{"artist":"BUMP","date":"2019-11-04","show":"","time":"17:00","liveName":"BUMP OF CHICKEN TOUR 2019 aurora ark","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/340"},"BUMP-2023-02-18-single":{"artist":"BUMP","date":"2023-02-18","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2023-02-19-single":{"artist":"BUMP","date":"2023-02-19","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2023-04-02-single":{"artist":"BUMP","date":"2023-04-02","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"ビッグハット","venueId":"bighat","prefecture":"長野","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2023-04-08-single":{"artist":"BUMP","date":"2023-04-08","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2023-04-09-single":{"artist":"BUMP","date":"2023-04-09","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2023-05-27-single":{"artist":"BUMP","date":"2023-05-27","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2023 be there","venue":"さいたまスーパーアリーナ","venueId":"saitama","prefecture":"埼玉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/344"},"BUMP-2024-02-11-single":{"artist":"BUMP","date":"2024-02-11","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR ホームシック衛星2024","venue":"Kアリーナ横浜","venueId":"k-arena","prefecture":"神奈川","officialInfoUrl":"https://www.bumpofchicken.com/live_information/952"},"BUMP-2024-04-16-single":{"artist":"BUMP","date":"2024-04-16","show":"","time":"18:30","liveName":"BUMP OF CHICKEN TOUR ホームシック衛星2024","venue":"ゼビオアリーナ仙台","venueId":"xebio","prefecture":"宮城","officialInfoUrl":"https://www.bumpofchicken.com/live_information/952"},"BUMP-2024-09-07-single":{"artist":"BUMP","date":"2024-09-07","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"ベルーナドーム","venueId":"seibu","prefecture":"埼玉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2024-09-08-single":{"artist":"BUMP","date":"2024-09-08","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"ベルーナドーム","venueId":"seibu","prefecture":"埼玉","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2024-09-28-single":{"artist":"BUMP","date":"2024-09-28","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"京セラドーム大阪","venueId":"osaka","prefecture":"大阪","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2024-11-05-single":{"artist":"BUMP","date":"2024-11-05","show":"","time":"18:30","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"Zepp Haneda(TOKYO)","venueId":"zepp-haneda","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2024-12-07-single":{"artist":"BUMP","date":"2024-12-07","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2024-12-08-single":{"artist":"BUMP","date":"2024-12-08","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2024 Sphery Rendezvous","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.bumpofchicken.com/live_information/1320"},"BUMP-2026-11-08-single":{"artist":"BUMP","date":"2026-11-08","show":"","time":"18:00","liveName":"BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis","venue":"GLION ARENA KOBE","venueId":"glion","prefecture":"兵庫","officialInfoUrl":"https://www.bumpofchicken.com/live_information/2799"},"N46-2020-02-24-single":{"artist":"乃木坂","date":"2020-02-24","show":"","time":"17:30","liveName":"乃木坂46 8th YEAR BIRTHDAY LIVE","venue":"ナゴヤドーム","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/54778"},"N46-2021-07-18-single":{"artist":"乃木坂","date":"2021-07-18","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2021","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/62453?ima=4441"},"N46-2021-11-20-single":{"artist":"乃木坂","date":"2021-11-20","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2021 FINAL！","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/63809?ima=5514"},"N46-2022-07-30-single":{"artist":"乃木坂","date":"2022-07-30","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2022","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/65656"},"N46-2022-07-31-single":{"artist":"乃木坂","date":"2022-07-31","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2022","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/65656"},"N46-2022-08-30-single":{"artist":"乃木坂","date":"2022-08-30","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2022","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/65601"},"N46-2022-08-31-single":{"artist":"乃木坂","date":"2022-08-31","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2022","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/65601"},"N46-2023-05-17-single":{"artist":"乃木坂","date":"2023-05-17","show":"","time":"18:30","liveName":"乃木坂46 齋藤飛鳥 卒業コンサート","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66286"},"N46-2023-05-18-single":{"artist":"乃木坂","date":"2023-05-18","show":"","time":"18:30","liveName":"乃木坂46 齋藤飛鳥 卒業コンサート","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66286"},"N46-2023-07-15-single":{"artist":"乃木坂","date":"2023-07-15","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"広島グリーンアリーナ","venueId":"hiroshima","prefecture":"広島","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-07-16-single":{"artist":"乃木坂","date":"2023-07-16","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"広島グリーンアリーナ","venueId":"hiroshima","prefecture":"広島","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-07-22-single":{"artist":"乃木坂","date":"2023-07-22","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"沖縄アリーナ","venueId":"okinawa","prefecture":"沖縄","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-08-05-single":{"artist":"乃木坂","date":"2023-08-05","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"日本ガイシホール","venueId":"ngk","prefecture":"愛知","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-08-14-single":{"artist":"乃木坂","date":"2023-08-14","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-08-15-single":{"artist":"乃木坂","date":"2023-08-15","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-08-26-single":{"artist":"乃木坂","date":"2023-08-26","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-08-27-single":{"artist":"乃木坂","date":"2023-08-27","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2023","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66455"},"N46-2023-11-23-昼":{"artist":"乃木坂","date":"2023-11-23","show":"昼","time":"13:00","liveName":"新参者LIVE at THEATER MILANO-Za","venue":"THEATER MILANO-Za","venueId":"milano","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66773"},"N46-2023-12-16-single":{"artist":"乃木坂","date":"2023-12-16","show":"","time":"18:30","liveName":"超・乃木坂スター誕生！LIVE","venue":"国立代々木競技場第一体育館","venueId":"yoyogi","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66814"},"N46-2023-12-17-夜":{"artist":"乃木坂","date":"2023-12-17","show":"夜","time":"18:30","liveName":"超・乃木坂スター誕生！LIVE","venue":"国立代々木競技場第一体育館","venueId":"yoyogi","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/66814"},"N46-2024-01-25-single":{"artist":"乃木坂","date":"2024-01-25","show":"","time":"18:30","liveName":"乃木坂46 34thSGアンダーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100037"},"N46-2024-01-26-single":{"artist":"乃木坂","date":"2024-01-26","show":"","time":"18:30","liveName":"乃木坂46 34thSGアンダーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100037"},"N46-2024-03-10-single":{"artist":"乃木坂","date":"2024-03-10","show":"","time":"16:00","liveName":"乃木坂46 12th YEAR BIRTHDAY LIVE","venue":"さいたまスーパーアリーナ","venueId":"saitama","prefecture":"埼玉","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100109"},"N46-2024-03-30-single":{"artist":"乃木坂","date":"2024-03-30","show":"","time":"12:00","liveName":"風とロック さいしょでさいごの スーパーアリーナ “FURUSATO”","venue":"さいたまスーパーアリーナ","venueId":"saitama","prefecture":"埼玉","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100015"},"N46-2024-05-11-single":{"artist":"乃木坂","date":"2024-05-11","show":"","time":"18:00","liveName":"乃木坂46 山下美月 卒業コンサート","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/yamashita_graduation"},"N46-2024-05-12-single":{"artist":"乃木坂","date":"2024-05-12","show":"","time":"18:00","liveName":"乃木坂46 山下美月 卒業コンサート","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/yamashita_graduation"},"N46-2024-06-07-single":{"artist":"乃木坂","date":"2024-06-07","show":"","time":"18:30","liveName":"乃木坂46 35thSGアンダーライブ","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100304"},"N46-2024-06-08-single":{"artist":"乃木坂","date":"2024-06-08","show":"","time":"17:30","liveName":"乃木坂46 35thSGアンダーライブ","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100304"},"N46-2024-07-20-single":{"artist":"乃木坂","date":"2024-07-20","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"京セラドーム大阪","venueId":"osaka","prefecture":"大阪","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-07-21-single":{"artist":"乃木坂","date":"2024-07-21","show":"","time":"17:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"京セラドーム大阪","venueId":"osaka","prefecture":"大阪","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-08-24-single":{"artist":"乃木坂","date":"2024-08-24","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"バンテリンドーム ナゴヤ","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-08-25-single":{"artist":"乃木坂","date":"2024-08-25","show":"","time":"17:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"バンテリンドーム ナゴヤ","venueId":"nagoya","prefecture":"愛知","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-08-31-single":{"artist":"乃木坂","date":"2024-08-31","show":"","time":"14:30","liveName":"Song for 能登！24時間テレビチャリティーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100426"},"N46-2024-09-02-single":{"artist":"乃木坂","date":"2024-09-02","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-09-03-single":{"artist":"乃木坂","date":"2024-09-03","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-09-04-single":{"artist":"乃木坂","date":"2024-09-04","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2024","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2024"},"N46-2024-10-14-single":{"artist":"乃木坂","date":"2024-10-14","show":"","time":"19:00","liveName":"乃木坂46 36thSGアンダーライブ","venue":"Zepp Nagoya","venueId":"zepp-nagoya","prefecture":"愛知","officialInfoUrl":"https://www.nogizaka46.com/s/n46/live/L194"},"N46-2024-10-29-single":{"artist":"乃木坂","date":"2024-10-29","show":"","time":"18:30","liveName":"乃木坂46 36thSGアンダーライブ","venue":"Zepp Sapporo","venueId":"zepp-sapporo","prefecture":"北海道","officialInfoUrl":"https://www.nogizaka46.com/s/n46/live/L194"},"N46-2024-11-02-single":{"artist":"乃木坂","date":"2024-11-02","show":"","time":"18:30","liveName":"超・乃木坂スター誕生！LIVE","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100533"},"N46-2024-11-03-昼":{"artist":"乃木坂","date":"2024-11-03","show":"昼","time":"12:00","liveName":"超・乃木坂スター誕生！LIVE","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/100533"},"N46-2025-02-22-single":{"artist":"乃木坂","date":"2025-02-22","show":"","time":"18:00","liveName":"乃木坂46 与田祐希 卒業コンサート 卒業前夜祭 〜全部 与田のまま〜","venue":"みずほPayPayドーム福岡","venueId":"fukuokadome","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/yoda_graduation"},"N46-2025-02-23-single":{"artist":"乃木坂","date":"2025-02-23","show":"","time":"17:00","liveName":"乃木坂46 与田祐希 卒業コンサート","venue":"みずほPayPayドーム福岡","venueId":"fukuokadome","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/yoda_graduation"},"N46-2025-05-18-single":{"artist":"乃木坂","date":"2025-05-18","show":"","time":"17:30","liveName":"乃木坂46 13th YEAR BIRTHDAY LIVE","venue":"味の素スタジアム","venueId":"ajinomoto","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/13th_birthday_live"},"N46-2025-07-12-single":{"artist":"乃木坂","date":"2025-07-12","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"エコパアリーナ","venueId":"ecopa","prefecture":"静岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-07-13-single":{"artist":"乃木坂","date":"2025-07-13","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"エコパアリーナ","venueId":"ecopa","prefecture":"静岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-08-02-single":{"artist":"乃木坂","date":"2025-08-02","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-08-03-single":{"artist":"乃木坂","date":"2025-08-03","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-08-16-single":{"artist":"乃木坂","date":"2025-08-16","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"あなぶきアリーナ香川","venueId":"kagawa","prefecture":"香川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-08-17-single":{"artist":"乃木坂","date":"2025-08-17","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"あなぶきアリーナ香川","venueId":"kagawa","prefecture":"香川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-09-04-single":{"artist":"乃木坂","date":"2025-09-04","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-09-05-single":{"artist":"乃木坂","date":"2025-09-05","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-09-06-single":{"artist":"乃木坂","date":"2025-09-06","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-09-07-single":{"artist":"乃木坂","date":"2025-09-07","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2025","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2025?ima=0723"},"N46-2025-10-07-single":{"artist":"乃木坂","date":"2025-10-07","show":"","time":"18:30","liveName":"39thSGアンダーライブ","venue":"横浜BUNTAI","venueId":"buntai","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/media/detail/106130?wd00=2025&wd01=10&wd02=07"},"N46-2025-10-08-single":{"artist":"乃木坂","date":"2025-10-08","show":"","time":"18:30","liveName":"39thSGアンダーライブ","venue":"横浜BUNTAI","venueId":"buntai","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/media/detail/106130?wd00=2025&wd01=10&wd02=07"},"N46-2025-11-27-single":{"artist":"乃木坂","date":"2025-11-27","show":"","time":"18:30","liveName":"乃木坂46 久保史緒里 卒業コンサート","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/kubo_graduation"},"N46-2025-11-30-夜":{"artist":"乃木坂","date":"2025-11-30","show":"夜","time":"18:00","liveName":"新参者 二〇二五 LIVE at THEATER MILANO-Za","venue":"THEATER MILANO-Za","venueId":"milano","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/shinzanmono2025?ima=3237"},"N46-2025-12-19-single":{"artist":"乃木坂","date":"2025-12-19","show":"","time":"18:30","liveName":"乃木坂46 40thSGアンダーライブ","venue":"日本武道館","venueId":"budokan","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101578?ima=4248"},"N46-2025-12-20-single":{"artist":"乃木坂","date":"2025-12-20","show":"","time":"18:00","liveName":"乃木坂46 40thSGアンダーライブ","venue":"日本武道館","venueId":"budokan","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101578?ima=4248"},"N46-2025-12-21-single":{"artist":"乃木坂","date":"2025-12-21","show":"","time":"18:00","liveName":"乃木坂46 40thSGアンダーライブ","venue":"日本武道館","venueId":"budokan","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101578?ima=4248"},"N46-2026-01-17-single":{"artist":"乃木坂","date":"2026-01-17","show":"","time":"18:00","liveName":"乃木坂スター誕生！SIX LIVE","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101505"},"N46-2026-01-18-single":{"artist":"乃木坂","date":"2026-01-18","show":"","time":"17:00","liveName":"乃木坂スター誕生！SIX LIVE","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101505"},"N46-2026-02-20-single":{"artist":"乃木坂","date":"2026-02-20","show":"","time":"18:30","liveName":"Coupling Collection 2022-2025","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101616"},"N46-2026-02-21-single":{"artist":"乃木坂","date":"2026-02-21","show":"","time":"18:00","liveName":"Coupling Collection 2022-2025","venue":"有明アリーナ","venueId":"ariake","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101616"},"N46-2026-03-17-single":{"artist":"乃木坂","date":"2026-03-17","show":"","time":"18:30","liveName":"乃木坂46 41stSGアンダーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101723"},"N46-2026-03-18-single":{"artist":"乃木坂","date":"2026-03-18","show":"","time":"18:30","liveName":"乃木坂46 41stSGアンダーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101723"},"N46-2026-03-19-single":{"artist":"乃木坂","date":"2026-03-19","show":"","time":"18:30","liveName":"乃木坂46 41stSGアンダーライブ","venue":"ぴあアリーナMM","venueId":"pia","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/101723"},"N46-2026-05-19-single":{"artist":"乃木坂","date":"2026-05-19","show":"","time":"18:30","liveName":"乃木坂46 14th YEAR BIRTHDAY LIVE","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/14th_birthday_live"},"N46-2026-05-20-single":{"artist":"乃木坂","date":"2026-05-20","show":"","time":"18:30","liveName":"乃木坂46 14th YEAR BIRTHDAY LIVE","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/14th_birthday_live"},"N46-2026-05-21-single":{"artist":"乃木坂","date":"2026-05-21","show":"","time":"18:00","liveName":"乃木坂46 14th YEAR BIRTHDAY LIVE DAY 3 〜梅澤美波 卒業コンサート〜","venue":"東京ドーム","venueId":"tokyodome","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/14th_birthday_live"},"N46-2026-06-13-single":{"artist":"乃木坂","date":"2026-06-13","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"サンドーム福井","venueId":"sundome","prefecture":"福井","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-06-14-single":{"artist":"乃木坂","date":"2026-06-14","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"サンドーム福井","venueId":"sundome","prefecture":"福井","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-06-24-single":{"artist":"乃木坂","date":"2026-06-24","show":"","time":"18:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-06-25-single":{"artist":"乃木坂","date":"2026-06-25","show":"","time":"18:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"横浜アリーナ","venueId":"yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-04-single":{"artist":"乃木坂","date":"2026-07-04","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"真駒内セキスイハイムアイスアリーナ","venueId":"makomanai","prefecture":"北海道","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-05-single":{"artist":"乃木坂","date":"2026-07-05","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"真駒内セキスイハイムアイスアリーナ","venueId":"makomanai","prefecture":"北海道","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-11-single":{"artist":"乃木坂","date":"2026-07-11","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"広島グリーンアリーナ","venueId":"hiroshima","prefecture":"広島","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-12-single":{"artist":"乃木坂","date":"2026-07-12","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"広島グリーンアリーナ","venueId":"hiroshima","prefecture":"広島","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-25-single":{"artist":"乃木坂","date":"2026-07-25","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-07-26-single":{"artist":"乃木坂","date":"2026-07-26","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"セキスイハイムスーパーアリーナ","venueId":"miyagi","prefecture":"宮城","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-08-08-single":{"artist":"乃木坂","date":"2026-08-08","show":"","time":"17:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-08-09-single":{"artist":"乃木坂","date":"2026-08-09","show":"","time":"16:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"マリンメッセ福岡A館","venueId":"marine-a","prefecture":"福岡","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-08-20-single":{"artist":"乃木坂","date":"2026-08-20","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-08-21-single":{"artist":"乃木坂","date":"2026-08-21","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-08-22-single":{"artist":"乃木坂","date":"2026-08-22","show":"","time":"18:30","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/102201"},"N46-2026-08-23-single":{"artist":"乃木坂","date":"2026-08-23","show":"","time":"18:00","liveName":"乃木坂46 真夏の全国ツアー2026","venue":"明治神宮野球場","venueId":"jingu","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/summer_tour2026"},"N46-2026-09-29-single":{"artist":"乃木坂","date":"2026-09-29","show":"","time":"18:30","liveName":"乃木坂46 42ndSGアンダーライブ","venue":"東京体育館","venueId":"tokyogym","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/102236"},"N46-2026-09-30-single":{"artist":"乃木坂","date":"2026-09-30","show":"","time":"18:30","liveName":"乃木坂46 42ndSGアンダーライブ","venue":"東京体育館","venueId":"tokyogym","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/102236"},"N46-2026-10-26-single":{"artist":"乃木坂","date":"2026-10-26","show":"","time":"19:00","liveName":"乃木坂46 6期生全国ツアー2026","venue":"KT Zepp Yokohama","venueId":"zepp-yokohama","prefecture":"神奈川","officialInfoUrl":"https://www.nogizaka46.com/s/n46/page/6thgen_tour2026"},"N46-2026-12-16-single":{"artist":"乃木坂","date":"2026-12-16","show":"","time":"18:30","liveName":"6期生全国ツアー2026 FINAL!","venue":"日本武道館","venueId":"budokan","prefecture":"東京","officialInfoUrl":"https://www.nogizaka46.com/s/n46/news/detail/102367"},"ODA-2022-10-20-single":{"artist":"小田和正","date":"2022-10-20","show":"","time":"18:30","liveName":"明治安田生命 Presents Kazumasa Oda Tour 2022「こんど、君と」","venue":"さいたまスーパーアリーナ","venueId":"saitama","prefecture":"埼玉","officialInfoUrl":"https://kazumasaoda.site/concert/53769"}};
+const VENUE_REGISTRY341=[["glion","兵庫","GLION ARENA KOBE","https://www.totteikobe.jp/about_gilionarenakobe",[]],["zepp-sapporo","北海道","Zepp Sapporo","https://www.zepp.co.jp/hall/sapporo/",[]],["makomanai","北海道","真駒内セキスイハイムアイスアリーナ","https://makomanai-park.jp/icearena/access/",["真駒内アイスアリーナ","真駒内屋内競技場"]],["marine","千葉","ZOZOマリンスタジアム","https://www.marines.co.jp/stadium/ballpark/guide.html",["QVCマリンフィールド","千葉マリンスタジアム"]],["makuhari","千葉","幕張メッセ（国際展示場）","https://www.m-messe.co.jp/organizers/guide/",["幕張メッセ","幕張メッセ国際展示場","幕張メッセ 国際展示場1〜3ホール","幕張メッセ国際展示場9・10・11ホール"]],["saitama","埼玉","GMOアリーナさいたま","https://www.pref.saitama.lg.jp/a1101/nr.html",["さいたまスーパーアリーナ","GMOアリーナさいたま（さいたまスーパーアリーナ）"]],["seibu","埼玉","ベルーナドーム","https://www.seibulions.co.jp/news/detail/00005334.html",["メットライフドーム","西武ドーム","西武プリンスドーム","インボイスSEIBUドーム","グッドウィルドーム"]],["osaka","大阪","京セラドーム大阪","https://www.kyoceradome-osaka.jp/facility/",["大阪ドーム"]],["miyagi","宮城","セキスイハイムスーパーアリーナ","https://www.pref.miyagi.jp/soshiki/tosikan/sougoup-gaiyou.html",["セキスイハイム スーパーアリーナ","セキスイハイムスーパーアリーナ(グランディ・21)","宮城・セキスイハイムスーパーアリーナ（グランディ・21）","宮城県総合運動公園総合体育館","グランディ・21総合体育館"]],["xebio","宮城","ゼビオアリーナ仙台","https://www.xebioarena.com/facility/",["仙台市アリーナ"]],["hiroshima","広島","広島グリーンアリーナ","https://h-jigyoudan.or.jp/sports-center/center-overview/",["広島県立総合体育館","広島県立総合体育館（広島グリーンアリーナ）","グリーンアリーナ"]],["zepp-nagoya","愛知","Zepp Nagoya","https://www.zepp.co.jp/hall/nagoya/",[]],["nagoya","愛知","バンテリンドーム ナゴヤ","https://www.nagoya-dome.co.jp/newstopics/etc/2020/12/10-1279.php",["ナゴヤドーム","バンテリンドームナゴヤ"]],["ngk","愛知","クロコくんホール","https://www.city.nagoya.jp/houdou/pressr7/3002888/3003605.html",["日本ガイシホール"],"2026-04-01より。NGKスポーツプラザ内のホール（別施設クロコくんアリーナと区別）。"],["milano","東京","THEATER MILANO-Za","https://milano-za.jp/about/overview.html",["シアターミラノ座"]],["zepp-haneda","東京","Zepp Haneda (TOKYO)","https://www.zepp.co.jp/hall/haneda/",["Zepp Haneda(TOKYO)","Zepp Haneda（TOKYO）"]],["ajinomoto","東京","味の素スタジアム","https://www.ajinomotostadium.com/overview/stadium.php",["東京スタジアム"]],["yoyogi","東京","国立代々木競技場第一体育館","https://www.jpnsport.go.jp/yoyogi/facility/1st.html",["代々木競技場第一体育館","国立代々木競技場 第一体育館","代々木第一体育館"]],["studio","東京","USEN STUDIO COAST（閉館）","https://unext-hd.co.jp/newsrelease/2021/01/hd-usen-studiocoast.html",["新木場STUDIO COAST","STUDIO COAST","USEN STUDIO COAST","新木場スタジオコースト"],"2021-01-20改称、2022年1月末閉館。後継・他会場と統合しない。 https://www.ageha.com/news/article/?id=4591"],["budokan","東京","日本武道館","https://www.nipponbudokan.or.jp/about/facility/",[]],["jingu","東京","明治神宮野球場","https://www.jingu-stadium.com/",["神宮球場"]],["ariake","東京","有明アリーナ","https://ariake-arena.tokyo/main-arena/",["東京有明アリーナ","有明アリーナ メインアリーナ"]],["tokyodome","東京","東京ドーム","https://www.tokyo-dome.co.jp/dome/about",[]],["tokyogym","東京","東京体育館","https://www.tef.or.jp/tmg/",["東京体育館 メインアリーナ"]],["okinawa","沖縄","沖縄サントリーアリーナ","https://www.city.okinawa.okinawa.jp/k003/tokushuuichiran/okinawaarena.html",["沖縄アリーナ"],"2025-02-01より新愛称。"],["zepp-yokohama","神奈川","KT Zepp Yokohama","https://www.zepp.co.jp/hall/yokohama/",[]],["k-arena","神奈川","Kアリーナ横浜","https://k-arena.com/",[]],["pia","神奈川","ぴあアリーナMM","https://pia-arena-mm.jp/about/",[]],["nissan","神奈川","日産スタジアム","https://www.f-marinos.com/stadium_nissan/",["横浜国際総合競技場"]],["buntai","神奈川","横浜BUNTAI","https://yokohama-buntai.jp/",[],"横浜文化体育館（閉館）と自動統合しない。"],["yokohama","神奈川","横浜アリーナ","https://www.yokohama-arena.co.jp/",[]],["sundome","福井","サンドーム福井","https://sundome.sankan.jp/about-us/",[]],["fukuokadome","福岡","みずほPayPayドーム福岡","https://www.softbankhawks.co.jp/news/detail/202400533067.html",["福岡ドーム","福岡Yahoo!JAPANドーム","福岡ヤフオク!ドーム","ヤフオク！ドーム","福岡PayPayドーム","PayPayドーム","みずほPayPayドーム","みずほPayPayドーム福岡（福岡ヤフオク!ドーム）"],"2024-04-25より。"],["marine-a","福岡","マリンメッセ福岡A館","https://www.marinemesse.or.jp/about/",["マリンメッセ福岡"],"2019年A館に改称。2022年7月30・31日公式告知では略称だが販売元 https://ticket.rakuten.co.jp/music/rtzpany/ の会場A館で確認。B館とは区別。"],["bighat","長野","ビッグハット","https://www.nagano-mwave.co.jp/bighat/about/",["長野ビッグハット","長野市若里多目的スポーツアリーナ"]],["ecopa","静岡","エコパアリーナ","https://www.ecopa.jp/facility/arena/",["エコパ・アリーナ"]],["kagawa","香川","あなぶきアリーナ香川","https://kagawa-arena.com/",["香川県立アリーナ"]],["sapporodome","北海道","大和ハウス プレミストドーム","https://www.sapporo-dome.co.jp/information/2024/07/19/14012/",["札幌ドーム"],"対象123公演にはなし。旧版の統合ルールを引継ぎ。"]];
+const OFFICIAL_LOGO_CROPS341={"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/152d4857-5619-47ad-7196-a76317756500/public":{"w":3289,"h":1172,"bounds":[0.373333,0.090343,0.253333,0.850467],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/25804c25-caa2-43c3-c75e-fe26c48e1c00/public":{"w":3289,"h":1172,"bounds":[0.33,0.062305,0.341111,0.844237],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/b40039b8-30ba-4b40-40b0-c2e7842f5f00/public":{"w":3289,"h":1172,"bounds":[0.352222,0.411215,0.296667,0.218069],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/094d4e53-f386-482d-db89-d1c6d5701200/public":{"w":3288,"h":1172,"bounds":[0.37,0.062305,0.258889,0.866044],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/710c85aa-7f6d-4691-a26d-8dfd76f50900/public":{"w":3288,"h":1172,"bounds":[0.33,0.280374,0.34,0.439252],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/e34bab44-6115-49ea-5f3c-3177bb3a1700/public":{"w":3288,"h":1172,"bounds":[0.377778,0.056075,0.244444,0.897196],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/60381581-4ddd-49f9-df4e-38d876585400/public":{"w":3288,"h":1172,"bounds":[0.38,0.021807,0.241111,0.971963],"method":"flat"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/758d9c25-05a5-4410-bd82-4abe0f933a00/public":{"w":3288,"h":1172,"bounds":[0.368889,0,0.262222,1],"method":"flat-horizontal"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/b15c5b8a-eec3-46c9-f026-efbc1f79f400/public":{"w":3288,"h":1171,"bounds":[0.368889,0,0.262222,1],"method":"flat-horizontal"},"https://bump.imagewave.pictures/htZYjbb8rrexvaijJs4pRA/56b5a3c3-47db-43bd-0c58-8d282a4cef00/public":{"w":3288,"h":1172,"bounds":[0.368889,0,0.262222,1],"method":"flat-horizontal"},"https://cdn.nogizaka46shop.com/8th-birthday/common/img/main2.png":{"w":2000,"h":970,"bounds":[0.266667,0.048055,0.466667,0.951945],"method":"alpha"},"https://www.nogizaka46.com/images/46/64f/0a90f13729803d955faa11282013e.png":{"w":1074,"h":474,"bounds":[0.008889,0.020151,0.982222,0.964736],"method":"alpha"},"https://www.nogizaka46.com/images/46/b43/2ebd49d5e4012152dcc480198bc2f.png":{"w":1001,"h":515,"bounds":[0.004444,0.064795,0.995556,0.794816],"method":"alpha"},"https://www.nogizaka46.com/images/46/7e1/5e6dfc6728553773b566fb9a78c21.png?ima=1221":{"w":1343,"h":396,"bounds":[0.056667,0.192453,0.886667,0.622642],"method":"flat"},"embedded-yamashita":{"w":255,"h":200,"bounds":[0.047059,0.065,0.870588,0.815],"method":"flat"}};
+const officialTitles341=new Set(Object.values(CONCERT_METADATA341).map(m=>m.liveName));
+(function applyConcertMetadata341(){
+ const markerKey='liveLogConcertMetadata341',backupKey='liveLogBeforeConcertMetadata341';
+ const addedKey='liveLogAddedExpenses',overrideKey='liveLogExpenseOverrides',groupsKey='liveLogExpenseGroups',lastKey='liveLogLastUpdated';
+ const keys=[addedKey,overrideKey,groupsKey,lastKey,markerKey];
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const notice=text=>{
+  const el=document.getElementById('live');if(!el)return;
+  let n=document.getElementById('metadataNotice341');if(!n){n=document.createElement('p');n.id='metadataNotice341';n.className='notice';n.setAttribute('role','status');el.insertBefore(n,el.firstChild);}
+  n.textContent=text;
+ };
+ try{
+  const before=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),parse=(k,v)=>before[k]===null?v:JSON.parse(before[k]);
+  const marker=parse(markerKey,{applied:[]});if(!obj(marker)||!Array.isArray(marker.applied))throw Error('登録済み情報が不正です。');
+  const done=new Set(marker.applied),batch=Object.entries(CONCERT_METADATA341).map(([id,e])=>({id,...e}));
+  if(batch.every(e=>done.has(e.id)))return;
+  if(batch.length!==123||Object.keys(CONCERT_METADATA341).length!==123)throw Error('公演情報の登録元が不正です。');
+  const overrides=parse(overrideKey,{}),added=parse(addedKey,[]),groups=parse(groupsKey,{});
+  if(!obj(overrides)||!Array.isArray(added)||!added.every(obj)||!obj(groups))throw Error('既存のデータを確認できません。');
+  const candidates=[];
+  imported.expenses.forEach((row,i)=>{const id='base-'+i;candidates.push({id,base:true,i,record:{...row,...(overrides[id]||{})}});});
+  added.forEach((row,i)=>candidates.push({id:row._id||'added-'+i,base:false,i,record:{...row}}));
+  for(const [gid,g] of Object.entries(groups)){
+   if(!obj(g)||!Array.isArray(g.ids)||!obj(g.shared))continue;
+   for(const candidate of candidates)if(g.ids.includes(candidate.id)){
+    candidate.gid=gid;candidate.group=g;candidate.record={...candidate.record,...g.shared,...(g.metadata339?.[candidate.id]||{})};
+   }
+  }
+  const canon=v=>resolveLivelogArtist(String(v||''));
+  const identity=v=>[v.adoptedSetlist338?.showId,v.odaShow340?.showId,v.researchShowId337].filter(Boolean);
+  const specific=(v,e)=>{
+   if(identity(v).includes(e.id))return true;
+   if(!e.show)return false;
+   const label=[v.show,v.showLabel,v.startTime,v.openingTime,v.research337?.showLabel,v.research337?.show?.label,v.liveName,v.note].filter(Boolean).join(' ');
+   return !!(e.time&&label.includes(e.time))||(e.show==='昼'?/(?:昼公演|昼の部|(?:^|[\s（(［\[])昼(?:[\s）)］\]]|$)|\bmatinee\b)/i.test(label):/(?:夜公演|夜の部|(?:^|[\s（(［\[])夜(?:[\s）)］\]]|$)|\bevening\b)/i.test(label));
+  };
+  const conflicts=[];let count=0;
+  for(const e of batch){
+   if(done.has(e.id))continue;
+   const m=CONCERT_METADATA341[e.id];
+   if(!m||!m.liveName||!m.prefecture||!m.venue||!/^https:\/\//.test(m.officialInfoUrl))throw Error('公式公演情報が不正です：'+e.id);
+   const same=candidates.filter(c=>canon(c.record.artist)===e.artist&&normalizeDate(c.record.date)===e.date);
+   let target;
+   const exact=same.filter(c=>identity(c.record).includes(e.id));
+   if(exact.length===1)target=exact[0];
+   else if(exact.length>1){conflicts.push(e.date+' '+e.artist+'（ID重複）');continue;}
+   else if(e.show){const matched=same.filter(c=>specific(c.record,e));if(matched.length===1)target=matched[0];}
+   else if(same.length===1)target=same[0];
+   if(!target){conflicts.push(e.date+' '+e.artist+' '+(e.show||'')+'（対象を一意に確認できません）');continue;}
+   const patch={liveName:m.liveName,venue:m.venue};
+   // Apply only the two verified title/venue fields, never the shared group values.
+   if(target.group){
+    const g=target.group;
+    g.metadata339={...(g.metadata339||{}),[target.id]:{...(g.metadata339?.[target.id]||{}),...patch}};
+    if(obj(g.originals?.[target.id]))g.originals[target.id]={...g.originals[target.id],...patch};
+   }
+   const recordPatch={...patch,officialInfoUrl339:m.officialInfoUrl};
+   if(target.base)overrides[target.id]={...(overrides[target.id]||{}),...recordPatch};
+   else added[target.i]={...added[target.i],...recordPatch};
+   Object.assign(target.record,recordPatch);
+   done.add(e.id);count++;
+  }
+  if(!count){if(conflicts.length)notice('公演情報更新保留：'+conflicts.join('／'));return;}
+  const now=new Date().toISOString(),writes={[addedKey]:JSON.stringify(added),[overrideKey]:JSON.stringify(overrides),[groupsKey]:JSON.stringify(groups),[lastKey]:JSON.stringify(now),[markerKey]:JSON.stringify({version:341,applied:[...done],conflicts,updatedAt:now})};
+  for(const k of keys)if(localStorage.getItem(k)!==before[k])throw Error('別画面から保存内容が変更されました。');
+  if(localStorage.getItem(backupKey)===null)localStorage.setItem(backupKey,JSON.stringify({version:341,createdAt:now,before}));
+  const written=[];
+  try{
+   for(const k of keys){localStorage.setItem(k,writes[k]);written.push(k);}
+   for(const k of keys)if(localStorage.getItem(k)!==writes[k])throw Error('保存内容の照合に失敗しました。');
+  }catch(err){
+   for(const k of written.reverse())try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}catch(e){console.error('LIVE LOG 341 rollback',e);}
+   throw err;
+  }
+  if(lastUpdatedElement)lastUpdatedElement.textContent=formatLastUpdated(now);
+  if(conflicts.length)notice('公演情報更新保留：'+conflicts.join('／')+'。既存情報を変更していません。');
+ }catch(err){console.error('LIVE LOG 341 metadata:',err);notice('公演情報の更新に失敗したため、処理を中止しました。'+String(err.message||err));}
+})();
+
 const savedLiveNames=safeLoad('liveLogLiveNames',{});
 const expenseGroups=safeLoad('liveLogExpenseGroups',{});
 let liveRecordsLocked=safeLoad('liveLogRecordsLocked',true)!==false;
@@ -1790,7 +1895,32 @@ const savedSongMarks=safeLoad('liveLogSongMarks',{});
 let songMatrixLocked=safeLoad('liveLogSongMatrixLocked',true)!==false;
 let songPerformanceFilter=null;
 let songLiveFilter=null;
-let songLiveFilterScrollSnapshot=null;
+let songFilterOrigin341=null,pendingSongScroll341=null,songScrollSerial341=0;
+function captureSongScroll341(){
+ const matrix=document.querySelector('.matrixwrap'),chart=document.querySelector('.song-vchart-wrap');
+ return {artist:document.getElementById('songArtist').value,pageX:window.scrollX,pageY:window.scrollY,matrixLeft:matrix?.scrollLeft||0,matrixTop:matrix?.scrollTop||0,chartLeft:chart?.scrollLeft||0,chartTop:chart?.scrollTop||0};
+}
+function restoreSongScroll341(snapshot){
+ const serial=++songScrollSerial341;if(!snapshot)return;
+ if(document.getElementById('songs').classList.contains('hidden')){pendingSongScroll341=snapshot;tabScroll248.songs=snapshot.pageY;return;}
+ const restore=()=>{
+  if(serial!==songScrollSerial341||document.getElementById('songArtist').value!==snapshot.artist)return;
+  if(document.getElementById('songs').classList.contains('hidden')){pendingSongScroll341=snapshot;tabScroll248.songs=snapshot.pageY;return;}
+  const matrix=document.querySelector('.matrixwrap'),chart=document.querySelector('.song-vchart-wrap');
+  window.scrollTo({left:snapshot.pageX,top:snapshot.pageY,behavior:'instant'});
+  if(matrix){matrix.scrollLeft=snapshot.matrixLeft;matrix.scrollTop=snapshot.matrixTop;}
+  if(chart){chart.scrollLeft=snapshot.chartLeft;chart.scrollTop=snapshot.chartTop;}
+ };
+ restore();requestAnimationFrame(()=>requestAnimationFrame(restore));
+}
+function beginSongFilter341(){if(!songPerformanceFilter&&!songLiveFilter)songFilterOrigin341=captureSongScroll341();return captureSongScroll341();}
+function finishSongFilter341(current){
+ const inactive=!songPerformanceFilter&&!songLiveFilter,restore=inactive?(songFilterOrigin341||current):current;
+ if(inactive)songFilterOrigin341=null;
+ renderSongs();restoreSongScroll341(restore);
+}
+function clearSongFilters341(){const current=captureSongScroll341();songPerformanceFilter=null;songLiveFilter=null;finishSongFilter341(current);}
+
 const liveOverrides=safeLoad('liveLogExpenseOverrides',{});
 const addedExpenses=safeLoad('liveLogAddedExpenses',[]);
 const allExpenses=imported.expenses.map((x,i)=>{
@@ -1810,6 +1940,7 @@ Object.entries(expenseGroups).forEach(([gid,g])=>(g.ids||[]).forEach(id=>{const 
 const artistColors={'BUMP':'#df4b57','乃木坂':'#b56bd1','小田和正':'#62bd83'};
 const dateJP=s=>{const d=normalizeDate(s);return d?d.replaceAll('-','.'):''};
 const cleanLiveName=(value,artist='',date='')=>{
+ if(officialTitles341.has(String(value||'')))return String(value);
  let name=String(value||'').replace(/(?:^|\s)\S+\s+\d+日目(?=\s|$)/g,' ').replace(/(?:^|\s)\S*\d+日目(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
  return name;
 };
@@ -1850,7 +1981,18 @@ function syncNogizakaPhotoCollage(){
 }
 // Resize is handled by the photo layout scheduler.
 
- const canonicalVenue=name=>{const raw=String(name||'').normalize('NFKC').trim();const v=raw.replace(/[\s　]+/g,'').replace(/[‐‑‒–—―ｰ]/g,'-');if(/^(?:さいたまスーパーアリーナ|GMOアリーナさいたま)(?:\(さいたまスーパーアリーナ\))?$/i.test(v))return 'GMOアリーナさいたま';if(/^(?:福岡ドーム|福岡Yahoo!JAPANドーム|福岡ヤフオク!ドーム|福岡PayPayドーム|みずほPayPayドーム(?:福岡)?)$/i.test(v))return 'みずほPayPayドーム福岡';if(/^(?:宮城)?セキスイハイムスーパーアリーナ(?:\(グランディ[・･]?21\))?$/.test(v))return 'セキスイハイムスーパーアリーナ';if(/^(?:札幌ドーム|大和ハウスプレミストドーム)$/.test(v))return '大和ハウス プレミストドーム';if(/^(?:西武ドーム|西武プリンスドーム|インボイスSEIBUドーム|グッドウィルドーム)$/.test(v))return 'ベルーナドーム';if(/^(?:大阪ドーム|京セラドーム大阪)$/.test(v))return '京セラドーム大阪';if(/^マリンメッセ福岡(?:A館)?$/i.test(v))return 'マリンメッセ福岡A館';if(v.startsWith('幕張メッセ'))return '幕張メッセ';if(v==='グリーンアリーナ'||v==='広島グリーンアリーナ'||v==='広島県立総合体育館'||v==='広島県立総合体育館(広島グリーンアリーナ)')return '広島グリーンアリーナ';if(v==='ナゴヤドーム'||v==='バンテリンドームナゴヤ')return 'バンテリンドーム ナゴヤ';if(v.includes('メットライフドーム')||v.includes('ベルーナドーム'))return 'ベルーナドーム';if(v==='国立代々木競技場第一体育館')return '代々木競技場第一体育館';return v;};
+ const venueNorm341=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s　・･]+/g,'').replace(/[‐‑‒–—―ｰ]/g,'-');
+const prefectureNorm341=v=>{const n=String(v||'').trim();return n==='京都'?n:n.replace(/(?:都|府|県)$/,'');};
+const venueById341=new Map(VENUE_REGISTRY341.map(x=>[x[0],x]));
+const venueStatsKey341=item=>{
+ const raw=String(item?.venue||'').trim(),pref=prefectureNorm341(item?.prefecture);if(!raw)return '';
+ const v=venueNorm341(raw);
+ const match=VENUE_REGISTRY341.filter(x=>(pref===x[1]||!pref)&&[x[2],...x[4]].some(n=>venueNorm341(n)===v));
+ if(match.length===1&&(pref||!['グリーンアリーナ','マリンメッセ福岡','東京スタジアム'].includes(raw)))return 'venue:'+match[0][0];
+ if(pref==='千葉'&&/^幕張メッセ国際展示場[0-9〜~.\-]+ホール$/.test(v))return 'venue:makuhari';
+ return 'raw:'+pref+':'+v;
+};
+const venueStatsLabel341=(key,records=[])=>key.startsWith('venue:')?(venueById341.get(key.slice(6))?.[2]||'会場未確認'):(records.find(r=>venueStatsKey341(r)===key)?.venue||'会場未確認');
 let chartRecordFilter=null;
 const isSetlistHeading294=line=>/^(?:[-─━=＝*・\s]*)?(?:トリプルアンコール|ダブルアンコール|アンコール|本編|ENCORE|TRIPLE\s*ENCORE|DOUBLE\s*ENCORE|W\s*ENCORE|MAIN\s*SET)(?:\s*[-─━=＝*・]*)$/i.test(String(line).trim());
 const omitSetlistSong294=(artist,line)=>artist==='BUMP'&&String(line).trim()==='星の鳥'&&!(imported.songs[artist]||[]).some(s=>s.title==='星の鳥');
@@ -1862,7 +2004,7 @@ function renderLive(){
  document.body.classList.toggle('nogizaka-global-photo-bg',a==='乃木坂');
  syncNogizakaPhotoCollage();
  let rows=allExpenses.filter(x=>(!a||(a==='__OTHER__'?!['BUMP','乃木坂','小田和正'].includes(x.artist):x.artist===a))&&[x.date,x.artist,x.prefecture,x.venue,x.liveName].join(' ').toLowerCase().includes(q));
- if(chartRecordFilter){const {field,value}=chartRecordFilter;rows=rows.filter(x=>(field==='year'?normalizeDate(x.date).slice(0,4):field==='venue'?canonicalVenue(x.venue):String(x[field]||'').trim())===value);}
+ if(chartRecordFilter){const {field,value}=chartRecordFilter;rows=rows.filter(x=>(field==='year'?normalizeDate(x.date).slice(0,4):field==='venue'?venueStatsKey341(x):String(x[field]||'').trim())===value);}
  const units=[],seenGroups=new Set();
  rows.forEach(x=>{if(x._groupId){if(seenGroups.has(x._groupId))return;seenGroups.add(x._groupId);const members=rows.filter(y=>y._groupId===x._groupId).sort((u,v)=>normalizeDate(u.date).localeCompare(normalizeDate(v.date)));if(members.length)units.push({date:normalizeDate(members[0].date),rows:members});}else units.push({date:normalizeDate(x.date),rows:[x]});});
  units.sort((u,v)=>u.date.localeCompare(v.date));rows=units.flatMap(unit=>unit.rows);
@@ -1888,16 +2030,16 @@ function renderSummaries(){
  const sum=(items,fn)=>items.reduce((a,x)=>a+fn(x),0);
  const recordedYears=scopedExpenses.map(x=>normalizeDate(x.date).slice(0,4)).filter(y=>/^\d{4}$/.test(y)).map(Number);const years=recordedYears.length?Array.from({length:Math.max(...recordedYears)-Math.min(...recordedYears)+1},(_,i)=>String(Math.min(...recordedYears)+i)):[];
  const prefectureOrder=['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄'];
- const prefectureKey=value=>String(value||'').trim().replace(/(都|府|県)$/,'');
+ const prefectureKey=prefectureNorm341;
  const prefectureIndex=value=>{const i=prefectureOrder.indexOf(prefectureKey(value));return i<0?999:i;};
  const prefs=[...new Set(scopedExpenses.map(x=>String(x.prefecture||'').trim()).filter(Boolean))].sort((a,b)=>prefectureIndex(a)-prefectureIndex(b)||a.localeCompare(b,'ja'));
 
- const venuePrefectureIndex=name=>{const matches=scopedExpenses.filter(x=>canonicalVenue(x.venue)===name).map(x=>prefectureIndex(x.prefecture));return matches.length?Math.min(...matches):999;};
- const venuePrefectureLabel=name=>{const counts=new Map();scopedExpenses.filter(x=>canonicalVenue(x.venue)===name).map(x=>String(x.prefecture||'').trim()).filter(Boolean).forEach(p=>counts.set(p,(counts.get(p)||0)+1));const ranked=[...counts].sort((a,b)=>b[1]-a[1]||prefectureIndex(a[0])-prefectureIndex(b[0]));return ranked.length?ranked[0][0]:'';};
- const venueDisplayName=name=>{const p=venuePrefectureLabel(name);return p?name+'（'+p+'）':name;};
- const venues=[...new Set(scopedExpenses.map(x=>canonicalVenue(x.venue)).filter(Boolean))].sort((a,b)=>venuePrefectureIndex(a)-venuePrefectureIndex(b)||a.localeCompare(b,'ja'));
+ const venuePrefectureIndex=name=>{const matches=scopedExpenses.filter(x=>venueStatsKey341(x)===name).map(x=>prefectureIndex(x.prefecture));return matches.length?Math.min(...matches):999;};
+ const venuePrefectureLabel=name=>{const counts=new Map();scopedExpenses.filter(x=>venueStatsKey341(x)===name).map(x=>String(x.prefecture||'').trim()).filter(Boolean).forEach(p=>counts.set(p,(counts.get(p)||0)+1));const ranked=[...counts].sort((a,b)=>b[1]-a[1]||prefectureIndex(a[0])-prefectureIndex(b[0]));return ranked.length?ranked[0][0]:'';};
+ const venueDisplayName=name=>venueStatsLabel341(name,scopedExpenses);
+ const venues=[...new Set(scopedExpenses.map(x=>venueStatsKey341(x)).filter(Boolean))].sort((a,b)=>venuePrefectureIndex(a)-venuePrefectureIndex(b)||venueDisplayName(a).localeCompare(venueDisplayName(b),'ja'));
  const chartCtx=document.createElement('canvas').getContext('2d');if(chartCtx)chartCtx.font='9px sans-serif';
- const chartGutter=Math.max(10,Math.ceil(Math.max(0,...venues.map(name=>chartCtx?chartCtx.measureText(name).width:[...name].length*9))*.5+12));
+ const chartGutter=0;
  document.querySelector('.summary-grid')?.style.setProperty('--statistics-chart-gutter',chartGutter+'px');
  const row=(label,value)=>'<div class="summary-row"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
  const financeParts=value=>{const v=String(value??'');return v.endsWith('円')?[v.slice(0,-1),'円']:[v,''];};
@@ -1912,25 +2054,33 @@ function renderSummaries(){
  };
  const artistColor=a=>artistColors[a]||'#70a9ed';
   const artistLegend=()=>'<div class="vchart-legend">'+focusArtists.map(a=>'<span><i style="background:'+artistColor(a)+'"></i>'+esc(a)+'</span>').join('')+'</div>';
+ const chartWidth341=(t,font='9px sans-serif')=>{if(chartCtx){chartCtx.font=font;return chartCtx.measureText(t).width;}return [...t].length*6;};
+ const money341=metric=>metric===calcTotal||metric===ticketCost;
+ const compact341=(v,metric,limit,segment=false)=>{
+  const exact=segment?(money341(metric)?Number(v).toLocaleString('ja-JP'):String(v)):yenOrCount(v,metric);
+  if(chartWidth341(exact,segment?'bold 8px sans-serif':'9px sans-serif')<=limit)return exact;
+  const short=new Intl.NumberFormat('ja-JP',{notation:'compact',maximumFractionDigits:1}).format(v)+(segment?'':money341(metric)?'円':'回');
+  return chartWidth341(short,segment?'bold 8px sans-serif':'9px sans-serif')<=limit?short:(segment?'':new Intl.NumberFormat('ja-JP',{notation:'compact',maximumFractionDigits:0}).format(v));
+ };
+ const chartCol341=(item,vals,total,max,metric,isVenue)=>{
+  const label=item.displayName||item.name,detail=label+'：'+yenOrCount(total,metric)+'（'+focusArtists.map((a,j)=>a+' '+yenOrCount(vals[j],metric)).join('／')+'）';
+  const segments=vals.map((v,j)=>{const h=v/max*100,exact=focusArtists[j]+'：'+yenOrCount(v,metric),short=h*1.3>=11&&v>0?compact341(v,metric,29,true):'';return '<div class="vchart-segment" title="'+esc(exact)+'" style="height:'+h+'%;background:'+artistColor(focusArtists[j])+'">'+(short?'<span>'+esc(short)+'</span>':'')+'</div>';}).join('');
+  return '<div class="vchart-col" role="button" tabindex="0" title="'+esc(detail)+'" aria-label="'+esc(detail)+'" data-chart-field="'+esc(item.field)+'" data-chart-value="'+esc(item.name)+'" data-chart-label="'+esc(label)+'" data-chart-details="'+esc(detail)+'"><span class="vchart-value" title="'+esc(yenOrCount(total,metric))+'">'+esc(compact341(total,metric,46))+'</span><div class="vchart-stack">'+segments+'</div>'+(isVenue?'<span class="venue-vlabel-slot"><span class="venue-vlabel" title="'+esc(label)+'">'+esc(label)+'</span></span>':'<span class="vchart-label" title="'+esc(label)+'">'+esc(label)+'</span>')+'</div>';
+ };
  const stackedCategory=(items,metric,chartClass='')=>{
-  const vals=items.map(item=>focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&(item.field==='venue'?canonicalVenue(x.venue):String(x[item.field]||'').trim())===item.name),metric)));
-  const totals=vals.map(v=>v.reduce((a,b)=>a+b,0)),max=Math.max(1,...totals);
-  const venueLabels=chartClass==='venue-stack-chart'?items.map(x=>String(x.displayName||x.name||'')):[];const venueCanvas=chartClass==='venue-stack-chart'?document.createElement('canvas'):null;const venueCtx=venueCanvas?.getContext('2d');if(venueCtx)venueCtx.font='9px sans-serif';const venueLabelWidths=venueCtx?venueLabels.map(x=>venueCtx.measureText(x).width):venueLabels.map(x=>[...x].length*9);const venueLabelWidth=Math.max(0,...venueLabelWidths);const venueLabelChars=venueLabels.length?Math.max(0,...venueLabels.map(x=>[...x].length)):0;const venueLabelHeight=venueLabels.length?Math.max(12,Math.ceil(venueLabelWidth*0.866026+38)):12;const venueChartHeight=174+venueLabelHeight;const venueGroups=[];if(chartClass==='venue-stack-chart'){items.forEach((item,i)=>{const raw=venuePrefectureLabel(item.name);const label=raw?prefectureKey(raw):'未登録';const last=venueGroups[venueGroups.length-1];if(last&&last.label===label){last.count++;last.endIndex=i;}else venueGroups.push({label,count:1,startIndex:i,endIndex:i});});}
-  const venueStyle=chartClass==='venue-stack-chart'?' style="--venue-label-left:'+chartGutter+'px;--venue-label-height:'+venueLabelHeight+'px;--venue-chart-height:'+venueChartHeight+'px"':'';
-  const venueOpen=chartClass==='venue-stack-chart'?'<div class="venue-chart-scroll"'+venueStyle+'><div class="vchart category-stack-chart venue-stack-chart">':'<div class="vchart category-stack-chart '+chartClass+'">';
-  const venueMobile=window.matchMedia('(max-width:560px)').matches,venueStep=venueMobile?57:53,venueHalf=venueMobile?26:25;const venueLabelStartX=index=>{const left=chartGutter;return index<venueLabelWidths.length?left+index*venueStep+venueHalf-venueLabelWidths[index]*.5-7.8:left+index*venueStep;};const venueBoundaryX=index=>chartGutter+index*venueStep;const venueClose=chartClass==='venue-stack-chart'?'<div class="venue-prefecture-dividers">'+venueGroups.map((g,gi)=>(gi>0?'<i class="venue-prefecture-divider" style="left:'+venueBoundaryX(g.startIndex).toFixed(1)+'px"></i>':'')+(gi<venueGroups.length-1?'<i class="venue-prefecture-divider" style="left:'+venueBoundaryX(g.endIndex+1).toFixed(1)+'px"></i>':'')).join('')+'</div><div class="venue-prefecture-band" style="left:'+(venueGroups.length?venueBoundaryX(venueGroups[0].startIndex):0).toFixed(1)+'px;margin-left:0;padding-left:0">'+venueGroups.map(g=>'<span class="venue-prefecture-group" style="width:'+(venueBoundaryX(g.endIndex+1)-venueBoundaryX(g.startIndex)).toFixed(1)+'px">'+esc(g.label)+'</span>').join('')+'</div></div>':'';
-  return venueOpen+items.map((item,i)=>{
-   const pair=vals[i];
-   return '<div class="vchart-col" role="button" tabindex="0" data-chart-field="'+esc(item.field)+'" data-chart-value="'+esc(item.name)+'"><span class="vchart-value">'+esc(yenOrCount(totals[i],metric))+'</span><div class="vchart-stack">'+pair.map((v,j)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[j])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div>'+(chartClass==='venue-stack-chart'?'<span class="venue-vlabel-slot"><span class="venue-vlabel" title="'+esc(item.displayName||item.name)+'">'+esc(item.displayName||item.name)+'</span></span>':'<span class="vchart-label" title="'+esc(item.name)+'">'+esc(item.name)+'</span>')+'</div>';
-  }).join('')+'</div>'+venueClose;
+  const vals=items.map(item=>focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&(item.field==='venue'?venueStatsKey341(x):String(x[item.field]||'').trim())===item.name),metric)));
+  const totals=vals.map(v=>v.reduce((a,b)=>a+b,0)),max=Math.max(1,...totals),isVenue=chartClass==='venue-stack-chart';
+  const maxLabel=Math.max(0,...items.map(x=>chartWidth341(x.displayName||x.name)));
+  const venueLabelHeight=Math.max(60,Math.ceil(maxLabel/44)*12+16),venueChartHeight=174+venueLabelHeight;
+  const groups=[];if(isVenue)items.forEach(item=>{const pref=venuePrefectureLabel(item.name),label=pref?prefectureKey(pref):'未登録',last=groups[groups.length-1];if(last&&last.label===label)last.count++;else groups.push({label,count:1});});
+  const style=' style="--venue-label-left:0px;--venue-label-height:'+venueLabelHeight+'px;--venue-chart-height:'+venueChartHeight+'px"';
+  const open=isVenue?'<div class="venue-chart-scroll"'+style+'><div class="venue-prefecture-band">'+groups.map(g=>'<span class="venue-prefecture-group" style="--venue-count341:'+g.count+'">'+esc(g.label)+'</span>').join('')+'</div><div class="vchart category-stack-chart venue-stack-chart">':'<div class="vchart category-stack-chart '+chartClass+'">';
+  return open+items.map((item,i)=>chartCol341(item,vals[i],totals[i],max,metric,isVenue)).join('')+'</div>'+(isVenue?'</div>':'');
  };
  const stackedYears=metric=>{
-  const totals=years.map(y=>focusArtists.reduce((n,a)=>n+sum(scopedExpenses.filter(x=>x.artist===a&&normalizeDate(x.date).startsWith(y)),metric),0));
-  const max=Math.max(1,...totals);
-  return '<div class="vchart">'+years.map((y,yi)=>{
-   const vals=focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&normalizeDate(x.date).startsWith(y)),metric));
-   return '<div class="vchart-col" role="button" tabindex="0" data-chart-field="year" data-chart-value="'+esc(y)+'"><span class="vchart-value">'+esc(yenOrCount(totals[yi],metric))+'</span><div class="vchart-stack">'+vals.map((v,i)=>'<div class="vchart-segment" style="height:'+(v/max*100)+'%;background:'+artistColor(focusArtists[i])+'">'+(v>0?'<span>'+esc(metric===calcTotal||metric===ticketCost?Number(v).toLocaleString('ja-JP'):String(v))+'</span>':'')+'</div>').join('')+'</div><span class="vchart-label">'+esc(y)+'</span></div>';
-  }).join('')+'</div>';
+  const vals=years.map(y=>focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&normalizeDate(x.date).startsWith(y)),metric)));
+  const totals=vals.map(v=>v.reduce((a,b)=>a+b,0)),max=Math.max(1,...totals);
+  return '<div class="vchart">'+years.map((y,i)=>chartCol341({name:y,field:'year'},vals[i],totals[i],max,metric,false)).join('')+'</div>';
  };
  const yenOrCount=(v,fn)=>fn===ticketCost||fn===calcTotal?yen(v):v+'回';
  document.getElementById('artistCounts').innerHTML=focusArtists.map(a=>row(a,byArtist(a).length+'回')).join('');
@@ -1938,9 +2088,9 @@ function renderSummaries(){
  document.getElementById('prefTotals').innerHTML='<div class="summary-list">'+prefs.map(p=>{const xs=scopedExpenses.filter(x=>String(x.prefecture||'').trim()===p);return financeRow(p,xs.length+'回','費用',yen(sum(xs,calcTotal)))}).join('')+'</div>'+
   '<div class="summary-visuals"><h4 class="charttitle">回数</h4>'+stackedCategory(prefs.map(name=>({name,field:'prefecture'})),x=>1)+
   '<h4 class="charttitle" style="margin-top:16px">費用</h4>'+stackedCategory(prefs.map(name=>({name,field:'prefecture'})),calcTotal)+'</div>';
- document.getElementById('venueTotals').innerHTML='<div class="summary-list">'+venues.map(v=>{const xs=scopedExpenses.filter(x=>canonicalVenue(x.venue)===v);return financeRow(v,xs.length+'回','費用',yen(sum(xs,calcTotal)))}).join('')+'</div>'+
-  '<div class="summary-visuals"><h4 class="charttitle">回数</h4>'+stackedCategory(venues.map(name=>({name,field:'venue'})),x=>1,'venue-stack-chart')+
-  '<h4 class="charttitle" style="margin-top:16px">費用</h4>'+stackedCategory(venues.map(name=>({name,field:'venue'})),calcTotal,'venue-stack-chart')+'</div>';
+ document.getElementById('venueTotals').innerHTML='<div class="summary-list">'+venues.map(v=>{const xs=scopedExpenses.filter(x=>venueStatsKey341(x)===v);return financeRow(venueDisplayName(v),xs.length+'回','費用',yen(sum(xs,calcTotal)))}).join('')+'</div>'+
+  '<div class="summary-visuals"><h4 class="charttitle">回数</h4>'+stackedCategory(venues.map(name=>({name,displayName:venueDisplayName(name),field:'venue'})),x=>1,'venue-stack-chart')+
+  '<h4 class="charttitle" style="margin-top:16px">費用</h4>'+stackedCategory(venues.map(name=>({name,displayName:venueDisplayName(name),field:'venue'})),calcTotal,'venue-stack-chart')+'</div>';
  document.getElementById('yearTotals').innerHTML='<div class="summary-list">'+years.map(y=>{const xs=scopedExpenses.filter(x=>normalizeDate(x.date).startsWith(y));return financeRow(y+'年',xs.length+'回','総費用',yen(sum(xs,calcTotal)),yen(sum(xs,ticketCost)))}).join('')+'</div>'+
   '<h4 class="charttitle">回数</h4>'+stackedYears(xs=>1)+
   '<h4 class="charttitle" style="margin-top:16px">チケット代</h4>'+stackedYears(ticketCost)+
@@ -2005,7 +2155,7 @@ function renderSongs(){
  }).join('')+'</div></div>';
 
 }
-const tabScroll248={live:0,songs:0};document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.addEventListener('click',()=>{const current=document.querySelector('#tabs button[data-tab].active')?.dataset.tab;if(current===b.dataset.tab)return;if(current)tabScroll248[current]=window.scrollY;document.querySelectorAll('#tabs button[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['live','songs'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));requestAnimationFrame(()=>window.scrollTo(0,tabScroll248[b.dataset.tab]||0));}));
+const tabScroll248={live:0,songs:0};document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.addEventListener('click',()=>{const current=document.querySelector('#tabs button[data-tab].active')?.dataset.tab;if(current===b.dataset.tab)return;if(current)tabScroll248[current]=window.scrollY;document.querySelectorAll('#tabs button[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['live','songs'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));requestAnimationFrame(()=>{if(b.dataset.tab==='songs'&&pendingSongScroll341){const p=pendingSongScroll341;pendingSongScroll341=null;restoreSongScroll341(p);}else window.scrollTo(0,tabScroll248[b.dataset.tab]||0);});}));
 document.getElementById('exportDataBtn').addEventListener('click',()=>{
  const payload={format:'LIVE_LOG_BACKUP',version:1,createdAt:new Date().toISOString(),data:{
   liveLogDeletedSongs:safeLoad('liveLogDeletedSongs',{BUMP:[],乃木坂:[]}),
@@ -2022,6 +2172,7 @@ document.getElementById('exportDataBtn').addEventListener('click',()=>{
    liveLogResearch337:safeLoad('liveLogResearch337',{schemaVersion:1,concerts:[]}),
    liveLogAdoptedSetlists338:safeLoad('liveLogAdoptedSetlists338',{applied:[]}),
    liveLogConcertMetadata339:safeLoad('liveLogConcertMetadata339',{applied:[]}),
+   liveLogConcertMetadata341:safeLoad('liveLogConcertMetadata341',{applied:[]}),
    liveLogOdaShow340:safeLoad('liveLogOdaShow340',{applied:[]}),
    liveLogLastUpdated:safeLoad('liveLogLastUpdated',null)
  }};
@@ -2038,7 +2189,7 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
   const d=payload.data,keys=['liveLogAddedExpenses','liveLogExpenseOverrides','liveLogLiveNames','liveLogSongMarks','liveLogSongMatrixLocked','liveLogExpenseGroups','liveLogRecordsLocked','liveLogCustomSongs','liveLogSongOrder','liveLogSongOrderSourceVersion','liveLogLastUpdated'];
   if(Object.prototype.hasOwnProperty.call(d,'liveLogDeletedSongs')){if(!d.liveLogDeletedSongs||typeof d.liveLogDeletedSongs!=='object'||Array.isArray(d.liveLogDeletedSongs)||!Object.values(d.liveLogDeletedSongs).every(v=>Array.isArray(v)&&v.every(x=>typeof x==='string')))throw new Error('削除済み楽曲データの形式が不正です。');keys.push('liveLogDeletedSongs');}
   if(Object.prototype.hasOwnProperty.call(d,'liveLogResearch337')){LLResearch337.envelope(d.liveLogResearch337,{trusted:true});keys.push('liveLogResearch337');}
-  for(const key of ['liveLogAdoptedSetlists338','liveLogConcertMetadata339','liveLogOdaShow340']){
+  for(const key of ['liveLogAdoptedSetlists338','liveLogConcertMetadata339','liveLogOdaShow340','liveLogConcertMetadata341']){
    if(Object.prototype.hasOwnProperty.call(d,key)){
     const mark=d[key];if(!mark||typeof mark!=='object'||!Array.isArray(mark.applied)||!mark.applied.every(id=>typeof id==='string'))throw new Error('公演情報更新履歴の形式が不正です。');
     keys.push(key);
@@ -2048,14 +2199,15 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
   if(missing.length)throw new Error('バックアップに必要な項目がありません：'+missing.join('、')+'。現在のデータは変更していません。');
   if(!Array.isArray(d.liveLogAddedExpenses)||![d.liveLogExpenseOverrides,d.liveLogLiveNames,d.liveLogSongMarks,d.liveLogExpenseGroups,d.liveLogCustomSongs,d.liveLogSongOrder].every(v=>v&&typeof v==='object'&&!Array.isArray(v))||typeof d.liveLogSongMatrixLocked!=='boolean'||typeof d.liveLogRecordsLocked!=='boolean'||!(d.liveLogLastUpdated===null||typeof d.liveLogLastUpdated==='string')||!(d.liveLogSongOrderSourceVersion===null||typeof d.liveLogSongOrderSourceVersion==='number'||typeof d.liveLogSongOrderSourceVersion==='string'))throw new Error('バックアップのデータ形式が正しくありません。現在のデータは変更していません。');
   if(!confirm('読み込み前に、現在の保存データを別のバックアップファイルとして自動保存します。その後、読み込むバックアップ内容に置き換えます。続行しますか？'))return;
-  const backupKeys=[...new Set([...keys,'liveLogDeletedSongs'])];
+  const backupKeys=[...new Set([...keys,'liveLogDeletedSongs','liveLogConcertMetadata341'])];
   const before=Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem(k)]));
-  const current={};backupKeys.forEach(k=>{try{current[k]=before[k]===null?({liveLogDeletedSongs:{BUMP:[],乃木坂:[]},liveLogAddedExpenses:[],liveLogExpenseOverrides:{},liveLogLiveNames:{},liveLogSongMarks:{},liveLogSongMatrixLocked:true,liveLogExpenseGroups:{},liveLogRecordsLocked:true,liveLogCustomSongs:{BUMP:[],乃木坂:[]},liveLogSongOrder:{BUMP:[],乃木坂:[]},liveLogSongOrderSourceVersion:null,liveLogLastUpdated:null,liveLogResearch337:{schemaVersion:1,concerts:[]},liveLogAdoptedSetlists338:{applied:[]},liveLogConcertMetadata339:{applied:[]},liveLogOdaShow340:{applied:[]}}[k]):JSON.parse(before[k])}catch(_){current[k]=null}});
+  const current={};backupKeys.forEach(k=>{try{current[k]=before[k]===null?({liveLogDeletedSongs:{BUMP:[],乃木坂:[]},liveLogAddedExpenses:[],liveLogExpenseOverrides:{},liveLogLiveNames:{},liveLogSongMarks:{},liveLogSongMatrixLocked:true,liveLogExpenseGroups:{},liveLogRecordsLocked:true,liveLogCustomSongs:{BUMP:[],乃木坂:[]},liveLogSongOrder:{BUMP:[],乃木坂:[]},liveLogSongOrderSourceVersion:null,liveLogLastUpdated:null,liveLogResearch337:{schemaVersion:1,concerts:[]},liveLogAdoptedSetlists338:{applied:[]},liveLogConcertMetadata339:{applied:[]},liveLogOdaShow340:{applied:[]},liveLogConcertMetadata341:{applied:[]}}[k]):JSON.parse(before[k])}catch(_){current[k]=null}});
   const backup={format:'LIVE_LOG_BACKUP',version:1,createdAt:new Date().toISOString(),data:current};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='LIVE_LOG_before_import_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
   try{
    keys.forEach(k=>localStorage.setItem(k,JSON.stringify(d[k])));
+   if(!keys.includes('liveLogConcertMetadata341'))localStorage.removeItem('liveLogConcertMetadata341');
    localStorage.setItem('liveLogLastUpdated',JSON.stringify(new Date().toISOString()));
   }catch(writeError){
    keys.forEach(k=>{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])});
@@ -2166,16 +2318,27 @@ const renderSetlistModal=(value,item)=>{
   rendered.push('<span class="setlist-line">'+esc(raw)+'</span>');
  }
  setlistModalContent.innerHTML=rendered.join('');
+ setlistModalContent.classList.remove('has-cropped-logo341');
+ const trimKey=officialLogo&&officialLogo===setlistLogoAssets[liveDate]?'embedded-yamashita':officialLogo;
+ const crop=OFFICIAL_LOGO_CROPS341[trimKey];
+ if(crop&&officialLogo){
+  const [x,y,w,h]=crop.bounds,ratio=crop.w*w/(crop.h*h);
+  const frame=document.createElement('div'),image=document.createElement('img');frame.className='official-logo-crop341';frame.setAttribute('aria-hidden','true');frame.style.setProperty('--logo-ratio341',String(ratio));
+  image.alt='';image.style.cssText='width:'+100/w+'%;height:'+100/h+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%';
+  image.addEventListener('error',()=>{if(frame.isConnected){frame.remove();setlistModalContent.classList.remove('has-cropped-logo341');}},{once:true});
+  frame.append(image);setlistModalContent.prepend(frame);setlistModalContent.classList.add('has-cropped-logo341');image.src=officialLogo;
+ }
  if(item?.odaShow340?.showId===ODA_SHOW340.id&&liveDate===ODA_SHOW340.date){const note=document.createElement('p');note.className='notice';note.style.position='relative';note.style.zIndex='2';note.textContent='当日5記事（4ホスト）一致。公式4曲目の記載と相違があるため当日記録の「秋の気配」を採用。';setlistModalContent.append(note);}
 };
 document.getElementById('liveBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-setlist]');if(!b)return;const item=allExpenses.find(x=>x._id===b.dataset.viewSetlist);if(!item)return;renderSetlistModal(item.setlist,item);setlistModal.classList.add('open');document.getElementById('setlistModalClose').focus()});
 document.getElementById('liveSearch').addEventListener('input',renderLive);
 const chartClear=document.getElementById('chartFilterClear');
+const chartDetail341=document.createElement('span');chartDetail341.id='chartDetail341';chartDetail341.className='hidden';chartDetail341.setAttribute('aria-live','polite');chartClear.insertAdjacentElement('afterend',chartDetail341);
 function highlightChart248(){document.querySelectorAll('[data-chart-field]').forEach(el=>{const same=chartRecordFilter&&el.dataset.chartField===chartRecordFilter.field;el.classList.toggle('chart-selected',!!same&&el.dataset.chartValue===chartRecordFilter.value);el.classList.toggle('chart-unselected',!!same&&el.dataset.chartValue!==chartRecordFilter.value);});}
-function selectChartRecord(el){chartRecordFilter={field:el.dataset.chartField,value:el.dataset.chartValue};chartClear.textContent='絞り込み：'+chartRecordFilter.value+' ×';chartClear.classList.remove('hidden');renderLive();highlightChart248();document.getElementById('liveRecordsWrap').scrollIntoView({block:'nearest',behavior:'smooth'});}
+function selectChartRecord(el){chartRecordFilter={field:el.dataset.chartField,value:el.dataset.chartValue};chartClear.textContent='絞り込み：'+(el.dataset.chartLabel||chartRecordFilter.value)+' ×';chartClear.classList.remove('hidden');chartDetail341.textContent=el.dataset.chartDetails||'';chartDetail341.classList.toggle('hidden',!el.dataset.chartDetails);renderLive();highlightChart248();document.getElementById('liveRecordsWrap').scrollIntoView({block:'nearest',behavior:'smooth'});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-chart-field]');if(el)selectChartRecord(el);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-chart-field]')){e.preventDefault();selectChartRecord(e.target);}});
-function clearChartRecord(){if(!chartRecordFilter)return;chartRecordFilter=null;chartClear.classList.add('hidden');renderLive();highlightChart248();}
+function clearChartRecord(){if(!chartRecordFilter)return;chartRecordFilter=null;chartClear.classList.add('hidden');chartDetail341.classList.add('hidden');renderLive();highlightChart248();}
 chartClear.addEventListener('click',clearChartRecord);
 document.addEventListener('click',e=>{if(!chartRecordFilter||e.target.closest('[data-chart-field],button,a,input,select,textarea,label,td,th,[role="button"],dialog,.modal'))return;if(e.target.matches('div,section,main,body,html')&&!e.target.closest('.vchart-col'))clearChartRecord();});
 const photoToggle=document.getElementById('photoToggle');let photoOff=false;try{photoOff=localStorage.getItem('liveLogPhotoDisabled')==='1';}catch(e){}
@@ -2196,7 +2359,7 @@ artistFilter.addEventListener('change',()=>{
  try{localStorage.setItem(artistFilterStorageKey,artistFilter.value)}catch(_){}
  renderLive();refreshStats();renderSummaries();
 });
-document.getElementById('songArtist').addEventListener('change',renderSongs);
+document.getElementById('songArtist').addEventListener('change',()=>{songPerformanceFilter=null;songLiveFilter=null;songFilterOrigin341=null;pendingSongScroll341=null;songScrollSerial341++;renderSongs();});
 document.getElementById('songSort').addEventListener('change',renderSongs);
 document.getElementById('songSearch').addEventListener('input',renderSongs);
 document.getElementById('addSongBtn').addEventListener('click',()=>{
@@ -2281,44 +2444,27 @@ songBody.addEventListener('click',e=>{
  }
 });
 document.getElementById('songMatrixLock').addEventListener('click',()=>{
- songMatrixLocked=!songMatrixLocked;songPerformanceFilter=null;songLiveFilter=null;
+ const current=captureSongScroll341();songMatrixLocked=!songMatrixLocked;songPerformanceFilter=null;songLiveFilter=null;
  try{localStorage.setItem('liveLogSongMatrixLocked',JSON.stringify(songMatrixLocked));}catch(_){}
- renderSongs();
+ finishSongFilter341(current);
 });
 document.addEventListener('click',e=>{
  const liveHeader=e.target.closest('[data-song-live-filter]');
  if(liveHeader){
   const artist=document.getElementById('songArtist').value,dates=liveHeader.dataset.songLiveFilter.split('|').filter(Boolean);
   const same=songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===dates.join('|');
-  const matrixWrap=document.querySelector('.matrixwrap');
-  if(!songLiveFilter){
-   songLiveFilterScrollSnapshot={pageX:window.scrollX,pageY:window.scrollY,matrixLeft:matrixWrap?.scrollLeft||0,matrixTop:matrixWrap?.scrollTop||0};
-  }
-  const restoreSnapshot=same?songLiveFilterScrollSnapshot:songLiveFilterScrollSnapshot;
-  songLiveFilter=same?null:{artist,dates};
-  songPerformanceFilter=null;
-  if(same)songLiveFilterScrollSnapshot=null;
-  renderSongs();
-  const restoreScroll=()=>{
-   if(!restoreSnapshot)return;
-   window.scrollTo(restoreSnapshot.pageX,restoreSnapshot.pageY);
-   const nextMatrix=document.querySelector('.matrixwrap');
-   if(nextMatrix){
-    nextMatrix.scrollLeft=restoreSnapshot.matrixLeft;
-    nextMatrix.scrollTop=restoreSnapshot.matrixTop;
-   }
-  };
-  requestAnimationFrame(()=>requestAnimationFrame(restoreScroll));
-  setTimeout(restoreScroll,120);
+  const current=beginSongFilter341();
+  songLiveFilter=same?null:{artist,dates};songPerformanceFilter=null;
+  finishSongFilter341(current);
   return;
  }
  const titleCell=e.target.closest('.song-title-cell');
  if(songMatrixLocked&&titleCell){
   const row=titleCell.closest('tr[data-song-row]');
-  if(row){const artist=document.getElementById('songArtist').value,title=row.dataset.songRow;songPerformanceFilter=songPerformanceFilter&&songPerformanceFilter.artist===artist&&songPerformanceFilter.title===title?null:{artist,title};renderSongs();}
+  if(row){const current=beginSongFilter341(),artist=document.getElementById('songArtist').value,title=row.dataset.songRow;songPerformanceFilter=songPerformanceFilter&&songPerformanceFilter.artist===artist&&songPerformanceFilter.title===title?null:{artist,title};finishSongFilter341(current);}
   return;
  }
- if(songPerformanceFilter||songLiveFilter){songPerformanceFilter=null;songLiveFilter=null;renderSongs();}
+ if(songPerformanceFilter||songLiveFilter){clearSongFilters341();}
 });
 // セトリモンスターからアーティスト名・公演日で検索して転記
 const setoliStatus = document.getElementById('setoliStatus');
@@ -5516,9 +5662,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.340\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.341\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.340\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.341\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
