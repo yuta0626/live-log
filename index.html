@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.342</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.343</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1409,12 +1409,17 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 #setlistModal .setlist-content.has-official-logo::before{inset:0!important;width:min(56%,295px)!important;height:56%!important;margin:auto!important;background-size:contain!important}
 #setlistModal .official-logo-box342{position:absolute;inset:22% 22%;z-index:0;pointer-events:none;container-type:size}
 #setlistModal .official-logo-box342 .official-logo-crop341{width:min(100%,295px,var(--logo-native-width342),calc(28vh * var(--logo-ratio341)));width:min(100cqw,295px,var(--logo-native-width342),calc(100cqh * var(--logo-ratio341)))}
-.venue-stack-chart .venue-vlabel-slot{display:flex!important;justify-content:center;align-items:flex-start;overflow:visible!important}
-.venue-stack-chart .venue-vlabel{display:block!important;writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;width:auto!important;max-width:none!important;height:max-content!important;line-height:1.1!important;font:11px/1.1 sans-serif!important;text-align:start!important;margin:0!important;padding:2px 0!important}
+/* ver.343: restore diagonal, single-line venue labels. */
+.venue-chart-scroll .venue-stack-chart{padding-left:var(--venue-label-left,0px)!important}
+.venue-chart-scroll .venue-prefecture-band{padding-left:var(--venue-label-left,0px)!important}
+.venue-stack-chart .venue-vlabel-slot{position:relative!important;display:block!important;width:50px!important;overflow:visible!important}
+.venue-stack-chart .venue-vlabel{position:absolute!important;right:25px!important;top:0!important;width:max-content!important;max-width:none!important;height:auto!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;overflow:visible!important;text-align:left!important;font:10px/1.1 sans-serif!important;transform:rotate(-60deg)!important;transform-origin:bottom right!important;margin:0!important;padding:0!important}
+#liveRecordsWrap.live-records-wrap tbody tr.year-boundary td{border-top:3px solid #c6a96b!important}
+.live-year-label343{display:block;color:#f5dfab;font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.04em;margin:0 auto 3px;padding:1px 5px;border:1px solid #9e824b;border-radius:4px;width:max-content;max-width:100%;background:#252335}
 .official-event-badge342{display:block;font-size:9px;color:#aec1d6;line-height:1.35;white-space:nowrap;font-weight:normal}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.342</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.343</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat"><small>費用</small><b id="sumCost">—</b></div></div><h2>実績・費用</h2>
@@ -1894,7 +1899,7 @@ const officialTitles341=new Set(Object.values(CONCERT_METADATA341).map(m=>m.live
  }catch(err){console.error('LIVE LOG 341 metadata:',err);notice('公演情報の更新に失敗したため、処理を中止しました。'+String(err.message||err));}
 })();
 
-// ver.342: Only the six requested dates/performances; no setlists, costs or song marks are seeded.
+// ver.342–343: Official metadata for six performances; only the user-selected BUMP setlist is seeded.
 const VERIFIED_SHOWS342=[
  {
   "id": "BUMP-2026-11-29-single",
@@ -1984,59 +1989,95 @@ function session342(record){
  return !day&&!night&&/スター誕生[!！]?\s*SIX\s*LIVE/i.test(raw)?'夜':'';
 }
 (function applyShows342(){
- const kA='liveLogAddedExpenses',kO='liveLogExpenseOverrides',kG='liveLogExpenseGroups',kM='liveLogConcertMetadata342',kT='liveLogLastUpdated';
- const keys=[kA,kO,kG,kM,kT],obj=x=>x&&typeof x==='object'&&!Array.isArray(x),warn=msg=>{const n=document.createElement('p');n.className='notice';n.setAttribute('role','status');n.textContent=msg;document.getElementById('live')?.prepend(n);};
+ const kA='liveLogAddedExpenses',kO='liveLogExpenseOverrides',kG='liveLogExpenseGroups',kM='liveLogConcertMetadata342',kT='liveLogLastUpdated',kN='liveLogRequestedRecords343',kS='liveLogSongMarks';
+ const keys=[kA,kO,kG,kM,kT,kN,kS],obj=x=>x&&typeof x==='object'&&!Array.isArray(x),warn=msg=>{const n=document.createElement('p');n.className='notice';n.setAttribute('role','status');n.textContent=msg;document.getElementById('live')?.prepend(n);};
  try{
   const before=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),parse=(k,d)=>before[k]===null?d:JSON.parse(before[k]),mark=parse(kM,{applied:[]});
   if(!obj(mark)||!Array.isArray(mark.applied))throw Error('登録履歴を確認できません。');
-  const done=new Set(mark.applied);if(VERIFIED_SHOWS342.every(e=>done.has(e.id)))return;
-  const added=parse(kA,[]),over=parse(kO,{}),groups=parse(kG,{});
-  if(!Array.isArray(added)||!added.every(obj)||!obj(over)||!obj(groups))throw Error('既存の公演記録を確認できません。');
+  const revision=parse(kN,{applied:[]}),requestedIds=new Set(['BUMP-2026-11-29-single','N46-2027-01-17-matinee','N46-2027-01-17-evening']);
+  if(!obj(revision)||!Array.isArray(revision.applied))throw Error('更新済み情報を確認できません。');
+  const revised=new Set(revision.applied),done=new Set(mark.applied);
+  for(const id of requestedIds)if(!revised.has(id))done.delete(id);
+  if(VERIFIED_SHOWS342.every(e=>done.has(e.id)))return;
+  const added=parse(kA,[]),over=parse(kO,{}),groups=parse(kG,{}),marks=parse(kS,{});
+  if(!Array.isArray(added)||!added.every(obj)||!obj(over)||!obj(groups)||!obj(marks))throw Error('既存の公演記録を確認できません。');
   const candidates=[...imported.expenses.map((x,i)=>({id:'base-'+i,base:true,i,row:{...x,...over['base-'+i]}})),...added.map((x,i)=>({id:x._id||'added-'+i,i,row:{...x}}))];
   for(const g of Object.values(groups)){if(!obj(g)||!Array.isArray(g.ids))continue;for(const c of candidates.filter(c=>g.ids.includes(c.id))){c.group=g;c.view={...c.row,...g.shared,...g.metadata339?.[c.id]};}}
-  const conflicts=[],previous=[],used=new Set();
+  const conflicts=[],previous=[],used=new Set(),marksBefore=before[kS];
   for(const e of VERIFIED_SHOWS342){
    if(done.has(e.id))continue;
    const same=candidates.filter(c=>normalizeDate(c.row.date)===e.date&&resolveLivelogArtist(c.view?.artist||c.row.artist)===e.artist);
+   // More than two records for the double-show date require explicit reconciliation.
+   if(e.date==='2027-01-17'&&same.length>2){conflicts.push(e.date+'（同日の記録が3件以上あります）');continue;}
    const id='added-official342-'+e.id;
    const explicit=same.filter(c=>c.row.officialEvent342===e.id||c.id===id);
-   const classify=c=>session342({...c.row,liveName:c.group?.metadata339?.[c.id]?.liveName||c.group?.originals?.[c.id]?.liveName||c.row.liveName})||session342(c.view||c.row);
-   const eligible=explicit.length?explicit:!e.show?same:same.filter(c=>classify(c)===e.show);
+   const classify=c=>{
+    if(c.row.officialEvent342==='N46-2027-01-17-matinee'||c.id==='added-official342-N46-2027-01-17-matinee')return '昼';
+    if(c.row.officialEvent342==='N46-2027-01-17-evening'||c.id==='added-official342-N46-2027-01-17-evening')return '夜';
+    const slot=[c.row.show,c.row.showLabel,c.row.startTime,c.row.openingTime].filter(Boolean).join(' ').normalize('NFKC');
+    const day=/昼|12:00|matinee/i.test(slot),night=/夜|18:00|evening/i.test(slot);
+    if(day!==night)return day?'昼':'夜';
+    return session342({...c.row,liveName:c.group?.metadata339?.[c.id]?.liveName||c.group?.originals?.[c.id]?.liveName||c.row.liveName})||session342(c.view||c.row);
+   };
+   if(e.date==='2027-01-17'&&['昼','夜'].some(slot=>same.filter(c=>classify(c)===slot).length>1)){
+    conflicts.push(e.date+'（昼夜の既存記録が重複しています）');continue;
+   }
+   // The user explicitly requested both slots. Use existing identities first, then the
+   // remaining unlabelled placeholder(s) in saved order; preserve their IDs and costs.
+   let eligible=explicit.length?explicit:!e.show?same:same.filter(c=>classify(c)===e.show);
+   if(e.date==='2027-01-17'&&!eligible.length){
+    const unassigned=same.filter(c=>!classify(c)&&!used.has(c.id));
+    if(unassigned.length)eligible=[unassigned[0]];
+   }
    if(eligible.length>1||(eligible.length===1&&used.has(eligible[0].id))||(!eligible.length&&e.show&&same.some(c=>!classify(c)&&!used.has(c.id)))){
     conflicts.push(e.date+' '+(e.show||'')+'（同日の既存記録を区別できません）');continue;
    }
    const c=eligible[0],fields={liveName:e.liveName,prefecture:e.prefecture,venue:e.venue},patch={...fields,officialInfoUrl339:e.url,officialEvent342:e.id};
+   if(e.date==='2027-01-17'){patch.show=e.show;patch.startTime=e.startTime;}
+   const tracks=e.id==='BUMP-2026-11-29-single'&&!revised.has(e.id)?['I','ray','ダイヤモンド','天体観測','DANNY','ガラスのブルース']:null;
+   if(tracks){
+    patch.setlist=tracks.join('\n');
+    patch.adoptedSetlist338={showId:e.id,adoption:'利用者指定の演奏曲6曲',sourceUrls:['https://note.com/uny_note/n/n6d4e114fe1a7','https://lsecret-gardenl.com/ratioclavis/'],officialUrl:e.url};
+    patch.research337=null;
+   }
    if(c){
     const g=c.group;previous.push({id:c.id,record:c.base?over[c.id]??null:added[c.i],metadata:g?.metadata339?.[c.id]??null,original:g?.originals?.[c.id]??null});
     if(g){g.metadata339={...g.metadata339,[c.id]:{...g.metadata339?.[c.id],...fields}};if(obj(g.originals?.[c.id]))g.originals[c.id]={...g.originals[c.id],...fields};}
     if(!c.row.startTime)patch.startTime=e.startTime;
     if(e.show&&!c.row.show)patch.show=e.show;
     if(c.base)over[c.id]={...over[c.id],...patch};else added[c.i]={...added[c.i],...patch};
-    used.add(c.id);
+    Object.assign(c.row,patch);used.add(c.id);
    }else{
     if(candidates.some(c=>c.id===id)){conflicts.push(e.date+' '+(e.show||'')+'（登録ID重複）');continue;}
     added.push({_id:id,artist:e.artist,date:e.date,year:Number(e.date.slice(0,4)),show:e.show,startTime:e.startTime,...patch});previous.push({id,record:null});
    }
-   done.add(e.id);
+   if(tracks){
+    const prefix='BUMP::',suffix='::'+e.date,master=new Set((imported.songs.BUMP||[]).map(x=>x.title));
+    for(const key of Object.keys(marks))if(key.startsWith(prefix)&&key.endsWith(suffix))delete marks[key];
+    for(const title of tracks)if(master.has(title))marks[prefix+title+suffix]=true;
+   }
+   done.add(e.id);if(requestedIds.has(e.id))revised.add(e.id);
   }
   if(previous.length){
-   const now=new Date().toISOString(),prepared={[kA]:JSON.stringify(added),[kO]:JSON.stringify(over),[kG]:JSON.stringify(groups),[kM]:JSON.stringify({version:342,applied:[...done]}),[kT]:JSON.stringify(now)};
+   const now=new Date().toISOString(),prepared={[kA]:JSON.stringify(added),[kO]:JSON.stringify(over),[kG]:JSON.stringify(groups),[kM]:JSON.stringify({version:342,applied:[...done]}),[kN]:JSON.stringify({version:343,applied:[...revised]}),[kS]:JSON.stringify(marks),[kT]:JSON.stringify(now)};
    if(keys.some(k=>localStorage.getItem(k)!==before[k]))throw Error('別の画面の変更を検出しました。再読み込みしてください。');
    const journal='liveLogBeforeConcertMetadata342',oldJournal=localStorage.getItem(journal),entry=oldJournal?JSON.parse(oldJournal):[];
    if(!Array.isArray(entry))throw Error('変更前記録を確認できません。');
    const written=[];try{
-    localStorage.setItem(journal,JSON.stringify([...entry,{at:now,previous}]));
+    localStorage.setItem(journal,JSON.stringify([...entry,{at:now,previous,marksBefore,revisionBefore:before[kN]}]));
     for(const k of keys){if(before[k]===prepared[k])continue;localStorage.setItem(k,prepared[k]);written.push(k);}
+    for(const k of written)if(localStorage.getItem(k)!==prepared[k])throw Error('保存内容を照合できません。');
    }catch(err){for(const k of written.reverse()){if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}if(oldJournal===null)localStorage.removeItem(journal);else localStorage.setItem(journal,oldJournal);throw err;}
    if(lastUpdatedElement)lastUpdatedElement.textContent=formatLastUpdated(now);
   }
-  if(conflicts.length)warn('公式情報の登録保留：'+conflicts.join('／')+'。重複追加はしていません。昼夜の区別がない場合は既存公演の備考に「昼公演」または「夜公演」を記入し、再読み込みしてください。');
+  if(conflicts.length)warn('公式情報の登録保留：'+conflicts.join('／')+'。重複追加や削除はしていません。既存の同日公演が重複していないか確認してください。');
  }catch(err){console.error('LIVE LOG 342 metadata:',err);warn('公演情報を登録できませんでした：'+String(err.message||err));}
 })();
 
 const jstDay342=()=>new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
-function eventBadge342(row){const e=eventFor342(row);if(!e)return '';const phase=e.status||(e.date>jstDay342()?'予定':'');const str=[e.show?e.show+' '+e.startTime:'',phase].filter(Boolean).join('・');return str?'<small class="official-event-badge342" title="'+esc(e.replacement?'振替：'+e.replacement:str)+'">'+esc(str)+'</small>':'';}
-function attended342(row){const e=eventFor342(row);return e&&(e.status==='延期'||e.date>jstDay342())?0:1;}
+const eventPhase343=row=>eventFor342(row)?.status||(/^\d{4}-\d{2}-\d{2}$/.test(normalizeDate(row.date))&&normalizeDate(row.date)>jstDay342()?'予定':'');
+function eventBadge342(row){const e=eventFor342(row),phase=eventPhase343(row);const str=[e?.show?e.show+' '+e.startTime:'',phase].filter(Boolean).join('・');return str?'<small class="official-event-badge342" title="'+esc(e?.replacement?'振替：'+e.replacement:str)+'">'+esc(str)+'</small>':'';}
+function attended342(row){return ['延期','予定'].includes(eventPhase343(row))?0:1;}
 
 const savedLiveNames=safeLoad('liveLogLiveNames',{});
 const expenseGroups=safeLoad('liveLogExpenseGroups',{});
@@ -2164,7 +2205,7 @@ function renderLive(){
  const sharedCells=(x,span)=>{const liveName=cleanLiveName(x.liveName,x.artist,x.date)||'—';return '<td rowspan="'+span+'" class="live-fixed-col-3"><span class="artist-tag artist-'+esc(x.artist)+'">'+esc(x.artist)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-4" title="'+esc(liveName)+'" aria-label="'+esc(liveName)+'"><span class="live-name-single-line">'+esc(liveName)+'</span></td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-5">'+esc(x.prefecture||'—')+'</td><td rowspan="'+span+'" class="shared-edit-cell live-fixed-col-6">'+esc(x.venue||'—')+'</td>';};
  const splitMetadata=new Set([...runs].filter(([gid,idx])=>new Set(idx.map(i=>JSON.stringify([rows[i].artist,rows[i].liveName,rows[i].prefecture,rows[i].venue]))).size>1).map(([gid])=>gid));
  let previousYear='';
- document.getElementById('liveBody').innerHTML=rows.map((x,i)=>{const year=normalizeDate(x.date).slice(0,4),yearBoundary=previousYear&&year&&year!==previousYear;previousYear=year||previousYear;const first=!x._groupId||runs.get(x._groupId)?.[0]===i,span=x._groupId?(runs.get(x._groupId)?.length||1):1,shared=splitMetadata.has(x._groupId)?sharedCells(x,1):first?sharedCells(x,span):'',costs=first?'<td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.tour??x.transportLodging)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.transport)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.lodging)+'</td>':'',note=first?'<td rowspan="'+span+'" class="live-note-cell shared-edit-cell">'+esc(x.note||'—')+'</td>':'';return '<tr data-live-row="'+esc(x._id)+'" class="'+(x._groupId?'grouped-live-row ':'')+(yearBoundary?'year-boundary':'')+'"><td><input type="checkbox" class="live-select-check" data-live-select="'+esc(x._id)+'" '+(selectedLiveIds.has(x._id)?'checked ':'')+(liveRecordsLocked?'disabled ':'')+'aria-label="'+esc(dateJP(x.date))+'を選択"></td><td>'+esc(dateJP(x.date))+eventBadge342(x)+'</td>'+shared+'<td>'+(x.setlist&&x.setlist.trim()?'<button type="button" class="edit-btn" data-view-setlist="'+esc(x._id)+'">セトリ表示（'+countSetlist294(x.setlist,x.artist)+'曲）</button>':'—')+'</td><td class="num">'+yen(x.ticket)+'</td>'+costs+'<td class="num">'+yen(calcTotal(x))+'</td>'+note+'</tr>';}).join('')||'<tr><td colspan="13">該当する記録はありません</td></tr>';
+ document.getElementById('liveBody').innerHTML=rows.map((x,i)=>{const year=normalizeDate(x.date).slice(0,4),yearStart=/^\d{4}$/.test(year)&&year!==previousYear,yearBoundary=previousYear&&yearStart;previousYear=year||previousYear;const first=!x._groupId||runs.get(x._groupId)?.[0]===i,span=x._groupId?(runs.get(x._groupId)?.length||1):1,shared=splitMetadata.has(x._groupId)?sharedCells(x,1):first?sharedCells(x,span):'',costs=first?'<td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.tour??x.transportLodging)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.transport)+'</td><td rowspan="'+span+'" class="num shared-edit-cell">'+yen(x.lodging)+'</td>':'',note=first?'<td rowspan="'+span+'" class="live-note-cell shared-edit-cell">'+esc(x.note||'—')+'</td>':'';return '<tr data-live-row="'+esc(x._id)+'" class="'+(x._groupId?'grouped-live-row ':'')+(yearBoundary?'year-boundary':'')+'"><td><input type="checkbox" class="live-select-check" data-live-select="'+esc(x._id)+'" '+(selectedLiveIds.has(x._id)?'checked ':'')+(liveRecordsLocked?'disabled ':'')+'aria-label="'+esc(dateJP(x.date))+'を選択"></td><td>'+(yearStart?'<span class="live-year-label343">'+esc(year)+'年</span>':'')+esc(dateJP(x.date))+eventBadge342(x)+'</td>'+shared+'<td>'+(x.setlist&&x.setlist.trim()?'<button type="button" class="edit-btn" data-view-setlist="'+esc(x._id)+'">セトリ表示（'+countSetlist294(x.setlist,x.artist)+'曲）</button>':eventPhase343(x)==='予定'?'予定':'—')+'</td><td class="num">'+yen(x.ticket)+'</td>'+costs+'<td class="num">'+yen(calcTotal(x))+'</td>'+note+'</tr>';}).join('')||'<tr><td colspan="13">該当する記録はありません</td></tr>';
   /* ver.233：アーティスト以降は固定せず横スクロール。動的な固定列位置計算を撤去 */
 
  const lock=document.getElementById('liveRecordsLock');lock.textContent=liveRecordsLocked?'🔒 ロック中':'🔓 ロック解除中';lock.setAttribute('aria-pressed',String(liveRecordsLocked));document.getElementById('groupSelectedLives').disabled=liveRecordsLocked||selectedLiveIds.size<2;document.getElementById('ungroupSelectedLives').disabled=liveRecordsLocked||!rows.some(x=>selectedLiveIds.has(x._id)&&x._groupId);
@@ -2223,10 +2264,11 @@ function renderSummaries(){
  const stackedCategory=(items,metric,chartClass='')=>{
   const vals=items.map(item=>focusArtists.map(a=>sum(scopedExpenses.filter(x=>x.artist===a&&(item.field==='venue'?venueStatsKey341(x):String(x[item.field]||'').trim())===item.name),metric)));
   const totals=vals.map(v=>v.reduce((a,b)=>a+b,0)),max=Math.max(1,...totals),isVenue=chartClass==='venue-stack-chart';
-  const maxLabel=isVenue?Math.max(0,...items.map(x=>Array.from(x.displayName||x.name).length)):0;
-  const venueLabelHeight=Math.max(64,maxLabel*12+12),venueChartHeight=174+venueLabelHeight;
+  const widths=isVenue?items.map(x=>chartWidth341(x.displayName||x.name,'10px sans-serif')):[];
+  const venueLabelHeight=Math.max(64,Math.ceil(Math.max(0,...widths)*Math.sqrt(3)/2+16)),venueChartHeight=174+venueLabelHeight;
+  const venueLabelLeft=Math.max(0,Math.ceil(Math.max(0,...widths.map((w,i)=>w/2+12-(i*53+25)))));
   const groups=[];if(isVenue)items.forEach(item=>{const pref=venuePrefectureLabel(item.name),label=pref?prefectureKey(pref):'未登録',last=groups[groups.length-1];if(last&&last.label===label)last.count++;else groups.push({label,count:1});});
-  const style=' style="--venue-label-left:0px;--venue-label-height:'+venueLabelHeight+'px;--venue-chart-height:'+venueChartHeight+'px"';
+  const style=' style="--venue-label-left:'+venueLabelLeft+'px;--venue-label-height:'+venueLabelHeight+'px;--venue-chart-height:'+venueChartHeight+'px"';
   const open=isVenue?'<div class="venue-chart-scroll"'+style+'><div class="venue-prefecture-band">'+groups.map(g=>'<span class="venue-prefecture-group" style="--venue-count341:'+g.count+'">'+esc(g.label)+'</span>').join('')+'</div><div class="vchart category-stack-chart venue-stack-chart">':'<div class="vchart category-stack-chart '+chartClass+'">';
   return open+items.map((item,i)=>chartCol341(item,vals[i],totals[i],max,metric,isVenue)).join('')+'</div>'+(isVenue?'</div>':'');
  };
@@ -2287,7 +2329,7 @@ function renderSongs(){
  const liveSongCount=d=>{const live=liveByDate[artist+'::'+d];if(live?.setlist&&String(live.setlist).trim())return countSetlist294(live.setlist,artist);return source.reduce((n,song)=>n+(isSongPlayed(song,d)?1:0),0)};
  const dateGroups=dates.map(d=>({name:cleanLiveName(liveByDate[artist+'::'+d]?.liveName,artist,d).trim(),dates:[d]}));
  const titleGroups=[];dateGroups.forEach(group=>{const prev=titleGroups[titleGroups.length-1];if(group.name&&prev&&prev.name===group.name)prev.dates.push(...group.dates);else titleGroups.push({name:group.name,dates:[...group.dates]});});
- const header='<tr><th rowspan="3">楽曲</th><th rowspan="3">回数</th>'+dateGroups.map(group=>'<th class="live-col song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===group.dates.join('|')?' active':'')+'" data-song-live-filter="'+esc(group.dates.join('|'))+'" title="このライブの演奏曲だけ表示／もう一度押すと解除"><span class="live-date">'+dateJP(group.dates[0])+'</span></th>').join('')+'<th rowspan="3">操作</th></tr><tr>'+titleGroups.map(group=>'<th class="live-name-group song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===group.dates.join('|')?' active':'')+'" style="font-size:9px!important;font-weight:600!important;line-height:1.25!important" data-song-live-filter="'+esc(group.dates.join('|'))+'" colspan="'+group.dates.length+'" title="この公演名のライブの演奏曲だけ表示／もう一度押すと解除"><span class="live-title" style="display:block!important;font-family:inherit!important;font-size:9px!important;-webkit-text-size-adjust:none!important;text-size-adjust:none!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;transform:none!important;zoom:1!important">'+esc(group.name||'ライブ名未登録').replace(/QVC Marine Field/g,'QVC Marine Field').replace(/STUDIO COAST/g,'STUDIO COAST')+'</span></th>').join('')+'</tr><tr>'+dateGroups.map(group=>{const d=group.dates[0],live=liveByDate[artist+'::'+d],venue=live?.venue||'会場未登録',count=liveSongCount(d)+'曲';return '<th class="live-col song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===d?' active':'')+'" data-song-live-filter="'+esc(d)+'" title="このライブの演奏曲だけ表示／もう一度押すと解除"><div class="live-head"><span class="live-venue">'+esc(venue)+'</span><span class="live-song-count">'+count+'</span></div></th>';}).join('')+'</tr>';
+ const header='<tr><th rowspan="3">楽曲</th><th rowspan="3">回数</th>'+dateGroups.map(group=>'<th class="live-col song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===group.dates.join('|')?' active':'')+'" data-song-live-filter="'+esc(group.dates.join('|'))+'" title="このライブの演奏曲だけ表示／もう一度押すと解除"><span class="live-date">'+dateJP(group.dates[0])+'</span></th>').join('')+'<th rowspan="3">操作</th></tr><tr>'+titleGroups.map(group=>'<th class="live-name-group song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===group.dates.join('|')?' active':'')+'" style="font-size:9px!important;font-weight:600!important;line-height:1.25!important" data-song-live-filter="'+esc(group.dates.join('|'))+'" colspan="'+group.dates.length+'" title="この公演名のライブの演奏曲だけ表示／もう一度押すと解除"><span class="live-title" style="display:block!important;font-family:inherit!important;font-size:9px!important;-webkit-text-size-adjust:none!important;text-size-adjust:none!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;transform:none!important;zoom:1!important">'+esc(group.name||'ライブ名未登録').replace(/QVC Marine Field/g,'QVC Marine Field').replace(/STUDIO COAST/g,'STUDIO COAST')+'</span></th>').join('')+'</tr><tr>'+dateGroups.map(group=>{const d=group.dates[0],live=liveByDate[artist+'::'+d],venue=live?.venue||'会場未登録',count=live&&eventPhase343(live)==='予定'&&!String(live.setlist||'').trim()?'予定':liveSongCount(d)+'曲';return '<th class="live-col song-live-filter'+(songLiveFilter&&songLiveFilter.artist===artist&&songLiveFilter.dates.join('|')===d?' active':'')+'" data-song-live-filter="'+esc(d)+'" title="このライブの演奏曲だけ表示／もう一度押すと解除"><div class="live-head"><span class="live-venue">'+esc(venue)+'</span><span class="live-song-count">'+count+'</span></div></th>';}).join('')+'</tr>';
  document.getElementById('songHead').innerHTML=header;
  // ヘッダーはthead全体を固定し、ライブごとの個別高さ調整は行わない。
  document.getElementById('songBody').innerHTML=rows.map(x=>{
@@ -2327,6 +2369,7 @@ document.getElementById('exportDataBtn').addEventListener('click',()=>{
    liveLogConcertMetadata339:safeLoad('liveLogConcertMetadata339',{applied:[]}),
    liveLogConcertMetadata341:safeLoad('liveLogConcertMetadata341',{applied:[]}),
    liveLogConcertMetadata342:safeLoad('liveLogConcertMetadata342',{applied:[]}),
+   liveLogRequestedRecords343:safeLoad('liveLogRequestedRecords343',{applied:[]}),
    liveLogOdaShow340:safeLoad('liveLogOdaShow340',{applied:[]}),
    liveLogLastUpdated:safeLoad('liveLogLastUpdated',null)
  }};
@@ -2343,7 +2386,7 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
   const d=payload.data,keys=['liveLogAddedExpenses','liveLogExpenseOverrides','liveLogLiveNames','liveLogSongMarks','liveLogSongMatrixLocked','liveLogExpenseGroups','liveLogRecordsLocked','liveLogCustomSongs','liveLogSongOrder','liveLogSongOrderSourceVersion','liveLogLastUpdated'];
   if(Object.prototype.hasOwnProperty.call(d,'liveLogDeletedSongs')){if(!d.liveLogDeletedSongs||typeof d.liveLogDeletedSongs!=='object'||Array.isArray(d.liveLogDeletedSongs)||!Object.values(d.liveLogDeletedSongs).every(v=>Array.isArray(v)&&v.every(x=>typeof x==='string')))throw new Error('削除済み楽曲データの形式が不正です。');keys.push('liveLogDeletedSongs');}
   if(Object.prototype.hasOwnProperty.call(d,'liveLogResearch337')){LLResearch337.envelope(d.liveLogResearch337,{trusted:true});keys.push('liveLogResearch337');}
-  for(const key of ['liveLogAdoptedSetlists338','liveLogConcertMetadata339','liveLogOdaShow340','liveLogConcertMetadata341','liveLogConcertMetadata342']){
+  for(const key of ['liveLogAdoptedSetlists338','liveLogConcertMetadata339','liveLogOdaShow340','liveLogConcertMetadata341','liveLogConcertMetadata342','liveLogRequestedRecords343']){
    if(Object.prototype.hasOwnProperty.call(d,key)){
     const mark=d[key];if(!mark||typeof mark!=='object'||!Array.isArray(mark.applied)||!mark.applied.every(id=>typeof id==='string'))throw new Error('公演情報更新履歴の形式が不正です。');
     keys.push(key);
@@ -2353,9 +2396,9 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
   if(missing.length)throw new Error('バックアップに必要な項目がありません：'+missing.join('、')+'。現在のデータは変更していません。');
   if(!Array.isArray(d.liveLogAddedExpenses)||![d.liveLogExpenseOverrides,d.liveLogLiveNames,d.liveLogSongMarks,d.liveLogExpenseGroups,d.liveLogCustomSongs,d.liveLogSongOrder].every(v=>v&&typeof v==='object'&&!Array.isArray(v))||typeof d.liveLogSongMatrixLocked!=='boolean'||typeof d.liveLogRecordsLocked!=='boolean'||!(d.liveLogLastUpdated===null||typeof d.liveLogLastUpdated==='string')||!(d.liveLogSongOrderSourceVersion===null||typeof d.liveLogSongOrderSourceVersion==='number'||typeof d.liveLogSongOrderSourceVersion==='string'))throw new Error('バックアップのデータ形式が正しくありません。現在のデータは変更していません。');
   if(!confirm('読み込み前に、現在の保存データを別のバックアップファイルとして自動保存します。その後、読み込むバックアップ内容に置き換えます。続行しますか？'))return;
-  const backupKeys=[...new Set([...keys,'liveLogDeletedSongs','liveLogConcertMetadata341','liveLogConcertMetadata342'])];
+  const backupKeys=[...new Set([...keys,'liveLogDeletedSongs','liveLogConcertMetadata341','liveLogConcertMetadata342','liveLogRequestedRecords343'])];
   const before=Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem(k)]));
-  const current={};backupKeys.forEach(k=>{try{current[k]=before[k]===null?({liveLogDeletedSongs:{BUMP:[],乃木坂:[]},liveLogAddedExpenses:[],liveLogExpenseOverrides:{},liveLogLiveNames:{},liveLogSongMarks:{},liveLogSongMatrixLocked:true,liveLogExpenseGroups:{},liveLogRecordsLocked:true,liveLogCustomSongs:{BUMP:[],乃木坂:[]},liveLogSongOrder:{BUMP:[],乃木坂:[]},liveLogSongOrderSourceVersion:null,liveLogLastUpdated:null,liveLogResearch337:{schemaVersion:1,concerts:[]},liveLogAdoptedSetlists338:{applied:[]},liveLogConcertMetadata339:{applied:[]},liveLogOdaShow340:{applied:[]},liveLogConcertMetadata341:{applied:[]},liveLogConcertMetadata342:{applied:[]}}[k]):JSON.parse(before[k])}catch(_){current[k]=null}});
+  const current={};backupKeys.forEach(k=>{try{current[k]=before[k]===null?({liveLogDeletedSongs:{BUMP:[],乃木坂:[]},liveLogAddedExpenses:[],liveLogExpenseOverrides:{},liveLogLiveNames:{},liveLogSongMarks:{},liveLogSongMatrixLocked:true,liveLogExpenseGroups:{},liveLogRecordsLocked:true,liveLogCustomSongs:{BUMP:[],乃木坂:[]},liveLogSongOrder:{BUMP:[],乃木坂:[]},liveLogSongOrderSourceVersion:null,liveLogLastUpdated:null,liveLogResearch337:{schemaVersion:1,concerts:[]},liveLogAdoptedSetlists338:{applied:[]},liveLogConcertMetadata339:{applied:[]},liveLogOdaShow340:{applied:[]},liveLogConcertMetadata341:{applied:[]},liveLogConcertMetadata342:{applied:[]},liveLogRequestedRecords343:{applied:[]}}[k]):JSON.parse(before[k])}catch(_){current[k]=null}});
   const backup={format:'LIVE_LOG_BACKUP',version:1,createdAt:new Date().toISOString(),data:current};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='LIVE_LOG_before_import_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
@@ -2363,9 +2406,10 @@ document.getElementById('importDataFile').addEventListener('change',async e=>{
    keys.forEach(k=>localStorage.setItem(k,JSON.stringify(d[k])));
    if(!keys.includes('liveLogConcertMetadata341'))localStorage.removeItem('liveLogConcertMetadata341');
    if(!keys.includes('liveLogConcertMetadata342'))localStorage.removeItem('liveLogConcertMetadata342');
+   if(!keys.includes('liveLogRequestedRecords343'))localStorage.removeItem('liveLogRequestedRecords343');
    localStorage.setItem('liveLogLastUpdated',JSON.stringify(new Date().toISOString()));
   }catch(writeError){
-   [...new Set([...keys,'liveLogConcertMetadata341','liveLogConcertMetadata342'])].forEach(k=>{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])});
+   [...new Set([...keys,'liveLogConcertMetadata341','liveLogConcertMetadata342','liveLogRequestedRecords343'])].forEach(k=>{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])});
    throw new Error('読み込み中に保存エラーが発生したため、読み込み前のデータに戻しました。'+(writeError?.message||writeError));
   }
   alert('読み込みました。読み込み前のバックアップもダウンロードしました。画面を再読み込みします。');location.reload();
@@ -5822,9 +5866,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.342\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.343\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.342\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.343\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };

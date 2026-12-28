@@ -30,3 +30,7 @@ BUMPの公式表記「グリーンアリーナ」は[施設公式](https://h-jig
 - [参加記録・うに](https://note.com/uny_note/n/n6d4e114fe1a7)は、バンドの相談や客席歌唱の経緯を交え、天体観測→DANNYと記録。
 - [参加記録・千](https://note.com/20chi_07/n/n81b2dec04b45)は同じ演奏曲とGO中断を記録するが、DANNY→天体観測の順で、順番はうろ覚えと注記。
 - [The Chickens](https://lsecret-gardenl.com/ratioclavis/)の11月29日公演と[OTO SQUARE](https://makeitmetal.jp/live/bump-of-chicken-setlist-20261129/)も天体観測→DANNYの順。過半数だけで独立性や公式確定とは判定しない。
+
+
+## ver.343 利用者指定の採用結果
+2026-12-28の指定により、番号1～6のみ（I、ray、ダイヤモンド、天体観測、DANNY、ガラスのブルース）を広島公演のセットリストおよび演奏曲へ登録する。GO・Allelujah・開演SEは対象外。1月17日昼夜の公式公演名は上記表に従う。
