@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.347</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>LIVE LOG ver.348</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#34445a;--muted:#a7b4c7;--txt:#f4f3ee;--accent:#c6a96b;--gold:#c6a96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25344b 0%,#111a29 38%,#080d17 78%);background-attachment:fixed;color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
@@ -1414,6 +1414,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .venue-chart-scroll .venue-prefecture-band{padding-left:var(--venue-label-left,0px)!important}
 .venue-stack-chart .venue-vlabel-slot{position:relative!important;display:block!important;width:50px!important;overflow:visible!important}
 .venue-stack-chart .venue-vlabel{position:absolute!important;right:25px!important;top:0!important;width:max-content!important;max-width:none!important;height:auto!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;overflow:visible!important;text-align:left!important;font:10px/1.1 sans-serif!important;transform:rotate(-60deg)!important;transform-origin:bottom right!important;margin:0!important;padding:0!important}
+#songFilterStatus348[hidden],#clearSongFilter348[hidden]{display:none!important}
 /* ver.346: ticket-only subtotal follows the total, wrapping on smaller screens. */
 #live .stats .stat-cost346{grid-column:span 2;min-width:0}
 .cost-summary346{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;row-gap:1px}
@@ -1423,7 +1424,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 .official-event-badge342{display:block;font-size:9px;color:#aec1d6;line-height:1.35;white-space:nowrap;font-weight:normal}
 </style></head><body>
 <div id="globalPhotoCollage" aria-hidden="true"></div>
-<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.347</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
+<header class="app-header"><div class="header-main"><h1>LIVE LOG <span class="version-tag">ver.348</span></h1><p>ライブ実績・費用・演奏曲</p></div><div class="last-updated">最終更新：2026/11/22 23:xx</div></header>
 <main>
 <nav id="tabs"><button class="active" data-tab="live">実績</button><button data-tab="songs">演奏曲</button><div class="photo-header-controls"><button type="button" class="secondary-btn" id="photoToggle">背景写真：ON</button><button type="button" class="secondary-btn" id="photoManage255">写真管理</button><label class="muted">写真の濃さ <input id="photoOpacity246" type="range" min="0" max="60" value="32" step="1"><span id="photoOpacityValue246">32%</span></label></div></nav>
 <section id="live" class="panel"><div class="stats"><div class="stat"><small>ライブ実績</small><b id="nLive">—</b></div><div class="stat stat-cost346"><small>費用</small><div class="cost-summary346"><b id="sumCost">—</b><span id="sumTicketCost" class="ticket-total346">（チケット代 —）</span></div></div></div><h2>実績・費用</h2>
@@ -1477,6 +1478,7 @@ body.photo-disabled #globalPhotoCollage{display:none!important}
 <select id="songArtist"><option>BUMP</option><option>乃木坂</option><option>小田和正</option></select>
 <select id="songSort"><option value="release">リリース順</option><option value="count">披露回数順</option></select>
 <input id="songSearch" placeholder="曲名で検索">
+<span id="songFilterStatus348" class="muted" hidden></span><button type="button" id="clearSongFilter348" class="secondary-btn" hidden>絞り込み解除</button>
 </div>
 <div class="chartbox song-ranking-box"><div class="charttitle">全曲・披露回数ランキング</div><div id="songChart" class="bars"></div></div>
 <div class="matrix-tools"><button type="button" id="songMatrixLock" class="secondary-btn matrix-lock-btn" aria-pressed="true">🔒 ロック中</button></div>
@@ -1522,25 +1524,62 @@ const safeLoad=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)|
 const customSongs=safeLoad('liveLogCustomSongs',{BUMP:[],乃木坂:[]});
 const deletedSongs=safeLoad('liveLogDeletedSongs',{BUMP:[],乃木坂:[]});
 const normalizeCustomSongTitle=value=>String(value||'').normalize('NFKC').toLocaleLowerCase('ja').replace(/[\\s\\u3000]+/g,'');
-// ver.347: catalogue matching preserves dakuten, distinctions and arrangement annotations.
+// ver.348: catalogue matching preserves dakuten, distinctions and arrangement annotations.
 const songTitleKey347=value=>String(value||'').normalize('NFKC').toLocaleLowerCase('ja').replace(/[\s\u3000]+/g,'')
  .replace(/剝/g,'剥').replace(/憂欝/g,'憂鬱').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[〜～]/g,'~').replace(/…/g,'...');
 const songAliases347=Object.freeze({torch:'トーチ',colony:'コロニー','メロディフラッグ':'メロディーフラッグ','乗車券':'乗車権'});
 const songKeyForArtist347=(value,artist)=>{const key=songTitleKey347(value);return artist==='BUMP'&&Object.hasOwn(songAliases347,key)?songTitleKey347(songAliases347[key]):key;};
-Object.entries(customSongs).forEach(([artist,list])=>{
- if(!Array.isArray(list))return;
- const target=imported.songs[artist]||(imported.songs[artist]=[]);
- const known=new Set(target.map(song=>songKeyForArtist347(song.title,artist)));
- list.forEach(song=>{
-  const title=String(song?.title||'').trim(),key=songKeyForArtist347(title,artist);
-  if(title&&key&&!known.has(key)){target.push({title,count:0,performed:[],...(song.releaseDate?{releaseDate:song.releaseDate}:{})});known.add(key);}
-  else if(title&&key&&song.releaseDate){const existing=target.find(x=>songKeyForArtist347(x.title,artist)===key);if(existing&&!existing.releaseDate)existing.releaseDate=song.releaseDate;}
- });
-});
+// ver.348: preserve the built-in reference before applying per-browser custom/deleted
+// songs. Apply exact legacy deletions BEFORE folding aliases; otherwise deleting one
+// spelling and retaining another can accidentally hide the entire song.
+const builtinCatalogue348=Object.fromEntries(Object.entries(imported.songs).map(([artist,list])=>[artist,list.map(song=>({...song}))]));
+(function restoreBandAid348(){
+ const artist='乃木坂',title='バンドエイド剝がすような別れ方',marker='liveLogBandAidRestored348';
+ const list=deletedSongs[artist];if(!Array.isArray(list))return;
+ try{if(localStorage.getItem(marker)==='1')return;}catch(_){}
+ const filtered=list.filter(value=>songTitleKey347(value)!==songTitleKey347(title));
+ if(filtered.length!==list.length)deletedSongs[artist]=filtered;
+ try{
+  if(filtered.length!==list.length)localStorage.setItem('liveLogDeletedSongs',JSON.stringify(deletedSongs));
+  localStorage.setItem(marker,'1');
+ }catch(error){console.warn('LIVE LOG 348: 曲の復元状態を保存できませんでした。',error);}
+})();
 Object.entries(deletedSongs).forEach(([artist,list])=>{
  if(!Array.isArray(list)||!imported.songs[artist])return;
  const removed=new Set(list.map(normalizeCustomSongTitle));
  imported.songs[artist]=imported.songs[artist].filter(song=>!removed.has(normalizeCustomSongTitle(song.title)));
+});
+
+Object.entries(customSongs).forEach(([artist,list])=>{
+ if(!Array.isArray(list))return;
+ const target=imported.songs[artist]||(imported.songs[artist]=[]);
+ const known=new Set(target.map(song=>String(song.title||'').trim()));
+ list.forEach(song=>{
+  const title=String(song?.title||'').trim(),key=title;
+  if(title&&key&&!known.has(key)){target.push({title,count:0,performed:[],...(song.releaseDate?{releaseDate:song.releaseDate}:{})});known.add(key);}
+  else if(title&&key&&song.releaseDate){const existing=target.find(x=>String(x.title||'').trim()===key);if(existing&&!existing.releaseDate)existing.releaseDate=song.releaseDate;}
+ });
+});
+// Surviving custom aliases are converted back to the unique built-in title and
+// inherit its performance dates. Do not revive songs whose every spelling was deleted.
+Object.entries(imported.songs).forEach(([artist,list])=>{
+ const builtins=builtinCatalogue348[artist]||[],reference=new Map();
+ for(const song of builtins){
+  const key=songKeyForArtist347(song.title,artist);
+  if(!reference.has(key))reference.set(key,song);
+  else if(reference.get(key)?.title!==song.title)reference.set(key,null);
+ }
+ const indexed=new Map(),result=[];
+ for(const song of list){
+  const original=reference.get(songKeyForArtist347(song.title,artist));
+  const canonical=original?{...original,...song,title:original.title,performed:[...new Set([...(original.performed||[]),...(song.performed||[])])]}:song;
+  if(indexed.has(canonical.title)){
+   const prev=indexed.get(canonical.title);
+   prev.performed=[...new Set([...(prev.performed||[]),...(canonical.performed||[])])];
+   if(!prev.releaseDate&&canonical.releaseDate)prev.releaseDate=canonical.releaseDate;
+  }else{indexed.set(canonical.title,canonical);result.push(canonical);}
+ }
+ imported.songs[artist]=result;
 });
 
  // N46DB掲載の乃木坂46全曲（発売日順）。披露履歴・手動追加曲は保持する。
@@ -2337,7 +2376,7 @@ function renderSongs(){
  const source=imported.songs[artist]||[];
  const savedOrder=safeLoad('liveLogSongOrder',{BUMP:[],乃木坂:[]});
  const orderList=Array.isArray(savedOrder[artist])?savedOrder[artist]:[];
- const orderMap=new Map(orderList.map((title,i)=>[normalizeCustomSongTitle(title),i]));
+ const orderMap=new Map();orderList.forEach((title,i)=>{const key=songKeyForArtist347(title,artist);if(!orderMap.has(key))orderMap.set(key,i);});
  let rows=source.map((x,i)=>({...x,releaseIndex:i}));
  const setlistDates=new Map();
  const attendedSetlistDates=new Set(),excludedDates=new Set();
@@ -2378,6 +2417,7 @@ function renderSongs(){
   else songPerformanceFilter=null;
  }
  rows=rows.filter(x=>songTitleKey347(x.title).includes(q)||songKeyForArtist347(x.title,artist).includes(songKeyForArtist347(q,artist)));
+ const searchMatchCount348=rows.length;
  if(songPerformanceFilter&&songPerformanceFilter.artist===artist)rows=rows.filter(x=>x.title===songPerformanceFilter.title);
  if(songLiveFilter&&songLiveFilter.artist===artist){
   const selectedDates=new Set(songLiveFilter.dates);
@@ -2386,9 +2426,15 @@ function renderSongs(){
   }));
   dates=dates.filter(d=>selectedDates.has(d));
  }
+ const activeFilter348=(songPerformanceFilter?.artist===artist)||(songLiveFilter?.artist===artist);
+ const filterStatus348=document.getElementById('songFilterStatus348'),clearFilter348=document.getElementById('clearSongFilter348');
+ if(filterStatus348&&clearFilter348){
+  filterStatus348.hidden=!activeFilter348;clearFilter348.hidden=!activeFilter348;
+  filterStatus348.textContent=!rows.length&&searchMatchCount348?'該当曲はありますが、現在の絞り込みで非表示です。':'絞り込み中（'+rows.length+'曲）';
+ }
  const manualCompare=(a,b)=>{
-  const ai=orderMap.has(normalizeCustomSongTitle(a.title))?orderMap.get(normalizeCustomSongTitle(a.title)):100000+a.releaseIndex;
-  const bi=orderMap.has(normalizeCustomSongTitle(b.title))?orderMap.get(normalizeCustomSongTitle(b.title)):100000+b.releaseIndex;
+  const ai=orderMap.has(songKeyForArtist347(a.title,artist))?orderMap.get(songKeyForArtist347(a.title,artist)):100000+a.releaseIndex;
+  const bi=orderMap.has(songKeyForArtist347(b.title,artist))?orderMap.get(songKeyForArtist347(b.title,artist)):100000+b.releaseIndex;
   return ai-bi||a.releaseIndex-b.releaseIndex;
  };
  if(sort==='count') rows.sort((a,b)=>(b.count||0)-(a.count||0)||manualCompare(a,b));
@@ -2630,6 +2676,7 @@ artistFilter.addEventListener('change',()=>{
 document.getElementById('songArtist').addEventListener('change',()=>{songPerformanceFilter=null;songLiveFilter=null;songFilterOrigin341=null;pendingSongScroll341=null;songScrollSerial341++;renderSongs();});
 document.getElementById('songSort').addEventListener('change',renderSongs);
 document.getElementById('songSearch').addEventListener('input',renderSongs);
+document.getElementById('clearSongFilter348').addEventListener('click',clearSongFilters341);
 document.getElementById('addSongBtn').addEventListener('click',()=>{
  const artist=document.getElementById('newSongArtist').value;
  const input=document.getElementById('newSongTitle');
@@ -2695,14 +2742,14 @@ songBody.addEventListener('click',e=>{
  const artist=button.dataset.artist,title=button.dataset.song;
  if(!artist||!title)return;
  if(!window.confirm('「'+title+'」を'+(artist==='BUMP'?'BUMP OF CHICKEN':artist==='乃木坂'?'乃木坂46':artist)+'の楽曲一覧から削除しますか？\\n過去のライブ記録・セットリスト自体は削除されません。'))return;
- const key=normalizeCustomSongTitle(title);
- imported.songs[artist]=(imported.songs[artist]||[]).filter(song=>normalizeCustomSongTitle(song.title)!==key);
+ const key=normalizeCustomSongTitle(title),cat348=songCatalogue347(artist),canonicalKey348=songKeyForArtist347(title,artist),sameTitle=value=>String(value||'').trim()===title||(cat348.keys.get(canonicalKey348)===title&&songKeyForArtist347(value,artist)===canonicalKey348);
+ imported.songs[artist]=(imported.songs[artist]||[]).filter(song=>!sameTitle(song.title));
  deletedSongs[artist]=[...new Set([...(deletedSongs[artist]||[]).map(normalizeCustomSongTitle),key])];
- customSongs[artist]=(customSongs[artist]||[]).filter(song=>normalizeCustomSongTitle(song.title)!==key);
+ customSongs[artist]=(customSongs[artist]||[]).filter(song=>!sameTitle(song.title));
  try{
   localStorage.setItem('liveLogDeletedSongs',JSON.stringify(deletedSongs));
   localStorage.setItem('liveLogCustomSongs',JSON.stringify(customSongs));
-  Object.keys(savedSongMarks).forEach(mark=>{const parts=mark.split('::');if(parts.length>=3&&parts[0]===artist&&normalizeCustomSongTitle(parts[1])===key)delete savedSongMarks[mark];});
+  Object.keys(savedSongMarks).forEach(mark=>{const parts=mark.split('::');if(parts.length>=3&&parts[0]===artist&&sameTitle(parts[1]))delete savedSongMarks[mark];});
   localStorage.setItem('liveLogSongMarks',JSON.stringify(savedSongMarks));
   updateLastUpdated();
   renderSongs();
@@ -5935,9 +5982,9 @@ function showSavedSearchResult(snapshot){
    const clone=dialog.cloneNode(true);clone.querySelectorAll('button,input').forEach(x=>x.remove());
    clone.querySelectorAll('a').forEach(x=>{if(x.href&&x.textContent!==x.href)x.textContent+=' ('+x.href+')';});
    clone.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.querySelectorAll('th,td')];if(cells.length)tr.textContent=cells.map(x=>x.textContent.trim()).join(' | ');});
-   const text='LIVE LOG ver.347\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
+   const text='LIVE LOG ver.348\n'+clone.textContent.replace(/\n{3,}/g,'\n\n');
    const visible=[...dialog.children].filter(x=>x!==footer&&x!==logoInput).map(x=>x.tagName==='TABLE'?[...x.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()+[...cell.querySelectorAll('a')].filter(a=>!a.closest('details:not([open])')).map(a=>' ('+a.href+')').join('')).join(' | ')).join('\n'):x.innerText).join('\n\n');
-   const report='LIVE LOG ver.347\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
+   const report='LIVE LOG ver.348\n'+visible+'\n\n公式参照URL：'+(snapshot.officialResult?.url||'未取得')+'\n公式詳細ログ：\n'+(snapshot.officialTrace||[]).join('\n')+'\n公演ロゴ候補：'+(autoLogo||'未取得');
    try{await navigator.clipboard.writeText(report);copy.textContent='コピー済み';}
    catch(e){const area=add(dialog,'textarea','','width:100%;height:180px');area.value=report;area.readOnly=true;area.focus();area.select();copy.textContent='手動コピーしてください';}
   };
@@ -6383,7 +6430,7 @@ document.getElementById('setoliConfirmBtn').addEventListener('click',async()=>{
  if(setoliFoundPages[i]){try{const data=await enrichSetoliWithOfficialSite(setoliFoundPages[i].data);transferSetoliRecord(data)}catch(e){setoliStatus.textContent=`転記できませんでした：${e.message||e}`}}
 });
 document.getElementById('setoliImportBox')?.remove();
-// ver.347: migrate only known, unambiguous title spellings; keep raw stored records
+// ver.348: migrate only known, unambiguous title spellings; keep raw stored records
 // and all other fields intact. Idempotent, including on restoration of old backups.
 (function migrateSetlistNames347(){
  const keys=['liveLogAddedExpenses','liveLogExpenseOverrides','liveLogSongMarks','liveLogExpenseGroups'];
